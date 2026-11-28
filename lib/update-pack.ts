@@ -95,6 +95,8 @@ export const updatePackSchema = z.object({
         quote: z.object({ from: z.string().max(400), to: z.string().max(400) }).optional(),
         // Gives the page other names to find and link it by, the same way.
         aliases: z.object({ from: z.string().max(1000), to: z.string().max(1000) }).optional(),
+        // Files the page under another kind (Lore → Location, say), the same way.
+        kind: z.object({ from: z.enum(pageKinds), to: z.enum(pageKinds) }).optional(),
       }),
     )
     .max(200)
@@ -213,7 +215,7 @@ function renameCampaign(c: Campaign, t?: UpdatePack['terms']): Campaign {
 export type PlannedChange = {
   id: string;
   group:
-    | 'Foresight playbook'
+    | 'Prep playbook'
     | 'Session plays'
     | 'Session notes'
     | 'World wiki'
@@ -341,7 +343,7 @@ export function planUpdate(original: Campaign, p: UpdatePack): PlannedChange[] {
     const old = m.playbook;
     out.push({
       id: 'playbook',
-      group: 'Foresight playbook',
+      group: 'Prep playbook',
       label: old
         ? 'Refresh the playbook (' + old.version + ' → ' + p.playbook.version + ')'
         : 'Install the playbook',
@@ -447,6 +449,14 @@ export function planUpdate(original: Campaign, p: UpdatePack): PlannedChange[] {
         label: (old ? old.title : 'Missing page') + ' · other names',
         detail: 'Also call it “' + snippet(x.aliases.to) + '”',
         status: swapStatus(old?.aliases, x.aliases),
+      });
+    if (x.kind)
+      out.push({
+        id: 'pkind:' + x.id,
+        group: 'World wiki',
+        label: (old ? old.title : 'Missing page') + ' · kind',
+        detail: 'File it under ' + x.kind.to + ' (now ' + (old?.kind || x.kind.from) + ')',
+        status: swapStatus(old?.kind, x.kind),
       });
   }
   for (const x of p.cardEdits || []) {
@@ -641,8 +651,15 @@ export function applyUpdate(original: Campaign, p: UpdatePack, chosen: Set<strin
     const taken = x.edits.filter((e, i) => take('pedit:' + x.id + ':' + i)),
       status = x.status && take('pstatus:' + x.id) ? x.status.to : old.status,
       quote = x.quote && take('pquote:' + x.id) ? x.quote.to : old.quote,
-      aliases = x.aliases && take('paliases:' + x.id) ? x.aliases.to : old.aliases;
-    if (!taken.length && status === old.status && quote === old.quote && aliases === old.aliases)
+      aliases = x.aliases && take('paliases:' + x.id) ? x.aliases.to : old.aliases,
+      kind = x.kind && take('pkind:' + x.id) ? x.kind.to : old.kind;
+    if (
+      !taken.length &&
+      status === old.status &&
+      quote === old.quote &&
+      aliases === old.aliases &&
+      kind === old.kind
+    )
       continue;
     const page: WikiPage = {
       ...old,
@@ -651,6 +668,7 @@ export function applyUpdate(original: Campaign, p: UpdatePack, chosen: Set<strin
       status,
       quote,
       aliases,
+      kind,
       updated: now,
       history: [
         {

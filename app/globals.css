@@ -1086,7 +1086,10 @@ small,
   color: var(--muted);
 }
 .outline-editor {
-  min-height: 420px;
+  /* Grows with the outline instead of opening as a tall empty box. */
+  field-sizing: content;
+  min-height: 220px;
+  max-height: 70vh;
 }
 label {
   display: block;
@@ -2592,6 +2595,7 @@ select:focus-visible {
 }
 .empty h3 {
   font-family: 'Lora', serif;
+  font-weight: 500;
   font-size: 23px;
   margin: 12px 0;
 }
@@ -7838,7 +7842,7 @@ input:focus {
   opacity: 0.55;
 }
 .web-map .edge-label {
-  font-size: 10.5px;
+  font-size: 11px;
   font-style: italic;
   fill: var(--muted);
 }
@@ -8933,7 +8937,12 @@ fieldset.relation-labels input {
   order: 2;
   margin: 0 0 0 auto;
 }
+.workspace-header > .workspace-context > label {
+  max-width: none;
+}
 .workspace-header > .workspace-context select {
+  /* A floor, so a single short list still shows the whole title once the fonts load. */
+  min-width: min(260px, 60vw);
   max-width: 340px;
 }
 .workspace-header > .page-heading > :not(:first-child) {
@@ -9930,4 +9939,14 @@ fieldset.relation-labels input {
   display: flex;
   align-items: center;
   gap: 6px;
+}
+
+/* Card titles share the book face at one weight, like the page titles and dialogs. */
+.paper h2 {
+  font-family: 'Lora', Georgia, serif;
+  font-weight: 500;
+}
+/* An empty wiki or a search with no match spans the whole card grid. */
+.wiki-cards > .empty {
+  grid-column: 1 / -1;
 }

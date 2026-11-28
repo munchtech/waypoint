@@ -1,6 +1,7 @@
 import type { Campaign } from './campaign';
 import { memoryOf } from './memory';
 import { pageName } from './page-name';
+import { importNote } from './session-notes';
 
 export type SearchHit = {
   id: string;
@@ -143,7 +144,8 @@ export function searchCampaign(c: Campaign, query: string, kind = 'All'): Search
       id: s.id,
       kind: 'Session' as const,
       title: s.title,
-      body: s.plan + '\n' + s.summary,
+      // The summary leads, as on the session banner; an old import's note to the DM is left out.
+      body: [importNote(s.summary) ? '' : s.summary, s.plan].filter(Boolean).join('\n\n'),
       status: s.done ? 'Completed session plan · not a record of outcomes' : 'Prepared draft',
       date: '',
       sessionId: s.id,

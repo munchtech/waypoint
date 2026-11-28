@@ -395,7 +395,7 @@ export default function CampaignReader({
                     {m.pins?.includes(opened.id) ? 'Unpin from live play' : 'Pin for live play'}
                   </button>
                 )}
-                {opened.sessionId && (
+                {opened.sessionId && opened.kind !== 'Session' && (
                   <button
                     className="button"
                     onClick={() => onNavigate('Session desk', opened.sessionId)}

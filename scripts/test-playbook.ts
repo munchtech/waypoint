@@ -302,7 +302,10 @@ if (backup) {
       );
       const next = applyUpdate(c, pack, new Set(plan.map((p) => p.id)));
       const pb7 = memoryOf(next).playbook!;
-      assert.equal(pb7.version, '7.25');
+      assert.equal(pb7.version, '7.26');
+      const kinds = new Map(memoryOf(next).pages.map((p) => [p.id, p.kind]));
+      assert.equal(kinds.get('sb-a3f365d1e9b361a9'), 'Faction');
+      assert.equal(kinds.get('sb-efcdea29187495d0'), 'Location');
       assert.equal(stateOf(pb7).quill, 'bribed');
       assert.equal(pb7.log.length, 1);
       assert.ok(next.sessions[0].plan.endsWith('DM NOTE: Ila likes the fighter.'));
@@ -472,7 +475,7 @@ if (backup) {
       );
     const next = applyUpdate(c, pack, new Set(ready));
     const pb71 = memoryOf(next).playbook!;
-    assert.equal(pb71.version, '7.25');
+    assert.equal(pb71.version, '7.26');
     assert.equal(stateOf(pb71).quill, 'bribed');
     assert.equal(pb71.log.length, log);
     assert.equal(sentEntries(next).length, sent);
@@ -1678,10 +1681,16 @@ test('personal threads keep a goal and beats, and name characters who have gone 
   st = threadStatus(campaign, [w, quiet], 's7');
   assert.equal(st[0].without, 0);
   assert.equal(st[0].last?.id, 'b2');
-  assert.deepEqual(threadsDue(campaign, [w, quiet], 's7').map((x) => x.member.name), ['Osk']);
+  assert.deepEqual(
+    threadsDue(campaign, [w, quiet], 's7').map((x) => x.member.name),
+    ['Osk'],
+  );
   // Unplayed sessions (the road not taken) don't count toward the gap.
   const skipped = sessions.map((x, i) => ({ ...x, done: i < 7 && i !== 3 && i !== 4 }));
-  assert.equal(threadStatus({ sessions: skipped } as typeof campaign, [setGoal(base, 'x')], 's7')[0].without, 5);
+  assert.equal(
+    threadStatus({ sessions: skipped } as typeof campaign, [setGoal(base, 'x')], 's7')[0].without,
+    5,
+  );
   w = removeBeat(w, 'b3');
   assert.equal(threadOf(w).beats.length, 2);
   for (let i = 0; i < 20; i++) w = addBeat(w, { text: 'beat ' + i }, date, 'x' + i);

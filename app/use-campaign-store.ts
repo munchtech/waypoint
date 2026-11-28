@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { type Campaign, type Session, demo, uid, campaignsProblem } from '../lib/campaign';
+import { type Campaign, type Session, uid, campaignsProblem } from '../lib/campaign';
+import { exampleCampaign } from '../lib/example-campaign';
 import { SaveQueue } from '../lib/save-queue';
 import { appFetch, isDesktop } from '../lib/transport';
 
@@ -9,7 +10,7 @@ const storageKey = 'waypoint-campaigns-v1';
 // The campaign state store: the campaigns, which campaign and session are open, loading them on start, saving every change,
 // and the save status the shell shows. `onError` must keep one identity (a state setter), because the load runs once.
 export function useCampaignStore(onError: (message: string) => void) {
-  const [campaigns, setCampaigns] = useState<Campaign[]>([demo]);
+  const [campaigns, setCampaigns] = useState<Campaign[]>([exampleCampaign]);
   const [active, setActive] = useState('demo');
   const [sessionId, setSessionId] = useState('session-demo');
   const [ready, setReady] = useState(false);

@@ -262,7 +262,7 @@ export function DialogBody() {
               setModal('');
               setNotice(
                 changes.length
-                  ? 'World state updated. Undo it in Foresight if needed.'
+                  ? 'World state updated. Undo it in Prep → World state if needed.'
                   : 'Nothing to change.',
               );
             }

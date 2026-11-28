@@ -248,8 +248,8 @@ export default function PlayerSite({
       </div>
       {!pb?.site && (
         <p className="muted">
-          Install the campaign update in Foresight first: it carries the site pages and the prepared
-          wiki entries.
+          The player site comes with a campaign update that carries site pages. Once one is
+          installed from Prep, its pages and prepared wiki entries appear here.
         </p>
       )}
       {where && <p className="tiny muted">Saved to {where}</p>}

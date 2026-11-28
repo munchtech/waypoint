@@ -140,7 +140,7 @@ export function SessionDeskView() {
             <div className="hero-content">
               <div className="hero-label">
                 <span className="pill">SESSION {campaign.sessions.indexOf(session) + 1}</span>
-                <span>{session.done ? 'Completed' : 'Up next'}</span>
+                <span>{session.done ? 'Completed' : live ? 'Live now' : 'Up next'}</span>
               </div>
               <h2>{session.title}</h2>
               {session.summary && !importNote(session.summary) && (

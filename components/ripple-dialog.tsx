@@ -128,7 +128,7 @@ export default function RippleDialog({
               ))}
           </ul>
           {r.opened.length + r.closed.length > 16 && (
-            <p className="tiny muted">More changes are listed in Foresight.</p>
+            <p className="tiny muted">More changes are listed in Prep → World state.</p>
           )}
         </div>
       )}
@@ -145,7 +145,7 @@ export default function RippleDialog({
         </button>
       </div>
       <p className="tiny muted">
-        World changes are kept in Foresight’s history and can be undone there.
+        World changes are kept in Prep → World state, where you can undo them.
       </p>
     </>
   );

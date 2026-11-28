@@ -56,7 +56,7 @@ export default function PartyLedger({
               <Users size={16} />
               Roster
             </h3>
-            <p>Levels drive 2024 encounter difficulty everywhere in Foresight.</p>
+            <p>Levels drive 2024 encounter difficulty everywhere in Prep.</p>
           </div>
           <button
             className="button small"
@@ -169,8 +169,8 @@ export default function PartyLedger({
           </table>
         ) : (
           <p className="tiny muted">
-            No characters yet. Until you add them, Foresight assumes four characters at the level
-            the campaign expects for each session.
+            No characters yet. Until you add them, Prep assumes four characters at the level the
+            campaign expects for each session.
           </p>
         )}
         {roster.length > 0 && (

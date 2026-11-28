@@ -1,4 +1,4 @@
-// Assembles the Seventh Bell update pack (revision 7.25) from the authored files and checks every edit anchor against the live campaign.
+// Assembles the Seventh Bell update pack (revision 7.26) from the authored files and checks every edit anchor against the live campaign.
 // node tools/build-pack.cjs  →  waypoint/desktop/data/packs/seventh-bell-v7.json and outputs/The-Seventh-Bell-v7.waypoint-pack.json
 const fs = require('fs'),
   path = require('path');
@@ -150,6 +150,8 @@ const pageEdits = lore.pageEdits.map((x) => {
     warn('page ' + page.title + ': source note is ' + page.quote);
   if (x.aliases && page.aliases !== x.aliases.from && page.aliases !== x.aliases.to)
     warn('page ' + page.title + ': other names are ' + page.aliases);
+  if (x.kind && page.kind !== x.kind.from && page.kind !== x.kind.to)
+    warn('page ' + page.title + ': kind is ' + page.kind);
   return { ...x, edits };
 });
 for (const field of new Set(lore.campaign.edits.map((e) => e.field)))
@@ -179,10 +181,10 @@ const result = {
   kind: 'waypoint-update-pack',
   version: 1,
   id: 'seventh-bell-v7',
-  title: 'The Seventh Bell · revision 7.25',
-  summary: `Revision 7.25 of The Seventh Bell, for Waypoint 1.48. It installs over revisions 7.24 to 7, revision 6 or the original campaign, and keeps your world state, notes and the wiki entries you have sent.
+  title: 'The Seventh Bell · revision 7.26',
+  summary: `Revision 7.26 of The Seventh Bell, for Waypoint 1.48. It installs over revisions 7.25 to 7, revision 6 or the original campaign, and keeps your world state, notes and the wiki entries you have sent.
 
-- **Polish and audit fixes (7.24, 7.25).** Every play has an If it stalls line; read-alouds and epilogues filled in; a High option for each big dungeon's last fight; three Very Rare items in Act V.
+- **Polish and audit (7.24 to 7.26).** If it stalls lines on every play; read-alouds and epilogues; High options for big-dungeon bosses, three Very Rare items in Act V, places and factions filed by kind.
 - **Shapes and threads (7.23).** Skip Glassreach, or run Sessions 10 and 11 in one evening; a Shapes of the campaign page; personal threads on the Roster; Prep names who is due a beat.
 - **Dungeons, roads and markets (7.21 to 7.23).** Seven side dungeons and big dungeons in Sessions 8, 14 and 22; road tables, random magic, wayshrines, a peddler, puzzles and every trader's stock.
 - **Pacing, treasure and growth (7.20).** A Glassreach clock and Act II choices that pay off in Glassreach; Sessions 12 and 13 in one evening; march on the Tor short-handed; a fight in each talking session; two Rare items each by level 9 and a bell-charm; a personal beat per character per act, lost things won back, Toll-marks, standing perks, bell boons.
@@ -215,7 +217,7 @@ Your notes, chronicle and any world state you have recorded are kept. Replaced w
   playbook: {
     id: 'seventh-bell',
     title: 'The Seventh Bell playbook',
-    version: '7.25',
+    version: '7.26',
     flags,
     anytime,
     encounters,

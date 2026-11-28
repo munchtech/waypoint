@@ -281,11 +281,24 @@ export default function CampaignMemory({
                 })}
               </div>
             </fieldset>
-            {(['duration', 'focus', 'spotlight', 'locked'] as const).map((key) => (
+            <label>
+              How long is the session?
+              <input
+                value={m.planner.duration}
+                maxLength={200}
+                placeholder="About three hours"
+                onChange={(e) =>
+                  mutate((mem) => ({
+                    ...mem,
+                    planner: { ...mem.planner, duration: e.target.value },
+                  }))
+                }
+              />
+            </label>
+            {(['focus', 'spotlight', 'locked'] as const).map((key) => (
               <label key={key}>
                 {
                   {
-                    duration: 'How long is the session?',
                     focus: 'What should it focus on?',
                     spotlight: 'Whose character gets the spotlight?',
                     locked: 'What must stay true (facts and scenes to keep)',
