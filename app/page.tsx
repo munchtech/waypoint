@@ -182,7 +182,7 @@ function HomeScreen() {
                         'Session journal': 'Record, transcribe, and review',
                         'Campaign hub': 'Search the campaign and follow connections',
                         'Next session': 'Prepare the next chapter',
-                        'Rules library': 'Search offline 5etools spells, creatures and rules',
+                        'Rules library': 'Search offline spells, creatures and rules',
                       } as Record<string, string>
                     )[name] || 'Open campaign workspace',
                   run: () => setView(name),

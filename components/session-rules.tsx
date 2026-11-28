@@ -14,7 +14,8 @@ export default function SessionRules({
     <section className="session-rules">
       <div className="section-title">
         <h3>
-          <BookOpen size={16} /> Session references <span>{references.length}/6</span>
+          <BookOpen size={16} /> Session references
+          {references.length > 0 && <span>{references.length}/6</span>}
         </h3>
         <button className="text-button" onClick={onBrowse}>
           Browse rules
@@ -51,8 +52,8 @@ export default function SessionRules({
         </>
       ) : (
         <p>
-          Keep a creature, spell or ruling nearby. Browse the offline 5etools library to pin a
-          reference.
+          Keep a creature, spell or ruling nearby. Browse the offline rules library to pin up to six
+          references.
         </p>
       )}
     </section>

@@ -2354,6 +2354,11 @@ main:focus {
 .review-handout {
   margin-top: 25px;
 }
+.handout-clear {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 14px;
+}
 .sidebar .campaign-picker {
   margin-bottom: 14px;
   background: light-dark(#ffffff08, #1a222908);
@@ -9280,12 +9285,30 @@ fieldset.relation-labels input {
   align-self: start;
   margin: 0;
 }
-/* Hub counters are links, not the page: one slim row. */
+/* Hub counters are links, not the page: a slim row of chips sized to their text, so one
+   count on its own reads as a note rather than an orphaned dashboard card. */
+.hub-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
 .hub-stats .paper {
-  padding: 12px 18px;
+  flex: none;
+  flex-wrap: nowrap;
+  gap: 10px;
+  padding: 8px 14px 8px 16px;
+  border-top: 0;
+  border-left: 3px solid light-dark(#a9b48d, #595f4a);
+  border-radius: 10px;
 }
 .hub-stats strong {
-  font-size: 24px;
+  font-size: 20px;
+  line-height: 1;
+}
+.hub-stats span {
+  flex: none;
+  font-size: 13px;
 }
 /* The recorder opens from its heading; say so, and say what is inside. */
 .recorder-hint {

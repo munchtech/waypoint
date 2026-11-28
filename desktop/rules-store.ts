@@ -110,11 +110,16 @@ export class RulesStore {
     const nameScore = nameTokens
       .map(() => "CASE WHEN name LIKE ? ESCAPE '\\' THEN 1 ELSE 0 END")
       .join(' + ');
+    // Magic items like "+1 Wand of the War Mage" file under their name, not ahead of "A".
+    const byName =
+      "CASE WHEN name GLOB '+[0-9]*' THEN ltrim(name,'+0123456789 ') ELSE name END COLLATE NOCASE," +
+      'name COLLATE NOCASE,source';
     const order = query
       ? "CASE WHEN lower(name)=? THEN 0 WHEN name LIKE ? ESCAPE '\\' THEN 1 ELSE 2 END, (" +
         nameScore +
-        ') DESC, name COLLATE NOCASE,source'
-      : 'name COLLATE NOCASE,source';
+        ') DESC, ' +
+        byName
+      : byName;
     const orderParams = query
       ? [query, escape(query) + '%', ...nameTokens.map((token) => '%' + escape(token) + '%')]
       : [];

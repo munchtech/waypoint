@@ -131,6 +131,8 @@ export default function PlayerSite({
   };
   const due = prepared.filter((e) => status(e) === 'due'),
     later = prepared.filter((e) => status(e) === 'later' || status(e) === 'waiting');
+  // No site pages and nothing prepared or sent: one plain empty state instead of empty lists.
+  const idle = !pb?.site && !draft && !sent.length && !due.length && !later.length;
   // A prepared entry that went out before its session was played: worth a second look.
   const early = (id: string) => {
     const p = prepared.find((e) => e.id === id),
@@ -225,7 +227,7 @@ export default function PlayerSite({
             exactly the text you sent. Upload the file whenever you like.
           </p>
         </div>
-        {isDesktop() && (
+        {isDesktop() && pb?.site && (
           <div className="heading-actions">
             <button
               className="button"
@@ -246,12 +248,16 @@ export default function PlayerSite({
           </div>
         )}
       </div>
-      {!pb?.site && (
-        <p className="muted">
-          The player site comes with a campaign update that carries site pages. Once one is
-          installed from Prep, its pages and prepared wiki entries appear here.
-        </p>
-      )}
+      {idle ? (
+        <div className="empty">
+          <Globe size={34} />
+          <h3>No player site in this campaign yet</h3>
+          <p>
+            A player site arrives with a campaign update that includes site pages. Install one from
+            Prep and its pages and prepared wiki entries appear here, ready to send.
+          </p>
+        </div>
+      ) : null}
       {where && <p className="tiny muted">Saved to {where}</p>}
       {draft && (
         <div className="wiki-draft">
@@ -305,87 +311,96 @@ export default function PlayerSite({
           </div>
         </div>
       )}
-      <div className="ready-head">
-        <h3>
-          Ready to send <small className="muted">{count(due.length, 'entry', 'entries')}</small>
-        </h3>
-        {due.length > 1 && (
-          <button className="button small" disabled={busy} onClick={() => void sendAll()}>
-            <Send size={13} />
-            Send all {due.length}
-          </button>
-        )}
-      </div>
-      {due.length ? (
-        <ul className="wiki-list">{due.map((e) => row(e, true))}</ul>
-      ) : (
-        <p className="tiny muted">
-          Nothing waiting. Entries become ready when you reach the session they belong to.
-        </p>
-      )}
-      <h3>
-        On the wiki now <small className="muted">{count(sent.length, 'entry', 'entries')}</small>
-      </h3>
-      {sent.length ? (
-        <ul className="wiki-list">
-          {sent.map((e) => (
-            <li key={e.id}>
-              <div>
-                <strong>{e.title}</strong>
-                <small>
-                  {e.kind} · sent in {sessionTag(campaign, e.sessionId)}
-                </small>
-                {early(e.id) && (
-                  <small className="sent-early">
-                    Sent early: meant for after {sessionTag(campaign, early(e.id))}. Take it down if
-                    the party hasn’t got there yet.
-                  </small>
-                )}
-                <p>{plainPreview(e.body, 160)}</p>
-                {newer(e) && (
-                  <small className="sent-early">The campaign has newer text for this entry.</small>
-                )}
-              </div>
-              <div className="row-actions">
-                {newer(e) && (
-                  <button
-                    className="button small primary"
-                    disabled={busy}
-                    onClick={() => {
-                      const p = newer(e)!;
-                      void send({ id: p.id, title: p.title, kind: p.kind, body: p.body });
-                    }}
-                  >
-                    Send the new text
-                  </button>
-                )}
-                <button
-                  className="text-button"
-                  onClick={() => setDraft({ id: e.id, title: e.title, kind: e.kind, body: e.body })}
-                >
-                  <Pencil size={13} />
-                  Edit
-                </button>
-                <button
-                  className="text-button"
-                  disabled={busy}
-                  onClick={() => void remove(e.id, e.title)}
-                >
-                  <Undo2 size={13} />
-                  Take down
-                </button>
-              </div>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="tiny muted">Nothing public yet.</p>
-      )}
-      {later.length > 0 && (
-        <details className="wiki-later">
-          <summary>Coming later ({later.length})</summary>
-          <ul className="wiki-list">{later.map((e) => row(e, false))}</ul>
-        </details>
+      {!idle && (
+        <>
+          <div className="ready-head">
+            <h3>
+              Ready to send <small className="muted">{count(due.length, 'entry', 'entries')}</small>
+            </h3>
+            {due.length > 1 && (
+              <button className="button small" disabled={busy} onClick={() => void sendAll()}>
+                <Send size={13} />
+                Send all {due.length}
+              </button>
+            )}
+          </div>
+          {due.length ? (
+            <ul className="wiki-list">{due.map((e) => row(e, true))}</ul>
+          ) : (
+            <p className="tiny muted">
+              Nothing waiting. Entries become ready when you reach the session they belong to.
+            </p>
+          )}
+          <h3>
+            On the wiki now{' '}
+            <small className="muted">{count(sent.length, 'entry', 'entries')}</small>
+          </h3>
+          {sent.length ? (
+            <ul className="wiki-list">
+              {sent.map((e) => (
+                <li key={e.id}>
+                  <div>
+                    <strong>{e.title}</strong>
+                    <small>
+                      {e.kind} · sent in {sessionTag(campaign, e.sessionId)}
+                    </small>
+                    {early(e.id) && (
+                      <small className="sent-early">
+                        Sent early: meant for after {sessionTag(campaign, early(e.id))}. Take it
+                        down if the party hasn’t got there yet.
+                      </small>
+                    )}
+                    <p>{plainPreview(e.body, 160)}</p>
+                    {newer(e) && (
+                      <small className="sent-early">
+                        The campaign has newer text for this entry.
+                      </small>
+                    )}
+                  </div>
+                  <div className="row-actions">
+                    {newer(e) && (
+                      <button
+                        className="button small primary"
+                        disabled={busy}
+                        onClick={() => {
+                          const p = newer(e)!;
+                          void send({ id: p.id, title: p.title, kind: p.kind, body: p.body });
+                        }}
+                      >
+                        Send the new text
+                      </button>
+                    )}
+                    <button
+                      className="text-button"
+                      onClick={() =>
+                        setDraft({ id: e.id, title: e.title, kind: e.kind, body: e.body })
+                      }
+                    >
+                      <Pencil size={13} />
+                      Edit
+                    </button>
+                    <button
+                      className="text-button"
+                      disabled={busy}
+                      onClick={() => void remove(e.id, e.title)}
+                    >
+                      <Undo2 size={13} />
+                      Take down
+                    </button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="tiny muted">Nothing public yet.</p>
+          )}
+          {later.length > 0 && (
+            <details className="wiki-later">
+              <summary>Coming later ({later.length})</summary>
+              <ul className="wiki-list">{later.map((e) => row(e, false))}</ul>
+            </details>
+          )}
+        </>
       )}
     </section>
   );

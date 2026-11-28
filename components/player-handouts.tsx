@@ -250,9 +250,11 @@ export default function PlayerHandouts({
           </div>
         )}
         {isDesktop() && (
-          <button className="text-button" disabled={busy} onClick={() => display(true)}>
-            Clear player display
-          </button>
+          <div className="handout-clear">
+            <button className="text-button" disabled={busy} onClick={() => display(true)}>
+              Clear player display
+            </button>
+          </div>
         )}
         {message && (
           <p role="status" className="info-box">
