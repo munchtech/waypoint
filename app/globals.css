@@ -5349,6 +5349,94 @@ input:focus {
     grid-template-columns: 1fr;
   }
 }
+.doc-import {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  min-width: 0;
+}
+.doc-import p {
+  margin: 0;
+}
+.doc-import label:not(.button):not(.check-label) {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.doc-import textarea {
+  margin: 0;
+  font-weight: 400;
+  color: var(--ink);
+}
+.doc-import-source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.doc-import-list {
+  display: grid;
+  gap: 0;
+  max-height: 420px;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.doc-import-list li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 120px auto;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.doc-import-list li:last-child {
+  border-bottom: 0;
+}
+.doc-import-list li.existing {
+  opacity: 0.6;
+}
+.doc-import-list select {
+  margin: 0;
+  min-width: 0;
+}
+.doc-import-page {
+  display: grid;
+  min-width: 0;
+}
+.doc-import-page strong {
+  font-size: 14px;
+}
+.doc-import-page .tiny {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.doc-import-list .check-label {
+  font-size: 13px;
+  white-space: nowrap;
+}
+.wiki-cards > .doc-import-panel {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.doc-import-panel h3 {
+  margin-top: 0;
+}
+@media (max-width: 760px) {
+  .doc-import-list li {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .doc-import-list li > select,
+  .doc-import-list li > .check-label {
+    grid-column: 2;
+  }
+}
 .empty-actions {
   display: flex;
   flex-wrap: wrap;
@@ -9452,11 +9540,11 @@ fieldset.relation-labels input {
   gap: 12px;
 }
 .memory-workspace .wiki-tools input {
-  flex: 1 1 260px;
+  flex: 1 1 200px;
   max-width: none;
 }
 .memory-workspace .wiki-tools select {
-  flex: 0 1 190px;
+  flex: 0 1 160px;
   width: auto;
   margin: 0;
 }
