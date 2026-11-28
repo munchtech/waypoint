@@ -3,7 +3,7 @@ import MentionTextarea from '../components/mention-textarea';
 import SessionWrapUp from '../components/session-wrap-up';
 import MaterialBody from '../components/material-body';
 import InlineMarks from '../components/inline-marks';
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense } from 'react';
 import AssistantPanel from '../components/assistant-panel';
 import RippleDialog from '../components/ripple-dialog';
 import { applyChanges } from '../lib/playbook';
@@ -96,10 +96,11 @@ export function DialogBody() {
     setSessionId,
     setLive,
     goTo,
+    askMode,
+    setAskMode,
   } = useDeskContext();
   const tracker = cardResult?.tracks ? trackerName(cardResult) : '';
-  // The Ask dialog answers a question or, on its second tab, proposes wiki changes for the DM to approve.
-  const [askMode, setAskMode] = useState<'ask' | 'assist'>('ask');
+  // The Ask dialog answers a question or, on its second tab (askMode), proposes wiki changes for the DM to approve.
   return (
     <>
       {modal === 'ask' && (

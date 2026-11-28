@@ -55,7 +55,9 @@ export function CampaignOutlineView() {
             <span>{String(i + 1).padStart(2, '0')}</span>
             <div>
               <strong>{s.title}</strong>
-              <small>{s.done ? 'Completed' : 'Prepared draft'}</small>
+              <small>
+                {s.done ? 'Completed' : s.plan.trim() ? 'Prepared draft' : 'Not planned yet'}
+              </small>
             </div>
             <ChevronRight size={16} />
           </button>

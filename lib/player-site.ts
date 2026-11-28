@@ -1,5 +1,6 @@
 import type { Campaign } from './campaign';
-import { memoryOf, type Memory, type WikiPage } from './memory';
+import { memoryOf, type Memory, type SitePage, type WikiPage } from './memory';
+import { plainPreview } from './plain-text';
 import { partyKnows } from './campaign-book';
 import { holds, stateOf } from './playbook';
 import { wikiKinds, type PlayerEntry } from './playbook-schema';
@@ -110,13 +111,33 @@ export function sendEntry(c: Campaign, draft: WikiDraft, sessionId: string): Cam
     ...c,
     memory: {
       ...m,
-      site: { entries: [entry, ...sentEntries(c).filter((e) => e.id !== draft.id)].slice(0, 600) },
+      site: {
+        ...m.site,
+        entries: [entry, ...sentEntries(c).filter((e) => e.id !== draft.id)].slice(0, 600),
+      },
     },
   };
 }
 export function takeDown(c: Campaign, id: string): Campaign {
   const m = memoryOf(c);
-  return { ...c, memory: { ...m, site: { entries: sentEntries(c).filter((e) => e.id !== id) } } };
+  return {
+    ...c,
+    memory: { ...m, site: { ...m.site, entries: sentEntries(c).filter((e) => e.id !== id) } },
+  };
+}
+// What the DM writes for the site itself: the welcome on the home page, their own pages and whether the party is listed.
+export type SiteExtras = { intro?: string; pages?: SitePage[]; party?: boolean };
+export const siteExtras = (c: Campaign): SiteExtras => {
+  const s = memoryOf(c).site;
+  return { intro: s?.intro, pages: s?.pages, party: s?.party };
+};
+export function setSiteExtras(c: Campaign, change: SiteExtras): Campaign {
+  const m = memoryOf(c);
+  return { ...c, memory: { ...m, site: { ...m.site, entries: sentEntries(c), ...change } } };
+}
+// The party as players see it: names, players and levels only. Notes and character goals stay with the DM.
+export function partyList(c: Campaign) {
+  return (memoryOf(c).roster || []).filter((r) => r.name.trim());
 }
 
 // Where a prepared entry stands: already public, due, or not yet. An entry belongs AFTER its session, so it is due only once that
@@ -148,7 +169,7 @@ const siteCss = `.site-nav{position:sticky;top:0;z-index:2;background:var(--bg);
 .site-nav ul{list-style:none;margin:0 auto;padding:0;max-width:46rem;display:flex;flex-wrap:wrap;gap:.2rem 1.1rem}.site-nav li{margin:0}.site-nav a{text-decoration:none;font-weight:600}
 main>section{display:none}main>section:target,main>section:has(:target){display:block}body:not(:has(main :target)) #home{display:block}
 .cards{display:grid;gap:.8rem;margin:0 0 1rem;padding:0;list-style:none}.cards li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.9rem 1.1rem;margin:0}.cards a{font-family:var(--serif);font-size:1.15rem;font-weight:700}
-.wiki-index{columns:2 14rem}.wiki-entry{border-top:1px solid var(--line);padding-top:.8rem;margin-top:1.2rem}.wiki-entry h3{margin:0 0 .2rem}.wiki-kind{color:var(--muted);font-size:.9rem;margin:0 0 .5rem}.updated{color:var(--muted);font-size:.95rem}
+.wiki-index{columns:2 14rem}.wiki-entry{border-top:1px solid var(--line);padding-top:.8rem;margin-top:1.2rem}.wiki-entry h3{margin:0 0 .2rem}.wiki-kind{color:var(--muted);font-size:.9rem;margin:0 0 .5rem}.updated{color:var(--muted);font-size:.95rem}.intro{margin:0 0 1.5rem}.cards strong{font-family:var(--serif);font-size:1.15rem}
 .term{border-bottom:1px dotted currentColor;cursor:help;position:relative}.term:focus{outline:2px solid var(--accent);outline-offset:2px}
 .term .tip{display:none;position:absolute;left:0;top:100%;z-index:5;width:max-content;max-width:min(22rem,70vw);margin-top:2px;padding:.55rem .7rem;border-radius:6px;background:var(--text);color:var(--bg);font-size:.9rem;line-height:1.45;font-weight:400;font-style:normal;box-shadow:0 4px 14px #0003}
 .term:hover .tip,.term:focus .tip,.term:focus-within .tip{display:block}.tip a{display:block;margin-top:.35rem;color:inherit;text-decoration:underline}`;
@@ -171,35 +192,62 @@ export function siteOf(c: Campaign): NonNullable<NonNullable<Memory['playbook']>
 }
 // The whole site as one HTML file. Pack page bodies come from the installed pack; wiki entries are escaped Markdown.
 export function siteHtml(c: Campaign, now = new Date()) {
-  const site = siteOf(c);
+  const site = siteOf(c),
+    extra = siteExtras(c),
+    party = extra.party ? partyList(c) : [];
+  const own = (extra.pages || [])
+    .filter((p) => p.title.trim() && p.body.trim())
+    .map((p) => ({ id: 'page-' + p.id, title: p.title, body: p.body }));
   const entries = [...sentEntries(c)].sort((a, b) => a.title.localeCompare(b.title));
   const img = (html: string) =>
     (site.images || []).reduce((h, i) => h.split('IMG:' + i.name).join(i.dataUrl), html);
-  const nav = [['home', 'Home'], ...site.pages.map((p) => [p.id, p.title]), ['wiki', 'Wiki']]
+  const nav = [
+    ['home', 'Home'],
+    ...site.pages.map((p) => [p.id, p.title]),
+    ...own.map((p) => [p.id, p.title]),
+    ...(party.length ? [['party', 'The party']] : []),
+    ['wiki', 'Wiki'],
+  ]
     .map(([id, t]) => `<li><a href="#${id}">${esc(t)}</a></li>`)
     .join('');
   const recent = [...sentEntries(c)].slice(0, 6),
     publicIds = new Set(entries.map((e) => e.id));
-  const home = `<section id="home"><h1>${esc(site.title)}</h1><p class="subtitle">The players' site for our campaign. Everything here is safe to read: no spoilers.</p><ul class="cards">${site.pages.map((p) => `<li><a href="#${p.id}">${esc(p.title)}</a><p>${esc(p.summary)}</p></li>`).join('')}<li><a href="#wiki">The wiki</a><p>${entries.length ? `${entries.length} entries so far. More unlock as you discover them.` : 'Unlocks as you discover.'}</p></li></ul>${recent.length ? `<h2>New in the wiki</h2><ul>${recent.map((e) => `<li><a href="#${esc(e.id)}">${esc(e.title)}</a></li>`).join('')}</ul>` : ''}<p class="updated">Updated ${esc(now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }))}.</p></section>`;
+  const home = `<section id="home"><h1>${esc(site.title)}</h1>${extra.intro?.trim() ? `<div class="intro">${markdown(extra.intro)}</div>` : `<p class="subtitle">The players' site for our campaign. Everything here is safe to read: no spoilers.</p>`}<ul class="cards">${site.pages.map((p) => `<li><a href="#${p.id}">${esc(p.title)}</a><p>${esc(p.summary)}</p></li>`).join('')}${own.map((p) => `<li><a href="#${p.id}">${esc(p.title)}</a><p>${esc(plainPreview(p.body, 140))}</p></li>`).join('')}${party.length ? `<li><a href="#party">The party</a><p>${party.length === 1 ? 'One adventurer' : party.length + ' adventurers'} so far.</p></li>` : ''}<li><a href="#wiki">The wiki</a><p>${entries.length ? `${entries.length} entries so far. More unlock as you discover them.` : 'Unlocks as you discover.'}</p></li></ul>${recent.length ? `<h2>New in the wiki</h2><ul>${recent.map((e) => `<li><a href="#${esc(e.id)}">${esc(e.title)}</a></li>`).join('')}</ul>` : ''}<p class="updated">Updated ${esc(now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }))}.</p></section>`;
   const byKind = wikiKinds
     .map((k) => ({ k, list: entries.filter((e) => e.kind === k) }))
     .filter((g) => g.list.length);
   const wiki = `<section id="wiki"><h1>The wiki</h1><p class="subtitle">What your characters have learned so far. Entries unlock as you discover them.</p>${entries.length ? byKind.map((g) => `<h2>${g.k === 'Person' ? 'People' : g.k === 'Lore' ? 'Lore' : g.k + 's'}</h2><ul class="wiki-index">${g.list.map((e) => `<li><a href="#${esc(e.id)}">${esc(e.title)}</a></li>`).join('')}</ul>`).join('') + entries.map((e) => `<article class="wiki-entry" id="${esc(e.id)}"><h3>${esc(e.title)}</h3><p class="wiki-kind">${esc(e.kind)}</p>${withTerms(markdown(e.body), site.glossary || [], e.id, publicIds)}</article>`).join('') : '<div class="box"><p><strong>Unlocks as you discover.</strong> People, places and secrets appear here as your characters find them.</p></div>'}</section>`;
-  return `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n<title>${esc(site.title)}</title>\n<style>\n${site.css}\n${siteCss}\n</style>\n</head>\n<body>\n<nav class="site-nav" aria-label="Site"><ul>${nav}</ul></nav>\n<main>\n${home}\n${site.pages.map((p) => `<section id="${p.id}">${img(p.body)}</section>`).join('\n')}\n${wiki}\n<footer>${esc(site.title)} · player site · no spoilers</footer>\n</main>\n<script>${fitTips}</script>\n</body>\n</html>\n`;
+  return `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n<title>${esc(site.title)}</title>\n<style>\n${site.css}\n${siteCss}\n</style>\n</head>\n<body>\n<nav class="site-nav" aria-label="Site"><ul>${nav}</ul></nav>\n<main>\n${home}\n${site.pages.map((p) => `<section id="${p.id}">${img(p.body)}</section>`).join('\n')}\n${own.map((p) => `<section id="${esc(p.id)}"><h1>${esc(p.title)}</h1>${markdown(p.body)}</section>`).join('\n')}\n${party.length ? `<section id="party"><h1>The party</h1><ul class="cards">${party.map((r) => `<li><strong>${esc(r.name)}</strong><p>Level ${r.level}${r.player.trim() ? ` · played by ${esc(r.player)}` : ''}</p></li>`).join('')}</ul></section>` : ''}\n${wiki}\n<footer>${esc(site.title)} · player site · no spoilers</footer>\n</main>\n<script>${fitTips}</script>\n</body>\n</html>\n`;
 }
 
-// Writes site.html where the DM chose (asked once); the desktop app keeps the path.
-export async function publishSite(
-  c: Campaign,
-  fetcher: (path: string, init: RequestInit) => Promise<Response>,
-  choose = false,
-) {
+// Writes the campaign's site file where the DM chose (asked once per campaign); the desktop app keeps each campaign's path.
+type Fetcher = (path: string, init: RequestInit) => Promise<Response>;
+type Named = Pick<Campaign, 'id' | 'name'>;
+const who = (c: Named) => ({ id: c.id, name: c.name });
+export async function publishSite(c: Campaign, fetcher: Fetcher, choose = false) {
   const html = siteHtml(c);
   const r = await fetcher('/api/site/write', {
     method: 'POST',
-    body: JSON.stringify({ html, choose }),
+    body: JSON.stringify({ html, choose, campaign: who(c) }),
   });
   const data = (await r.json()) as { path?: string; saved?: boolean; error?: string };
-  if (!r.ok) throw new Error(data.error || 'site.html could not be written.');
+  if (!r.ok) throw new Error(data.error || 'The player site could not be written.');
   return data;
+}
+// Where this campaign's site file is, or '' before its first write.
+export async function siteWhere(c: Named, fetcher: Fetcher) {
+  const r = await fetcher('/api/site/where', {
+    method: 'POST',
+    body: JSON.stringify({ campaign: who(c) }),
+  });
+  return ((await r.json()) as { path?: string }).path || '';
+}
+// Opens the written site in the default browser, or shows it in its folder.
+export async function openSite(c: Named, fetcher: Fetcher, reveal = false) {
+  const r = await fetcher('/api/site/open', {
+    method: 'POST',
+    body: JSON.stringify({ campaign: who(c), reveal }),
+  });
+  const data = (await r.json()) as { error?: string };
+  if (!r.ok) throw new Error(data.error || 'The player site could not be opened.');
 }

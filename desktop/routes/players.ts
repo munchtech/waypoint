@@ -1,8 +1,9 @@
-// What the players see: the separate player display window, and the player site, one site.html the DM uploads.
-import { app, BrowserWindow, dialog } from 'electron';
+// What the players see: the separate player display window, and the player site, one HTML file per campaign the DM shares.
+import { app, BrowserWindow, dialog, shell } from 'electron';
 import path from 'node:path';
 import fs from 'node:fs';
 import { playerDocument } from '../../lib/player-display';
+import { rememberSitePath, siteFileName, sitePathFor, type SiteStore } from '../../lib/site-file';
 import { dataDir, smoke, state, type Route } from '../runtime';
 
 export const playersRoute: Route = async (req) => {
@@ -46,37 +47,72 @@ export const playersRoute: Route = async (req) => {
     if (!smoke) state.playerWin.show();
     return { status: 200, body: { ok: true } };
   }
-  // The player site: Waypoint asks where to keep site.html once, remembers the path, and rewrites it on every send.
-  if (req.path === '/api/site/write' && req.method === 'POST') {
-    const { html, choose } = JSON.parse(req.body || '{}') as { html?: unknown; choose?: unknown };
+  // The player site: each campaign keeps its own site file. Waypoint asks where to keep it the first time, remembers the
+  // path, and rewrites the file on every send.
+  if (req.path.startsWith('/api/site/') && req.method === 'POST') {
+    const body = JSON.parse(req.body || '{}') as {
+      html?: unknown;
+      choose?: unknown;
+      campaign?: { id?: unknown; name?: unknown };
+      reveal?: unknown;
+    };
+    const id = typeof body.campaign?.id === 'string' ? body.campaign.id.slice(0, 120) : '';
+    const name = typeof body.campaign?.name === 'string' ? body.campaign.name : '';
+    if (!id) return { status: 400, body: { error: 'Choose a campaign first.' } };
+    const file = path.join(dataDir, 'site.json');
+    let store: SiteStore = {};
+    try {
+      store = JSON.parse(fs.readFileSync(file, 'utf8')) as SiteStore;
+    } catch {}
+    const legacy = () => {
+      try {
+        return store.path ? fs.readFileSync(store.path, 'utf8') : null;
+      } catch {
+        return null;
+      }
+    };
+    if (req.path === '/api/site/where') {
+      const own = store.campaigns?.[id] || '';
+      return { status: 200, body: { path: own && fs.existsSync(own) ? own : '' } };
+    }
+    if (req.path === '/api/site/open') {
+      const own = store.campaigns?.[id] || '';
+      if (!own || !fs.existsSync(own))
+        return { status: 404, body: { error: 'Write the site first, then open it.' } };
+      if (body.reveal) shell.showItemInFolder(own);
+      else {
+        const failed = await shell.openPath(own);
+        if (failed) return { status: 500, body: { error: failed } };
+      }
+      return { status: 200, body: { ok: true } };
+    }
+    if (req.path !== '/api/site/write') return;
+    const html = body.html;
     if (typeof html !== 'string' || !html.startsWith('<!doctype html>') || html.length > 20000000)
       return { status: 400, body: { error: 'The site page could not be built.' } };
-    const file = path.join(dataDir, 'site.json');
-    let target = '';
-    try {
-      target = (JSON.parse(fs.readFileSync(file, 'utf8')) as { path?: string }).path || '';
-    } catch {}
-    if (choose || !target || !fs.existsSync(path.dirname(target))) {
+    const found = sitePathFor(store, id, html, legacy());
+    let target = found.path;
+    if (found.store !== store) {
+      store = found.store;
+      fs.writeFileSync(file, JSON.stringify(store));
+    }
+    if (body.choose || !target || !fs.existsSync(path.dirname(target))) {
+      const folder = target
+        ? path.dirname(target)
+        : store.path
+          ? path.dirname(store.path)
+          : app.getPath('documents');
       const result = await dialog.showSaveDialog({
-        title: 'Where should Waypoint keep your player site?',
-        defaultPath: target || path.join(app.getPath('documents'), 'site.html'),
+        title: 'Where should Waypoint keep this campaign’s player site?',
+        defaultPath: target || path.join(folder, siteFileName(name)),
         filters: [{ name: 'Web page', extensions: ['html'] }],
       });
       if (result.canceled || !result.filePath) return { status: 200, body: { saved: false } };
       target = result.filePath;
-      fs.writeFileSync(file, JSON.stringify({ path: target }));
+      store = rememberSitePath(store, id, target);
+      fs.writeFileSync(file, JSON.stringify(store));
     }
     fs.writeFileSync(target, html);
     return { status: 200, body: { saved: true, path: target } };
-  }
-  if (req.path === '/api/site/where' && req.method === 'GET') {
-    try {
-      const target =
-        (JSON.parse(fs.readFileSync(path.join(dataDir, 'site.json'), 'utf8')) as { path?: string })
-          .path || '';
-      return { status: 200, body: { path: target } };
-    } catch {
-      return { status: 200, body: { path: '' } };
-    }
   }
 };

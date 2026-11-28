@@ -146,7 +146,11 @@ export function searchCampaign(c: Campaign, query: string, kind = 'All'): Search
       title: s.title,
       // The summary leads, as on the session banner; an old import's note to the DM is left out.
       body: [importNote(s.summary) ? '' : s.summary, s.plan].filter(Boolean).join('\n\n'),
-      status: s.done ? 'Completed session plan · not a record of outcomes' : 'Prepared draft',
+      status: s.done
+        ? 'Completed session plan · not a record of outcomes'
+        : s.plan.trim()
+          ? 'Prepared draft'
+          : 'Not planned yet',
       date: '',
       sessionId: s.id,
     })),

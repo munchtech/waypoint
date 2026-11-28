@@ -77,8 +77,13 @@ import {
   siteHtml,
   knownUnsent,
   pageDraft,
+  setSiteExtras,
+  siteExtras,
   takeDown,
 } from '../lib/player-site';
+import { rememberSitePath, siteFileName, sitePathFor } from '../lib/site-file';
+import { sketchPages } from '../lib/world-sketch';
+import { setupSteps } from '../lib/setup-steps';
 import {
   breakDue,
   breakNote,
@@ -2438,6 +2443,123 @@ await asyncTest(
     assert.deepEqual(old.last(), ['error', 'Waypoint imports need Foundry VTT 10 or newer.']);
   },
 );
+
+test('each campaign keeps its own site file, and the old single file goes only to the campaign it holds', () => {
+  assert.equal(siteFileName('The Drowned Coast'), 'the-drowned-coast.html');
+  assert.equal(siteFileName('Élan & the Sea!'), 'elan-the-sea.html');
+  assert.equal(siteFileName('***'), 'player-site.html');
+  const legacy = { path: 'C:/sites/site.html' },
+    bell = '<title>The Seventh Bell</title>',
+    other = '<title>The Drowned Coast</title>';
+  const mine = sitePathFor(legacy, 'bell', bell, bell);
+  assert.equal(mine.path, 'C:/sites/site.html');
+  assert.deepEqual(mine.store, { campaigns: { bell: 'C:/sites/site.html' } });
+  assert.deepEqual(sitePathFor(legacy, 'coast', other, bell), { path: '', store: legacy });
+  assert.equal(sitePathFor(mine.store, 'coast', bell, bell).path, '');
+  assert.equal(sitePathFor(legacy, 'coast', other, null).path, '');
+  const both = rememberSitePath(mine.store, 'coast', 'C:/sites/the-drowned-coast.html');
+  assert.equal(sitePathFor(both, 'coast', other, null).path, 'C:/sites/the-drowned-coast.html');
+  assert.equal(sitePathFor(both, 'bell', bell, null).path, 'C:/sites/site.html');
+});
+test('a player site without a pack shows the welcome, the DM’s own pages and the party', () => {
+  const withParty: Campaign = {
+    ...exampleCampaign,
+    memory: {
+      ...memoryOf(exampleCampaign),
+      roster: [
+        { id: 'r1', name: 'Wren', player: 'Sam', level: 3, notes: 'secret: owes the guild' },
+        { id: 'r2', name: ' ', player: '', level: 1, notes: '' },
+      ],
+    },
+  };
+  const c = setSiteExtras(withParty, {
+    intro: 'We play **Fridays**.',
+    pages: [
+      { id: 'rules', title: 'House rules', body: 'Flanking is on.\n\n- <b>no</b> crits on 1s' },
+    ],
+    party: true,
+  });
+  assert.ok(validateCampaign(c));
+  const html = siteHtml(c, new Date('2026-11-01'));
+  assert.match(html, /<div class="intro"><p>We play <strong>Fridays<\/strong>\.<\/p><\/div>/);
+  assert.match(html, /<a href="#page-rules">House rules<\/a>/);
+  assert.match(html, /<section id="page-rules"><h1>House rules<\/h1>/);
+  assert.match(html, /<li>&lt;b&gt;no&lt;\/b&gt; crits on 1s<\/li>/);
+  assert.match(
+    html,
+    /<section id="party">[^]*<strong>Wren<\/strong><p>Level 3 · played by Sam<\/p>/,
+  );
+  assert.match(html, /One adventurer so far/);
+  assert.doesNotMatch(html, /owes the guild/);
+  assert.doesNotMatch(siteHtml(setSiteExtras(c, { party: false })), /<section id="party">/);
+  const sent = sendEntry(c, pageDraft(memoryOf(c).pages[0]), 'session-demo');
+  assert.deepEqual(siteExtras(sent), siteExtras(c));
+  assert.deepEqual(siteExtras(takeDown(sent, sentEntries(sent)[0].id)), siteExtras(c));
+});
+test('Sketch your world adds linked pages, with what players know marked Party knows', () => {
+  const fresh: Campaign = { ...demo, id: 'fresh', memory: undefined };
+  let n = 0;
+  const pages = sketchPages(
+    fresh,
+    {
+      home: { name: 'Saltmere', line: 'A fishing town.', known: true },
+      patron: { name: 'Abbess Rhee', line: 'Pays in favours.', known: true },
+      quest: { name: 'The lost bell', line: '', known: true },
+      villain: { name: 'The Tidewife', line: 'Wants the town drowned.', known: false },
+      faction: { name: '', line: 'ignored without a name', known: false },
+    },
+    '2026-11-28T00:00:00.000Z',
+    () => 'id' + ++n,
+  );
+  assert.deepEqual(
+    pages.map((p) => [p.title, p.kind, p.status, p.visibility]),
+    [
+      ['Saltmere', 'Location', 'Confirmed', 'Party knows'],
+      ['Abbess Rhee', 'NPC', 'Confirmed', 'Party knows'],
+      ['The lost bell', 'Quest', 'Unresolved', 'Party knows'],
+      ['The Tidewife', 'NPC', 'Planned', 'DM only'],
+    ],
+  );
+  assert.deepEqual(pages[1].relations, { id1: 'based in', id3: 'offers' });
+  assert.deepEqual(pages[3].related, ['id3']);
+  for (const p of pages) assert.ok(wikiPage.safeParse(p).success);
+  const again = sketchPages(
+    { ...fresh, memory: { ...memoryOf(fresh), pages } },
+    {
+      home: { name: 'saltmere', line: '', known: true },
+      patron: { name: 'Old Tam', line: '', known: true },
+    },
+    '2026-11-28T00:00:00.000Z',
+    () => 'new',
+  );
+  assert.deepEqual(
+    again.map((p) => [p.title, p.relations]),
+    [['Old Tam', { id1: 'based in' }]],
+  );
+});
+test('the setup checklist ticks off what a new campaign already has', () => {
+  const fresh: Campaign = {
+    ...demo,
+    id: 'fresh',
+    memory: undefined,
+    sessions: [{ ...demo.sessions[0], plan: ' ' }],
+  };
+  assert.deepEqual(
+    setupSteps(fresh).map((s) => s.done),
+    [false, false, false, false, false],
+  );
+  assert.deepEqual(
+    setupSteps(exampleCampaign).map((s) => [s.id, s.done]),
+    [
+      ['party', false],
+      ['world', true],
+      ['plan', true],
+      ['known', true],
+      ['site', false],
+    ],
+  );
+  assert.equal(setupSteps(setSiteExtras(fresh, { intro: 'Hi' }))[4].done, true);
+});
 
 // WAYPOINT_SITE_OUT=<file> also writes the player site from the installed campaign, as it should stand now.
 // Entries sent before their session was played are left out, so the file shows what the party should know right now.

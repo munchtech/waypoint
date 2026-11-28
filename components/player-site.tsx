@@ -1,6 +1,17 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { Globe, Send, Pencil, Undo2, FolderOpen, RefreshCw, X, Plus } from 'lucide-react';
+import {
+  ExternalLink,
+  FolderOpen,
+  Globe,
+  Pencil,
+  Plus,
+  RefreshCw,
+  Send,
+  Trash2,
+  Undo2,
+  X,
+} from 'lucide-react';
 import { uid, type Campaign, type Session } from '../lib/campaign';
 import { memoryOf } from '../lib/memory';
 import { appFetch, isDesktop } from '../lib/transport';
@@ -11,13 +22,19 @@ import { sessionTag } from '../lib/playbook';
 import {
   entryStatus,
   knownUnsent,
+  openSite,
   pageDraft,
+  partyList,
   publishSite,
   sendEntry,
   sentEntries,
+  setSiteExtras,
+  siteExtras,
+  siteWhere,
   takeDown,
   type WikiDraft,
 } from '../lib/player-site';
+import type { SitePage } from '../lib/memory';
 
 type Notify = {
   update: (fn: (c: Campaign) => Campaign) => void;
@@ -43,7 +60,7 @@ export async function sendManyToWiki(
   if (!isDesktop()) {
     notify(
       count(drafts.length, 'entry', 'entries') +
-        ' on the wiki list. Open the desktop app to write site.html.',
+        ' on the wiki list. Open the desktop app to write the site file.',
     );
     return;
   }
@@ -53,11 +70,11 @@ export async function sendManyToWiki(
       count(drafts.length, 'entry', 'entries') +
         ' sent to the wiki.' +
         (r.saved
-          ? ' site.html is updated; upload it when you’re ready.'
-          : ' site.html wasn’t saved: choose where to keep it in Player handouts.'),
+          ? ' The player site is updated; share it when you’re ready.'
+          : ' The site file isn’t saved yet: press Write the site now on the Player site to choose where it goes.'),
     );
   } catch (e) {
-    fail(e instanceof Error ? e.message : 'site.html could not be written.');
+    fail(e instanceof Error ? e.message : 'The player site could not be written.');
   }
 }
 export async function sendToWiki(
@@ -69,24 +86,44 @@ export async function sendToWiki(
   const next = sendEntry(campaign, draft, sessionId);
   update(() => next);
   if (!isDesktop()) {
-    notify('“' + draft.title + '” is on the wiki list. Open the desktop app to write site.html.');
+    notify(
+      '“' + draft.title + '” is on the wiki list. Open the desktop app to write the site file.',
+    );
     return;
   }
   try {
     const r = await publishSite(next, appFetch);
     notify(
       r.saved
-        ? '“' + draft.title + '” is on the wiki. site.html is updated; upload it when you’re ready.'
+        ? '“' +
+            draft.title +
+            '” is on the wiki. The player site is updated; share it when you’re ready.'
         : '“' +
             draft.title +
-            '” is on the wiki list. site.html wasn’t saved: choose where to keep it in Player handouts.',
+            '” is on the wiki list. The site file isn’t saved yet: press Write the site now on the Player site to choose where it goes.',
     );
   } catch (e) {
-    fail(e instanceof Error ? e.message : 'site.html could not be written.');
+    fail(e instanceof Error ? e.message : 'The player site could not be written.');
   }
 }
 
-// The Player site panel: what is public, what is ready to send, and where site.html is kept.
+// Pages a DM often wants on a player site, offered as starting points. The hint shows until they write their own text.
+const starterPages = [
+  ['The setting', 'Where the story takes place, what everyone there knows, and what life is like.'],
+  [
+    'House rules',
+    'Rules you play differently, optional rules you use, and what to expect at the table.',
+  ],
+  [
+    'When we play',
+    'Day and time, where you meet or the call link, and how to say you can’t make it.',
+  ],
+  [
+    'Making a character',
+    'Starting level, how to get ability scores, which books are allowed, and what a new character should know.',
+  ],
+] as const;
+// The Player site panel: what is public, what is ready to send, and where this campaign's site file is kept.
 export default function PlayerSite({
   campaign,
   session,
@@ -106,7 +143,12 @@ export default function PlayerSite({
     index = campaign.sessions.findIndex((s) => s.id === session.id);
   const [draft, setDraft] = useState<WikiDraft | null>(seed || null),
     [where, setWhere] = useState(''),
-    [busy, setBusy] = useState(false);
+    [busy, setBusy] = useState(false),
+    extras = siteExtras(campaign),
+    [intro, setIntro] = useState(extras.intro || ''),
+    [editing, setEditing] = useState<(SitePage & { hint?: string }) | null>(null);
+  const cid = campaign.id,
+    cname = campaign.name;
   // A page sent from the DM wiki opens here as the draft; the seed is cleared once it has been taken.
   useEffect(() => {
     if (seed) onSeedUsed?.();
@@ -114,16 +156,23 @@ export default function PlayerSite({
   useEffect(() => {
     if (!isDesktop()) return;
     let live = true;
-    void appFetch('/api/site/where', { method: 'GET' })
-      .then((r) => r.json() as Promise<{ path?: string }>)
-      .then((d) => {
-        if (live) setWhere(d.path || '');
+    void siteWhere({ id: cid, name: cname }, appFetch)
+      .then((p) => {
+        if (live) setWhere(p);
       })
       .catch(() => {});
     return () => {
       live = false;
     };
-  }, [busy]);
+    // Asked again after each write and when the DM switches campaign; each campaign has its own file.
+  }, [busy, cid, cname]);
+  // The welcome box follows the campaign the DM switches to.
+  const [introFor, setIntroFor] = useState(cid);
+  if (introFor !== cid) {
+    setIntroFor(cid);
+    setIntro(extras.intro || '');
+    setEditing(null);
+  }
   const prepared = pb?.playerWiki || [],
     status = (e: PlayerEntry) => entryStatus(campaign, e, index);
   // A sent entry whose prepared text has since changed (an update pack reworded it) can be re-sent with the new text.
@@ -170,11 +219,45 @@ export default function PlayerSite({
     setBusy(true);
     try {
       const r = await publishSite(campaign, appFetch, choose);
-      notify(r.saved ? 'site.html written to ' + r.path + '.' : 'site.html wasn’t saved.');
+      notify(r.saved ? 'Player site written to ' + r.path + '.' : 'The player site wasn’t saved.');
     } catch (e) {
-      fail(e instanceof Error ? e.message : 'site.html could not be written.');
+      fail(e instanceof Error ? e.message : 'The player site could not be written.');
     } finally {
       setBusy(false);
+    }
+  }
+  // Saves the welcome, a page or the party setting, and rewrites the site file when it already has a place.
+  async function saveExtras(change: Parameters<typeof setSiteExtras>[1], done: string) {
+    const next = setSiteExtras(campaign, change);
+    update(() => next);
+    if (!isDesktop() || !where) {
+      notify(done + ' Write the site to put it in the file.');
+      return;
+    }
+    setBusy(true);
+    try {
+      await publishSite(next, appFetch);
+      notify(done + ' The player site is updated.');
+    } catch (e) {
+      fail(e instanceof Error ? e.message : 'The player site could not be written.');
+    } finally {
+      setBusy(false);
+    }
+  }
+  const pages = extras.pages || [];
+  function savePage(p: SitePage) {
+    const page = { id: p.id, title: p.title.trim(), body: p.body.trim() };
+    const list = pages.some((x) => x.id === p.id)
+      ? pages.map((x) => (x.id === p.id ? page : x))
+      : [...pages, page];
+    setEditing(null);
+    void saveExtras({ pages: list }, '“' + page.title + '” saved.');
+  }
+  async function open(reveal: boolean) {
+    try {
+      await openSite({ id: cid, name: cname }, appFetch, reveal);
+    } catch (e) {
+      fail(e instanceof Error ? e.message : 'The player site could not be opened.');
     }
   }
   async function remove(id: string, title: string) {
@@ -183,9 +266,9 @@ export default function PlayerSite({
     if (isDesktop()) {
       try {
         await publishSite(next, appFetch);
-        notify('“' + title + '” is off the wiki. site.html is updated.');
+        notify('“' + title + '” is off the wiki. The player site is updated.');
       } catch (e) {
-        fail(e instanceof Error ? e.message : 'site.html could not be written.');
+        fail(e instanceof Error ? e.message : 'The player site could not be written.');
       }
     }
   }
@@ -226,28 +309,58 @@ export default function PlayerSite({
             Player site
           </h2>
           <p>
-            One file, <strong>site.html</strong>:{' '}
+            One web page your players can open anywhere:{' '}
             {pb?.site
               ? 'your handouts, the map, and the wiki entries you send.'
-              : 'a wiki of the people, places and secrets you choose to share.'}{' '}
+              : 'your welcome, pages you write, and the people and places you choose to share.'}{' '}
             Players see nothing until you press <strong>Send to wiki</strong>, and they see exactly
-            the text you sent. Upload the file whenever you like.
+            the text you sent.
           </p>
         </div>
         {isDesktop() && (
           <div className="heading-actions">
             <button className="button" disabled={busy} onClick={() => void rewrite(false)}>
               <RefreshCw size={14} />
-              Write site.html now
+              Write the site now
             </button>
-            <button className="text-button" disabled={busy} onClick={() => void rewrite(true)}>
-              <FolderOpen size={13} />
-              Change where it’s saved
-            </button>
+            {where && (
+              <>
+                <button className="text-button" onClick={() => void open(false)}>
+                  <ExternalLink size={13} />
+                  Open in browser
+                </button>
+                <button className="text-button" onClick={() => void open(true)}>
+                  <FolderOpen size={13} />
+                  Show in folder
+                </button>
+                <button className="text-button" disabled={busy} onClick={() => void rewrite(true)}>
+                  Change where it’s saved
+                </button>
+              </>
+            )}
           </div>
         )}
       </div>
       {where && <p className="tiny muted">Saved to {where}</p>}
+      <details className="site-share" open={!where}>
+        <summary>How your players get it</summary>
+        <ol>
+          <li>
+            <strong>Send the file.</strong> It is a whole website in one file. Email it or post it
+            in your group chat, and players open it in any web browser, even offline. Send it again
+            after you add to it.
+          </li>
+          <li>
+            <strong>Or give them a link.</strong> Upload the file to a free web host such as
+            Neocities or Netlify, named index.html so the link opens straight to it. Upload it again
+            after each update; the link stays the same.
+          </li>
+        </ol>
+        <p className="tiny muted">
+          The file holds only what you sent to the wiki and wrote for the site. Nothing else from
+          your campaign is in it.
+        </p>
+      </details>
       {draft && (
         <div className="wiki-draft">
           <h3>Check it before it goes out</h3>
@@ -426,6 +539,141 @@ export default function PlayerSite({
       ) : (
         <p className="tiny muted">Nothing public yet.</p>
       )}
+      <section className="site-own" aria-labelledby="site-own-title">
+        <h3 id="site-own-title">
+          Your pages <small className="muted">{count(pages.length, 'page', 'pages')}</small>
+        </h3>
+        <p className="tiny muted">
+          A welcome for the home page and pages of your own. Players read them exactly as written.
+        </p>
+        <label>
+          Welcome on the home page
+          <textarea
+            rows={3}
+            maxLength={2000}
+            value={intro}
+            placeholder="Where the campaign is set, when you play, and what to read first."
+            onChange={(e) => setIntro(e.target.value)}
+          />
+        </label>
+        {intro.trim() !== (extras.intro || '').trim() && (
+          <button
+            className="button small"
+            disabled={busy}
+            onClick={() => void saveExtras({ intro: intro.trim() }, 'Welcome saved.')}
+          >
+            Save welcome
+          </button>
+        )}
+        {pages.length > 0 && (
+          <ul className="wiki-list">
+            {pages.map((p) => (
+              <li key={p.id}>
+                <div>
+                  <strong>{p.title}</strong>
+                  <p>{plainPreview(p.body, 160)}</p>
+                </div>
+                <div className="row-actions">
+                  <button className="text-button" onClick={() => setEditing(p)}>
+                    <Pencil size={13} />
+                    Edit
+                  </button>
+                  <button
+                    className="text-button"
+                    disabled={busy}
+                    onClick={() =>
+                      void saveExtras(
+                        { pages: pages.filter((x) => x.id !== p.id) },
+                        '“' + p.title + '” removed.',
+                      )
+                    }
+                  >
+                    <Trash2 size={13} />
+                    Remove
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+        {editing ? (
+          <div className="wiki-draft">
+            <label>
+              Page title
+              <input
+                value={editing.title}
+                maxLength={120}
+                onChange={(e) => setEditing({ ...editing, title: e.target.value })}
+              />
+            </label>
+            <label>
+              Text (plain paragraphs, **bold**, *italic*, “- ” lists)
+              <textarea
+                rows={8}
+                maxLength={8000}
+                value={editing.body}
+                placeholder={editing.hint}
+                onChange={(e) => setEditing({ ...editing, body: e.target.value })}
+              />
+            </label>
+            <div className="modal-actions">
+              <button className="button" onClick={() => setEditing(null)}>
+                <X size={14} />
+                Cancel
+              </button>
+              <button
+                className="button primary"
+                disabled={busy || !editing.title.trim() || !editing.body.trim()}
+                onClick={() => savePage(editing)}
+              >
+                Save page
+              </button>
+            </div>
+          </div>
+        ) : (
+          pages.length < 12 && (
+            <div className="site-own-add">
+              <span className="tiny muted">Add a page:</span>
+              <div className="chips">
+                {starterPages
+                  .filter(([t]) => !pages.some((p) => p.title === t))
+                  .map(([t, hint]) => (
+                    <button
+                      key={t}
+                      onClick={() => setEditing({ id: uid(), title: t, body: '', hint })}
+                    >
+                      {t}
+                    </button>
+                  ))}
+                <button onClick={() => setEditing({ id: uid(), title: '', body: '' })}>
+                  <Plus size={11} /> Blank page
+                </button>
+              </div>
+            </div>
+          )
+        )}
+        <label className="check-label">
+          <input
+            type="checkbox"
+            checked={!!extras.party}
+            disabled={busy}
+            onChange={(e) =>
+              void saveExtras(
+                { party: e.target.checked },
+                e.target.checked ? 'The party is on the site.' : 'The party is off the site.',
+              )
+            }
+          />
+          <span>
+            List the party on the site{' '}
+            <small className="muted">
+              {partyList(campaign).length
+                ? 'names, players and levels only'
+                : 'add your characters in Party & preferences first'}
+            </small>
+          </span>
+        </label>
+      </section>
       {later.length > 0 && (
         <details className="wiki-later">
           <summary>Coming later ({later.length})</summary>

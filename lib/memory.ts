@@ -127,9 +127,24 @@ const sentEntry = z.object({
   sentAt: z.string().max(40),
   sessionId: z.string().max(120),
 });
+// A page the DM writes for the player site (the setting, house rules, when you play), shown in the site's menu.
+const sitePage = z.object({
+  id: z.string().max(80),
+  title: z.string().min(1).max(120),
+  body: z.string().max(8000),
+});
+export type SitePage = z.infer<typeof sitePage>;
 export const memorySchema = z.object({
   playbook: playbookSchema.optional(),
-  site: z.object({ entries: z.array(sentEntry).max(600) }).optional(),
+  // The player site: wiki entries sent, plus what the DM writes for it without a pack (a welcome, their own pages, the party list).
+  site: z
+    .object({
+      entries: z.array(sentEntry).max(600),
+      intro: z.string().max(2000).optional(),
+      pages: z.array(sitePage).max(12).optional(),
+      party: z.boolean().optional(),
+    })
+    .optional(),
   roster: rosterSchema.optional(),
   ledger: ledgerSchema.optional(),
   bargains: bargainSchema.optional(),

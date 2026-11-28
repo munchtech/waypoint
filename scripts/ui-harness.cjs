@@ -173,6 +173,10 @@ function installHandler() {
     }
     if (r.path === '/api/site/where')
       return { status: 200, body: { path: state.siteHtml ? 'C:\\test\\site.html' : '' } };
+    if (r.path === '/api/site/open') {
+      state.siteOpened = JSON.parse(r.body || '{}');
+      return { status: 200, body: { ok: true } };
+    }
     // No Anthropic key is saved in the visual tools, so the AI panels show their "add a key" state and nothing can generate.
     if (r.path === '/api/generate')
       return {

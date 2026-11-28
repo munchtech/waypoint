@@ -4,6 +4,7 @@ import MentionTextarea from './mention-textarea';
 import MentionedIn from './mentioned-in';
 import BookText from './book-text';
 import { useWikiDraft } from './use-wiki-draft';
+import WorldSketch from './world-sketch';
 import { isDesktop } from '../lib/transport';
 import { plainPreview } from '../lib/plain-text';
 import { pageName } from '../lib/page-name';
@@ -102,6 +103,7 @@ export default function CampaignMemory({
     [text, setText] = useState(''),
     [title, setTitle] = useState(''),
     [message, setMessage] = useState(''),
+    [sketching, setSketching] = useState(false),
     [noteSession, setNoteSession] = useState(sessionId);
   const [noteSessionFor, setNoteSessionFor] = useState(sessionId);
   if (noteSessionFor !== sessionId) {
@@ -499,19 +501,42 @@ export default function CampaignMemory({
                   </button>
                 </div>
               )}
-              {!m.pages.length && (
-                <div className="paper empty">
-                  <BookOpen size={30} />
-                  <h3>No wiki pages yet</h3>
-                  <p>
-                    Add a page or review discoveries from your session journal. Rumors and plans are
-                    kept apart from confirmed facts.
-                  </p>
-                  <button className="button" onClick={newPage}>
-                    Create your first page
-                  </button>
-                </div>
-              )}
+              {!m.pages.length &&
+                (sketching ? (
+                  <div className="paper">
+                    <h3>Sketch your world</h3>
+                    <WorldSketch
+                      campaign={campaign}
+                      update={update}
+                      onCancel={() => setSketching(false)}
+                      onDone={(n) => {
+                        setSketching(false);
+                        setMessage(
+                          n
+                            ? `${n} ${n === 1 ? 'page' : 'pages'} added, linked to each other.`
+                            : 'Nothing to add.',
+                        );
+                      }}
+                    />
+                  </div>
+                ) : (
+                  <div className="paper empty">
+                    <BookOpen size={30} />
+                    <h3>No wiki pages yet</h3>
+                    <p>
+                      Sketch the basics in a few lines, add a page, or review discoveries from your
+                      session journal. Rumors and plans are kept apart from confirmed facts.
+                    </p>
+                    <div className="empty-actions">
+                      <button className="button primary" onClick={() => setSketching(true)}>
+                        Sketch your world
+                      </button>
+                      <button className="button" onClick={newPage}>
+                        Create a page
+                      </button>
+                    </div>
+                  </div>
+                ))}
             </section>
             {draft && (
               <section className="paper wiki-editor">

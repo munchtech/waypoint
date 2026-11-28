@@ -42,6 +42,8 @@ let ready = false,
   asks = [],
   releaseAsk = null,
   assists = [],
+  created = [],
+  seeds = [],
   releaseAssist = null,
   tests = 0,
   savedKey = '',
@@ -58,6 +60,51 @@ ipcMain.handle('waypoint:request', async (event, r) => {
       body: {
         answer: 'The ferryman takes a silver coin for each crossing.',
         pages: [{ id: 'ferry-page', title: 'The Ferryman' }],
+      },
+    };
+  }
+  // A new campaign: Claude drafts the outline, then the wiki is drawn from it. Each card quotes the outline note.
+  if (r.path === '/api/generate' && r.method === 'POST' && JSON.parse(r.body).mode === 'campaign') {
+    created.push(JSON.parse(r.body));
+    return {
+      status: 200,
+      body: {
+        title: 'The Bell Below',
+        summary: 'The party hears a drowned bell.',
+        plan: 'Mira the lamplighter hires the party to find the drowned bell under Saltmarsh.',
+        arc: 'A cult of the tide wants the bell rung at the next eclipse.',
+        branches: [],
+        cards: [],
+        events: [],
+      },
+    };
+  }
+  if (r.path === '/api/generate' && r.method === 'POST' && JSON.parse(r.body).mode === 'memory') {
+    seeds.push(JSON.parse(r.body));
+    return {
+      status: 200,
+      body: {
+        summary: 'A lamplighter, a town and a cult.',
+        cards: [
+          {
+            title: 'Mira',
+            kind: 'NPC',
+            body: 'The lamplighter who hires the party.',
+            readAloud: 'Mira the lamplighter hires the party',
+          },
+          {
+            title: 'The Tide Cult',
+            kind: 'Faction',
+            body: 'Want the bell rung.',
+            readAloud: 'A cult of the tide wants the bell rung',
+          },
+          {
+            title: 'Invented',
+            kind: 'NPC',
+            body: 'Not in the outline.',
+            readAloud: 'nowhere in the outline at all',
+          },
+        ],
       },
     };
   }
@@ -759,6 +806,52 @@ app.whenReady().then(async () => {
     assert.equal(posts, 0, 'Only the request was sent');
     console.log(
       'Make changes passed: notes attached and sent, pages sent whole, nothing changed before approval, approve saved, Undo restored, new page saved.',
+    );
+    // A campaign Claude drafts starts with its outline in the journal and a wiki drawn from it, Planned and DM only.
+    const before = snapshot.campaigns.length;
+    await run("document.querySelector('.modal-close')?.click()");
+    await wait("!document.querySelector('.modal')");
+    await run(
+      "[...document.querySelectorAll('button.new-campaign')].find(b=>b.offsetParent).click()",
+    );
+    await wait("!!document.querySelector('.modal textarea')");
+    await setInput('.modal input', 'The Bell Below');
+    await setInput('.modal textarea', 'A drowned bell rings under a marsh town.');
+    await run(
+      "[...document.querySelectorAll('.modal button')].find(b=>b.textContent.includes('Create campaign & first session')).click()",
+    );
+    const made = () => snapshot.campaigns.find((c) => c.name === 'The Bell Below');
+    await saved(
+      () => made() && made().memory.pages.length === 2,
+      'The new campaign is saved with its wiki',
+    );
+    assert.equal(snapshot.campaigns.length, before + 1);
+    assert.equal(created.length, 1);
+    assert.equal(seeds.length, 1);
+    const outline = made().memory.notes[0];
+    assert.equal(outline.title, 'Campaign outline');
+    assert(outline.text.includes('Mira the lamplighter'), 'The outline holds the plan');
+    assert.equal(seeds[0].prompt, outline.text, 'The wiki is drawn from the outline');
+    assert.equal(seeds[0].context.sourceNoteId, outline.id);
+    assert(
+      !seeds[0].context.wiki?.some((p) => p.id === 'ferry-page'),
+      'The other campaign is not sent',
+    );
+    assert.deepEqual(
+      made()
+        .memory.pages.map((p) => p.title)
+        .sort(),
+      ['Mira', 'The Tide Cult'],
+    );
+    assert(
+      made().memory.pages.every(
+        (p) => p.status === 'Planned' && p.visibility === 'DM only' && p.sourceId === outline.id,
+      ),
+      'Pages are Planned, DM only and quote the outline',
+    );
+    assert.equal(posts, 0, 'Only the two drafts were sent');
+    console.log(
+      'New campaign passed: outline kept in the journal, wiki drawn from it, ungrounded cards dropped, pages Planned and DM only.',
     );
     console.log(
       'AI UI passed: no key disables generation, a rejected key is reported, a saved key is never shown again, connection test, model choice, prompt retained, key removal, generation guarded.',

@@ -21,7 +21,14 @@ import { applyChanges, resolveEffects } from '../lib/playbook';
 import { tableCard } from '../lib/session-notes';
 import { type RuleReference } from '../lib/rules';
 import PlayCard from '../components/play-card';
-import { memoryOf, type WikiPage } from '../lib/memory';
+import {
+  acceptProposal,
+  emptyMemory,
+  groundedProposals,
+  memoryOf,
+  type SessionNote,
+  type WikiPage,
+} from '../lib/memory';
 import { type GoPlace } from '../lib/go-links';
 import { appFetch, isDesktop } from '../lib/transport';
 import {
@@ -100,6 +107,8 @@ export function useDesk() {
     addCopies,
   } = useCampaignStore(setError);
   const [modal, setModal] = useState('');
+  // Which tab the Ask dialog opens on: a question, or Make changes (the setup checklist opens it there).
+  const [askMode, setAskMode] = useState<'ask' | 'assist'>('ask');
   const [live, setLive] = useState(false);
   const [seedPage, setSeedPage] = useState<WikiPage | null>(null);
   const [wikiSeed, setWikiSeed] = useState<WikiDraft | null>(null);
@@ -414,7 +423,19 @@ export function useDesk() {
         source: 'AI prepared',
         done: false,
       };
+      // The outline goes in the Session journal, where the wiki pages drawn from it quote their source.
+      const outline = ['Story arc', p.arc, s.title, p.plan].filter((t) => t.trim()).join('\n\n');
+      const note: SessionNote = {
+        id: uid(),
+        sessionId: s.id,
+        title: 'Campaign outline',
+        text: outline,
+        date: new Date().toISOString(),
+        summary: '',
+        proposals: [],
+      };
       const c: Campaign = {
+        memory: { ...emptyMemory(), notes: [note] },
         id: uid(),
         name: newName,
         premise: newPremise,
@@ -433,8 +454,40 @@ export function useDesk() {
       setSessionId(s.id);
       setModal('');
       setView('Session desk');
-      setNotice('Your campaign and first session are ready.');
+      setNotice(
+        'Your campaign and first session are ready. Filling in the World wiki from the outline…',
+      );
+      await seedWiki(c, s, note);
     }
+  }
+  // A campaign Claude drafted starts with a wiki: the people, places and threads its outline names, each quoted from the
+  // outline note and kept Planned and DM only, since nothing has been played yet.
+  async function seedWiki(c: Campaign, s: Session, note: SessionNote) {
+    const extra = { sourceNoteId: note.id };
+    const r = await generate('memory', note.text, extra, {
+      context: generationContext(c, s, 'memory', note.text, extra),
+    });
+    const found = r ? groundedProposals(r.cards, note.text) : [];
+    if (r)
+      setCampaigns((cs) =>
+        cs.map((x) => {
+          if (x.id !== c.id) return x;
+          let m = memoryOf(x);
+          m = {
+            ...m,
+            notes: m.notes.map((n) =>
+              n.id === note.id ? { ...n, summary: r.summary, proposals: found } : n,
+            ),
+          };
+          for (const f of found) m = acceptProposal(m, note.id, f.id, 'Planned', 'DM only');
+          return { ...x, memory: m };
+        }),
+      );
+    setNotice(
+      found.length
+        ? `Your campaign is ready, with ${found.length} World wiki ${found.length === 1 ? 'page' : 'pages'} drawn from its outline. They stay Planned and DM only until you play them.`
+        : 'Your campaign and first session are ready. The outline is in the Session journal; press Find what’s new there to fill in the wiki.',
+    );
   }
   function manualCampaign() {
     if (!newName.trim() || !newPremise.trim()) return;
@@ -464,9 +517,11 @@ export function useDesk() {
     setCampaigns((cs) => [...cs, c]);
     setActive(c.id);
     setSessionId(s.id);
-    setView('Campaign');
+    setView('Session desk');
     setModal('');
-    setNotice('Campaign created. Add your outline and session notes.');
+    setNotice(
+      c.name + ' is ready. The checklist on the Session desk walks you through setting it up.',
+    );
   }
   function record(branch?: Branch, sid?: string) {
     setEditingEvent('');
@@ -873,6 +928,8 @@ export function useDesk() {
     addCopies,
     modal,
     setModal,
+    askMode,
+    setAskMode,
     live,
     setLive,
     seedPage,

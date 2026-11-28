@@ -572,7 +572,9 @@ function HomeScreen() {
                         ? 'Looking through your campaign…'
                         : busy === 'assist'
                           ? 'Drafting changes for you to review…'
-                          : 'Writing…'}
+                          : busy === 'memory'
+                            ? 'Finding people, places and threads for the wiki…'
+                            : 'Writing…'}
               <small className="generating-progress">
                 {progress || 'You can keep reading your notes.'}
               </small>

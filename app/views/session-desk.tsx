@@ -12,6 +12,7 @@ import NotesBar from '../../components/notes-bar';
 import PlanOutline from '../../components/plan-outline';
 import LastTime from '../../components/last-time';
 import Welcome from '../../components/welcome';
+import SetupChecklist from '../../components/setup-checklist';
 import { draftPage, memoryOf } from '../../lib/memory';
 import { pageName } from '../../lib/page-name';
 import { isDesktop } from '../../lib/transport';
@@ -95,6 +96,8 @@ export function SessionDeskView() {
     helpOpen,
     setHelpOpen,
     campaigns,
+    setAskMode,
+    setSessionId,
   } = useDeskContext();
   // Anything recorded tonight: until then the desk opens on last time's recap.
   const tonight =
@@ -139,6 +142,33 @@ export function SessionDeskView() {
       {campaigns.length === 1 && campaign.id === 'demo' && (
         <Welcome onStart={() => setModal('new')} />
       )}
+      <SetupChecklist
+        campaign={campaign}
+        update={update}
+        notify={setNotice}
+        onGo={(step) =>
+          setView(
+            step === 'party'
+              ? 'Party & preferences'
+              : step === 'known'
+                ? 'World wiki'
+                : 'Player site',
+          )
+        }
+        onPlan={() => {
+          const first = campaign.sessions[0];
+          setSessionId(first.id);
+          setPlanTitle(first.title);
+          setDraft(first.plan);
+          setModal('plan');
+        }}
+        onAsk={() => {
+          setError('');
+          setAskMode('assist');
+          setModal('ask');
+        }}
+        onImport={() => setView('Session journal')}
+      />
       <div className="desk-grid">
         <section className="desk-main">
           <div className="session-hero">
