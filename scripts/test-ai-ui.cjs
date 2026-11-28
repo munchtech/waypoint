@@ -492,7 +492,7 @@ app.whenReady().then(async () => {
     await wait("document.querySelector('#quick-prompt')!==null");
     const postsBeforeRules = posts;
     await go('Rules library');
-    await wait("document.querySelector('.rule-result')!==null");
+    await wait("document.querySelector('.rule-result:not(.homebrew-result)')!==null");
     const rulesLayout = await run(
       "(()=>{const bar=document.querySelector('.rules-toolbar').getBoundingClientRect(),list=document.querySelector('.rules-list').getBoundingClientRect(),pane=document.querySelector('.rules-results').getBoundingClientRect(),detail=document.querySelector('.rule-detail').getBoundingClientRect(),layout=document.querySelector('.rules-layout').getBoundingClientRect();return {barHeight:bar.height,listTop:list.top,sideBySide:Math.abs(pane.top-detail.top)<2&&detail.left>pane.right-1,bottom:layout.bottom,viewport:innerHeight}})()",
     );
@@ -511,7 +511,7 @@ app.whenReady().then(async () => {
         '!!document.querySelector(\'select[aria-label="Filter rules by type"] option[value=All]\')',
       ),
     );
-    await run("document.querySelector('.rule-result').click()");
+    await run("document.querySelector('.rule-result:not(.homebrew-result)').click()");
     await wait("document.querySelector('.rule-detail h2')?.textContent==='Test Beacon'");
     await run("document.querySelector('.rule-book-link').click()");
     await wait(
@@ -560,9 +560,9 @@ app.whenReady().then(async () => {
     );
     assert.equal(posts, postsBeforeRules);
     await wait(
-      "document.querySelector('.rule-result')&&!document.querySelector('.rule-result').disabled",
+      "document.querySelector('.rule-result:not(.homebrew-result)')&&!document.querySelector('.rule-result:not(.homebrew-result)').disabled",
     );
-    await run("document.querySelector('.rule-result').click()");
+    await run("document.querySelector('.rule-result:not(.homebrew-result)').click()");
     await wait("document.querySelector('.rule-detail .rule-actions')!==null");
     for (const width of [900, 1420]) {
       win.setSize(width, 940);
@@ -577,21 +577,28 @@ app.whenReady().then(async () => {
     await go('Session desk');
     await wait("document.querySelector('.session-rule')!==null");
     assert(
-      await run("document.querySelector('.session-rule').textContent.includes('Test Beacon')"),
+      await run(
+        "!![...document.querySelectorAll('.session-rule')].find(r=>r.textContent.includes('Test Beacon'))",
+      ),
     );
     await reload();
     await wait("document.querySelector('.session-rule')!==null");
     await go('Rules library');
-    await wait("document.querySelector('.rule-result')!==null");
-    await run("document.querySelector('.rule-result').click()");
+    await wait("document.querySelector('.rule-result:not(.homebrew-result)')!==null");
+    await run("document.querySelector('.rule-result:not(.homebrew-result)').click()");
     await wait("document.querySelector('.rule-actions')!==null");
     await run(
       "[...document.querySelectorAll('.rule-actions button')].find(b=>b.textContent==='Use in a prompt').click()",
     );
     await wait("document.querySelector('#quick-prompt')?.value.includes('Reference: TEST (2014)')");
     assert.equal(posts, postsBeforeRules, 'Using a reference must not generate automatically');
-    await run("document.querySelector('.session-rule .icon-button').click()");
-    await wait("document.querySelector('.session-rule')===null");
+    // The example campaign pins its own creatures too; unpin only the one this test pinned.
+    await run(
+      "[...document.querySelectorAll('.session-rule')].find(r=>r.textContent.includes('Test Beacon')).querySelector('.icon-button').click()",
+    );
+    await wait(
+      "![...document.querySelectorAll('.session-rule')].find(r=>r.textContent.includes('Test Beacon'))",
+    );
     assert.equal(posts, postsBeforeRules);
     console.log(
       'Rules UI passed: browse, details, pin, restart persistence, explicit prompt handoff and nondestructive unpin with no generation.',

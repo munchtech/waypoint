@@ -5,6 +5,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import { PackFolders } from '../desktop/packs';
 import { validateCampaign, demo, type Campaign } from '../lib/campaign';
+import { exampleCampaign } from '../lib/example-campaign';
 import { cellCreatures, creatureByName, pageCreatures, statLine } from '../lib/combat';
 import { memoryOf, wikiPage } from '../lib/memory';
 import { shiftStanding, standingLabel, standingOf, standingText } from '../lib/standing';
@@ -74,6 +75,8 @@ import {
   sendEntry,
   sentEntries,
   siteHtml,
+  knownUnsent,
+  pageDraft,
   takeDown,
 } from '../lib/player-site';
 import {
@@ -1171,6 +1174,44 @@ test('Send to wiki publishes exactly the text sent, escaped, and Take down remov
   assert.doesNotMatch(html, /Unlocks as you discover\.<\/strong>/);
   assert.equal(sentEntries(takeDown(c, 'pw-test')).length, 0);
   assert.ok(validateCampaign(c));
+});
+test('a campaign without a pack still publishes a player site from the wiki pages the party knows', () => {
+  const html = siteHtml(exampleCampaign, new Date('2026-11-01'));
+  assert.match(html, /<title>The Hollow Crown<\/title>/);
+  assert.match(html, /<section id="home">/);
+  assert.match(html, /<section id="wiki">/);
+  assert.match(html, /:root\{--bg:/);
+  const offered = knownUnsent(exampleCampaign).map((p) => p.id);
+  assert.ok(offered.includes('ex-briar-glen') && offered.includes('ex-mara'));
+  // DM-only pages and planned reveals are never offered.
+  for (const id of ['ex-voss', 'ex-tower', 'ex-oathkeeper']) assert.ok(!offered.includes(id), id);
+  const glen = memoryOf(exampleCampaign).pages.find((p) => p.id === 'ex-briar-glen')!;
+  const sent = sendEntry(exampleCampaign, pageDraft(glen), 'session-demo');
+  assert.ok(!knownUnsent(sent).some((p) => p.id === 'ex-briar-glen'));
+  assert.match(
+    siteHtml(sent),
+    /<article class="wiki-entry" id="dm-ex-briar-glen"><h3>Briar Glen<\/h3><p class="wiki-kind">Place<\/p>/,
+  );
+  assert.ok(validateCampaign(sent));
+});
+test('the example campaign has a combat to show: fight notes and two pinned homebrew creatures', () => {
+  assert.ok(validateCampaign(exampleCampaign));
+  const session = exampleCampaign.sessions[0],
+    fights = fightPlan(session.plan);
+  assert.match(fights, /Tower Warden/);
+  assert.match(fights, /Grave Rats/);
+  assert.match(fights, /Round 1/);
+  const names = bestiaryOf(memoryOf(exampleCampaign))!.statblocks.map((b) => b.name);
+  assert.deepEqual(names, ['Tower Warden', 'Grave Rats']);
+  assert.deepEqual(
+    session.ruleReferences?.map((r) => [r.id, r.kind, r.source]),
+    [
+      ['hb-ex-tower-warden', 'Creature', 'Homebrew'],
+      ['hb-ex-grave-rats', 'Creature', 'Homebrew'],
+    ],
+  );
+  // The session still reads as one guide, with the fights at the end.
+  assert.ok(session.plan.startsWith(demo.sessions[0].plan));
 });
 test('wiki terms get a hover definition once, never in their own entry, linking only to public entries', () => {
   const c = sendEntry(

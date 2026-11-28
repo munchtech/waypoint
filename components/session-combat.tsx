@@ -150,7 +150,7 @@ export default function SessionCombat({
           )}
         </div>
       </div>
-      {!encounters.length && !block && (
+      {!encounters.length && !block && !pinned.length && !fights && (
         <div className="paper empty">
           <Swords size={28} />
           <h3>No encounter roster for this session</h3>

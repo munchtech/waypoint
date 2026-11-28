@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { Globe, Send, Pencil, Undo2, FolderOpen, RefreshCw, X } from 'lucide-react';
-import type { Campaign, Session } from '../lib/campaign';
+import { Globe, Send, Pencil, Undo2, FolderOpen, RefreshCw, X, Plus } from 'lucide-react';
+import { uid, type Campaign, type Session } from '../lib/campaign';
 import { memoryOf } from '../lib/memory';
 import { appFetch, isDesktop } from '../lib/transport';
 import { plainPreview } from '../lib/plain-text';
@@ -10,6 +10,8 @@ import { wikiKinds, type PlayerEntry } from '../lib/playbook-schema';
 import { sessionTag } from '../lib/playbook';
 import {
   entryStatus,
+  knownUnsent,
+  pageDraft,
   publishSite,
   sendEntry,
   sentEntries,
@@ -131,8 +133,9 @@ export default function PlayerSite({
   };
   const due = prepared.filter((e) => status(e) === 'due'),
     later = prepared.filter((e) => status(e) === 'later' || status(e) === 'waiting');
-  // No site pages and nothing prepared or sent: one plain empty state instead of empty lists.
-  const idle = !pb?.site && !draft && !sent.length && !due.length && !later.length;
+  // A campaign with no prepared entries (no pack, or a pack without a player wiki) offers its own wiki pages the party knows.
+  const own = !prepared.length,
+    fromWiki = own ? knownUnsent(campaign) : [];
   // A prepared entry that went out before its session was played: worth a second look.
   const early = (id: string) => {
     const p = prepared.find((e) => e.id === id),
@@ -157,7 +160,8 @@ export default function PlayerSite({
   async function sendAll() {
     setBusy(true);
     try {
-      await sendManyToWiki(campaign, due.map(asDraft), session.id, { update, notify, fail });
+      const drafts = own ? fromWiki.map(pageDraft) : due.map(asDraft);
+      await sendManyToWiki(campaign, drafts, session.id, { update, notify, fail });
     } finally {
       setBusy(false);
     }
@@ -222,42 +226,27 @@ export default function PlayerSite({
             Player site
           </h2>
           <p>
-            One file, <strong>site.html</strong>: your handouts, the map, and the wiki entries you
-            send. Players see nothing until you press <strong>Send to wiki</strong>, and they see
-            exactly the text you sent. Upload the file whenever you like.
+            One file, <strong>site.html</strong>:{' '}
+            {pb?.site
+              ? 'your handouts, the map, and the wiki entries you send.'
+              : 'a wiki of the people, places and secrets you choose to share.'}{' '}
+            Players see nothing until you press <strong>Send to wiki</strong>, and they see exactly
+            the text you sent. Upload the file whenever you like.
           </p>
         </div>
-        {isDesktop() && pb?.site && (
+        {isDesktop() && (
           <div className="heading-actions">
-            <button
-              className="button"
-              disabled={busy || !pb?.site}
-              onClick={() => void rewrite(false)}
-            >
+            <button className="button" disabled={busy} onClick={() => void rewrite(false)}>
               <RefreshCw size={14} />
               Write site.html now
             </button>
-            <button
-              className="text-button"
-              disabled={busy || !pb?.site}
-              onClick={() => void rewrite(true)}
-            >
+            <button className="text-button" disabled={busy} onClick={() => void rewrite(true)}>
               <FolderOpen size={13} />
               Change where it’s saved
             </button>
           </div>
         )}
       </div>
-      {idle ? (
-        <div className="empty">
-          <Globe size={34} />
-          <h3>No player site in this campaign yet</h3>
-          <p>
-            A player site arrives with a campaign update that includes site pages. Install one from
-            Prep and its pages and prepared wiki entries appear here, ready to send.
-          </p>
-        </div>
-      ) : null}
       {where && <p className="tiny muted">Saved to {where}</p>}
       {draft && (
         <div className="wiki-draft">
@@ -311,96 +300,137 @@ export default function PlayerSite({
           </div>
         </div>
       )}
-      {!idle && (
-        <>
-          <div className="ready-head">
-            <h3>
-              Ready to send <small className="muted">{count(due.length, 'entry', 'entries')}</small>
-            </h3>
-            {due.length > 1 && (
-              <button className="button small" disabled={busy} onClick={() => void sendAll()}>
-                <Send size={13} />
-                Send all {due.length}
-              </button>
-            )}
-          </div>
-          {due.length ? (
-            <ul className="wiki-list">{due.map((e) => row(e, true))}</ul>
-          ) : (
-            <p className="tiny muted">
-              Nothing waiting. Entries become ready when you reach the session they belong to.
-            </p>
+      <div className="ready-head">
+        <h3>
+          {own ? 'From your wiki' : 'Ready to send'}{' '}
+          <small className="muted">
+            {own ? count(fromWiki.length, 'page', 'pages') : count(due.length, 'entry', 'entries')}
+          </small>
+        </h3>
+        <div className="ready-actions">
+          {(own ? fromWiki : due).length > 1 && (
+            <button className="button small" disabled={busy} onClick={() => void sendAll()}>
+              <Send size={13} />
+              Send all {(own ? fromWiki : due).length}
+            </button>
           )}
-          <h3>
-            On the wiki now{' '}
-            <small className="muted">{count(sent.length, 'entry', 'entries')}</small>
-          </h3>
-          {sent.length ? (
-            <ul className="wiki-list">
-              {sent.map((e) => (
-                <li key={e.id}>
-                  <div>
-                    <strong>{e.title}</strong>
-                    <small>
-                      {e.kind} · sent in {sessionTag(campaign, e.sessionId)}
-                    </small>
-                    {early(e.id) && (
-                      <small className="sent-early">
-                        Sent early: meant for after {sessionTag(campaign, early(e.id))}. Take it
-                        down if the party hasn’t got there yet.
-                      </small>
-                    )}
-                    <p>{plainPreview(e.body, 160)}</p>
-                    {newer(e) && (
-                      <small className="sent-early">
-                        The campaign has newer text for this entry.
-                      </small>
-                    )}
-                  </div>
-                  <div className="row-actions">
-                    {newer(e) && (
-                      <button
-                        className="button small primary"
-                        disabled={busy}
-                        onClick={() => {
-                          const p = newer(e)!;
-                          void send({ id: p.id, title: p.title, kind: p.kind, body: p.body });
-                        }}
-                      >
-                        Send the new text
-                      </button>
-                    )}
-                    <button
-                      className="text-button"
-                      onClick={() =>
-                        setDraft({ id: e.id, title: e.title, kind: e.kind, body: e.body })
-                      }
-                    >
-                      <Pencil size={13} />
-                      Edit
-                    </button>
-                    <button
-                      className="text-button"
-                      disabled={busy}
-                      onClick={() => void remove(e.id, e.title)}
-                    >
-                      <Undo2 size={13} />
-                      Take down
-                    </button>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="tiny muted">Nothing public yet.</p>
-          )}
-          {later.length > 0 && (
-            <details className="wiki-later">
-              <summary>Coming later ({later.length})</summary>
-              <ul className="wiki-list">{later.map((e) => row(e, false))}</ul>
-            </details>
-          )}
-        </>
+          <button
+            className="text-button"
+            disabled={!!draft}
+            onClick={() => setDraft({ id: 'own-' + uid(), title: '', kind: 'Lore', body: '' })}
+          >
+            <Plus size={13} />
+            Write an entry
+          </button>
+        </div>
+      </div>
+      {own ? (
+        fromWiki.length ? (
+          <ul className="wiki-list">
+            {fromWiki.map((p) => (
+              <li key={p.id}>
+                <div>
+                  <strong>{p.title}</strong>
+                  <small>
+                    {pageDraft(p).kind} · {p.status} in your wiki
+                  </small>
+                  <p>{plainPreview(p.body, 160)}</p>
+                </div>
+                <div className="row-actions">
+                  <button
+                    className="button small primary"
+                    disabled={busy}
+                    onClick={() => void send(pageDraft(p))}
+                  >
+                    <Send size={13} />
+                    Send to wiki
+                  </button>
+                  <button className="text-button" onClick={() => setDraft(pageDraft(p))}>
+                    <Pencil size={13} />
+                    Edit first
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="tiny muted">
+            {sent.length
+              ? 'Every page the party knows is on the site.'
+              : 'No wiki pages are marked “Party knows” yet.'}{' '}
+            Mark a page “Party knows” in the World wiki and it appears here, or write an entry.
+          </p>
+        )
+      ) : due.length ? (
+        <ul className="wiki-list">{due.map((e) => row(e, true))}</ul>
+      ) : (
+        <p className="tiny muted">
+          Nothing waiting. Entries become ready when you reach the session they belong to.
+        </p>
+      )}
+      <h3>
+        On the wiki now <small className="muted">{count(sent.length, 'entry', 'entries')}</small>
+      </h3>
+      {sent.length ? (
+        <ul className="wiki-list">
+          {sent.map((e) => (
+            <li key={e.id}>
+              <div>
+                <strong>{e.title}</strong>
+                <small>
+                  {e.kind} · sent in {sessionTag(campaign, e.sessionId)}
+                </small>
+                {early(e.id) && (
+                  <small className="sent-early">
+                    Sent early: meant for after {sessionTag(campaign, early(e.id))}. Take it down if
+                    the party hasn’t got there yet.
+                  </small>
+                )}
+                <p>{plainPreview(e.body, 160)}</p>
+                {newer(e) && (
+                  <small className="sent-early">The campaign has newer text for this entry.</small>
+                )}
+              </div>
+              <div className="row-actions">
+                {newer(e) && (
+                  <button
+                    className="button small primary"
+                    disabled={busy}
+                    onClick={() => {
+                      const p = newer(e)!;
+                      void send({ id: p.id, title: p.title, kind: p.kind, body: p.body });
+                    }}
+                  >
+                    Send the new text
+                  </button>
+                )}
+                <button
+                  className="text-button"
+                  onClick={() => setDraft({ id: e.id, title: e.title, kind: e.kind, body: e.body })}
+                >
+                  <Pencil size={13} />
+                  Edit
+                </button>
+                <button
+                  className="text-button"
+                  disabled={busy}
+                  onClick={() => void remove(e.id, e.title)}
+                >
+                  <Undo2 size={13} />
+                  Take down
+                </button>
+              </div>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="tiny muted">Nothing public yet.</p>
+      )}
+      {later.length > 0 && (
+        <details className="wiki-later">
+          <summary>Coming later ({later.length})</summary>
+          <ul className="wiki-list">{later.map((e) => row(e, false))}</ul>
+        </details>
       )}
     </section>
   );

@@ -5170,6 +5170,64 @@ input:focus {
 .history-return {
   margin-bottom: 18px;
 }
+/* First-run welcome above the session desk, while the example campaign is the only one. */
+.welcome {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 36px;
+  margin-bottom: 22px;
+  padding: 22px 26px;
+  border-left: 4px solid var(--accent);
+}
+.welcome-text {
+  flex: 1 1 440px;
+  min-width: 0;
+}
+.welcome h2 {
+  margin: 6px 0 12px;
+  font-family: 'Lora', Georgia, serif;
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: -0.3px;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.welcome-areas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.welcome-areas li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.welcome-areas svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--accent);
+}
+.welcome-areas strong {
+  color: var(--ink);
+}
+.welcome-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+@media (max-width: 760px) {
+  .welcome-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
 .chronicle .event-footer {
   display: flex;
   flex-wrap: wrap;
@@ -6719,6 +6777,12 @@ input:focus {
 }
 .ready-head h3 {
   margin: 0;
+}
+.ready-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
 }
 .sent-early {
   color: light-dark(#7a3f27, #febba0) !important;
@@ -9596,7 +9660,7 @@ fieldset.relation-labels input {
 /* Homebrew creatures in the rules library */
 .rules-group-label {
   margin: 6px 6px 2px;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.9px;
   text-transform: uppercase;

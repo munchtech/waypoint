@@ -1,10 +1,11 @@
 import type { Campaign } from './campaign';
-import { memoryOf, type Memory } from './memory';
+import { memoryOf, type Memory, type WikiPage } from './memory';
+import { partyKnows } from './campaign-book';
 import { holds, stateOf } from './playbook';
 import { wikiKinds, type PlayerEntry } from './playbook-schema';
 
-// The player site is one self-contained site.html the DM uploads: the fixed pages the pack ships (handouts, map) and the wiki entries
-// the DM has sent. Nothing reaches it unless the DM pressed "Send to wiki"; the text sent is exactly the text shown.
+// The player site is one self-contained site.html the DM uploads: the wiki entries the DM has sent, plus the fixed pages (handouts,
+// map) when an installed pack ships them. Nothing reaches it unless the DM pressed "Send to wiki"; the text sent is exactly the text shown.
 export type SentEntry = NonNullable<Memory['site']>['entries'][number];
 export type WikiDraft = Pick<SentEntry, 'id' | 'title' | 'kind' | 'body'>;
 
@@ -73,6 +74,29 @@ export function withTerms(
     .join('');
 }
 export const sentEntries = (c: Campaign) => memoryOf(c).site?.entries || [];
+// A DM wiki page's kind, as the player wiki files it.
+export const wikiKindOf = (k: string): WikiDraft['kind'] =>
+  k === 'NPC' || k === 'Character'
+    ? 'Person'
+    : k === 'Location'
+      ? 'Place'
+      : k === 'Faction'
+        ? 'Group'
+        : k === 'Item'
+          ? 'Thing'
+          : 'Lore';
+// A DM wiki page as a player wiki draft. The id keeps the page's own, so the same page is never listed twice.
+export const pageDraft = (p: Pick<WikiPage, 'id' | 'title' | 'kind' | 'body'>): WikiDraft => ({
+  id: 'dm-' + p.id,
+  title: p.title,
+  kind: wikiKindOf(p.kind),
+  body: p.body,
+});
+// A campaign without prepared player entries offers its own wiki: pages the party knows that are not on the site yet.
+export function knownUnsent(c: Campaign) {
+  const sent = new Set(sentEntries(c).map((e) => e.id));
+  return memoryOf(c).pages.filter((p) => partyKnows(p) && p.body.trim() && !sent.has('dm-' + p.id));
+}
 export function sendEntry(c: Campaign, draft: WikiDraft, sessionId: string): Campaign {
   const m = memoryOf(c),
     entry: SentEntry = {
@@ -132,11 +156,22 @@ main>section{display:none}main>section:target,main>section:has(:target){display:
 // Keeps a hover definition on screen: shifts it left when it would run past the right edge. The site works without it.
 const fitTips =
   "function fit(e){var t=e.target&&e.target.closest&&e.target.closest('.term');if(!t)return;var tip=t.querySelector('.tip');if(!tip)return;tip.style.left='0px';var over=tip.getBoundingClientRect().right-(document.documentElement.clientWidth-12);if(over>0)tip.style.left=(-over)+'px'}document.addEventListener('mouseover',fit);document.addEventListener('focusin',fit);";
-// The whole site as one HTML file. Page bodies come from the installed pack; wiki entries are escaped Markdown.
+// The look of a player site whose campaign has no pack pages: one readable column, standard fonts, light and dark.
+const plainCss = `:root{--bg:#fbfaf6;--surface:#f1efe8;--text:#1f2326;--muted:#596068;--line:#d9d5ca;--accent:#2f6b70;--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#161a1d;--surface:#1f2427;--text:#e6e4de;--muted:#a9aca6;--line:#363c41;--accent:#8fcfd4;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 var(--sans);padding:2.5rem max(16px,env(safe-area-inset-right,0px)) 4rem max(16px,env(safe-area-inset-left,0px))}
+main{max-width:46rem;margin:0 auto}h1,h2,h3{font-family:var(--serif);line-height:1.2;text-wrap:balance}h1{font-size:2.4rem;margin:0 0 .4rem}
+h2{font-size:1.5rem;margin:2.4rem 0 .8rem;padding-top:1.3rem;border-top:1px solid var(--line)}h3{font-size:1.15rem;margin:1.5rem 0 .3rem}
+p{margin:0 0 1rem}ul{margin:0 0 1rem;padding-left:1.3rem}li{margin-bottom:.35rem}a{color:var(--accent)}.subtitle{color:var(--muted);margin-bottom:1.5rem}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1rem 1.2rem;margin:0 0 1rem}.box p:last-child{margin-bottom:0}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}`;
+// The site a campaign publishes: its pack's pages and look when a pack ships them, otherwise a plain site named after the campaign.
+export function siteOf(c: Campaign): NonNullable<NonNullable<Memory['playbook']>['site']> {
+  return memoryOf(c).playbook?.site || { title: c.name, css: plainCss, pages: [] };
+}
+// The whole site as one HTML file. Pack page bodies come from the installed pack; wiki entries are escaped Markdown.
 export function siteHtml(c: Campaign, now = new Date()) {
-  const pb = memoryOf(c).playbook,
-    site = pb?.site;
-  if (!site) return '';
+  const site = siteOf(c);
   const entries = [...sentEntries(c)].sort((a, b) => a.title.localeCompare(b.title));
   const img = (html: string) =>
     (site.images || []).reduce((h, i) => h.split('IMG:' + i.name).join(i.dataUrl), html);
@@ -160,7 +195,6 @@ export async function publishSite(
   choose = false,
 ) {
   const html = siteHtml(c);
-  if (!html) throw new Error('Install the campaign update first: it carries the site pages.');
   const r = await fetcher('/api/site/write', {
     method: 'POST',
     body: JSON.stringify({ html, choose }),

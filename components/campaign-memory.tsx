@@ -23,7 +23,7 @@ import {
   Send,
   Dices,
 } from 'lucide-react';
-import type { WikiDraft } from '../lib/player-site';
+import { pageDraft, type WikiDraft } from '../lib/player-site';
 import type { Campaign } from '../lib/campaign';
 import {
   memoryOf,
@@ -38,17 +38,6 @@ import {
   type WikiPage,
 } from '../lib/memory';
 
-// A DM wiki page's kind, as the player wiki files it.
-const wikiKindOf = (k: string): WikiDraft['kind'] =>
-  k === 'NPC' || k === 'Character'
-    ? 'Person'
-    : k === 'Location'
-      ? 'Place'
-      : k === 'Faction'
-        ? 'Group'
-        : k === 'Item'
-          ? 'Thing'
-          : 'Lore';
 // How a page connects to its related pages, keeping only pages still related and labels with words in them.
 const relationsFor = (page: Pick<WikiPage, 'relations'>, related: string[]) => {
   const kept = Object.entries(page.relations || {})
@@ -736,14 +725,7 @@ export default function CampaignMemory({
                     className="button"
                     disabled={!draft.title.trim() || !draft.body.trim()}
                     title="Opens the text for you to check before players see it"
-                    onClick={() =>
-                      onSendToWiki({
-                        id: 'dm-' + draft.id,
-                        title: draft.title,
-                        kind: wikiKindOf(draft.kind),
-                        body: draft.body,
-                      })
-                    }
+                    onClick={() => onSendToWiki(pageDraft(draft))}
                   >
                     <Send size={15} /> Send to wiki…
                   </button>

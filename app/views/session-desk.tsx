@@ -11,6 +11,7 @@ import LiveLookup from '../../components/live-lookup';
 import NotesBar from '../../components/notes-bar';
 import PlanOutline from '../../components/plan-outline';
 import LastTime from '../../components/last-time';
+import Welcome from '../../components/welcome';
 import { draftPage, memoryOf } from '../../lib/memory';
 import { pageName } from '../../lib/page-name';
 import { isDesktop } from '../../lib/transport';
@@ -93,6 +94,7 @@ export function SessionDeskView() {
     setError,
     helpOpen,
     setHelpOpen,
+    campaigns,
   } = useDeskContext();
   // Anything recorded tonight: until then the desk opens on last time's recap.
   const tonight =
@@ -133,6 +135,9 @@ export function SessionDeskView() {
         >
           Back to filtered history
         </button>
+      )}
+      {campaigns.length === 1 && campaign.id === 'demo' && (
+        <Welcome onStart={() => setModal('new')} />
       )}
       <div className="desk-grid">
         <section className="desk-main">
