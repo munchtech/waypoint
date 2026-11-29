@@ -99,7 +99,8 @@ function take(events: BridgeEvent[]) {
 let lastStatus = '';
 async function poll() {
   try {
-    const r = await foundryCall<{ events: BridgeEvent[]; status: BridgeStatus }>('poll');
+    const r = await foundryCall<{ events?: BridgeEvent[]; status?: BridgeStatus }>('poll');
+    if (!Array.isArray(r.events) || !r.status) throw Error('The live link did not answer.');
     take(r.events);
     // Only a change re-renders what shows the link.
     const now = JSON.stringify(r.status);
@@ -108,7 +109,8 @@ async function poll() {
       set({ status: r.status, error: '' });
     }
   } catch (e) {
-    set({ error: message(e, 'The live link did not answer.') });
+    const error = message(e, 'The live link did not answer.');
+    if (error !== state.error) set({ error });
   }
 }
 function schedule() {

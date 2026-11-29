@@ -81,6 +81,7 @@ const steps = [
   ui('homebrew', 'ui-homebrew.cjs', ['--out', path.join(logs, 'homebrew')]),
   ui('restore points', 'ui-restore.cjs'),
   ui('foundry export', 'ui-foundry.cjs'),
+  ui('foundry live', 'ui-foundry-live.cjs', ['--out', path.join(logs, 'foundry-live')]),
   ui('foresight', 'ui-foresight.cjs', [
     '--fixture',
     path.join(root, 'scripts/fixtures/seventh-bell-v5.waypoint.json'),

@@ -209,6 +209,9 @@ await build({
       entry: {
         'campaign-store': path.join(root, 'desktop/campaign-store.ts'),
         packs: path.join(root, 'desktop/packs.ts'),
+        // The Foundry live link's routes and a stand-in Foundry world, for scripts/ui-foundry-live.cjs.
+        'foundry-link': path.join(root, 'desktop/foundry-link.ts'),
+        'foundry-stand-in': path.join(root, 'scripts/foundry-stand-in.ts'),
       },
       formats: ['es'],
       fileName: (_format, name) => name + '.mjs',

@@ -100,6 +100,27 @@ function fixtureSnapshot(name) {
       : path.resolve(name);
   return JSON.parse(fs.readFileSync(file, 'utf8'));
 }
+// The Foundry live link: a suite can hand it the app's real /api/foundry routes (scripts/ui-foundry-live.cjs); without
+// that, the window sees a live link that is off and has never paired, as on a fresh install.
+let foundryRoute = null;
+const setFoundryRoute = (route) => void (foundryRoute = route);
+const foundryOff = {
+  on: false,
+  port: 0,
+  url: '',
+  manifest: '',
+  error: '',
+  code: null,
+  pairings: [],
+};
+async function foundryAnswer(r) {
+  const routed = foundryRoute && (await foundryRoute(r));
+  if (routed) return routed;
+  if (r.path === '/api/foundry/status') return { status: 200, body: foundryOff };
+  if (r.path === '/api/foundry/poll')
+    return { status: 200, body: { events: [], status: foundryOff } };
+  return { status: 400, body: { error: 'The live link is not on in this test.' } };
+}
 let handlerInstalled = false;
 function installHandler() {
   if (handlerInstalled) return;
@@ -119,6 +140,7 @@ function installHandler() {
         body: { hits: await campaignSearch(state, JSON.parse(r.body || '{}')) },
       };
     if (r.path.startsWith('/api/packs')) return packRoute(r);
+    if (r.path.startsWith('/api/foundry/')) return foundryAnswer(r);
     if (r.path === '/api/appearance') {
       if (r.method === 'POST') nativeTheme.themeSource = JSON.parse(r.body || '{}').theme;
       return { status: 200, body: { theme: nativeTheme.themeSource } };
@@ -599,6 +621,7 @@ function run(main) {
 }
 module.exports = {
   root,
+  setFoundryRoute,
   sleep,
   parseArgs,
   openSession,
