@@ -7,6 +7,7 @@ import { memoryOf, handoutSchema, type Handout } from '../lib/memory';
 import { composePlayerHandout } from '../lib/campaign-search';
 import { pageName } from '../lib/page-name';
 import { appFetch, isDesktop } from '../lib/transport';
+import { FoundryShowButton } from './foundry-live';
 export default function PlayerHandouts({
   campaign,
   update,
@@ -233,6 +234,20 @@ export default function PlayerHandouts({
               >
                 <Download size={15} /> Export text
               </button>
+              <FoundryShowButton
+                campaign={campaign}
+                handout={draft.id}
+                disabled={
+                  !reviewed
+                    ? 'Review the text first.'
+                    : !memoryOf(campaign).handouts?.some(
+                          (h) =>
+                            h.id === draft.id && h.title === draft.title && h.body === draft.body,
+                        )
+                      ? 'Save the draft first; Foundry gets the saved handout.'
+                      : ''
+                }
+              />
             </div>
             <p className="tiny muted">
               Editing this draft resets review. Changes do not alter an already-open player display

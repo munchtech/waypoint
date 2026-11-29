@@ -1,0 +1,356 @@
+/* The Foundry VTT live link (components/foundry-live.tsx): the sidebar button, the panel that pairs worlds and syncs,
+   the fight in Foundry's tracker, the dice tray's Foundry roll and Foundry's chat in the table log. Kept apart from
+   globals.css. */
+.foundry-dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: light-dark(#a8a294, #6c747b);
+  box-shadow: 0 0 0 2px light-dark(#a8a29433, #6c747b33);
+}
+.foundry-dot.online,
+.online > .foundry-dot {
+  background: light-dark(#2f8a5c, #74d3a1);
+  box-shadow: 0 0 0 2px light-dark(#2f8a5c33, #74d3a133);
+}
+.problem > .foundry-dot {
+  background: light-dark(#b0563a, #f0a184);
+}
+.sidebar .side-bottom .navitem.foundry-status {
+  align-items: center;
+}
+.navitem.foundry-status > span:last-child {
+  display: grid;
+  min-width: 0;
+  line-height: 1.2;
+}
+.navitem.foundry-status small {
+  font-size: 10.5px;
+  opacity: 0.75;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.foundry-live {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.foundry-live > * {
+  min-width: 0;
+}
+.foundry-live h4 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+.foundry-live > p {
+  margin: 0;
+  max-width: 70ch;
+  font-size: 13px;
+}
+.foundry-live-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.foundry-live-head .button {
+  margin-left: auto;
+}
+.foundry-pill {
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+.foundry-pill.online {
+  color: light-dark(#21603f, #8fe0b4);
+  border-color: light-dark(#2f8a5c66, #74d3a166);
+}
+.foundry-setup summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+}
+.foundry-setup .foundry-steps {
+  margin-top: 10px;
+  max-width: 64ch;
+}
+.foundry-steps small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+}
+.foundry-manifest {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+.foundry-manifest code {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.foundry-live .text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.foundry-code {
+  display: block;
+  width: fit-content;
+  margin: 8px 0 2px;
+  padding: 6px 14px;
+  font:
+    700 22px/1.2 ui-monospace,
+    Consolas,
+    monospace;
+  letter-spacing: 0.12em;
+  border-radius: 8px;
+  border: 1px dashed var(--accent);
+  user-select: all;
+}
+.foundry-worlds,
+.foundry-sync fieldset,
+.foundry-import fieldset {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.foundry-worlds legend,
+.foundry-sync legend,
+.foundry-import legend {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 0 4px;
+}
+.foundry-world {
+  display: grid;
+  grid-template-columns: minmax(0, auto) auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.foundry-world label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.foundry-world small {
+  color: var(--muted);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.foundry-sync {
+  display: grid;
+  gap: 10px;
+}
+.foundry-sync fieldset {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+.foundry-sync fieldset label,
+.foundry-import fieldset label {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 13px;
+  min-width: 0;
+}
+.foundry-import small {
+  color: var(--muted);
+}
+.foundry-sync .foundry-auto {
+  grid-column: 1 / -1;
+  font-weight: 600;
+}
+.foundry-sync .book-actions,
+.foundry-import .book-actions,
+.foundry-edit .book-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.foundry-sync .book-actions .muted {
+  font-size: 12px;
+}
+.foundry-edits {
+  display: grid;
+  gap: 8px;
+}
+.foundry-edit {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid light-dark(#c9a46a, #8a6a3c);
+  background: light-dark(#fbf4e6, #231f18);
+  min-width: 0;
+}
+.foundry-edit p {
+  margin: 4px 0 8px;
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.foundry-show {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.foundry-fight {
+  display: grid;
+  gap: 8px;
+}
+.foundry-fight .book-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.foundry-fight .book-actions .muted {
+  font-size: 12px;
+  max-width: 60ch;
+}
+.foundry-fight-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.foundry-fight-head strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: auto;
+}
+.foundry-turns {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 3px;
+}
+.foundry-turns li {
+  display: grid;
+  grid-template-columns: 2.5em minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+.foundry-turns li > span {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.foundry-turns li small {
+  color: var(--muted);
+}
+.foundry-turns li.current {
+  background: light-dark(#e9f0ed, #1f3438);
+  outline: 1px solid light-dark(#235c6255, #9cd9df55);
+}
+.foundry-turns li.defeated strong {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+.foundry-roll {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 8px;
+}
+.foundry-roll label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+}
+.foundry-roll small {
+  flex-basis: 100%;
+}
+.foundry-log {
+  display: grid;
+  gap: 8px;
+}
+.foundry-lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  max-height: 320px;
+  overflow: auto;
+}
+.foundry-lines li {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+  font-size: 13px;
+}
+.foundry-lines li small {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.foundry-lines li span {
+  overflow-wrap: anywhere;
+}
+.foundry-roll-line {
+  font-variant-numeric: tabular-nums;
+}
+.foundry-say {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: end;
+  gap: 8px;
+}
+.foundry-say > label:first-child {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+  min-width: 0;
+}
+.foundry-say input:not([type]) {
+  width: 100%;
+}
+.foundry-whisper {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  padding-bottom: 8px;
+}
+.foundry-say small {
+  grid-column: 1 / -1;
+}
+@media (max-width: 640px) {
+  .foundry-world {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .foundry-world small {
+    grid-column: 1 / -1;
+  }
+  .foundry-say {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .foundry-say > label:first-child {
+    grid-column: 1 / -1;
+  }
+}

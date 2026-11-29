@@ -30,6 +30,9 @@ const AISettings = lazy(() => import('../components/ai-settings'));
 const RestorePoints = lazy(() => import('../components/restore-points'));
 const UpdateSettings = lazy(() => import('../components/update-settings'));
 const DiceTray = lazy(() => import('../components/dice-tray'));
+const FoundryLivePanel = lazy(() =>
+  import('../components/foundry-live').then((m) => ({ default: m.FoundryLivePanel })),
+);
 
 // The body of the open dialog, chosen by `modal`. The shell draws the overlay, the frame and the close button.
 export function DialogBody() {
@@ -651,7 +654,16 @@ export function DialogBody() {
           <span className="eyebrow">ONLY YOU SEE THESE</span>
           <h2 id="modal-title">Dice tray</h2>
           <Suspense fallback={<ViewLoading />}>
-            <DiceTray />
+            <DiceTray campaign={campaign} />
+          </Suspense>
+        </>
+      )}
+      {modal === 'foundry' && (
+        <>
+          <span className="eyebrow">FOUNDRY VTT</span>
+          <h2 id="modal-title">Foundry live link</h2>
+          <Suspense fallback={<ViewLoading />}>
+            <FoundryLivePanel campaign={campaign} update={update} />
           </Suspense>
         </>
       )}

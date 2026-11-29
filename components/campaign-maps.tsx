@@ -14,6 +14,7 @@ import { uid, type Campaign } from '../lib/campaign';
 import { memoryOf } from '../lib/memory';
 import { pageName } from '../lib/page-name';
 import { appFetch, isDesktop } from '../lib/transport';
+import { FoundryShowButton } from './foundry-live';
 import {
   MAP_IMAGE_MAX,
   MAP_LIMIT,
@@ -352,6 +353,7 @@ export default function CampaignMaps({
                 <Monitor size={15} /> Show to players
               </button>
             )}
+            <FoundryShowButton campaign={campaign} map={map.id} />
           </div>
           <div className="map-scroll">
             <div

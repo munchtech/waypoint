@@ -1,0 +1,278 @@
+// The window's view of the Foundry live link: what the bridge reports (polled from /api/foundry/poll), the fight in each
+// world's combat tracker, and the answers worlds send to Waypoint's commands. One store for the whole window, read with
+// useFoundryLive; the shell's FoundryKeeper (components/foundry-live.tsx) turns table events into campaign changes.
+import { useSyncExternalStore } from 'react';
+import type { BridgeEvent, BridgeStatus, PairingStatus } from '../desktop/foundry-bridge';
+import type { Campaign } from './campaign';
+import type { DiceSpec } from './dice';
+import { foundryDocId, foundryOf, liveBundle } from './foundry-sync';
+import { appFetch, isDesktop } from './transport';
+
+export type FoundryCombatant = {
+  id: string;
+  name: string;
+  initiative: number | null;
+  hidden: boolean;
+  defeated: boolean;
+  current: boolean;
+  player: boolean;
+  hp?: { value: number; max: number } | null;
+};
+export type FoundryCombat = {
+  active: boolean;
+  started?: boolean;
+  round?: number;
+  turn?: number;
+  combatants: FoundryCombatant[];
+};
+export type FoundryAnswer = Record<string, unknown> & { ok: boolean; error?: string };
+export type SyncState = {
+  busy: boolean;
+  at?: number;
+  send?: number;
+  retire?: number;
+  error?: string;
+};
+export type LiveState = {
+  status: BridgeStatus | null;
+  error: string;
+  combat: Record<string, FoundryCombat>;
+  sync: Record<string, SyncState>;
+};
+
+let state: LiveState = { status: null, error: '', combat: {}, sync: {} };
+const listeners = new Set<() => void>();
+const eventListeners = new Set<(events: BridgeEvent[]) => void>();
+const answers = new Map<string, FoundryAnswer>();
+const waiting = new Map<string, (a: FoundryAnswer) => void>();
+let timer: ReturnType<typeof setTimeout> | undefined;
+let polling: Promise<void> | null = null;
+
+const set = (change: Partial<LiveState>) => {
+  state = { ...state, ...change };
+  for (const l of listeners) l();
+};
+const message = (e: unknown, fallback: string) => (e instanceof Error ? e.message : fallback);
+
+export async function foundryCall<T = Record<string, unknown>>(
+  at: string,
+  body?: unknown,
+): Promise<T> {
+  const r = await appFetch(
+    '/api/foundry/' + at,
+    body === undefined ? {} : { method: 'POST', body: JSON.stringify(body) },
+  );
+  const data = (await r.json()) as T & { error?: string };
+  if (!r.ok) throw Error(data.error || 'The live link did not answer.');
+  return data;
+}
+
+function take(events: BridgeEvent[]) {
+  if (!events.length) return;
+  let combat = state.combat;
+  for (const e of events) {
+    if (e.type === 'result' && typeof e.for === 'number') {
+      const key = e.pairing + ':' + e.for,
+        answer = e as unknown as FoundryAnswer;
+      answers.set(key, answer);
+      waiting.get(key)?.(answer);
+      waiting.delete(key);
+    }
+    if (e.type === 'combat')
+      combat = {
+        ...combat,
+        [e.pairing]: {
+          active: e.active === true,
+          started: e.started === true,
+          round: typeof e.round === 'number' ? e.round : 0,
+          turn: typeof e.turn === 'number' ? e.turn : 0,
+          combatants: Array.isArray(e.combatants) ? (e.combatants as FoundryCombatant[]) : [],
+        },
+      };
+  }
+  while (answers.size > 200) answers.delete(answers.keys().next().value!);
+  if (combat !== state.combat) set({ combat });
+  for (const l of eventListeners) l(events);
+}
+
+// Polls quickly while the bridge listens and slowly while it is off; refreshFoundry polls now (after the DM acts).
+let lastStatus = '';
+async function poll() {
+  try {
+    const r = await foundryCall<{ events: BridgeEvent[]; status: BridgeStatus }>('poll');
+    take(r.events);
+    // Only a change re-renders what shows the link.
+    const now = JSON.stringify(r.status);
+    if (now !== lastStatus || state.error) {
+      lastStatus = now;
+      set({ status: r.status, error: '' });
+    }
+  } catch (e) {
+    set({ error: message(e, 'The live link did not answer.') });
+  }
+}
+function schedule() {
+  clearTimeout(timer);
+  if (!listeners.size || !isDesktop()) return;
+  timer = setTimeout(() => void refreshFoundry(), state.status?.on ? 1200 : 8000);
+}
+export function refreshFoundry() {
+  if (!isDesktop()) return Promise.resolve();
+  if (!polling)
+    polling = poll().finally(() => {
+      polling = null;
+      schedule();
+    });
+  return polling;
+}
+function subscribe(fn: () => void) {
+  listeners.add(fn);
+  if (listeners.size === 1) void refreshFoundry();
+  return () => {
+    listeners.delete(fn);
+    if (!listeners.size) clearTimeout(timer);
+  };
+}
+const snapshot = () => state;
+export const useFoundryLive = () => useSyncExternalStore(subscribe, snapshot, snapshot);
+export function onFoundryEvents(fn: (events: BridgeEvent[]) => void) {
+  eventListeners.add(fn);
+  return () => void eventListeners.delete(fn);
+}
+
+// The world a campaign is linked to: the one it names, or the only one paired.
+export function pairingFor(status: BridgeStatus | null, c: Campaign): PairingStatus | null {
+  const list = status?.pairings || [];
+  const world = foundryOf(c).world;
+  return (world ? list.find((p) => p.world === world) : list.length === 1 ? list[0] : null) || null;
+}
+
+// Waits for a world's answer to a command. Commands sent while a world is closed are dropped when it opens again.
+export function foundryAnswer(pairing: string, seq: number, ms = 20000) {
+  const key = pairing + ':' + seq;
+  const have = answers.get(key);
+  if (have) return Promise.resolve(have);
+  return new Promise<FoundryAnswer>((resolve, reject) => {
+    const t = setTimeout(() => {
+      waiting.delete(key);
+      reject(Error('Foundry did not answer. Is the world open, with you signed in as the GM?'));
+    }, ms);
+    waiting.set(key, (a) => {
+      clearTimeout(t);
+      resolve(a);
+    });
+    void refreshFoundry();
+  });
+}
+
+const closed = (pairing: string) => {
+  const p = state.status?.pairings.find((x) => x.id === pairing);
+  if (!p) throw Error('That world is not paired with Waypoint.');
+  if (!p.online) throw Error('That world is not open in Foundry right now.');
+};
+// Sends commands to a world and waits for each answer; the first refusal becomes the error.
+export async function foundryDo(pairing: string, commands: Record<string, unknown>[]) {
+  closed(pairing);
+  const { seqs } = await foundryCall<{ seqs: number[] }>('send', { pairing, commands });
+  void refreshFoundry();
+  const out = await Promise.all(seqs.map((s) => foundryAnswer(pairing, s)));
+  const refused = out.find((a) => !a.ok);
+  if (refused) throw Error(refused.error || 'Foundry could not do that.');
+  return out;
+}
+
+type SyncReply = {
+  offline?: boolean;
+  need?: string[];
+  seq?: number;
+  send?: number;
+  same?: number;
+  retire?: number;
+};
+// One sync per world at a time; asking again while one runs runs it once more afterwards with the newest campaign.
+const running = new Map<string, { again: Campaign | null; done: Promise<SyncReply> }>();
+export function syncCampaign(c: Campaign, pairing: string, full = false): Promise<SyncReply> {
+  const now = running.get(pairing);
+  if (now) {
+    now.again = c;
+    return now.done;
+  }
+  const job = { again: null as Campaign | null, done: Promise.resolve({} as SyncReply) };
+  const setSync = (s: SyncState) => set({ sync: { ...state.sync, [pairing]: s } });
+  job.done = (async () => {
+    let next: Campaign | null = c,
+      reply: SyncReply = {};
+    while (next) {
+      const camp: Campaign = next;
+      job.again = null;
+      setSync({ ...state.sync[pairing], busy: true, error: '' });
+      try {
+        reply = await syncOnce(camp, pairing, full);
+        setSync({ busy: false, at: Date.now(), send: reply.send || 0, retire: reply.retire || 0 });
+      } catch (e) {
+        setSync({ busy: false, at: Date.now(), error: message(e, 'The sync did not finish.') });
+        running.delete(pairing);
+        throw e;
+      }
+      next = job.again;
+    }
+    running.delete(pairing);
+    return reply;
+  })();
+  running.set(pairing, job);
+  return job.done;
+}
+async function syncOnce(c: Campaign, pairing: string, full: boolean) {
+  closed(pairing);
+  const parts = foundryOf(c).parts;
+  const { bundle, assets } = liveBundle(c, parts);
+  const body = { pairing, bundle, parts, full };
+  let r = await foundryCall<SyncReply>('sync', body);
+  // Map images go over only when the bridge asks for them.
+  if (r.need)
+    r = await foundryCall<SyncReply>('sync', {
+      ...body,
+      assets: Object.fromEntries(r.need.filter((id) => assets[id]).map((id) => [id, assets[id]])),
+    });
+  if (r.offline) throw Error('That world is not open in Foundry right now.');
+  if (r.need) throw Error('The map images could not be sent to Foundry.');
+  if (!r.seq) return r;
+  void refreshFoundry();
+  const a = await foundryAnswer(pairing, r.seq, 90000);
+  if (!a.ok) throw Error(a.error || 'Foundry could not take the changes.');
+  const failed = Array.isArray(a.failed) ? a.failed.length : 0;
+  if (failed)
+    throw Error(
+      failed +
+        ' document' +
+        (failed === 1 ? '' : 's') +
+        ' did not save in Foundry. See its console.',
+    );
+  return r;
+}
+
+// Shows a handout or party-known page to every player, or a map; syncs first, so it is there and current.
+export async function showInFoundry(
+  c: Campaign,
+  pairing: string,
+  what: { handout?: string; page?: string; map?: string },
+) {
+  await syncCampaign(c, pairing);
+  if (what.map)
+    return foundryDo(pairing, [
+      { type: 'scene', id: foundryDocId(c, 'scene:' + what.map), activate: true },
+    ]);
+  const key = what.handout ? 'handout:' + what.handout : 'page:' + what.page;
+  return foundryDo(pairing, [{ type: 'show', id: foundryDocId(c, key) }]);
+}
+
+// A dice tray roll as Foundry writes it: 2d6+3, or 2d20kh+5 with advantage.
+export function foundryFormula(s: DiceSpec) {
+  const dice =
+    s.mode === 'Advantage'
+      ? '2d20kh'
+      : s.mode === 'Disadvantage'
+        ? '2d20kl'
+        : s.count + 'd' + s.sides;
+  return dice + (s.modifier > 0 ? '+' + s.modifier : s.modifier < 0 ? String(s.modifier) : '');
+}

@@ -16,6 +16,8 @@ import {
   type DiceRoll,
   type DiceSpec,
 } from '../lib/dice';
+import type { Campaign } from '../lib/campaign';
+import { FoundryRoll } from './foundry-live';
 
 // Rolls stay while Waypoint is open, so closing the tray and opening it again keeps them; nothing is saved.
 const HISTORY = 10;
@@ -24,7 +26,8 @@ const keep = (r: DiceRoll) => (kept = [r, ...kept].slice(0, HISTORY));
 const forget = () => (kept = []);
 
 // The dice tray: private DM rolls with a die, a count, a modifier and advantage, or a typed roll.
-export default function DiceTray() {
+// With a campaign whose Foundry world is open, the same roll can also be made in Foundry.
+export default function DiceTray({ campaign }: { campaign?: Campaign }) {
   const [sides, setSides] = useState(20),
     [count, setCount] = useState(1),
     [modifier, setModifier] = useState(0),
@@ -101,6 +104,7 @@ export default function DiceTray() {
       <button type="button" className="button primary full" onClick={() => roll(spec)}>
         <Dices size={16} /> Roll {diceLabel(spec)}
       </button>
+      {campaign && <FoundryRoll campaign={campaign} spec={spec} />}
       <form
         className="dice-typed"
         onSubmit={(e) => {

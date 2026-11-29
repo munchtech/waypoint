@@ -45,6 +45,7 @@ import { DialogBody } from './desk-dialogs';
 import SessionGuide from './session-guide';
 import { useTheme, themeLabel } from '../components/use-theme';
 import { useUpdate } from '../components/use-update';
+import { FoundryKeeper, FoundryStatusButton } from '../components/foundry-live';
 
 // The session desk's tabs, as Ctrl K lists them.
 // [what Ctrl K shows, the desk tab it opens, what it holds]
@@ -98,6 +99,7 @@ function HomeScreen() {
     closeDialog,
     record,
     importData,
+    setCampaigns,
     goBack,
     showReference,
     goTo,
@@ -138,6 +140,7 @@ function HomeScreen() {
     );
   return (
     <DeskContext.Provider value={desk}>
+      <FoundryKeeper campaign={campaign} session={session} setCampaigns={setCampaigns} />
       <CampaignLinks.Provider
         value={{ pages: memory.pages, onOpen: showReference, onGo: goTo, creatures: creatureNames }}
       >
@@ -333,6 +336,7 @@ function HomeScreen() {
                   <RefreshCw size={17} /> Restart to update
                 </button>
               )}
+              <FoundryStatusButton campaign={campaign} onOpen={() => setModal('foundry')} />
               <button
                 className={'navitem' + (ai ? '' : ' ai-off')}
                 aria-label={'AI & backups' + (ai ? '' : ' (AI off)')}

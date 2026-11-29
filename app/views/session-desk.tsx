@@ -41,6 +41,7 @@ import { count } from '../../lib/plural';
 import { ViewLoading } from '../desk-shared';
 import { useDeskContext } from '../use-desk';
 import { useDeskPlace } from '../use-desk-place';
+import { FoundryTableLog } from '../../components/foundry-live';
 const SessionCombat = lazy(() => import('../../components/session-combat'));
 
 // The session desk: the current session’s notes, plays, table tools and history.
@@ -570,6 +571,7 @@ export function SessionDeskView() {
               </div>
             </section>
           )}
+          {deskTab === 'Table log' && <FoundryTableLog campaign={campaign} session={session} />}
         </section>
         <aside className="right-rail">
           <section className={'quick-help' + (helpOpen ? ' open' : '')}>

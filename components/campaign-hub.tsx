@@ -2,6 +2,7 @@
 import CampaignReader from './campaign-reader';
 import CampaignBookPanel from './campaign-book';
 import FoundryExportPanel from './foundry-export';
+import { FoundryLivePanel } from './foundry-live';
 import RollTablesPanel from './roll-tables-panel';
 import FactionStandingPanel from './faction-standing';
 import { useState } from 'react';
@@ -201,7 +202,12 @@ export default function CampaignHub({
           ))}
         </div>
         {share === 'Campaign book' && <CampaignBookPanel campaign={campaign} />}
-        {share === 'Foundry VTT' && <FoundryExportPanel campaign={campaign} />}
+        {share === 'Foundry VTT' && (
+          <>
+            <FoundryLivePanel campaign={campaign} update={update} />
+            <FoundryExportPanel campaign={campaign} />
+          </>
+        )}
         {share === 'Players’ wiki' && (
           <section className="campaign-book-panel" aria-label="Players’ wiki">
             <p className="muted">

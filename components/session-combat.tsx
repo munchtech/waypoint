@@ -12,6 +12,7 @@ import type { SearchHit } from '../lib/campaign-search';
 import EncounterCard from './encounter-card';
 import CreatureStats from './creature-stats';
 import RuleBody from './rule-body';
+import { FoundryFight } from './foundry-live';
 
 export default function SessionCombat({
   campaign,
@@ -120,6 +121,14 @@ export default function SessionCombat({
                   levels={levels}
                   defaultOpen
                   onBrowse={onBrowse}
+                />
+              )}
+              {encounter && (
+                <FoundryFight
+                  key={'foundry-' + encounter.id}
+                  campaign={campaign}
+                  title={encounter.title}
+                  creatures={encounter.creatures}
                 />
               )}
             </>

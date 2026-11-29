@@ -121,6 +121,8 @@ async function loop(run) {
       if (!state.online) {
         await hello(true);
         setOnline(true);
+        // Waypoint shows the fight that is running, if one is.
+        reportCombat();
         flush();
       }
       const r = await call('GET', '/v1/next?after=' + state.after);
