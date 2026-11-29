@@ -29,7 +29,7 @@ type Flags = { world: { waypoint: string } };
 export type FoundryFolder = {
   _id: string;
   name: string;
-  type: 'JournalEntry' | 'RollTable' | 'Actor';
+  type: 'JournalEntry' | 'RollTable' | 'Actor' | 'Scene';
   folder: string | null;
   sorting: 'a' | 'm';
   sort: number;
@@ -216,6 +216,10 @@ md.renderer.rules.link_close = (tokens, idx, options, _env, self) => {
   return self.renderToken(tokens, idx, options);
 };
 const toHtml = (text: string, env: LinkEnv) => md.render(text || '', env).trim();
+// Markdown to Foundry HTML without links to other pages, for text that stands alone (a map pin's note).
+export const foundryHtml = (text: string) =>
+  toHtml(text, { index: null, seen: new Set(), target: () => null });
+export const escapeHtml = (s: string) => escape(s);
 const inlineHtml = (text: string) =>
   md.renderInline(text || '', { index: null, seen: new Set(), target: () => null }).trim();
 const plainText = (text: string) =>

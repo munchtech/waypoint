@@ -134,8 +134,38 @@ const sitePage = z.object({
   body: z.string().max(8000),
 });
 export type SitePage = z.infer<typeof sitePage>;
+// The Foundry VTT live link (lib/foundry-sync): the world this campaign syncs to, what it sends, and what came back from
+// the table (chat and rolls for the table log, journal edits made in Foundry for the DM to review).
+const foundryLogEntry = z.object({
+  id: z.string().max(80),
+  at: z.string().max(40),
+  sessionId: z.string().max(120).optional(),
+  who: z.string().max(120),
+  text: z.string().max(2000),
+  roll: z.string().max(200).optional(),
+  whisper: z.boolean().optional(),
+});
+export type FoundryLogEntry = z.infer<typeof foundryLogEntry>;
+const foundryEdit = z.object({
+  id: z.string().max(80),
+  at: z.string().max(40),
+  key: z.string().max(200),
+  name: z.string().max(200),
+  html: z.string().max(60000),
+});
+export type FoundryEdit = z.infer<typeof foundryEdit>;
 export const memorySchema = z.object({
   playbook: playbookSchema.optional(),
+  foundry: z
+    .object({
+      world: z.string().max(120).optional(),
+      title: z.string().max(200).optional(),
+      auto: z.boolean().optional(),
+      parts: z.array(z.string().max(20)).max(10).optional(),
+      log: z.array(foundryLogEntry).max(400).optional(),
+      edits: z.array(foundryEdit).max(40).optional(),
+    })
+    .optional(),
   // The player site: wiki entries sent, plus what the DM writes for it without a pack (a welcome, their own pages, the party list).
   site: z
     .object({

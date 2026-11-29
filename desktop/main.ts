@@ -4,6 +4,7 @@ import { dataDir, smoke, state, closeRules } from './runtime';
 import { route } from './routes';
 import { cancelGeneration } from './routes/ai';
 import { applySavedTheme } from './routes/appearance';
+import { startFoundryLink, stopFoundryLink } from './routes/foundry';
 import { runSmokeTest } from './smoke-test';
 import { cancelRestart, installOnQuit, startUpdates } from './updater';
 import { safeWebLink } from '../lib/safe-web-link';
@@ -71,6 +72,7 @@ else {
   });
   app.whenReady().then(() => {
     applySavedTheme();
+    void startFoundryLink();
     try {
       state.store = new CampaignStore(dataDir);
     } catch (e) {
@@ -280,6 +282,7 @@ app.on('window-all-closed', () => {
 });
 app.on('will-quit', () => {
   cancelGeneration();
+  void stopFoundryLink();
   state.library?.close();
   state.store?.close();
   closeRules();

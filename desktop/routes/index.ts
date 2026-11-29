@@ -3,6 +3,7 @@ import type { LocalRequest, LocalResponse } from '../runtime';
 import { aiRoute } from './ai';
 import { appearanceRoute } from './appearance';
 import { campaignsRoute } from './campaigns';
+import { foundryRoute } from './foundry';
 import { packsRoute } from './packs';
 import { playersRoute } from './players';
 import { rulesRoute } from './rules';
@@ -15,6 +16,7 @@ const routes = [
   campaignsRoute,
   packsRoute,
   appearanceRoute,
+  foundryRoute,
   updateRoute,
 ];
 
