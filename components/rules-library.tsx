@@ -22,7 +22,7 @@ import {
   withoutHomebrew,
   type HomebrewBlock,
 } from '../lib/homebrew';
-import { appFetch, isDesktop } from '../lib/transport';
+import { appFetch } from '../lib/transport';
 import { count } from '../lib/plural';
 import { referenceOf, type RuleEntry, type RuleReference } from '../lib/rules';
 
@@ -211,13 +211,6 @@ export default function RulesLibrary({
   useEffect(() => {
     let current = true;
     const timer = setTimeout(() => {
-      if (!isDesktop()) {
-        setSettled({
-          key: requestKey,
-          error: 'Open the desktop app to use the offline rules library.',
-        });
-        return;
-      }
       void request<Results>('search', { query, kind, source, edition, offset })
         .then((r) => {
           if (!current) return;
@@ -435,11 +428,7 @@ export default function RulesLibrary({
           )}
         </div>
         <div className="rules-import-actions">
-          <button
-            className="button"
-            disabled={importing || !isDesktop()}
-            onClick={() => void importPacks()}
-          >
+          <button className="button" disabled={importing} onClick={() => void importPacks()}>
             <Upload size={16} />
             {importing ? 'Importing…' : 'Import JSON'}
           </button>

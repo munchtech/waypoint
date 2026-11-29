@@ -14,7 +14,7 @@ import {
   type Settings,
 } from '../cloud-engine';
 import { ATTACHMENT_MAX } from '../../lib/generation-contract';
-import { atomicWrite, dataDir, state, type Route } from '../runtime';
+import { atomicWrite, dataDir, routeTable, state } from '../runtime';
 
 const aiFile = path.join(dataDir, 'ai.json'),
   keyFile = path.join(dataDir, 'ai-key.bin');
@@ -57,42 +57,42 @@ export function cancelGeneration() {
   controller?.abort();
 }
 
-export const aiRoute: Route = async (req) => {
+// What the settings panel shows: the model, whether a key is saved, and whether this computer can store one.
+const settings = () => ({
+  status: 200,
+  body: {
+    provider: 'anthropic',
+    model: readAI().model,
+    models: MODELS,
+    hasKey: Boolean(readKey()),
+    canStoreKey: safeStorage.isEncryptionAvailable(),
+  },
+});
+
+export const aiRoute = routeTable({
   // Ready means a key is saved. Whether Anthropic accepts it is checked on demand (/api/ai-test) and on the first generation, never in the background.
-  if (req.path === '/api/generate' && req.method === 'GET')
-    return {
-      status: 200,
-      body: {
-        ready: Boolean(readKey()),
-        desktop: true,
-        provider: 'anthropic',
-        model: readAI().model,
-      },
-    };
-  if (req.path === '/api/ai-settings') {
-    if (req.method === 'POST') {
-      const value = JSON.parse(req.body || '{}') as { model?: unknown; apiKey?: unknown };
-      if (value.model !== undefined) atomicWrite(aiFile, validSettings({ model: value.model }));
-      if (value.apiKey === null) writeKey(null);
-      else if (value.apiKey !== undefined) writeKey(validKey(value.apiKey));
-    }
-    return {
-      status: 200,
-      body: {
-        provider: 'anthropic',
-        model: readAI().model,
-        models: MODELS,
-        hasKey: Boolean(readKey()),
-        canStoreKey: safeStorage.isEncryptionAvailable(),
-      },
-    };
-  }
-  if (req.path === '/api/ai-test' && req.method === 'POST') {
+  'GET /api/generate': async () => ({
+    status: 200,
+    body: {
+      ready: Boolean(readKey()),
+      provider: 'anthropic',
+      model: readAI().model,
+    },
+  }),
+  'GET /api/ai-settings': async () => settings(),
+  'POST /api/ai-settings': async (req) => {
+    const value = JSON.parse(req.body || '{}') as { model?: unknown; apiKey?: unknown };
+    if (value.model !== undefined) atomicWrite(aiFile, validSettings({ model: value.model }));
+    if (value.apiKey === null) writeKey(null);
+    else if (value.apiKey !== undefined) writeKey(validKey(value.apiKey));
+    return settings();
+  },
+  'POST /api/ai-test': async () => {
     const key = readKey();
     if (!key) throw new Error('Save your Anthropic API key first.');
     return { status: 200, body: await testKey(readAI(), key) };
-  }
-  if (req.path === '/api/generate' && req.method === 'POST') {
+  },
+  'POST /api/generate': async (req) => {
     if (controller) return { status: 409, body: { error: 'A generation is already running.' } };
     // An attached PDF or photo is counted on its own: the campaign context keeps its usual limit.
     const request = JSON.parse(req.body || '{}');
@@ -120,5 +120,5 @@ export const aiRoute: Route = async (req) => {
       clearTimeout(timer);
       controller = null;
     }
-  }
-};
+  },
+});

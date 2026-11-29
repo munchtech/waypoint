@@ -12,7 +12,7 @@ import {
   type TableMarker,
 } from '../lib/memory';
 
-export type WikiSeed = { title: string; kind: 'NPC' | 'Ruling'; body: string };
+type WikiSeed = { title: string; kind: 'NPC' | 'Ruling'; body: string };
 type Props = {
   campaign: Campaign;
   sessionId: string;

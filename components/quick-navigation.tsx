@@ -4,12 +4,12 @@ import { Search, ArrowUpRight, X } from 'lucide-react';
 import type { Campaign } from '../lib/campaign';
 import { searchCampaign, relevance, excerpt, type SearchHit } from '../lib/campaign-search';
 import { plainPreview } from '../lib/plain-text';
-import { appFetch, isDesktop } from '../lib/transport';
+import { appFetch } from '../lib/transport';
 import type { RuleEntry } from '../lib/rules';
 import { memoryOf } from '../lib/memory';
 import { recentItems } from '../lib/recent-items';
 
-export type QuickAction = { label: string; detail: string; run: () => void };
+type QuickAction = { label: string; detail: string; run: () => void };
 type Props = {
   campaign: Campaign;
   campaigns: Campaign[];
@@ -62,8 +62,7 @@ export default function QuickNavigation({
     entries: [],
     error: '',
   });
-  const searchingRules =
-    isDesktop() && query.trim().length >= 2 && (category === 'All' || category === 'Rule');
+  const searchingRules = query.trim().length >= 2 && (category === 'All' || category === 'Rule');
   useEffect(() => {
     const d = dialog.current,
       opener = document.activeElement as HTMLElement | null;
@@ -111,8 +110,7 @@ export default function QuickNavigation({
     query: '',
     hits: [],
   });
-  const searchingOthers =
-    isDesktop() && campaigns.length > 1 && query.trim().length >= 2 && category === 'All';
+  const searchingOthers = campaigns.length > 1 && query.trim().length >= 2 && category === 'All';
   useEffect(() => {
     if (!searchingOthers) return;
     let active = true;

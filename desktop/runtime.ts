@@ -67,3 +67,16 @@ export type LocalRequest = { path: string; method: string; body?: string };
 export type LocalResponse = { status: number; body: unknown };
 // Each route module answers the paths it owns and returns undefined for the rest.
 export type Route = (req: LocalRequest) => Promise<LocalResponse | undefined>;
+// A module's routes as a table keyed 'GET /api/x' or 'POST /api/x'. A key ending in '*' answers every path that starts
+// with the rest of it.
+export function routeTable(handlers: Record<string, Route>): Route {
+  const exact = new Map<string, Route>(),
+    prefixes: [string, Route][] = [];
+  for (const [key, handler] of Object.entries(handlers))
+    if (key.endsWith('*')) prefixes.push([key.slice(0, -1), handler]);
+    else exact.set(key, handler);
+  return async (req) => {
+    const key = req.method + ' ' + req.path;
+    return (exact.get(key) || prefixes.find(([prefix]) => key.startsWith(prefix))?.[1])?.(req);
+  };
+}

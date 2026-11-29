@@ -9,7 +9,7 @@ import type { DiceSpec } from './dice';
 import { foundryRulesCreature, rulesActorFolder, type FoundryCreature } from './foundry-export';
 import { foundryDocId, foundryOf, liveBundle } from './foundry-sync';
 import type { RuleEntry } from './rules';
-import { appFetch, isDesktop } from './transport';
+import { appFetch } from './transport';
 
 export type FoundryCombatant = {
   id: string;
@@ -119,11 +119,10 @@ async function poll() {
 }
 function schedule() {
   clearTimeout(timer);
-  if (!listeners.size || !isDesktop()) return;
+  if (!listeners.size) return;
   timer = setTimeout(() => void refreshFoundry(), state.status?.on ? 1200 : 8000);
 }
 export function refreshFoundry() {
-  if (!isDesktop()) return Promise.resolve();
   if (!polling)
     polling = poll().finally(() => {
       polling = null;

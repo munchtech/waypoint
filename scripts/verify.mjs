@@ -23,13 +23,9 @@ const logs = path.resolve(
     path.join(os.tmpdir(), 'waypoint-verify-' + new Date().toISOString().replace(/[:.]/g, '-')),
 );
 fs.mkdirSync(logs, { recursive: true });
-const lintIgnores = [
-  'dist',
-  '.next',
-  'desktop/build/**',
-  'campaign/**',
-  '.sites-runtime/**',
-].flatMap((p) => ['--ignore-pattern', p]);
+const lintIgnores = ['dist', 'desktop/build/**', 'campaign/**', '.sites-runtime/**'].flatMap(
+  (p) => ['--ignore-pattern', p],
+);
 const node = (name, args, opts = {}) => ({ name, cmd: process.execPath, args, ...opts });
 const ui = (name, script, args = [], opts = {}) => ({
   name,

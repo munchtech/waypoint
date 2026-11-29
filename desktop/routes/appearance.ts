@@ -5,13 +5,13 @@
 import { nativeTheme } from 'electron';
 import fs from 'node:fs';
 import path from 'node:path';
-import { atomicWrite, dataDir, type Route } from '../runtime';
+import { atomicWrite, dataDir, routeTable } from '../runtime';
 
-export type Theme = 'light' | 'dark';
+type Theme = 'light' | 'dark';
 const file = path.join(dataDir, 'appearance.json');
 const isTheme = (t: unknown): t is Theme => t === 'light' || t === 'dark';
 
-export function savedTheme(): Theme {
+function savedTheme(): Theme {
   try {
     const { mode } = JSON.parse(fs.readFileSync(file, 'utf8')) as { mode?: unknown };
     return isTheme(mode) ? mode : 'dark';
@@ -25,13 +25,18 @@ export function applySavedTheme() {
   nativeTheme.themeSource = savedTheme();
 }
 
-export const appearanceRoute: Route = async (req) => {
-  if (req.path !== '/api/appearance') return;
-  if (req.method === 'POST') {
+const current = () => ({
+  status: 200,
+  body: { theme: savedTheme(), dark: nativeTheme.shouldUseDarkColors },
+});
+
+export const appearanceRoute = routeTable({
+  'GET /api/appearance': async () => current(),
+  'POST /api/appearance': async (req) => {
     const { theme } = JSON.parse(req.body || '{}') as { theme?: unknown };
     if (!isTheme(theme)) return { status: 400, body: { error: 'Choose light or dark.' } };
     atomicWrite(file, { mode: theme });
     nativeTheme.themeSource = theme;
-  }
-  return { status: 200, body: { theme: savedTheme(), dark: nativeTheme.shouldUseDarkColors } };
-};
+    return current();
+  },
+});

@@ -11,7 +11,7 @@ export type AssistProposal = AssistChange & {
   before?: string; // its text when Claude proposed the change
   state: 'pending' | 'applied' | 'skipped';
 };
-export type AssistUndo = {
+type AssistUndo = {
   proposalId: string;
   pageId: string;
   title: string;
@@ -31,7 +31,7 @@ export const ASSIST_BODY_LIMIT = 5000;
 
 const key = (s: string) => s.trim().toLocaleLowerCase();
 // The page a change names, by its title, its shown name or one of its aliases.
-export function pageForTitle(pages: WikiPage[], title: string) {
+function pageForTitle(pages: WikiPage[], title: string) {
   const k = key(title);
   return (
     pages.find((p) => key(p.title) === k || key(pageName(p)) === k) ||

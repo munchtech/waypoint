@@ -9,7 +9,7 @@ import InlineMarks from './inline-marks';
 import type { Campaign } from '../lib/campaign';
 import type { Encounter } from '../lib/playbook';
 import { pageName } from '../lib/page-name';
-import { appFetch, isDesktop } from '../lib/transport';
+import { appFetch } from '../lib/transport';
 import {
   bookContents,
   bookFileName,
@@ -66,7 +66,7 @@ function EncounterBox({ encounter }: { encounter: Encounter }) {
 }
 
 // The printable book: a cover, a contents list, then one chapter per part. Only shown while printing.
-export function BookPages({ book }: { book: BookContents }) {
+function BookPages({ book }: { book: BookContents }) {
   const dm = book.copy === 'DM';
   return (
     <div className="campaign-book" data-copy={book.copy}>
@@ -337,22 +337,20 @@ export default function CampaignBookPanel({ campaign }: { campaign: Campaign }) 
     document.title = book.title + ' · ' + book.subtitle;
     document.body.classList.add('print-book');
     try {
-      if (isDesktop()) {
-        const response = await appFetch('/api/campaign-book', {
-          method: 'POST',
-          body: JSON.stringify({ fileName: bookFileName(campaign.name, copy) }),
-        });
-        const result = (await response.json()) as {
-          saved?: boolean;
-          path?: string;
-          error?: string;
-        };
-        if (!response.ok) throw Error(result.error || 'The book could not be saved.');
-        if (result.saved && result.path) {
-          setSaved(result.path);
-          setMessage('Saved to ' + result.path);
-        }
-      } else window.print();
+      const response = await appFetch('/api/campaign-book', {
+        method: 'POST',
+        body: JSON.stringify({ fileName: bookFileName(campaign.name, copy) }),
+      });
+      const result = (await response.json()) as {
+        saved?: boolean;
+        path?: string;
+        error?: string;
+      };
+      if (!response.ok) throw Error(result.error || 'The book could not be saved.');
+      if (result.saved && result.path) {
+        setSaved(result.path);
+        setMessage('Saved to ' + result.path);
+      }
     } catch (e) {
       setMessage(e instanceof Error ? e.message : 'The book could not be saved.');
     } finally {
@@ -408,7 +406,7 @@ export default function CampaignBookPanel({ campaign }: { campaign: Campaign }) 
           disabled={busy || !book.chapters.length}
         >
           <FileDown size={15} />
-          {busy ? 'Laying out the book…' : isDesktop() ? 'Save PDF' : 'Print'}
+          {busy ? 'Laying out the book…' : 'Save PDF'}
         </button>
         <span className="muted">
           {book.chapters.length ? counts.join(' · ') : 'Nothing to print with these choices.'}

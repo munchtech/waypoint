@@ -9,7 +9,7 @@ import globals from 'globals';
 // The rules eslint-config-next applied (React, React hooks, a few accessibility and import checks, TypeScript
 // recommended), without its Next.js-only rules: the app is Electron and no longer uses Next.
 const eslintConfig = defineConfig([
-  globalIgnores(['.next/**', 'out/**', 'build/**']),
+  globalIgnores(['build/**']),
   {
     files: ['**/*.{js,jsx,mjs,ts,tsx,mts,cts}'],
     plugins: { react, 'react-hooks': reactHooks, import: importPlugin, 'jsx-a11y': jsxA11y },

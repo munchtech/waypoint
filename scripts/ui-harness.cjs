@@ -278,6 +278,8 @@ async function openSession({
     useContentSize: true,
     webPreferences: {
       preload: path.join(build, 'preload.cjs'),
+      // Save each edit at once, so the suites can check what was saved straight after it.
+      additionalArguments: ['--waypoint-save-delay=0'],
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true,

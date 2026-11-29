@@ -2,19 +2,21 @@
 import { dialog } from 'electron';
 import path from 'node:path';
 import fs from 'node:fs';
-import { rules, state, type Route } from '../runtime';
+import { routeTable, rules, state } from '../runtime';
 
 let rulesImporting = false;
 
-export const rulesRoute: Route = async (req) => {
-  if (req.path === '/api/rules/search' && req.method === 'POST')
-    return { status: 200, body: rules().search(JSON.parse(req.body || '{}')) };
-  if (req.path === '/api/rules/entry' && req.method === 'POST') {
+export const rulesRoute = routeTable({
+  'POST /api/rules/search': async (req) => ({
+    status: 200,
+    body: rules().search(JSON.parse(req.body || '{}')),
+  }),
+  'POST /api/rules/entry': async (req) => {
     const { id } = JSON.parse(req.body || '{}');
     if (typeof id !== 'string' || id.length > 2000) throw new Error('Invalid reference.');
     return { status: 200, body: rules().get(id) };
-  }
-  if (req.path === '/api/rules/import' && req.method === 'POST') {
+  },
+  'POST /api/rules/import': async () => {
     if (rulesImporting) return { status: 409, body: { error: 'An import is already open.' } };
     rulesImporting = true;
     try {
@@ -42,5 +44,5 @@ export const rulesRoute: Route = async (req) => {
     } finally {
       rulesImporting = false;
     }
-  }
-};
+  },
+});

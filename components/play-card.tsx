@@ -27,7 +27,7 @@ import {
 const icons = { Roleplay: MessageCircle, Exploration: Compass, Combat: Swords, Mischief: Dices };
 
 // The changes a play would make, phrased against the current state ("Ossa's Heart → Court custody").
-export function EffectChips({ pb, play }: { pb?: Playbook; play: Play }) {
+function EffectChips({ pb, play }: { pb?: Playbook; play: Play }) {
   if (!pb || !play.effects?.length) return null;
   const changes = resolveEffects(pb, play.effects);
   if (!changes.length) return <p className="tiny muted">Its world changes are already true.</p>;
@@ -45,7 +45,7 @@ export function EffectChips({ pb, play }: { pb?: Playbook; play: Play }) {
 }
 
 // On a play that rings a bell: how heavy its Toll is now, from the bells the table has recorded as rung (World wiki → 2.7 The Toll).
-export function TollWeight({ pb }: { pb: Playbook }) {
+function TollWeight({ pb }: { pb: Playbook }) {
   const w = tollWeight(pb);
   return (
     <p className="play-toll">

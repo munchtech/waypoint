@@ -1,10 +1,10 @@
 'use client';
 import { useCallback, useEffect, useState } from 'react';
-import { appFetch, isDesktop } from '../lib/transport';
+import { appFetch } from '../lib/transport';
 
 // The installed app's update status, from the main process (desktop/updater.ts). It is asked again every minute,
 // which is enough to show a finished download soon after it lands.
-export type UpdateStatus = {
+type UpdateStatus = {
   version: string;
   state: 'off' | 'checking' | 'current' | 'downloading' | 'ready' | 'error';
   available?: string;
@@ -33,7 +33,6 @@ export function useUpdate() {
     [],
   );
   useEffect(() => {
-    if (!isDesktop()) return;
     void refresh();
     const timer = setInterval(() => void refresh(), 60000);
     return () => clearInterval(timer);

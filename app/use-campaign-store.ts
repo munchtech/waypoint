@@ -1,13 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { type Campaign, type Session, uid, campaignsProblem } from '../lib/campaign';
 import { exampleCampaign } from '../lib/example-campaign';
 import { SaveQueue } from '../lib/save-queue';
-import { appFetch, isDesktop } from '../lib/transport';
+import { appFetch } from '../lib/transport';
 
 type SaveSnapshot = { campaigns: Campaign[]; active: string; sessionId: string };
-const storageKey = 'waypoint-campaigns-v1';
 
-// The campaign state store: the campaigns, which campaign and session are open, loading them on start, saving every change,
+// The campaign state store: the campaigns, which campaign and session are open, loading them on start, saving changes,
 // and the save status the shell shows. `onError` must keep one identity (a state setter), because the load runs once.
 export function useCampaignStore(onError: (message: string) => void) {
   const [campaigns, setCampaigns] = useState<Campaign[]>([exampleCampaign]);
@@ -15,10 +14,28 @@ export function useCampaignStore(onError: (message: string) => void) {
   const [sessionId, setSessionId] = useState('session-demo');
   const [ready, setReady] = useState(false);
   const [loadFailed, setLoadFailed] = useState(false);
-  const saveQueue = useRef(new SaveQueue()),
-    saveRevision = useRef(0);
   const [lastSave, setLastSave] = useState<{ snapshot: SaveSnapshot; failed: boolean } | null>(
     null,
+  );
+  // Edits are saved once typing pauses, so a burst of keystrokes is one write. Only a failure of the newest write is
+  // reported: an older one is replaced by the write after it.
+  const [saves] = useState(
+    () =>
+      new SaveQueue<SaveSnapshot>(
+        async (snapshot) => {
+          const r = await appFetch('/api/campaigns', {
+            method: 'POST',
+            body: JSON.stringify({ version: 2, ...snapshot }),
+          });
+          if (!r.ok) throw new Error('Save failed');
+        },
+        (snapshot, failed, latest) => {
+          setLastSave({ snapshot, failed });
+          if (failed && latest)
+            onError('Could not save your campaign. Export a backup before closing.');
+        },
+        typeof window === 'undefined' ? undefined : window.waypoint?.saveDelay,
+      ),
   );
   // Save status is derived from the last finished write: it counts only when it saved exactly what is on screen now.
   const finishedSave =
@@ -37,28 +54,28 @@ export function useCampaignStore(onError: (message: string) => void) {
   useEffect(() => {
     (async () => {
       try {
-        let saved: unknown = null;
-        if (isDesktop()) {
-          const r = await appFetch('/api/campaigns');
-          if (!r.ok)
-            throw new Error(
-              'Campaign file could not be loaded. Restore a backup from app data before continuing.',
-            );
-          saved = await r.json();
-        } else {
-          const raw = localStorage.getItem(storageKey);
-          if (raw) saved = JSON.parse(raw);
-        }
+        const r = await appFetch('/api/campaigns');
+        if (!r.ok)
+          throw new Error(
+            'Campaign file could not be loaded. Restore a backup from app data before continuing.',
+          );
+        const saved = (await r.json()) as SaveSnapshot | null;
         if (saved) {
-          const data = saved as { campaigns: Campaign[]; active: string; sessionId: string };
-          const problem = campaignsProblem(data.campaigns);
+          const problem = campaignsProblem(saved.campaigns);
           if (problem)
             throw new Error(
               `Saved data is invalid (${problem}). Import a valid backup before making changes.`,
             );
-          setCampaigns(data.campaigns);
-          setActive(data.active || data.campaigns[0].id);
-          setSessionId(data.sessionId || '');
+          const snapshot = {
+            campaigns: saved.campaigns,
+            active: saved.active || saved.campaigns[0].id,
+            sessionId: saved.sessionId || '',
+          };
+          setCampaigns(snapshot.campaigns);
+          setActive(snapshot.active);
+          setSessionId(snapshot.sessionId);
+          // What was just read is saved already.
+          setLastSave({ snapshot, failed: false });
         }
         setReady(true);
       } catch (e) {
@@ -68,25 +85,11 @@ export function useCampaignStore(onError: (message: string) => void) {
     })();
   }, [onError]);
   useEffect(() => {
-    if (!ready) return;
-    const snapshot: SaveSnapshot = { campaigns, active, sessionId },
-      payload = JSON.stringify({ version: 2, ...snapshot }),
-      revision = ++saveRevision.current;
-    saveQueue.current
-      .enqueue(async () => {
-        if (isDesktop()) {
-          const r = await appFetch('/api/campaigns', { method: 'POST', body: payload });
-          if (!r.ok) throw new Error('Save failed');
-        } else localStorage.setItem(storageKey, payload);
-      })
-      .then(() => setLastSave({ snapshot, failed: false }))
-      .catch(() => {
-        setLastSave({ snapshot, failed: true });
-        if (revision === saveRevision.current)
-          onError('Could not save your campaign. Export a backup before closing.');
-      });
-  }, [campaigns, active, sessionId, ready, onError]);
-  // Saves happen on every edit, so "saved" is announced once the writing has settled rather than after each keystroke.
+    if (ready) saves.push({ campaigns, active, sessionId });
+  }, [campaigns, active, sessionId, ready, saves]);
+  // Closing the window writes whatever is still waiting first.
+  useEffect(() => window.waypoint?.onFlush?.(() => saves.flush()), [saves]);
+  // Saves are announced once the writing has settled rather than after each keystroke.
   const [saveAnnouncement, setSaveAnnouncement] = useState('');
   useEffect(() => {
     if (!ready || (!saving && !autoSaved)) return;
@@ -97,14 +100,16 @@ export function useCampaignStore(onError: (message: string) => void) {
     return () => clearTimeout(timer);
   }, [ready, saving, autoSaved]);
   useEffect(() => {
-    if (!ready || autoSaved) return;
+    if (!ready) return;
     const guard = (event: BeforeUnloadEvent) => {
+      if (!saves.unsaved) return;
+      void saves.flush();
       event.preventDefault();
       event.returnValue = '';
     };
     window.addEventListener('beforeunload', guard);
     return () => window.removeEventListener('beforeunload', guard);
-  }, [ready, autoSaved]);
+  }, [ready, saves]);
   const update = (fn: (c: Campaign) => Campaign) =>
     setCampaigns((cs) => cs.map((c) => (c.id === campaign.id ? fn(c) : c)));
   const updateSession = (fn: (s: Session) => Session) =>

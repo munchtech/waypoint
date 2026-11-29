@@ -1,5 +1,5 @@
 // Reading a session plan at the table: its own pacing timeline ("| 0:20 to 0:50 | Scene 1 … |") and its "## Table card" section.
-export type Row = { from: number; to: number; what: string };
+type Row = { from: number; to: number; what: string };
 const plainText = (t: string) =>
   t
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')

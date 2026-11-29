@@ -32,9 +32,6 @@
     "createStartMenuShortcut": true,
     "deleteAppDataOnUninstall": false
   },
-  "portable": {
-    "artifactName": "Waypoint.exe"
-  },
   "asar": true,
   "npmRebuild": false,
   "publish": [

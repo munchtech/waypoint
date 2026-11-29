@@ -1,11 +1,11 @@
 'use client';
 import { useCallback, useEffect, useState } from 'react';
-import { appFetch, isDesktop } from '../lib/transport';
+import { appFetch } from '../lib/transport';
 
-// The light or dark theme. Waypoint starts dark and the sidebar button switches to light and back. On the desktop the
-// main process saves the choice and drives prefers-color-scheme (and the window frame); data-theme pins the
+// The light or dark theme. Waypoint starts dark and the sidebar button switches to light and back. The main process
+// saves the choice and drives prefers-color-scheme (and the window frame); data-theme pins the
 // stylesheet's color-scheme as well, so the choice also applies where nothing drives prefers-color-scheme.
-export type Theme = 'light' | 'dark';
+type Theme = 'light' | 'dark';
 export const themeLabel: Record<Theme, string> = {
   light: 'Theme · Light',
   dark: 'Theme · Dark',
@@ -19,7 +19,6 @@ export function useTheme() {
   const [theme, setTheme] = useState<Theme>('dark');
   useEffect(() => {
     apply('dark');
-    if (!isDesktop()) return;
     let live = true;
     appFetch('/api/appearance')
       .then((r) => r.json())
@@ -38,10 +37,9 @@ export function useTheme() {
     const value: Theme = theme === 'light' ? 'dark' : 'light';
     setTheme(value);
     apply(value);
-    if (isDesktop())
-      appFetch('/api/appearance', { method: 'POST', body: JSON.stringify({ theme: value }) }).catch(
-        () => {},
-      );
+    appFetch('/api/appearance', { method: 'POST', body: JSON.stringify({ theme: value }) }).catch(
+      () => {},
+    );
   }, [theme]);
   return { theme, next };
 }

@@ -15,7 +15,6 @@ import Welcome from '../../components/welcome';
 import SetupChecklist from '../../components/setup-checklist';
 import { draftPage, memoryOf } from '../../lib/memory';
 import { pageName } from '../../lib/page-name';
-import { isDesktop } from '../../lib/transport';
 import { trackerStatus } from '../../lib/trackers';
 import { importNote, planParts, ruleUses, withFightRoster } from '../../lib/session-notes';
 import { jumpToHeading } from '../../lib/plan-jump';
@@ -611,36 +610,34 @@ export function SessionDeskView() {
                 <br />
                 Make something that fits your world.
               </p>
-              {isDesktop() && (
-                <div className={'inspiration-engine ' + (ai ? 'is-ready' : '')} aria-live="polite">
-                  <div>
-                    <span className={'dot ' + (!ai ? 'off' : '')} />
-                    <strong>
-                      {ai
-                        ? 'Claude is connected'
-                        : aiStatus.state === 'checking'
-                          ? 'Checking AI…'
-                          : 'Claude needs an API key'}
-                    </strong>
-                  </div>
-                  <p>
+              <div className={'inspiration-engine ' + (ai ? 'is-ready' : '')} aria-live="polite">
+                <div>
+                  <span className={'dot ' + (!ai ? 'off' : '')} />
+                  <strong>
                     {ai
-                      ? 'Uses your campaign and confirmed events.'
-                      : 'Add your Anthropic API key to create new ideas. Saved material is always available.'}
-                  </p>
-                  {ai && <small title={aiStatus.model}>{aiStatus.model}</small>}
-                  {!ai && aiStatus.state !== 'checking' && (
-                    <button className="button engine-start" onClick={() => setModal('data')}>
-                      <KeyRound size={14} />
-                      Add API key
-                    </button>
-                  )}
-                  <button className="engine-settings" onClick={() => setModal('data')}>
-                    {ai ? 'Model & key settings' : 'AI settings'}
-                    <ArrowUpRight size={12} />
-                  </button>
+                      ? 'Claude is connected'
+                      : aiStatus.state === 'checking'
+                        ? 'Checking AI…'
+                        : 'Claude needs an API key'}
+                  </strong>
                 </div>
-              )}
+                <p>
+                  {ai
+                    ? 'Uses your campaign and confirmed events.'
+                    : 'Add your Anthropic API key to create new ideas. Saved material is always available.'}
+                </p>
+                {ai && <small title={aiStatus.model}>{aiStatus.model}</small>}
+                {!ai && aiStatus.state !== 'checking' && (
+                  <button className="button engine-start" onClick={() => setModal('data')}>
+                    <KeyRound size={14} />
+                    Add API key
+                  </button>
+                )}
+                <button className="engine-settings" onClick={() => setModal('data')}>
+                  {ai ? 'Model & key settings' : 'AI settings'}
+                  <ArrowUpRight size={12} />
+                </button>
+              </div>
               <div className="chips">
                 {['DM response', 'NPC', 'Encounter', 'Location', 'Clue', 'Loot', 'Twist'].map(
                   (k) => (
@@ -694,26 +691,20 @@ export function SessionDeskView() {
               )}
               <button
                 className="button primary full"
-                disabled={!!busy || !quick.trim() || (isDesktop() && !ai)}
+                disabled={!!busy || !quick.trim() || !ai}
                 onClick={improvise}
               >
                 <Sparkles size={15} />
                 {busy === 'improvise'
                   ? 'Writing…'
-                  : isDesktop() && !ai
+                  : !ai
                     ? 'Add an API key first'
                     : `Generate ${kind === 'NPC' ? 'NPC' : kind.toLowerCase()}`}
                 <ArrowRight size={15} />
               </button>
               <div className="context-line">
                 <span className={'dot ' + (!ai ? 'off' : '')} />
-                {isDesktop()
-                  ? ai
-                    ? 'Sent to Anthropic when you generate'
-                    : 'Add an API key above to generate'
-                  : ai
-                    ? 'Uses your campaign & confirmed events'
-                    : 'AI connection pending'}
+                {ai ? 'Sent to Anthropic when you generate' : 'Add an API key above to generate'}
               </div>
             </section>
           ) : null}

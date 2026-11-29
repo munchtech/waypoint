@@ -6,7 +6,6 @@ import BookText from './book-text';
 import { useWikiDraft } from './use-wiki-draft';
 import WorldSketch from './world-sketch';
 import DocImport from './doc-import';
-import { isDesktop } from '../lib/transport';
 import { plainPreview } from '../lib/plain-text';
 import { pageName } from '../lib/page-name';
 import { lootTemplate } from '../lib/roll-tables';
@@ -947,7 +946,7 @@ export default function CampaignMemory({
                 </div>
                 <details>
                   <summary>Read the full notes</summary>
-                  {source.recordingId && isDesktop() && (
+                  {source.recordingId && (
                     <>
                       <p className="tiny muted">
                         Linked audio · transcript revision {source.transcriptRevision || 0}. Audio

@@ -299,8 +299,7 @@ run(async (args) => {
   await s.settle(600);
   check(
     "live mode puts the session's table card in the right rail",
-    /Table card/.test(await text('.rail-card')) &&
-      !(await s.run(`!!document.querySelector('.desk-pulse')`)),
+    /Table card/.test(await text('.rail-card')),
   );
   await s.run('window.scrollTo(0,0)');
   await s.settle(200);

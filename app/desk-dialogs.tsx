@@ -9,17 +9,8 @@ import RippleDialog from '../components/ripple-dialog';
 import { applyChanges } from '../lib/playbook';
 import { memoryOf } from '../lib/memory';
 import { pageName } from '../lib/page-name';
-import { appFetch, isDesktop } from '../lib/transport';
-import {
-  BookOpen,
-  Sparkles,
-  ArrowUpRight,
-  Check,
-  Download,
-  Upload,
-  Copy,
-  Shield,
-} from 'lucide-react';
+import { appFetch } from '../lib/transport';
+import { BookOpen, Sparkles, ArrowUpRight, Check, Download, Upload, Copy } from 'lucide-react';
 import { uid } from '../lib/campaign';
 import { trackerName, trackerStatus } from '../lib/trackers';
 import { count } from '../lib/plural';
@@ -561,36 +552,14 @@ export function DialogBody() {
         <>
           <span className="eyebrow">SETTINGS</span>
           <h2 id="modal-title">AI & backups</h2>
-          {isDesktop() && (
-            <Suspense fallback={<ViewLoading />}>
-              <AISettings onChanged={() => void aiStatus.refresh()} />
-            </Suspense>
-          )}
+          <Suspense fallback={<ViewLoading />}>
+            <AISettings onChanged={() => void aiStatus.refresh()} />
+          </Suspense>
           <p>
-            {isDesktop()
-              ? 'Campaigns and wiki notes save in a local SQLite database. Original JSON saves are preserved during migration. Export a JSON backup to move your campaign; audio files are stored separately in the recordings folder.'
-              : 'Campaigns save automatically in this browser. Export a backup before clearing browser data.'}
+            Campaigns and wiki notes save in a local SQLite database. Original JSON saves are
+            preserved during migration. Export a JSON backup to move your campaign; audio files are
+            stored separately in the recordings folder.
           </p>
-          {!isDesktop() && (
-            <div className="info-box">
-              <Shield size={20} />
-              <p>
-                {ai
-                  ? 'AI is connected. Generation sends your campaign context to OpenAI. API usage requires active billing on your OpenAI project.'
-                  : 'AI is not configured. Previously prepared content and local editing remain available.'}
-              </p>
-            </div>
-          )}
-          {!isDesktop() && (
-            <a
-              className="text-button"
-              href="https://platform.openai.com/settings/organization/billing"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Manage OpenAI API billing <ArrowUpRight size={13} />
-            </a>
-          )}
           <div className="modal-actions">
             <button className="button primary" onClick={exportData}>
               <Download size={16} /> Export all campaigns
@@ -603,50 +572,44 @@ export function DialogBody() {
               <Upload size={16} /> Import backup
             </button>
           </div>
-          {isDesktop() && (
-            <button
-              className="text-button"
-              onClick={async () => {
-                const r = await appFetch('/api/export-previous', { method: 'POST' });
-                const data = (await r.json()) as { error?: string; saved?: boolean };
-                if (!r.ok) setError(data.error || 'Backup export failed');
-                else if (data.saved)
-                  setNotice(
-                    'Previous save exported. Import it as a separate campaign to recover content.',
-                  );
-              }}
-            >
-              Export previous database save
-            </button>
-          )}
+          <button
+            className="text-button"
+            onClick={async () => {
+              const r = await appFetch('/api/export-previous', { method: 'POST' });
+              const data = (await r.json()) as { error?: string; saved?: boolean };
+              if (!r.ok) setError(data.error || 'Backup export failed');
+              else if (data.saved)
+                setNotice(
+                  'Previous save exported. Import it as a separate campaign to recover content.',
+                );
+            }}
+          >
+            Export previous database save
+          </button>
           <p className="tiny muted">
             Import adds separate copies and preserves existing campaigns.
           </p>
-          {isDesktop() && (
-            <Suspense fallback={<ViewLoading />}>
-              <RestorePoints
-                disabled={recordingActive}
-                onError={setError}
-                onNotice={setNotice}
-                onRestore={(data, when) => {
-                  try {
-                    const n = addCopies(data as { campaigns?: unknown }, 'restored ' + when);
-                    setModal('');
-                    setNotice(
-                      count(n, 'campaign') + ' from ' + when + ' restored as separate copies.',
-                    );
-                  } catch (e) {
-                    setError(e instanceof Error ? e.message : 'Restore failed.');
-                  }
-                }}
-              />
-            </Suspense>
-          )}
-          {isDesktop() && (
-            <Suspense fallback={<ViewLoading />}>
-              <UpdateSettings />
-            </Suspense>
-          )}
+          <Suspense fallback={<ViewLoading />}>
+            <RestorePoints
+              disabled={recordingActive}
+              onError={setError}
+              onNotice={setNotice}
+              onRestore={(data, when) => {
+                try {
+                  const n = addCopies(data as { campaigns?: unknown }, 'restored ' + when);
+                  setModal('');
+                  setNotice(
+                    count(n, 'campaign') + ' from ' + when + ' restored as separate copies.',
+                  );
+                } catch (e) {
+                  setError(e instanceof Error ? e.message : 'Restore failed.');
+                }
+              }}
+            />
+          </Suspense>
+          <Suspense fallback={<ViewLoading />}>
+            <UpdateSettings />
+          </Suspense>
         </>
       )}
       {modal === 'dice' && (

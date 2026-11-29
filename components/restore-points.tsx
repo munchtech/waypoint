@@ -11,7 +11,7 @@ type Point = {
   bytes: number;
 };
 // "Today 14:05", "Yesterday 09:12", "20 Oct 14:05": enough to pick the moment before a mistake.
-export function pointTime(time: number, now = Date.now()) {
+function pointTime(time: number, now = Date.now()) {
   const d = new Date(time),
     day = (t: number) => new Date(t).toDateString(),
     clock = d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });

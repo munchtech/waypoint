@@ -21,7 +21,7 @@ export function RollRow({
     children,
   );
 }
-export function RollParts({ parts }: { parts: RollPart[] }) {
+function RollParts({ parts }: { parts: RollPart[] }) {
   return (
     <>
       {parts.map((p, i) =>

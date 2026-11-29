@@ -26,7 +26,7 @@ import {
 import PlayCard from './play-card';
 import BookText from './book-text';
 import EncounterCard from './encounter-card';
-import { appFetch, isDesktop } from '../lib/transport';
+import { appFetch } from '../lib/transport';
 import { plainPreview } from '../lib/plain-text';
 import { count } from '../lib/plural';
 import { referenceOf, type RuleEntry, type RuleReference } from '../lib/rules';
@@ -135,13 +135,11 @@ function UpdateReview({
   async function install() {
     setBusy(true);
     try {
-      if (isDesktop()) {
-        const r = await appFetch('/api/restore-points/keep', { method: 'POST', body: '{}' });
-        if (!r.ok)
-          throw new Error(
-            'Waypoint could not keep a restore point, so nothing was changed. Export a backup and try again.',
-          );
-      }
+      const r = await appFetch('/api/restore-points/keep', { method: 'POST', body: '{}' });
+      if (!r.ok)
+        throw new Error(
+          'Waypoint could not keep a restore point, so nothing was changed. Export a backup and try again.',
+        );
       const next = applyUpdate(campaign, pack, chosen);
       update(() => next);
       notify(
@@ -149,7 +147,7 @@ function UpdateReview({
           ' installed from ' +
           pack.title +
           '.' +
-          (isDesktop() ? ' A restore point was kept first.' : ''),
+          ' A restore point was kept first.',
       );
       onDone();
     } catch (e) {
@@ -250,7 +248,6 @@ export default function Foresight({
   const campaignId = campaign.id,
     campaignName = campaign.name;
   useEffect(() => {
-    if (!isDesktop()) return;
     let live = true;
     void (async () => {
       const r = await appFetch('/api/packs');
@@ -305,16 +302,14 @@ export default function Foresight({
           }}
         />
       </label>
-      {isDesktop() && (
-        <button
-          className="button"
-          title="An update pack saved in this folder is offered to its campaign the next time Foresight opens."
-          onClick={() => void appFetch('/api/packs/open-folder', { method: 'POST', body: '{}' })}
-        >
-          <FolderOpen size={15} />
-          Open packs folder
-        </button>
-      )}
+      <button
+        className="button"
+        title="An update pack saved in this folder is offered to its campaign the next time Foresight opens."
+        onClick={() => void appFetch('/api/packs/open-folder', { method: 'POST', body: '{}' })}
+      >
+        <FolderOpen size={15} />
+        Open packs folder
+      </button>
     </>
   );
   if (reviewing && (pack || offer))
@@ -815,12 +810,10 @@ export default function Foresight({
                         </span>
                       ))}
                     </p>
-                    {isDesktop() && (
-                      <button className="button small no-print" onClick={() => void pinRules()}>
-                        <Pin size={13} />
-                        Pin these to the session
-                      </button>
-                    )}
+                    <button className="button small no-print" onClick={() => void pinRules()}>
+                      <Pin size={13} />
+                      Pin these to the session
+                    </button>
                   </>
                 )}
                 <div className="brief-end">

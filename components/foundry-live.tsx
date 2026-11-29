@@ -58,7 +58,6 @@ import {
   syncCampaign,
   useFoundryLive,
 } from '../lib/foundry-live';
-import { isDesktop } from '../lib/transport';
 import { loadBase } from './creature-stats';
 
 const errorText = (e: unknown, fallback: string) => (e instanceof Error ? e.message : fallback);
@@ -177,7 +176,7 @@ export function FoundryStatusButton({
 }) {
   const { live, pairing, online } = useFoundryWorld(campaign);
   const s = live.status;
-  if (!isDesktop() || !s || (!s.on && !s.pairings.length)) return null;
+  if (!s || (!s.on && !s.pairings.length)) return null;
   const sync = pairing ? live.sync[pairing.id] : undefined;
   const label = !s.on
     ? 'Live link off'
@@ -225,15 +224,6 @@ export function FoundryLivePanel({
     [chosen, setChosen] = useState<string[]>([]),
     [heroes, setHeroes] = useState<FoundryCharacter[] | null>(null),
     [picked, setPicked] = useState<string[]>([]);
-  if (!isDesktop())
-    return (
-      <section className="campaign-book-panel foundry-live" aria-label="Foundry live link">
-        <h4>Live link</h4>
-        <p className="muted">
-          The live link to Foundry works in the Waypoint desktop app. Use the file export below.
-        </p>
-      </section>
-    );
   const s = live.status,
     f = foundryOf(campaign),
     sync = pairing ? live.sync[pairing.id] : undefined;

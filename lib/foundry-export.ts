@@ -6,7 +6,7 @@ import { bestiaryOf } from './homebrew';
 import { memoryOf, pageKinds, type WikiPage } from './memory';
 import { pageName } from './page-name';
 import type { StatBlock } from './playbook';
-import { campaignTables } from './roll-tables';
+import { campaignTables } from './campaign-tables';
 import { mentionIndex, splitMentions } from './wiki-mentions';
 
 // A file Foundry VTT can import: the wiki as journal entries (players see what the party knows), handouts, session plans,

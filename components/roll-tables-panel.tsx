@@ -2,7 +2,8 @@
 import { useMemo, useState } from 'react';
 import { Dices } from 'lucide-react';
 import type { Campaign } from '../lib/campaign';
-import { campaignTables, type FoundTable } from '../lib/roll-tables';
+import { campaignTables } from '../lib/campaign-tables';
+import type { FoundTable } from '../lib/roll-tables';
 import { RollButton, useRoll } from './roll-table';
 
 function TableRow({ found }: { found: FoundTable }) {

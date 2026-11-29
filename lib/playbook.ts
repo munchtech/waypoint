@@ -1,16 +1,10 @@
 import { affinity, styles, type Branch, type Campaign, type Style } from './campaign';
-import type { Memory } from './memory';
 import type { Brief, Cond, Effect, Encounter, Playbook, RosterMember } from './playbook-schema';
 export type {
-  Bargain,
   Brief,
   Cond,
   Effect,
   Encounter,
-  Ending,
-  Flag,
-  LedgerEntry,
-  LogEntry,
   Playbook,
   RosterMember,
   StatBlock,
@@ -21,9 +15,8 @@ export { ledgerKinds } from './playbook-schema';
 // Plays for a session live in session.branches (origin 'playbook'); campaign-wide plays live in playbook.anytime.
 export type Play = Branch;
 export type FlagValue = string | number;
-export type WorldState = Record<string, FlagValue>;
+type WorldState = Record<string, FlagValue>;
 
-export const playbookOf = (m: Memory): Playbook | undefined => m.playbook;
 export function stateOf(pb: Playbook): WorldState {
   const s: WorldState = {};
   for (const f of pb.flags) s[f.id] = pb.state[f.id] ?? f.initial;
@@ -141,7 +134,7 @@ export function sessionByRef(c: Campaign, ref: string) {
   });
 }
 // Plays the table has actually made: chronicle outcomes and world-state changes applied from a play (undone ones excluded).
-export function recordedPlays(c: Campaign, pb?: Playbook) {
+function recordedPlays(c: Campaign, pb?: Playbook) {
   const all = new Map<string, Play>();
   for (const s of c.sessions) for (const b of s.branches) all.set(b.id, b);
   for (const b of pb?.anytime || []) all.set(b.id, b);
@@ -348,7 +341,7 @@ export function searchPlays(query: string, plays: Play[]) {
 }
 
 // 2024 Dungeon Master's Guide: XP by challenge rating, and the XP budget per character by level (Low, Moderate, High).
-export const XP_BY_CR: Record<string, number> = {
+const XP_BY_CR: Record<string, number> = {
   '0': 10,
   '1/8': 25,
   '1/4': 50,
@@ -374,7 +367,7 @@ export const XP_BY_CR: Record<string, number> = {
   '19': 22000,
   '20': 25000,
 };
-export const BUDGET: [number, number, number][] = [
+const BUDGET: [number, number, number][] = [
   [50, 75, 100],
   [100, 150, 200],
   [150, 225, 400],
@@ -461,9 +454,8 @@ export function partyLevels(roster: RosterMember[] | undefined, brief?: Brief) {
   if (roster?.length) return roster.map((r) => r.level);
   return brief?.level ? [brief.level, brief.level, brief.level, brief.level] : [];
 }
-export const crLabel = (cr: string) => 'CR ' + cr;
 // Revision 7.5 Tolls escalate: Heavy while fewer than two regional bells are rung, Grievous for the third and fourth, Ruinous after.
-export const regionalBells = ['vaer', 'ossa', 'calla', 'hieme', 'thrane', 'mirel'];
+const regionalBells = ['vaer', 'ossa', 'calla', 'hieme', 'thrane', 'mirel'];
 export function tollWeight(pb: Playbook) {
   const rung = regionalBells.filter((b) => stateOf(pb)['bell_' + b] === 'rung').length;
   return { rung, weight: rung < 2 ? 'Heavy' : rung < 4 ? 'Grievous' : 'Ruinous' };

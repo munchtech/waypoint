@@ -4,23 +4,81 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { normalizeRules } from '../lib/rules-import';
 import type { RuleEntry } from '../lib/rules';
+type Facet = { value: string };
+// Library order. Magic items like "+1 Wand of the War Mage" file under their name, not ahead of "A".
+const BY_NAME =
+  "(CASE WHEN name GLOB '+[0-9]*' THEN ltrim(name,'+0123456789 ') ELSE name END) COLLATE NOCASE, name COLLATE NOCASE, source, id";
+const ESCAPE = "ESCAPE '\\'";
+const likeEscape = (value: string) => value.replace(/[\\%_]/g, '\\$&');
+// Punctuation splits a typed word into parts, the way the word index splits text.
+const partsOf = (token: string) =>
+  token.split(/[!-/:-@[-`{-~\u00a0-\u00bf\u2000-\u206f\u3000-\u303f]+/).filter(Boolean);
+// Above this many word matches, scanning the narrow catalog index beats looking up each wide row.
+const SCAN_ABOVE = 2000;
 export class RulesStore {
   private db: DatabaseSync;
+  private overview?: { total: number; facets: Record<'kinds' | 'sources' | 'editions', Facet[]> };
   constructor(directory: string, starter?: string) {
     this.db = new DatabaseSync(path.join(directory, 'rules.sqlite'));
     this.db.exec(
       'PRAGMA journal_mode=WAL; CREATE TABLE IF NOT EXISTS entries(id TEXT PRIMARY KEY,name TEXT,kind TEXT,source TEXT,edition TEXT,search TEXT,content TEXT); CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY,value TEXT);',
     );
-    if (starter) {
-      const content = fs.readFileSync(starter, 'utf8'),
-        digest = createHash('sha256').update(content).digest('hex');
-      const previous = this.db
-        .prepare("SELECT value FROM meta WHERE key='starter-digest'")
-        .get() as { value: string } | undefined;
-      if (previous?.value !== digest) {
-        this.importData([JSON.parse(content)], false);
-        this.db.prepare("INSERT OR REPLACE INTO meta VALUES('starter-digest',?)").run(digest);
-      }
+    this.addIndexes();
+    if (starter) this.seed(starter);
+  }
+  // Words are found through an FTS5 index over the search text, kept in step by triggers. The catalog index
+  // holds everything that listing and ranking read, so neither touches the wide content rows. The word index
+  // is keyed on row ids, so this database is never vacuumed and imports update rows in place.
+  private addIndexes() {
+    if (this.db.prepare("SELECT 1 FROM sqlite_master WHERE name='entries_fts'").get()) return;
+    this.transaction(() =>
+      this.db.exec(`
+        CREATE INDEX IF NOT EXISTS entries_catalog ON entries(${BY_NAME}, kind, edition);
+        CREATE VIRTUAL TABLE entries_fts USING fts5(search, content='entries', content_rowid='rowid', tokenize='unicode61 remove_diacritics 2');
+        INSERT INTO entries_fts(entries_fts) VALUES('rebuild');
+        CREATE TRIGGER entries_fts_insert AFTER INSERT ON entries BEGIN
+          INSERT INTO entries_fts(rowid, search) VALUES(new.rowid, new.search);
+        END;
+        CREATE TRIGGER entries_fts_delete AFTER DELETE ON entries BEGIN
+          INSERT INTO entries_fts(entries_fts, rowid, search) VALUES('delete', old.rowid, old.search);
+        END;
+        CREATE TRIGGER entries_fts_update AFTER UPDATE ON entries BEGIN
+          INSERT INTO entries_fts(entries_fts, rowid, search) VALUES('delete', old.rowid, old.search);
+          INSERT INTO entries_fts(rowid, search) VALUES(new.rowid, new.search);
+        END;`),
+    );
+  }
+  // The bundled library is re-read only when the file changes, and imported only when its content does.
+  private seed(starter: string) {
+    const { size, mtimeMs } = fs.statSync(starter),
+      stamp = size + ':' + mtimeMs;
+    if (this.meta('starter-stamp') === stamp) return;
+    const content = fs.readFileSync(starter, 'utf8'),
+      digest = createHash('sha256').update(content).digest('hex');
+    if (this.meta('starter-digest') !== digest) {
+      this.importData([JSON.parse(content)], false);
+      this.setMeta('starter-digest', digest);
+    }
+    this.setMeta('starter-stamp', stamp);
+  }
+  private meta(key: string) {
+    const row = this.db.prepare('SELECT value FROM meta WHERE key=?').get(key) as
+      | { value: string }
+      | undefined;
+    return row?.value;
+  }
+  private setMeta(key: string, value: string) {
+    this.db.prepare('INSERT OR REPLACE INTO meta VALUES(?,?)').run(key, value);
+  }
+  private transaction<T>(work: () => T) {
+    this.db.exec('BEGIN IMMEDIATE');
+    try {
+      const result = work();
+      this.db.exec('COMMIT');
+      return result;
+    } catch (e) {
+      this.db.exec('ROLLBACK');
+      throw e;
     }
   }
   importData(packs: unknown[], overwrite = true) {
@@ -31,24 +89,16 @@ export class RulesStore {
         'No supported entries found. Choose 5etools data JSON, not an index file. Inherited _copy entries must be exported with their full data.',
       );
     if (entries.length > 60000) throw new Error('Import at most 60,000 entries at a time.');
-    return this.importEntries(
-      entries,
-      all.reduce((n, p) => n + p.skipped, 0),
-      overwrite,
-    );
-  }
-  importEntries(entries: RuleEntry[], skipped = 0, overwrite = true, pdfPrefix?: string) {
-    if (!entries.length || entries.length > 60000)
-      throw new Error('Import between 1 and 60,000 references at a time.');
     const put = this.db.prepare(
-      `${overwrite ? 'INSERT OR REPLACE' : 'INSERT OR IGNORE'} INTO entries VALUES(?,?,?,?,?,?,?)`,
+      'INSERT INTO entries VALUES(?,?,?,?,?,?,?) ON CONFLICT(id) DO ' +
+        (overwrite
+          ? 'UPDATE SET name=excluded.name,kind=excluded.kind,source=excluded.source,edition=excluded.edition,search=excluded.search,content=excluded.content'
+          : 'NOTHING'),
     );
-    let written = 0;
-    this.db.exec('BEGIN IMMEDIATE');
-    try {
-      if (pdfPrefix) this.db.prepare('DELETE FROM entries WHERE id LIKE ?').run(pdfPrefix + '%');
+    const written = this.transaction(() => {
+      let n = 0;
       for (const e of entries)
-        written += Number(
+        n += Number(
           put.run(
             e.id,
             e.name,
@@ -59,22 +109,19 @@ export class RulesStore {
             JSON.stringify(e),
           ).changes,
         );
-      this.db.exec('COMMIT');
-    } catch (e) {
-      this.db.exec('ROLLBACK');
-      throw e;
-    }
+      return n;
+    });
+    this.overview = undefined;
     return {
       written,
-      skipped: skipped,
-      total: (this.db.prepare('SELECT count(*) AS n FROM entries').get() as { n: number }).n,
+      skipped: all.reduce((n, p) => n + p.skipped, 0),
+      total: this.count('', []),
     };
   }
-  importPdf(entries: RuleEntry[]) {
-    const prefix = entries[0]?.id.match(/^pdf:[a-f0-9]{64}:/)?.[0];
-    if (!prefix || entries.some((e) => !e.id.startsWith(prefix)))
-      throw new Error('Invalid PDF references.');
-    return this.importEntries(entries, 0, true, prefix);
+  private count(where: string, params: string[]) {
+    return (
+      this.db.prepare('SELECT count(*) AS n FROM entries' + where).get(...params) as { n: number }
+    ).n;
   }
   search(input: {
     query?: string;
@@ -83,16 +130,46 @@ export class RulesStore {
     edition?: string;
     offset?: number;
   }) {
-    const clauses: string[] = [],
-      params: string[] = [];
-    for (const token of String(input.query || '')
+    const tokens = String(input.query || '')
       .toLowerCase()
       .slice(0, 200)
       .split(/\s+/)
       .filter(Boolean)
-      .slice(0, 10)) {
-      clauses.push("search LIKE ? ESCAPE '\\'");
-      params.push('%' + token.replace(/[\\%_]/g, '\\$&') + '%');
+      .slice(0, 10);
+    // Each typed word matches words that start with it. A word with punctuation, like half-orc or Tasha's,
+    // matches as a phrase, and a lone letter after the punctuation is taken as typed, not as a prefix.
+    const match = tokens
+      .map(partsOf)
+      .filter((parts) => parts.length)
+      .map(
+        (parts) =>
+          '"' +
+          parts.join(' ') +
+          '"' +
+          (parts.length === 1 || parts[parts.length - 1].length > 1 ? '*' : ''),
+      )
+      .join(' ');
+    const matches = match
+      ? (
+          this.db
+            .prepare('SELECT count(*) AS n FROM entries_fts WHERE entries_fts MATCH ?')
+            .get(match) as { n: number }
+        ).n
+      : 0;
+    const clauses: string[] = [],
+      params: string[] = [];
+    // With many matches the unary plus keeps SQLite scanning the catalog index instead of fetching every row.
+    if (match) {
+      clauses.push(
+        (matches > SCAN_ABOVE ? '+' : '') +
+          'rowid IN (SELECT rowid FROM entries_fts WHERE entries_fts MATCH ?)',
+      );
+      params.push(match);
+    }
+    // Pure punctuation, like "%", is matched literally.
+    for (const token of tokens.filter((t) => !partsOf(t).length)) {
+      clauses.push('search LIKE ? ' + ESCAPE);
+      params.push('%' + likeEscape(token) + '%');
     }
     for (const key of ['kind', 'source', 'edition'] as const)
       if (input[key] && input[key] !== 'All') {
@@ -101,50 +178,56 @@ export class RulesStore {
       }
     const where = clauses.length ? ' WHERE ' + clauses.join(' AND ') : '';
     const offset = Math.max(0, Math.min(100000, Math.floor(Number(input.offset) || 0)));
-    const query = String(input.query || '')
-      .toLowerCase()
-      .trim()
-      .slice(0, 200);
-    const nameTokens = query.split(/\s+/).filter(Boolean).slice(0, 10);
-    const escape = (value: string) => value.replace(/[\\%_]/g, '\\$&');
-    const nameScore = nameTokens
-      .map(() => "CASE WHEN name LIKE ? ESCAPE '\\' THEN 1 ELSE 0 END")
+    const query = tokens.join(' ');
+    const nameScore = tokens
+      .map(() => 'CASE WHEN name LIKE ? ' + ESCAPE + ' THEN 1 ELSE 0 END')
       .join(' + ');
-    // Magic items like "+1 Wand of the War Mage" file under their name, not ahead of "A".
-    const byName =
-      "CASE WHEN name GLOB '+[0-9]*' THEN ltrim(name,'+0123456789 ') ELSE name END COLLATE NOCASE," +
-      'name COLLATE NOCASE,source';
     const order = query
-      ? "CASE WHEN lower(name)=? THEN 0 WHEN name LIKE ? ESCAPE '\\' THEN 1 ELSE 2 END, (" +
+      ? 'CASE WHEN lower(name)=? THEN 0 WHEN name LIKE ? ' +
+        ESCAPE +
+        ' THEN 1 ELSE 2 END, (' +
         nameScore +
         ') DESC, ' +
-        byName
-      : byName;
+        BY_NAME
+      : BY_NAME;
     const orderParams = query
-      ? [query, escape(query) + '%', ...nameTokens.map((token) => '%' + escape(token) + '%')]
+      ? [query, likeEscape(query) + '%', ...tokens.map((token) => '%' + likeEscape(token) + '%')]
       : [];
-    const rows = this.db
-      .prepare('SELECT content FROM entries' + where + ' ORDER BY ' + order + ' LIMIT 50 OFFSET ?')
-      .all(...params, ...orderParams, offset) as { content: string }[];
+    const page = this.db
+      .prepare(
+        'SELECT rowid AS id FROM entries' + where + ' ORDER BY ' + order + ' LIMIT 50 OFFSET ?',
+      )
+      .all(...params, ...orderParams, offset) as { id: number }[];
+    const read = this.db.prepare('SELECT content FROM entries WHERE rowid=?');
+    const overview = this.summary();
     return {
-      entries: rows.map((r) => {
-        const e = JSON.parse(r.content) as RuleEntry;
+      entries: page.map(({ id }) => {
+        const e = JSON.parse((read.get(id) as { content: string }).content) as RuleEntry;
         return { ...e, body: '' };
       }),
-      total: (
-        this.db.prepare('SELECT count(*) AS n FROM entries' + where).get(...params) as { n: number }
-      ).n,
+      total: !clauses.length
+        ? overview.total
+        : match && clauses.length === 1
+          ? matches
+          : this.count(where, params),
       offset,
-      facets: {
-        kinds: this.db.prepare('SELECT DISTINCT kind AS value FROM entries ORDER BY kind').all(),
-        sources: this.db
-          .prepare('SELECT DISTINCT source AS value FROM entries ORDER BY source')
-          .all(),
-        editions: this.db
-          .prepare('SELECT DISTINCT edition AS value FROM entries ORDER BY edition')
-          .all(),
-      },
+      facets: overview.facets,
     };
+  }
+  // The library's size and categories change only on import, so they are counted once.
+  private summary() {
+    const distinct = (column: string) =>
+      this.db
+        .prepare(`SELECT DISTINCT ${column} AS value FROM entries ORDER BY ${column}`)
+        .all() as Facet[];
+    return (this.overview ??= {
+      total: this.count('', []),
+      facets: {
+        kinds: distinct('kind'),
+        sources: distinct('source'),
+        editions: distinct('edition'),
+      },
+    });
   }
   get(id: string) {
     const row = this.db.prepare('SELECT content FROM entries WHERE id=?').get(id) as

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
 import { referenceOf, validRuleReferences } from '../lib/rules';
 import { normalizeRules, ruleText } from '../lib/rules-import';
 import { RulesStore } from '../desktop/rules-store';
@@ -167,6 +168,39 @@ assert(
   'Bundled updates must preserve user imports',
 );
 upgrade.close();
+// A library saved before the word index gains it on open, and overwriting an entry re-indexes its words.
+const legacyDir = fs.mkdtempSync(path.join(os.tmpdir(), 'waypoint-rules-legacy-'));
+const legacy = new DatabaseSync(path.join(legacyDir, 'rules.sqlite'));
+legacy.exec(
+  'CREATE TABLE entries(id TEXT PRIMARY KEY,name TEXT,kind TEXT,source TEXT,edition TEXT,search TEXT,content TEXT)',
+);
+legacy
+  .prepare('INSERT INTO entries VALUES(?,?,?,?,?,?,?)')
+  .run(
+    spell.id,
+    spell.name,
+    spell.kind,
+    spell.source,
+    spell.edition,
+    'test beacon lantern',
+    JSON.stringify(spell),
+  );
+legacy.close();
+const migrated = new RulesStore(legacyDir);
+assert.equal(migrated.search({ query: 'lant' }).total, 1, 'Old libraries must be indexed on open');
+migrated.importData([{ spell: [{ ...pack.spell[0], entries: ['A quartz glow'] }] }]);
+assert.equal(
+  migrated.search({ query: 'quartz' }).total,
+  1,
+  'Overwritten entries must be re-indexed',
+);
+assert.equal(migrated.search({ query: 'lantern' }).total, 0, 'Replaced words must leave the index');
+assert.equal(
+  migrated.search({ query: 'Test-Beacon' }).total,
+  1,
+  'Punctuated words match as a phrase',
+);
+migrated.close();
 console.log(
   `Rules passed: ${starter.total} starter entries, edition filters, structured formatting, inheritance skipping, reference validation, search escaping, atomic imports, deduplication and restart persistence.`,
 );

@@ -196,7 +196,7 @@ const cardSchema = z.object({
   tracks: cardTracksSchema.optional(),
 });
 const preference = z.number().finite();
-export const campaignSchema = z.object({
+const campaignSchema = z.object({
   memory: memorySchema.optional(),
   id: z.string(),
   name: z.string(),
@@ -231,9 +231,14 @@ export function campaignProblem(value: unknown): string | null {
   return where ? `${where}: ${message}` : message;
 }
 // The same for a saved list of campaigns, naming the campaign: "“The Hollow Crown” sessions[0].title: Required".
-export function campaignsProblem(list: unknown): string | null {
+// `check` picks the campaigns to validate. A campaign is still named by its place among all of them.
+export function campaignsProblem(
+  list: unknown,
+  check: (campaign: unknown) => boolean = () => true,
+): string | null {
   if (!Array.isArray(list) || !list.length) return 'there are no campaigns in it';
   for (const [i, c] of list.entries()) {
+    if (!check(c)) continue;
     const problem = campaignProblem(c);
     if (!problem) continue;
     const name = (c as { name?: unknown } | null)?.name;

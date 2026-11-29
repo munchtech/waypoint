@@ -14,9 +14,9 @@ export type DiceRoll = {
 export const dieSides = [4, 6, 8, 10, 12, 20, 100];
 export const diceModes: DiceMode[] = ['Normal', 'Advantage', 'Disadvantage'];
 export const MAX_DICE = 20,
-  MAX_SIDES = 1000,
   MAX_MODIFIER = 100;
-export type Die = (sides: number) => number;
+const MAX_SIDES = 1000;
+type Die = (sides: number) => number;
 
 // A fair die from the system's random source: draws that would favour the low faces are thrown away and drawn again.
 export const randomDie: Die = (sides) => {
