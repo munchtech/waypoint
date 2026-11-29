@@ -10,7 +10,7 @@ import type { EncounterCreature } from '../lib/combat';
 import { influenceDc, intelligenceOf } from '../lib/influence';
 
 type Loaded = { name: string; entry?: RuleEntry; error?: string };
-async function loadBase(name: string): Promise<RuleEntry> {
+export async function loadBase(name: string): Promise<RuleEntry> {
   const response = await appFetch('/api/rules/search', {
     method: 'POST',
     body: JSON.stringify({ query: name, kind: 'Creature', edition: 'All', source: 'All' }),

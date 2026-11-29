@@ -127,6 +127,7 @@ export default function SessionCombat({
                 <FoundryFight
                   key={'foundry-' + encounter.id}
                   campaign={campaign}
+                  fight={encounter.id}
                   title={encounter.title}
                   creatures={encounter.creatures}
                 />

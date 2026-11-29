@@ -10,6 +10,8 @@ import MentionedIn from './mentioned-in';
 import { creatureEncounters } from '../lib/backlinks';
 import { pinName, pinsForPage } from '../lib/maps';
 import { bestiaryOf } from '../lib/homebrew';
+import { partyKnows } from '../lib/campaign-book';
+import { FoundryShowButton } from './foundry-live';
 // What the reader can show, as [value, label]. A wiki kind is added for each kind the campaign uses ("Wiki:NPC").
 const categories: [string, string][] = [
   ['All', 'Everything'],
@@ -150,6 +152,7 @@ export default function CampaignReader({
     m = memoryOf(campaign);
   const usedKinds = pageKinds.filter((k) => m.pages.some((p) => p.kind === k)),
     inWiki = kind.startsWith('Wiki');
+  const partyKnowsId = (id: string) => m.pages.some((p) => p.id === id && partyKnows(p));
   const found = useMemo(() => {
     const [base, only] = kind.split(':');
     const results = searchCampaign(campaign, query, base).filter(
@@ -368,6 +371,17 @@ export default function CampaignReader({
                   <button className="button" onClick={back}>
                     Back to previous page
                   </button>
+                )}
+                {opened.kind === 'Wiki' && (
+                  <FoundryShowButton
+                    campaign={campaign}
+                    page={opened.id}
+                    disabled={
+                      partyKnowsId(opened.id)
+                        ? ''
+                        : 'Only a page the party knows (and not Planned) can be shown to players'
+                    }
+                  />
                 )}
                 {opened.kind === 'Wiki' && (
                   <button

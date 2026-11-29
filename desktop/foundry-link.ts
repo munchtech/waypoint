@@ -19,7 +19,17 @@ export type FoundryLinkDeps = {
 };
 
 // What the window may ask a world to do. Sync goes through /api/foundry/sync, which sends only what changed.
-const commandTypes = ['show', 'scene', 'chat', 'roll', 'combat', 'turn', 'list'];
+const commandTypes = [
+  'show',
+  'scene',
+  'chat',
+  'roll',
+  'combat',
+  'turn',
+  'list',
+  'tag',
+  'characters',
+];
 
 export function moduleFiles(base: string) {
   const manifest = bridgeManifest(base);

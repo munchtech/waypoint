@@ -251,23 +251,82 @@ const handlers = {
     );
     return { formula: roll.formula, total: roll.total, dice: roll.dice.map((d) => d.results.map((r) => r.result)) };
   },
-  // A fight from a Waypoint encounter: its creatures (Waypoint's actors when there are some), hidden until revealed,
-  // and the party's tokens on the scene the GM is looking at.
+  // A fight from a Waypoint encounter. Waypoint's actors for it come along (c.bundle) and are made if Foundry doesn't
+  // have them yet; each creature gets a hidden, numbered token on the scene the GM is looking at, in a block in the
+  // middle of the view, and the party's tokens there join too. The same encounter run again uses its tokens again.
   async combat(c) {
-    const scene = (globalThis.canvas && canvas.scene) || game.scenes.viewed || null;
-    const combat = await CONFIG.Combat.documentClass.create({ scene: scene ? scene.id : null, active: true }, { waypoint: true });
-    const list = [];
+    const scene = (c.scene && game.scenes.get(c.scene)) || (globalThis.canvas && canvas.scene) || game.scenes.viewed || null;
+    const b = c.bundle || {};
+    const newActors = (b.actors || []).filter((a) => !game.actors.has(a._id));
+    if (newActors.length) {
+      const folders = (b.folders || []).filter((f) => !game.folders.has(f._id));
+      const r = await waypointApply({ folders, actors: newActors }, { gen: gen(), options: { waypoint: true } });
+      if (r.failed.length) console.warn('Waypoint fight problems:\n' + r.failed.join('\n'));
+    }
+    const hidden = c.hidden !== false;
+    const fight = c.fight ? String(c.fight).slice(0, 80) : '';
     const missing = [];
+    // One per creature, in the encounter's order; those with an actor get a token when there is a scene.
+    const units = [];
     for (const cr of c.creatures || []) {
       const actor = (cr.actor && game.actors.get(cr.actor)) || game.actors.contents.find((a) => a.name.toLowerCase() === String(cr.name).toLowerCase());
       if (!actor) missing.push(cr.name);
       const count = Math.max(1, Math.min(30, Number(cr.count) || 1));
-      for (let i = 0; i < count; i++)
-        list.push({ actorId: actor ? actor.id : null, name: count > 1 ? cr.name + ' ' + (i + 1) : cr.name, img: actor ? actor.img : undefined, hidden: c.hidden !== false });
+      for (let i = 0; i < count; i++) {
+        const name = count > 1 ? cr.name + ' ' + (i + 1) : cr.name;
+        units.push(
+          actor && scene
+            ? { actor, name, slot: String(cr.name) + '#' + i }
+            : { data: { actorId: actor ? actor.id : null, name, img: actor ? actor.img : undefined, hidden } },
+        );
+      }
     }
+    let placed = 0;
+    const want = units.filter((u) => u.actor);
+    if (scene && want.length) {
+      const flag = (t) => (t.flags && t.flags.world) || {};
+      const mine = fight ? scene.tokens.contents.filter((t) => flag(t).waypointFight === fight) : [];
+      const fresh = [];
+      for (const w of want) {
+        const have = mine.find((t) => flag(t).waypointSlot === w.slot);
+        if (have) w.data = { tokenId: have.id, sceneId: scene.id, actorId: have.actorId, hidden: !!have.hidden };
+        else fresh.push(w);
+      }
+      if (fresh.length) {
+        const grid = (scene.grid && scene.grid.size) || 100;
+        const d = scene.dimensions;
+        const view =
+          globalThis.canvas && canvas.scene && canvas.scene.id === scene.id && canvas.stage && canvas.stage.pivot
+            ? { x: canvas.stage.pivot.x, y: canvas.stage.pivot.y }
+            : d && d.sceneWidth
+              ? { x: d.sceneX + d.sceneWidth / 2, y: d.sceneY + d.sceneHeight / 2 }
+              : { x: (scene.width || 0) / 2, y: (scene.height || 0) / 2 };
+        const size = (a) => Math.max(1, Number((a.prototypeToken && a.prototypeToken.width) || 1));
+        const cell = grid * Math.max(...fresh.map((w) => size(w.actor)));
+        const cols = Math.ceil(Math.sqrt(fresh.length));
+        const rows = Math.ceil(fresh.length / cols);
+        const x0 = Math.round((view.x - (cols * cell) / 2) / grid) * grid;
+        const y0 = Math.round((view.y - (rows * cell) / 2) / grid) * grid;
+        const data = [];
+        for (let i = 0; i < fresh.length; i++) {
+          const w = fresh[i];
+          const at = { x: x0 + (i % cols) * cell, y: y0 + Math.floor(i / cols) * cell };
+          const t = { name: w.name, x: at.x, y: at.y, hidden, flags: { world: { waypointFight: fight, waypointSlot: w.slot } } };
+          const doc = w.actor.getTokenDocument ? await w.actor.getTokenDocument(t) : null;
+          data.push(doc ? doc.toObject() : Object.assign({ actorId: w.actor.id, texture: { src: w.actor.img } }, t));
+        }
+        const made = await scene.createEmbeddedDocuments('Token', data, { waypoint: true });
+        placed = made.length;
+        made.forEach((t, i) => {
+          if (fresh[i]) fresh[i].data = { tokenId: t.id, sceneId: scene.id, actorId: t.actorId, hidden };
+        });
+      }
+    }
+    const list = units.filter((u) => u.data).map((u) => u.data);
     if (scene)
       for (const t of scene.tokens.contents)
         if (t.actor && t.actor.hasPlayerOwner) list.push({ tokenId: t.id, sceneId: scene.id, actorId: t.actorId, hidden: false });
+    const combat = await CONFIG.Combat.documentClass.create({ scene: scene ? scene.id : null, active: true }, { waypoint: true });
     if (list.length) await combat.createEmbeddedDocuments('Combatant', list, { waypoint: true });
     let rolled = true;
     try {
@@ -276,7 +335,7 @@ const handlers = {
       rolled = false;
     }
     if (c.start) await combat.startCombat();
-    return { combatants: list.length, missing, rolled };
+    return { combatants: list.length, missing, rolled, placed, made: newActors.length, scene: scene ? scene.name : '' };
   },
   async turn(c) {
     const combat = game.combat;
@@ -286,6 +345,42 @@ const handlers = {
     else if (c.action === 'start') await combat.startCombat();
     else if (c.action === 'end') await combat.delete();
     return {};
+  },
+  // A note the GM added that Waypoint took as a shared pin: tagged as that pin, so the next sync updates it in place.
+  async tag(c) {
+    const scene = game.scenes.get(c.scene);
+    const note = scene && scene.notes.get(c.id);
+    if (!note) throw new Error('That note is not on the scene any more.');
+    if (typeof c.key !== 'string' || c.key.indexOf('pin:') !== 0) throw new Error('That is not a Waypoint pin.');
+    await note.update({ flags: { world: { waypoint: c.key } } }, { waypoint: true });
+    return {};
+  },
+  // The player characters in this world, for Waypoint's party roster.
+  async characters() {
+    const players = game.users.contents.filter((u) => !u.isGM);
+    const owner = (a) => {
+      const u = players.find((u) => u.character === a || (u.character && u.character.id === a.id)) || players.find((u) => a.testUserPermission && a.testUserPermission(u, 'OWNER'));
+      return u ? u.name : '';
+    };
+    const characters = game.actors.contents
+      .filter((a) => a.type === 'character')
+      .slice(0, 40)
+      .map((a) => {
+        const s = a.system || {};
+        const at = s.attributes || {};
+        const classes = a.items ? a.items.contents.filter((i) => i.type === 'class') : [];
+        const levels = classes.reduce((n, i) => n + (Number(i.system && i.system.levels) || 0), 0);
+        return {
+          id: a.id,
+          name: a.name,
+          player: owner(a),
+          level: Number(s.details && s.details.level) || levels || 1,
+          classes: classes.map((i) => i.name + ' ' + ((i.system && i.system.levels) || 1)).join(' / '),
+          ac: at.ac && typeof at.ac.value === 'number' ? at.ac.value : null,
+          hp: at.hp && typeof at.hp.max === 'number' ? at.hp.max : null,
+        };
+      });
+    return { characters };
   },
   // The journal entries made in Foundry, for Waypoint to bring into the wiki.
   async list() {
@@ -342,6 +437,7 @@ function reportCombat() {
         current: !!(c.combatant && c.combatant.id === t.id),
         player: !!(t.actor && t.actor.hasPlayerOwner),
         hp: hp(t.actor),
+        conditions: t.actor && t.actor.statuses ? Array.from(t.actor.statuses).slice(0, 20).map(String) : [],
       })),
     });
   }, 150);
@@ -364,6 +460,35 @@ function listen() {
   });
   for (const hook of ['createCombat', 'updateCombat', 'deleteCombat', 'createCombatant', 'updateCombatant', 'deleteCombatant'])
     Hooks.on(hook, reportCombat);
+  // Hit points and conditions in a fight: on the actor, on an unlinked token's own copy, or as an effect.
+  for (const hook of ['updateActor', 'updateToken', 'updateActorDelta', 'createActiveEffect', 'updateActiveEffect', 'deleteActiveEffect'])
+    Hooks.on(hook, () => {
+      if (game.combat) reportCombat();
+    });
+  // Notes on Waypoint's scenes: a pin the GM drags moves on Waypoint's map too, and a note the GM adds is offered to
+  // Waypoint as a new pin. Where a note is goes as a share of the map, 0 to 1.
+  const campaignOf = (scene) => (scene && scene.flags && scene.flags.world && scene.flags.world.waypointCampaign) || '';
+  const where = (note) => {
+    const scene = note.parent;
+    const d = scene && scene.dimensions && scene.dimensions.sceneWidth ? scene.dimensions : { sceneX: 0, sceneY: 0, sceneWidth: (scene && scene.width) || 1, sceneHeight: (scene && scene.height) || 1 };
+    const share = (v) => Math.max(0, Math.min(1, Math.round(v * 10000) / 10000));
+    return { x: share((note.x - d.sceneX) / d.sceneWidth), y: share((note.y - d.sceneY) / d.sceneHeight) };
+  };
+  Hooks.on('updateNote', (note, changed, options) => {
+    if ((options && options.waypoint) || !changed || (changed.x === undefined && changed.y === undefined)) return;
+    const k = key(note);
+    if (!k || k.indexOf('pin:') !== 0 || !note.parent) return;
+    queue(Object.assign({ type: 'pin', key: k, campaign: campaignOf(note.parent) }, where(note)));
+  });
+  Hooks.on('createNote', (note, options) => {
+    if ((options && options.waypoint) || key(note)) return;
+    const scene = note.parent;
+    const sk = key(scene);
+    if (!sk || sk.indexOf('scene:') !== 0) return;
+    const entry = note.entryId ? game.journal.get(note.entryId) : null;
+    const text = String(note.text || (entry && entry.name) || '').slice(0, 120);
+    queue(Object.assign({ type: 'note', id: note.id, scene: scene.id, map: sk.slice(6), campaign: campaignOf(scene), text }, where(note)));
+  });
   Hooks.on('updateJournalEntryPage', (page, changed, options) => {
     if (options && options.waypoint) return;
     if (!key(page) || !changed || !changed.text || changed.text.content === undefined) return;

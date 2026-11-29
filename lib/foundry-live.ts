@@ -4,8 +4,11 @@
 import { useSyncExternalStore } from 'react';
 import type { BridgeEvent, BridgeStatus, PairingStatus } from '../desktop/foundry-bridge';
 import type { Campaign } from './campaign';
+import type { EncounterCreature } from './combat';
 import type { DiceSpec } from './dice';
+import { foundryRulesCreature, rulesActorFolder, type FoundryCreature } from './foundry-export';
 import { foundryDocId, foundryOf, liveBundle } from './foundry-sync';
+import type { RuleEntry } from './rules';
 import { appFetch, isDesktop } from './transport';
 
 export type FoundryCombatant = {
@@ -17,6 +20,7 @@ export type FoundryCombatant = {
   current: boolean;
   player: boolean;
   hp?: { value: number; max: number } | null;
+  conditions?: string[];
 };
 export type FoundryCombat = {
   active: boolean;
@@ -266,6 +270,41 @@ export async function showInFoundry(
     ]);
   const key = what.handout ? 'handout:' + what.handout : 'page:' + what.page;
   return foundryDo(pairing, [{ type: 'show', id: foundryDocId(c, key) }]);
+}
+
+// The combat command for an encounter: each creature with the actor Foundry should use, and those actors, so a fight
+// has its stat blocks even when creatures aren't synced. A Waypoint stat block uses the campaign's actor; a creature
+// with only a base uses the rules library's stat block for its first base (`base` loads it), under the encounter's
+// name. Anything else goes by name, and Foundry uses an actor of that name if it has one.
+export async function fightCommand(
+  c: Campaign,
+  fight: string,
+  creatures: EncounterCreature[],
+  base: (name: string) => Promise<RuleEntry>,
+) {
+  const { bundle } = liveBundle(c, ['creatures']);
+  const actors: FoundryCreature[] = [];
+  const list: { name: string; count: number; actor?: string }[] = [];
+  for (const x of creatures) {
+    const block = x.statblock
+      ? bundle.actors.find((a) => a._id === foundryDocId(c, 'actor:' + x.statblock))
+      : undefined;
+    const first = x.base.split('+')[0].trim();
+    let actor = block;
+    if (!actor && first)
+      try {
+        actor = foundryRulesCreature(await base(first), x.name);
+      } catch {
+        actor = undefined;
+      }
+    if (actor && !actors.some((a) => a._id === actor._id)) actors.push(actor);
+    list.push({ name: x.name, count: x.count, ...(actor ? { actor: actor._id } : {}) });
+  }
+  const folders = [
+    ...bundle.folders.filter((f) => f.type === 'Actor' && actors.some((a) => a.folder === f._id)),
+    ...(actors.some((a) => a.folder === rulesActorFolder._id) ? [rulesActorFolder] : []),
+  ];
+  return { type: 'combat', start: true, fight, creatures: list, bundle: { folders, actors } };
 }
 
 // A dice tray roll as Foundry writes it: 2d6+3, or 2d20kh+5 with advantage.

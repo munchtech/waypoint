@@ -17,11 +17,12 @@ import {
 } from './foundry-export';
 import type { LiveBundle } from './foundry-diff';
 import { htmlToMarkdown } from './foundry-html';
-import { pinName } from './maps';
+import { newPin, pinName, withPin, type MapPin } from './maps';
 import {
   memoryOf,
   type FoundryEdit,
   type FoundryLogEntry,
+  type FoundryPin,
   type Memory,
   type WikiPage,
 } from './memory';
@@ -282,7 +283,7 @@ export function foundryOf(c: Campaign) {
   const parts = (f.parts || liveParts).filter((p): p is LivePart =>
     (liveParts as readonly string[]).includes(p),
   );
-  return { ...f, parts, log: f.log || [], edits: f.edits || [] };
+  return { ...f, parts, log: f.log || [], edits: f.edits || [], pins: f.pins || [] };
 }
 export function setFoundry(c: Campaign, change: Partial<NonNullable<Memory['foundry']>>): Campaign {
   const m = memoryOf(c);
@@ -460,4 +461,153 @@ export function importFoundryEntries(
     else pages.push(page);
   }
   return { ...c, memory: { ...m, pages } };
+}
+
+// Pins from the table. A pin the DM drags on a Foundry scene moves on Waypoint's map; a note the DM adds on a Waypoint
+// scene waits to be taken as a new pin, for the DM only or for the party.
+const share = (v: unknown) =>
+  typeof v === 'number' && Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : null;
+const str = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+export function moveFoundryPin(
+  c: Campaign,
+  e: { key?: unknown; x?: unknown; y?: unknown; campaign?: unknown },
+  now = new Date().toISOString(),
+): Campaign {
+  const hit =
+    e.campaign === c.id && typeof e.key === 'string' ? /^pin:([^:]+):(.+)$/.exec(e.key) : null;
+  const x = share(e.x),
+    y = share(e.y);
+  if (!hit || x === null || y === null) return c;
+  const m = memoryOf(c);
+  const map = (m.maps || []).find((x) => x.id === hit[1]),
+    pin = map?.pins.find((p) => p.id === hit[2]);
+  if (!map || !pin || (Math.abs(pin.x - x) < 0.0005 && Math.abs(pin.y - y) < 0.0005)) return c;
+  return {
+    ...c,
+    memory: {
+      ...m,
+      maps: (m.maps || []).map((x2) =>
+        x2.id === map.id ? withPin(map, { ...pin, x, y }, now) : x2,
+      ),
+    },
+  };
+}
+export function addFoundryPin(
+  c: Campaign,
+  e: {
+    id?: unknown;
+    scene?: unknown;
+    map?: unknown;
+    x?: unknown;
+    y?: unknown;
+    text?: unknown;
+    campaign?: unknown;
+    at: number;
+  },
+): Campaign {
+  const x = share(e.x),
+    y = share(e.y),
+    id = str(e.id, 80),
+    scene = str(e.scene, 80),
+    map = str(e.map, 120);
+  if (e.campaign !== c.id || !id || !scene || x === null || y === null) return c;
+  if (!(memoryOf(c).maps || []).some((m) => m.id === map)) return c;
+  const offer: FoundryPin = {
+    id,
+    at: new Date(e.at).toISOString(),
+    scene,
+    map,
+    x,
+    y,
+    text: str(e.text, 120),
+  };
+  const pins = [...foundryOf(c).pins.filter((p) => p.id !== id), offer].slice(-40);
+  return setFoundry(c, { pins });
+}
+// Takes a note from Foundry as a pin (linked to the wiki page of the same name, if there is one), or turns it down.
+// The pin comes back so a party pin's note can be tagged as that pin in Foundry.
+export function resolveFoundryPin(
+  c: Campaign,
+  id: string,
+  as: 'dm' | 'party' | null,
+  now = new Date().toISOString(),
+): { campaign: Campaign; pin?: MapPin; full?: boolean } {
+  const f = foundryOf(c),
+    offer = f.pins.find((p) => p.id === id);
+  const next = setFoundry(c, { pins: f.pins.filter((p) => p.id !== id) });
+  if (!offer || !as) return { campaign: next };
+  const m = memoryOf(next);
+  const map = (m.maps || []).find((x) => x.id === offer.map);
+  if (!map) return { campaign: next };
+  const name = offer.text.toLowerCase();
+  const page = name ? m.pages.find((p) => p.title.trim().toLowerCase() === name) : undefined;
+  const pin: MapPin = {
+    ...newPin(offer, 'fvtt-' + offer.id.replace(/[^\w-]/g, '').slice(0, 40), page),
+    label: offer.text || (page ? page.title.slice(0, 120) : ''),
+    shared: as === 'party',
+  };
+  const placed = withPin(map, pin, now);
+  if (placed === map) return { campaign: c, full: true };
+  return {
+    campaign: {
+      ...next,
+      memory: { ...m, maps: (m.maps || []).map((x) => (x.id === map.id ? placed : x)) },
+    },
+    pin,
+  };
+}
+
+// Player characters in the Foundry world, for the party roster.
+export type FoundryCharacter = {
+  id: string;
+  name: string;
+  player: string;
+  level: number;
+  classes: string;
+  ac: number | null;
+  hp: number | null;
+};
+export function foundryCharacters(list: unknown): FoundryCharacter[] {
+  if (!Array.isArray(list)) return [];
+  const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+  return list
+    .filter((x): x is Record<string, unknown> => !!x && typeof x === 'object')
+    .map((x) => ({
+      id: str(x.id, 80),
+      name: str(x.name, 120),
+      player: str(x.player, 120),
+      level: Math.max(1, Math.min(20, Math.round(num(x.level) || 1))),
+      classes: str(x.classes, 120),
+      ac: num(x.ac),
+      hp: num(x.hp),
+    }))
+    .filter((x) => x.id && x.name)
+    .slice(0, 40);
+}
+// Brings characters into the roster: one already there by name gets the level (and player, if it had none); a new one
+// is added while the roster has room (12).
+export function importFoundryCharacters(c: Campaign, picked: FoundryCharacter[]): Campaign {
+  const m = memoryOf(c);
+  const roster = [...(m.roster || [])];
+  for (const p of picked) {
+    const at = roster.findIndex((r) => r.name.trim().toLowerCase() === p.name.toLowerCase());
+    if (at >= 0) {
+      roster[at] = { ...roster[at], level: p.level, player: roster[at].player || p.player };
+      continue;
+    }
+    if (roster.length >= 12) continue;
+    const facts = [
+      p.classes ? p.classes : 'Level ' + p.level,
+      p.ac !== null ? 'AC ' + p.ac : '',
+      p.hp !== null ? p.hp + ' hp' : '',
+    ].filter(Boolean);
+    roster.push({
+      id: 'fvtt-' + p.id.replace(/[^\w-]/g, '').slice(0, 40),
+      name: p.name,
+      player: p.player,
+      level: p.level,
+      notes: ('From Foundry: ' + facts.join(' · ') + '.').slice(0, 600),
+    });
+  }
+  return { ...c, memory: { ...m, roster } };
 }

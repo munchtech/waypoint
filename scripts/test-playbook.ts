@@ -126,8 +126,12 @@ import {
   foundryFileName,
   foundryId,
   foundryParts,
+  foundryRulesCreature,
   foundrySummary,
+  rulesActorFolder,
 } from '../lib/foundry-export';
+import { creatureSheet, dnd5eActor } from '../lib/foundry-actor';
+import { fightCommand } from '../lib/foundry-live';
 import { foundryMacro } from '../lib/foundry-macro';
 import http from 'node:http';
 import { mockWorld } from './foundry-stand-in';
@@ -138,13 +142,17 @@ import { htmlToMarkdown } from '../lib/foundry-html';
 import {
   addFoundryEdit,
   addFoundryLog,
+  addFoundryPin,
   foundryDocId,
   foundryOf,
+  importFoundryCharacters,
   importFoundryEntries,
   liveBundle,
   liveParts,
   logEntryFrom,
+  moveFoundryPin,
   resolveFoundryEdit,
+  resolveFoundryPin,
 } from '../lib/foundry-sync';
 
 const pack = updatePackSchema.parse(packJson);
@@ -2266,7 +2274,10 @@ function mockFoundry(
   };
   const notes: [string, string][] = [],
     warnings: string[] = [];
-  const nested = { JournalEntry: 'pages', RollTable: 'results' } as Record<string, string>;
+  const nested = { JournalEntry: 'pages', RollTable: 'results', Actor: 'items' } as Record<
+    string,
+    string
+  >;
   const checkResult = (r: Record<string, unknown>) => {
     if (gen >= 13)
       assert.ok(r.type === 'text' && typeof r.name === 'string' && !('text' in r), 'v13 result');
@@ -2396,11 +2407,17 @@ await asyncTest(
     const actor = world.store.Actor.get(bundle.actors[0]._id)!,
       stats = bundle.actors[0];
     assert.equal(actor.type, 'npc');
-    assert.deepEqual((actor.system as { attributes: unknown }).attributes, {
-      ac: { flat: stats.ac, calc: 'flat' },
-      hp: { value: stats.hp, max: stats.hp, formula: stats.hpFormula },
-      movement: { walk: stats.speed },
-    });
+    // The full dnd5e NPC: the stat block's numbers, with dnd5e's units and senses.
+    const attributes = (actor.system as { attributes: Record<string, unknown> }).attributes;
+    assert.deepEqual(attributes, stats.dnd5e!.system.attributes);
+    assert.deepEqual(
+      [attributes.ac, attributes.hp, (attributes.movement as { walk: number }).walk],
+      [
+        { flat: stats.ac, calc: 'flat' },
+        { value: stats.hp, max: stats.hp, formula: stats.hpFormula },
+        stats.speed,
+      ],
+    );
     // The DM adds a page in Foundry and changes a page in Waypoint, then imports again: the same documents are updated.
     const firstEntry = world.store.JournalEntry.get(bundle.journal[0]._id)!;
     (firstEntry.pages as Docs<Doc>).set('dmsOwnPage00000', {
@@ -2886,6 +2903,198 @@ await asyncTest(
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
+const goblinEntry = {
+  id: 'xmm-goblin-warrior',
+  name: 'Goblin Warrior',
+  summary: 'Small fey (goblinoid) · CR 1/4',
+  body: 'Armor class\n15\n\nHit points\n10 (3d6)\n\nSpeed\n30 ft.\n\nAbility scores\nSTR 8 (-1) · DEX 15 (+2) · CON 10 (+0) · INT 10 (+0) · WIS 8 (-1) · CHA 8 (-1)\n\nSkills\nStealth +6\n\nActions\nScimitar\nMelee Attack Roll: +4, reach 5 ft. Hit: 5 (1d6 + 2) Slashing damage.',
+};
+const sheetIds = {
+  id: (k: string) => foundryId('t:' + k),
+  html: (t: string) => '<p>' + t + '</p>',
+};
+
+test('a stat block becomes a dnd5e NPC: its numbers, traits, attacks, saves and a hostile token', () => {
+  const block = (id: string) => pb.statblocks.find((b) => b.id === id)!;
+  const warden = creatureSheet(block('sb_hushman_warden'));
+  assert.deepEqual(
+    [warden.size, warden.type, warden.alignment, warden.cr, warden.pb, warden.ac, warden.hp],
+    ['med', 'humanoid', 'Lawful Neutral', 4, 2, 16, 82],
+  );
+  assert.deepEqual([warden.hpFormula, warden.init, warden.passive], ['11d8 + 33', 2, 13]);
+  assert.deepEqual(warden.movement, { walk: 30 });
+  assert.deepEqual(warden.abilities, { str: 17, dex: 14, con: 16, int: 11, wis: 12, cha: 12 });
+  assert.deepEqual(warden.saves, { str: 5, con: 5, wis: 3 });
+  assert.deepEqual(warden.skills, { ath: 5, itm: 3, prc: 3 });
+  assert.deepEqual([warden.languages, warden.languageNotes], [['common'], 'Hesk']);
+  const act = (s: typeof warden, name: string) => s.actions.find((a) => a.name === name)!;
+  assert.deepEqual(
+    warden.actions.slice(0, 6).map((a) => [a.section, a.name]),
+    [
+      ['trait', 'Pack Tactics'],
+      ['trait', 'Silent Hands'],
+      ['trait', "Warden's Stone"],
+      ['action', 'Multiattack'],
+      ['action', 'Silence Maul'],
+      ['action', 'Heavy Crossbow'],
+    ],
+  );
+  assert.deepEqual(act(warden, 'Silence Maul').attack, {
+    type: 'melee',
+    spell: false,
+    bonus: 5,
+    reach: 5,
+    range: null,
+    long: null,
+  });
+  assert.deepEqual(act(warden, 'Silence Maul').damage, [
+    { formula: '2d8 + 3', type: 'bludgeoning' },
+  ]);
+  const bow = act(warden, 'Heavy Crossbow');
+  assert.deepEqual(
+    [bow.attack!.type, bow.attack!.range, bow.attack!.long, bow.damage],
+    ['ranged', 100, 400, [{ formula: '2d10 + 2', type: 'piercing' }]],
+  );
+  assert.deepEqual(
+    [act(warden, 'Expose the Stone').section, act(warden, 'Expose the Stone').perDay],
+    ['bonus', 1],
+  );
+
+  const singer = creatureSheet(block('sb_drowned_singer'));
+  assert.deepEqual(
+    [singer.type, singer.ac, singer.hp, singer.hpFormula, singer.movement],
+    ['undead', 12, 22, '5d8', { walk: 20, swim: 40 }],
+  );
+  assert.deepEqual(
+    [singer.di, singer.ci, singer.senses, singer.passive],
+    [['poison'], ['charmed', 'exhaustion', 'poisoned'], { darkvision: 60 }, 11],
+  );
+  assert.deepEqual(act(singer, 'Cold Grasp').damage, [
+    { formula: '1d6 + 2', type: 'bludgeoning' },
+    { formula: '1d6', type: 'cold' },
+  ]);
+  const wail = act(singer, 'Wail of Names');
+  assert.deepEqual(
+    [wail.recharge, wail.save, wail.damage],
+    [5, { ability: 'wis', dc: 11, half: true }, [{ formula: '2d4', type: 'psychic' }]],
+  );
+
+  // Both item shapes (dnd5e before 4.0, and its activities after), with the same ids every time.
+  const npc = dnd5eActor(warden, 'Hushman Warden', sheetIds);
+  const old = npc.items.v3.find((i) => i.name === 'Silence Maul')!.system as any;
+  assert.deepEqual(
+    [old.actionType, old.attack.bonus, old.damage.parts],
+    ['mwak', '5', [['2d8 + 3', 'bludgeoning']]],
+  );
+  const maul = npc.items.v4.find((i) => i.name === 'Silence Maul')!.system as any;
+  assert.deepEqual(
+    Object.values(maul.activities).map((a: any) => [
+      a.type,
+      a.attack.bonus,
+      a.damage.parts[0].number,
+      a.damage.parts[0].denomination,
+      a.damage.parts[0].bonus,
+      a.damage.parts[0].types,
+    ]),
+    [['attack', '5', 2, 8, '3', ['bludgeoning']]],
+  );
+  const wailItem = dnd5eActor(singer, 'Drowned Singer', sheetIds).items.v4.find(
+    (i) => i.name === 'Wail of Names',
+  )!.system as any;
+  assert.deepEqual(
+    Object.values(wailItem.activities).map((a: any) => [
+      a.type,
+      a.save.ability,
+      a.save.dc.formula,
+      a.damage.onSave,
+    ]),
+    [['save', ['wis'], '11', 'half']],
+  );
+  assert.deepEqual(wailItem.uses, {
+    max: '1',
+    spent: 0,
+    recovery: [{ period: 'recharge', formula: '5', type: 'recoverAll' }],
+  });
+  assert.equal((npc.system.attributes as any).ac.flat, 16);
+  assert.deepEqual(
+    [npc.token.name, npc.token.disposition, npc.token.actorLink, npc.token.width],
+    ['Hushman Warden', -1, false, 1],
+  );
+  assert.deepEqual(
+    dnd5eActor(warden, 'Hushman Warden', sheetIds).items.v4.map((i) => i._id),
+    npc.items.v4.map((i) => i._id),
+  );
+
+  // The rules library's text reads the same way.
+  const goblin = creatureSheet({ body: goblinEntry.body, cr: '1/4', summary: goblinEntry.summary });
+  assert.deepEqual(
+    [goblin.size, goblin.type, goblin.subtype, goblin.cr, goblin.ac, goblin.hp, goblin.hpFormula],
+    ['sm', 'fey', 'goblinoid', 0.25, 15, 10, '3d6'],
+  );
+  assert.deepEqual(
+    [goblin.movement, goblin.abilities.dex, goblin.skills],
+    [{ walk: 30 }, 15, { ste: 6 }],
+  );
+  assert.deepEqual(
+    goblin.actions.map((a) => [a.name, a.attack?.bonus, a.damage]),
+    [['Scimitar', 4, [{ formula: '1d6 + 2', type: 'slashing' }]]],
+  );
+  const lookout = foundryRulesCreature(goblinEntry, 'Goblin Lookout');
+  assert.deepEqual(
+    [lookout.name, lookout.folder, lookout.dnd5e!.token.name, lookout._id],
+    [
+      'Goblin Lookout',
+      rulesActorFolder._id,
+      'Goblin Lookout',
+      foundryId('rules:xmm-goblin-warrior:Goblin Lookout'),
+    ],
+  );
+});
+
+await asyncTest(
+  'a fight command brings its actors: the campaign’s stat blocks, else the rules library’s, else a name',
+  async () => {
+    const asked: string[] = [];
+    const cmd = await fightCommand(
+      installed,
+      'enc-x',
+      [
+        { name: 'Warden', count: 1, statblock: 'sb_hushman_warden', base: 'Tough Boss' },
+        { name: 'Goblin Lookout', count: 2, base: 'Goblin Warrior + Scout' },
+        { name: 'Mystery', count: 1, base: 'Nothing Known' },
+        { name: 'Crowd', count: 3, base: '' },
+      ] as unknown as Parameters<typeof fightCommand>[2],
+      async (name) => {
+        asked.push(name);
+        if (name === 'Goblin Warrior') return goblinEntry as RuleEntry;
+        throw Error('Not in the library');
+      },
+    );
+    const warden = foundryDocId(installed, 'actor:sb_hushman_warden');
+    const lookout = foundryRulesCreature(goblinEntry, 'Goblin Lookout')._id;
+    assert.deepEqual([cmd.type, cmd.start, cmd.fight], ['combat', true, 'enc-x']);
+    assert.deepEqual(cmd.creatures, [
+      { name: 'Warden', count: 1, actor: warden },
+      { name: 'Goblin Lookout', count: 2, actor: lookout },
+      { name: 'Mystery', count: 1 },
+      { name: 'Crowd', count: 3 },
+    ]);
+    assert.deepEqual(asked, ['Goblin Warrior', 'Nothing Known']);
+    assert.deepEqual(
+      cmd.bundle.actors.map((a) => [a.name, (a.flags.world as any).waypointCampaign || '']),
+      [
+        ['Hushman Warden', installed.id],
+        ['Goblin Lookout', ''],
+      ],
+    );
+    assert.ok(cmd.bundle.folders.every((f) => f.type === 'Actor'));
+    assert.deepEqual(
+      cmd.bundle.folders.map((f) => f._id).sort(),
+      [cmd.bundle.actors[0].folder, rulesActorFolder._id].sort(),
+    );
+  },
+);
+
 await asyncTest(
   'the Waypoint Bridge module pairs, syncs, shows, talks and runs a fight in a stand-in Foundry',
   async () => {
@@ -3098,20 +3307,63 @@ await asyncTest(
       );
       assert.equal(foundryOf(addFoundryLog(logged, [logEntryFrom(chats[0])!])).log.length, 2);
 
-      // A fight: Waypoint's creature (hidden, rolled), one Foundry doesn't have, and the party's token.
+      // A fight: Waypoint's creature as hidden tokens on the viewed scene (rolled), one Foundry doesn't have, and the
+      // party's token. The synced actor is a full dnd5e NPC: items with activities (this world runs dnd5e 5) and a token.
       const beast = bundle.actors[0];
-      const [fight] = await send([
-        {
-          type: 'combat',
-          creatures: [
-            { name: beast.name, actor: beast._id, count: 2 },
-            { name: 'Bandit', count: 1 },
-          ],
-          start: true,
-        },
-      ]);
+      const synced = W.store.Actor.get(beast._id);
+      assert.deepEqual(
+        synced.items.contents.map((i: any) => i.name),
+        beast.dnd5e!.items.v4.map((i) => i.name),
+      );
+      assert.ok(
+        synced.items.contents.every((i: any) => i.system.activities && !i.system.actionType),
+      );
+      assert.deepEqual(
+        [
+          synced.prototypeToken.name,
+          synced.prototypeToken.disposition,
+          synced.system.details.biography.value,
+        ],
+        [beast.name, -1, beast.biography],
+      );
+      const fightOne = {
+        type: 'combat',
+        fight: 'enc-1',
+        creatures: [
+          { name: beast.name, actor: beast._id, count: 2 },
+          { name: 'Bandit', count: 1 },
+        ],
+        start: true,
+      };
+      const [fight] = await send([fightOne]);
       const fr = await result(fight);
-      assert.deepEqual([fr.ok, fr.combatants, fr.missing, fr.rolled], [true, 4, ['Bandit'], true]);
+      assert.deepEqual(
+        [fr.ok, fr.combatants, fr.missing, fr.rolled, fr.placed, fr.made, fr.scene],
+        [true, 4, ['Bandit'], true, 2, 0, 'Tavern'],
+      );
+      const tavern = W.store.Scene.get('tavern0000000000');
+      const tokensOf = (f: string) =>
+        tavern.tokens.contents.filter((t: any) => t.flags?.world?.waypointFight === f);
+      const placed = tokensOf('enc-1');
+      assert.deepEqual(
+        placed.map((t: any) => [
+          t.name,
+          t.hidden,
+          t.actorId,
+          t.disposition,
+          t.flags.world.waypointSlot,
+        ]),
+        [
+          [beast.name + ' 1', true, beast._id, -1, beast.name + '#0'],
+          [beast.name + ' 2', true, beast._id, -1, beast.name + '#1'],
+        ],
+      );
+      // Side by side on the grid, in the middle of the scene.
+      const side = synced.prototypeToken.width;
+      assert.equal(placed[1].x - placed[0].x, 100 * side);
+      assert.ok(
+        placed.every((t: any) => t.x % 100 === 0 && t.y % 100 === 0 && Math.abs(t.x - 1000) <= 300),
+      );
       const tracker = await until('the tracker', () => lastCombat()?.started && lastCombat());
       assert.deepEqual(
         tracker.combatants.map((c: any) => [c.name, c.hidden, c.player, c.current, c.initiative]),
@@ -3123,14 +3375,158 @@ await asyncTest(
         ],
       );
       assert.deepEqual(tracker.combatants[3].hp, { value: 9, max: 12 });
+      // Damage and a condition on one token come back; its twin keeps its own hit points.
+      const full = synced.system.attributes.hp.max;
+      assert.deepEqual(tracker.combatants[0].hp, { value: full, max: full });
+      placed[0].actor.system.attributes.hp.value = full - 5;
+      placed[0].actor.statuses.add('prone');
+      W.Hooks.call('updateActorDelta', {}, {}, {}, 'gm1');
+      const hurt = await until(
+        'the damage',
+        () => lastCombat()?.combatants?.[0]?.conditions?.includes('prone') && lastCombat(),
+      );
+      assert.deepEqual(
+        hurt.combatants.map((c: any) => [c.hp?.value ?? null, c.conditions]),
+        [
+          [full - 5, ['prone']],
+          [full, []],
+          [null, []],
+          [9, []],
+        ],
+      );
       const [next] = await send([{ type: 'turn', action: 'next' }]);
       await result(next);
       await until('the next turn', () => lastCombat()?.combatants?.[1]?.current);
       const [end] = await send([{ type: 'turn', action: 'end' }]);
       await result(end);
       await until('the fight to end', () => lastCombat()?.active === false);
+      // The same encounter again uses its tokens; a rules library creature it brings is made first, in its folder.
+      const goblin = foundryRulesCreature(goblinEntry, 'Goblin Lookout');
+      const [again] = await send([
+        {
+          ...fightOne,
+          creatures: [
+            ...fightOne.creatures,
+            { name: 'Goblin Lookout', actor: goblin._id, count: 1 },
+          ],
+          bundle: { folders: [rulesActorFolder], actors: [goblin] },
+        },
+      ]);
+      const ar = await result(again);
+      assert.deepEqual(
+        [ar.ok, ar.combatants, ar.placed, ar.made, ar.missing],
+        [true, 5, 1, 1, ['Bandit']],
+      );
+      assert.deepEqual(
+        tokensOf('enc-1').map((t: any) => t.name),
+        [beast.name + ' 1', beast.name + ' 2', 'Goblin Lookout'],
+      );
+      const madeGoblin = W.store.Actor.get(goblin._id);
+      assert.deepEqual(
+        [
+          madeGoblin.folder,
+          W.store.Folder.get(rulesActorFolder._id).name,
+          madeGoblin.items.contents.length,
+        ],
+        [rulesActorFolder._id, 'Waypoint rules library', 1],
+      );
+      await until(
+        'the second fight',
+        () => lastCombat()?.active && lastCombat()?.combatants?.length === 5,
+      );
+      const [end2] = await send([{ type: 'turn', action: 'end' }]);
+      await result(end2);
+      await until('the second fight to end', () => lastCombat()?.active === false);
       const [none] = await send([{ type: 'turn', action: 'next' }]);
       assert.match((await result(none)).error, /No fight/);
+
+      // Pins: moving a shared pin's note in Foundry moves the pin; a note the GM adds comes in for the DM to take.
+      const dock = scene.notes.contents.find((n: any) => n.text === 'Dock');
+      assert.equal(dock.flags.world.waypoint, 'pin:m1:p1');
+      await dock.update({ x: 250, y: 400 }, {});
+      const moved = await until('the pin move', () => got.find((e) => e.type === 'pin'));
+      assert.deepEqual(
+        [moved.key, moved.campaign, moved.x, moved.y],
+        ['pin:m1:p1', live.id, 0.25, 0.5],
+      );
+      const movedPin = memoryOf(moveFoundryPin(live, moved)).maps![0].pins[0];
+      assert.deepEqual([movedPin.id, movedPin.x, movedPin.y], ['p1', 0.25, 0.5]);
+      assert.equal(moveFoundryPin(live, { ...moved, campaign: 'other' }), live);
+      await scene.createEmbeddedDocuments(
+        'Note',
+        [{ _id: 'gmNote0000000000', text: 'Hidden stair', x: 600, y: 200, flags: {} }],
+        { keepId: true },
+      );
+      const added = await until('the new note', () => got.find((e) => e.type === 'note'));
+      assert.deepEqual(
+        [added.id, added.scene, added.map, added.campaign, added.text, added.x, added.y],
+        ['gmNote0000000000', scene.id, 'm1', live.id, 'Hidden stair', 0.6, 0.25],
+      );
+      const offered = addFoundryPin(live, added);
+      const offer = foundryOf(offered).pins![0];
+      assert.equal(foundryOf(addFoundryPin(offered, added)).pins!.length, 1);
+      const took = resolveFoundryPin(offered, offer.id, 'party');
+      const newPin = memoryOf(took.campaign).maps![0].pins.at(-1)!;
+      assert.deepEqual(
+        [
+          newPin.id,
+          newPin.label,
+          newPin.x,
+          newPin.y,
+          newPin.shared,
+          foundryOf(took.campaign).pins!.length,
+        ],
+        ['fvtt-gmNote0000000000', 'Hidden stair', 0.6, 0.25, true, 0],
+      );
+      assert.equal(
+        memoryOf(resolveFoundryPin(offered, offer.id, 'dm').campaign).maps![0].pins.at(-1)!.shared,
+        false,
+      );
+      assert.equal(
+        memoryOf(resolveFoundryPin(offered, offer.id, null).campaign).maps![0].pins.length,
+        4,
+      );
+      // A party pin's note is tagged as that pin, so the next sync updates it rather than adding another.
+      const [tag, badTag] = await send([
+        { type: 'tag', scene: scene.id, id: 'gmNote0000000000', key: 'pin:m1:' + newPin.id },
+        { type: 'tag', scene: scene.id, id: 'gmNote0000000000', key: 'page:x' },
+      ]);
+      assert.equal((await result(tag)).ok, true);
+      assert.match((await result(badTag)).error, /not a Waypoint pin/);
+      assert.equal(scene.notes.get('gmNote0000000000').flags.world.waypoint, 'pin:m1:' + newPin.id);
+      assert.equal(got.filter((e) => e.type === 'pin').length, 1);
+
+      // The party comes from Foundry's player characters, with who plays them.
+      const [chars] = await send([{ type: 'characters' }]);
+      const heroes = (await result(chars)).characters;
+      assert.deepEqual(heroes, [
+        {
+          id: 'pcWren0000000000',
+          name: 'Wren',
+          player: 'Sam',
+          level: 3,
+          classes: 'Rogue 3',
+          ac: 15,
+          hp: 12,
+        },
+      ]);
+      const before = (memoryOf(live).roster || []).length;
+      const party = memoryOf(importFoundryCharacters(live, heroes)).roster!;
+      assert.equal(party.length, before + 1);
+      const wren = party.at(-1)!;
+      assert.deepEqual(
+        [wren.id, wren.name, wren.player, wren.level, wren.notes],
+        ['fvtt-pcWren0000000000', 'Wren', 'Sam', 3, 'From Foundry: Rogue 3 · AC 15 · 12 hp.'],
+      );
+      const levelled = memoryOf(
+        importFoundryCharacters({ ...live, memory: { ...memoryOf(live), roster: party } }, [
+          { ...heroes[0], level: 4 },
+        ]),
+      ).roster!;
+      assert.deepEqual(
+        [levelled.length, levelled.at(-1)!.level, levelled.at(-1)!.id],
+        [before + 1, 4, wren.id],
+      );
 
       // An edit in Foundry to a page Waypoint made comes back for the DM to accept; sync's own updates don't.
       assert.equal(got.filter((e) => e.type === 'page').length, 0);

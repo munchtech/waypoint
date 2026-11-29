@@ -116,12 +116,30 @@ export const foundryApplyCore = String.raw`async function waypointApply(data, op
     }
   }
 
-  // Creatures become dnd5e NPCs; in other systems they stay as the stat block journal pages.
+  // Creatures become dnd5e NPCs; in other systems they stay as the stat block journal pages. A creature with a full
+  // sheet (a.dnd5e) brings its attacks, saves and traits as items, in the dnd5e 4 activity shape or the older one, and a
+  // prototype token. An actor that is already there keeps the DM's token settings and own items.
   let skipped = 0;
   const actors = data.actors || [];
   if (actors.length && dnd5e) {
+    const v4 = Number(String((game.system && game.system.version) || '0').split('.')[0]) >= 4;
     const actor = (a) => {
-      const system = { details: { biography: { value: a.biography } }, attributes: {}, abilities: {} };
+      const bio = { biography: { value: a.biography } };
+      if (a.dnd5e) {
+        const s = a.dnd5e.system;
+        const system = Object.assign({}, s, { details: Object.assign({}, s.details, bio) });
+        return {
+          _id: a._id,
+          name: a.name,
+          type: 'npc',
+          folder: a.folder,
+          system,
+          items: v4 ? a.dnd5e.items.v4 : a.dnd5e.items.v3,
+          prototypeToken: Object.assign({ name: a.name }, a.dnd5e.token),
+          flags: a.flags,
+        };
+      }
+      const system = { details: bio, attributes: {}, abilities: {} };
       if (a.cr !== null) system.details.cr = a.cr;
       if (a.ac !== null) system.attributes.ac = { flat: a.ac, calc: 'flat' };
       if (a.hp !== null) system.attributes.hp = { value: a.hp, max: a.hp, formula: a.hpFormula };
@@ -129,7 +147,12 @@ export const foundryApplyCore = String.raw`async function waypointApply(data, op
       for (const k of Object.keys(a.abilities)) system.abilities[k] = { value: a.abilities[k] };
       return { _id: a._id, name: a.name, type: 'npc', folder: a.folder, system, flags: a.flags };
     };
-    await save('Actor', actors.map(actor), without('type'));
+    const list = actors.map(actor);
+    const knownActors = await save('Actor', list, without('type', 'items', 'prototypeToken'));
+    for (const a of knownActors) {
+      const doc = game.actors.get(a._id);
+      if (doc && a.items) await embed(doc, 'Item', 'items', a.items, 'Actor "' + a.name + '" items', true);
+    }
   } else skipped = actors.length;
 
   // Maps become scenes, hidden from the scene bar. The image comes from Waypoint (opts.asset uploads it into Foundry's

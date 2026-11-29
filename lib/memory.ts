@@ -154,6 +154,17 @@ const foundryEdit = z.object({
   html: z.string().max(60000),
 });
 export type FoundryEdit = z.infer<typeof foundryEdit>;
+// A note the DM added on a Waypoint scene in Foundry, offered as a new pin on that map. x and y are shares of the map.
+const foundryPin = z.object({
+  id: z.string().max(80),
+  at: z.string().max(40),
+  scene: z.string().max(80),
+  map: z.string().max(120),
+  x: z.number().min(0).max(1),
+  y: z.number().min(0).max(1),
+  text: z.string().max(120),
+});
+export type FoundryPin = z.infer<typeof foundryPin>;
 export const memorySchema = z.object({
   playbook: playbookSchema.optional(),
   foundry: z
@@ -164,6 +175,7 @@ export const memorySchema = z.object({
       parts: z.array(z.string().max(20)).max(10).optional(),
       log: z.array(foundryLogEntry).max(400).optional(),
       edits: z.array(foundryEdit).max(40).optional(),
+      pins: z.array(foundryPin).max(40).optional(),
     })
     .optional(),
   // The player site: wiki entries sent, plus what the DM writes for it without a pack (a welcome, their own pages, the party list).

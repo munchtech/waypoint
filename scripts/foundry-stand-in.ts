@@ -46,11 +46,24 @@ export function mockWorld(origin: string) {
     }
     return to;
   };
-  const nested: Record<string, [string, string]> = {
-    JournalEntry: ['pages', 'JournalEntryPage'],
-    RollTable: ['results', 'TableResult'],
-    Scene: ['notes', 'Note'],
+  const nested: Record<string, [string, string][]> = {
+    JournalEntry: [['pages', 'JournalEntryPage']],
+    RollTable: [['results', 'TableResult']],
+    Scene: [
+      ['notes', 'Note'],
+      ['tokens', 'Token'],
+    ],
+    Actor: [['items', 'Item']],
   };
+  let made = 0;
+  // A token's own copy of its actor (dnd5e NPC tokens are unlinked), so each has its own hit points and conditions.
+  const synthetic = (base: any) => ({
+    id: base.id,
+    name: base.name,
+    hasPlayerOwner: !!base.hasPlayerOwner,
+    system: structuredClone(base.system || {}),
+    statuses: new Set<string>(),
+  });
   const store: Record<string, Docs<any>> = {
     Folder: new Docs(),
     JournalEntry: new Docs(),
@@ -62,38 +75,75 @@ export function mockWorld(origin: string) {
     const doc: any = { ...structuredClone(data), id: data._id };
     const n = nested[type];
     if (n) {
-      const [field, sub] = n;
-      const list = new Docs<any>();
-      const child = (e: any) => ({ ...structuredClone(e), id: e._id, parent: doc });
-      for (const e of data[field] || []) list.set(e._id, child(e));
-      doc[field] = list;
+      const lists: Record<string, Docs<any>> = {};
+      const child = (sub: string, e: any) => {
+        const c: any = { ...structuredClone(e), id: e._id, parent: doc };
+        if (sub === 'Token') c.actor = synthetic(store.Actor.get(e.actorId) || {});
+        c.update = async (change: any, o: any) => {
+          merge(c, change);
+          Hooks.call('update' + sub, c, change, o || {}, 'gm1');
+        };
+        return c;
+      };
+      for (const [field, sub] of n) {
+        const list = new Docs<any>();
+        for (const e of data[field] || []) list.set(e._id, child(sub, e));
+        doc[field] = list;
+        lists[sub] = list;
+      }
+      const listOf = (t: string) => {
+        assert.ok(lists[t], type + ' has no ' + t);
+        return lists[t];
+      };
       doc.createEmbeddedDocuments = async (t: string, add: any[], o: any) => {
-        assert.equal(t, sub);
-        assert.ok(o?.keepId, 'embedded ids kept');
+        const list = listOf(t);
+        if (t !== 'Token') assert.ok(o?.keepId, 'embedded ids kept');
+        const out = [];
         for (const e of add) {
-          if (list.has(e._id)) throw Error('Duplicate ' + e._id);
-          list.set(e._id, child(e));
+          const id = e._id || 'tok' + String(++made).padStart(13, '0');
+          if (list.has(id)) throw Error('Duplicate ' + id);
+          const c = child(t, { ...e, _id: id });
+          list.set(id, c);
+          out.push(c);
+          Hooks.call('create' + t, c, o || {}, 'gm1');
         }
+        return out;
       };
       doc.updateEmbeddedDocuments = async (t: string, change: any[], o: any) => {
-        assert.equal(t, sub);
+        const list = listOf(t);
         for (const e of change) {
           const old = list.get(e._id);
           if (!old) throw Error('No ' + e._id);
           merge(old, e);
-          if (t === 'JournalEntryPage')
-            Hooks.call('updateJournalEntryPage', old, e, o || {}, 'gm1');
+          Hooks.call('update' + t, old, e, o || {}, 'gm1');
         }
       };
       doc.deleteEmbeddedDocuments = async (t: string, ids: string[]) => {
-        assert.equal(t, sub);
+        const list = listOf(t);
         for (const id of ids) list.delete(id);
       };
     }
     if (type === 'Scene') {
-      doc.tokens = new Docs<any>();
       doc.activate = async () => void activated.push(doc.id);
       doc.view = async () => {};
+      Object.defineProperty(doc, 'dimensions', {
+        get: () => ({
+          sceneX: 0,
+          sceneY: 0,
+          sceneWidth: doc.width || 1000,
+          sceneHeight: doc.height || 1000,
+        }),
+      });
+    }
+    if (type === 'Actor') {
+      doc.statuses = new Set<string>();
+      doc.getTokenDocument = async (t: any) => ({
+        toObject: () => ({
+          ...structuredClone(doc.prototypeToken || {}),
+          ...structuredClone(t),
+          actorId: doc.id,
+        }),
+      });
     }
     return doc;
   };
@@ -111,24 +161,38 @@ export function mockWorld(origin: string) {
       for (const d of list) {
         const doc = store[type].get(d._id);
         if (!doc) throw Error('No ' + d._id);
-        if (nested[type] && nested[type][0] in d) throw Error('Embedded documents in an update');
+        if ((nested[type] || []).some(([field]) => field in d))
+          throw Error('Embedded documents in an update');
+        if (type === 'Actor' && 'prototypeToken' in d) throw Error('Token settings in an update');
         merge(doc, d);
       }
       return list;
     },
   });
   // The party: one player's character, with a token on the scene the GM is looking at.
-  const pc = {
+  const pc = make('Actor', {
     _id: 'pcWren0000000000',
-    id: 'pcWren0000000000',
     name: 'Wren',
-    hasPlayerOwner: true,
+    type: 'character',
     flags: {},
-    system: { attributes: { hp: { value: 9, max: 12 } } },
-  };
+    system: { details: { level: 3 }, attributes: { hp: { value: 9, max: 12 }, ac: { value: 15 } } },
+    items: [{ _id: 'clsRogue00000000', name: 'Rogue', type: 'class', system: { levels: 3 } }],
+  });
+  pc.hasPlayerOwner = true;
   store.Actor.set(pc.id, pc);
-  const tavern = make('Scene', { _id: 'tavern0000000000', name: 'Tavern', flags: {} });
-  tavern.tokens.set('tokWren', { id: 'tokWren', actorId: pc.id, actor: pc });
+  const users = new Docs<any>([
+    ['gm1', { id: 'gm1', name: 'Gamemaster', isGM: true }],
+    ['sam1', { id: 'sam1', name: 'Sam', isGM: false, character: pc }],
+  ]);
+  const tavern = make('Scene', {
+    _id: 'tavern0000000000',
+    name: 'Tavern',
+    width: 2000,
+    height: 1500,
+    grid: { size: 100 },
+    flags: {},
+  });
+  tavern.tokens.set('tokWren', { id: 'tokWren', actorId: pc.id, actor: pc, flags: {} });
   store.Scene.set(tavern.id, tavern);
   let combat: any = null,
     fights = 0;
@@ -152,10 +216,11 @@ export function mockWorld(origin: string) {
       createEmbeddedDocuments: async (t: string, list: any[]) => {
         assert.equal(t, 'Combatant');
         for (const d of list) {
-          const actor = d.actorId ? store.Actor.get(d.actorId) : null;
+          const token = d.tokenId ? store.Scene.get(d.sceneId)?.tokens.get(d.tokenId) : null;
+          const actor = token ? token.actor : d.actorId ? store.Actor.get(d.actorId) : null;
           const cb = {
             id: 'cb' + (combatants.size + 1),
-            name: d.name ?? actor?.name,
+            name: d.name ?? token?.name ?? actor?.name,
             actorId: d.actorId,
             actor,
             tokenId: d.tokenId,
@@ -253,6 +318,8 @@ export function mockWorld(origin: string) {
       },
     },
     collections: { get: (t: string) => store[t] },
+    users,
+    folders: store.Folder,
     journal: store.JournalEntry,
     tables: store.RollTable,
     actors: store.Actor,

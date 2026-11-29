@@ -1,8 +1,9 @@
 // The Foundry live link end to end: the window drives the app's real /api/foundry routes and bridge, and the real Waypoint
 // Bridge module runs in a stand-in Foundry world (scripts/foundry-stand-in.ts) that talks to it over 127.0.0.1.
 // Turning it on, pairing with a code, syncing (DM-only stays GM-only), Foundry chat into the table log and a line back,
-// a roll, showing a handout and a map, running an encounter in the tracker, an edit made in Foundry, bringing a
-// Foundry journal into the wiki, unpairing and turning it off.
+// a roll, running an encounter as hidden tokens with their stat blocks (hit points and conditions coming back), showing
+// a handout, a map and a wiki page, an edit made in Foundry, a pin moved and a note added there, bringing the party and a
+// Foundry journal in, unpairing and turning it off.
 //   node_modules/electron/dist/electron.exe scripts/ui-foundry-live.cjs [--out <dir>]
 const assert = require('node:assert/strict');
 const fs = require('node:fs'),
@@ -24,6 +25,9 @@ function fixture() {
   );
   const c = base.campaigns.find((x) => x.id === base.active);
   const at = '2026-11-28T00:00:00.000Z';
+  // One page the party knows, to show from the reader.
+  const told = c.memory.pages.find((p) => p.status === 'Confirmed');
+  told.visibility = 'Party knows';
   c.memory = {
     ...c.memory,
     playbook: { ...pack.playbook, state: pack.playbook.state || {}, log: pack.playbook.log || [] },
@@ -249,6 +253,31 @@ run(async (args) => {
     assert.match(fight, /Wren/);
     assert.match(fight, /hidden from players/);
     assert.equal(W.game.combat.started, true);
+    // Its creatures are hidden tokens on the scene the GM is viewing, each with its stat block.
+    const tavern = W.store.Scene.get('tavern0000000000');
+    const tokens = tavern.tokens.contents.filter((t) => t.flags?.world?.waypointFight);
+    assert(tokens.length > 0, 'Tokens placed');
+    assert(
+      tokens.every((t) => t.hidden && W.store.Actor.get(t.actorId)?.items?.size > 0),
+      'Hidden, with their stat blocks',
+    );
+    assert.match(
+      await text('.foundry-fight'),
+      new RegExp(tokens.length + ' hidden tokens? placed on Tavern\\.'),
+    );
+    // Damage and a condition in Foundry show on the turn.
+    tokens[0].actor.system.attributes.hp.value = 1;
+    tokens[0].actor.statuses.add('prone');
+    W.Hooks.call('updateActorDelta', {}, {}, {}, 'gm1');
+    await waitFor('the condition', async () =>
+      /prone/.test(await text('.foundry-turns .foundry-conditions')),
+    );
+    assert(
+      await s.run(
+        "[...document.querySelectorAll('.foundry-turns .foundry-hp')].some(m=>m.value===1)",
+      ),
+      'The hit points follow Foundry',
+    );
     const current = () => text('.foundry-turns li.current strong');
     const first = await current();
     await click('Next turn', '.foundry-fight');
@@ -292,6 +321,35 @@ run(async (args) => {
     assert.equal(await s.clickSelector('.foundry-show button'), 'ok');
     await waitFor('the scene active', () => W.activated.includes(scene.id));
 
+    // From the reader: a page the party knows can be shown to the players; a DM-only one can't.
+    const known = camp().memory.pages.find(
+      (p) => p.visibility === 'Party knows' && p.status !== 'Planned',
+    );
+    const secret = camp().memory.pages.find((p) => p.visibility !== 'Party knows');
+    assert.equal(await doStep(s, ['nav', 'Campaign hub']), 'ok');
+    const openPage = (title) =>
+      waitFor('the page ' + title, () =>
+        s.run(`(()=>{
+          const e=document.querySelector('select[aria-label="Reader category"]');
+          if(e&&e.value!=='Wiki'){e.value='Wiki';e.dispatchEvent(new Event('change',{bubbles:true}));return false}
+          const t=${JSON.stringify(title)},all=[...document.querySelectorAll('.reader-contents button')];
+          const b=all.find(b=>b.textContent.trim()===t)||all.find(b=>b.textContent.includes(t));
+          if(!b)return false;
+          b.click();
+          return !!document.querySelector('.reader-page>h2')?.textContent.includes(t);
+        })()`),
+      );
+    const showButton = (state) =>
+      s.run(`document.querySelector('.reader-actions .foundry-show button')?.disabled===${state}`);
+    await openPage(secret.title);
+    await waitFor('the button off for a DM-only page', () => showButton(true));
+    await openPage(known.title);
+    await waitFor('the button on', () => showButton(false));
+    assert.equal(await s.clickSelector('.reader-actions .foundry-show button'), 'ok');
+    const knownEntry = W.store.JournalEntry.contents.find((d) => key(d) === 'page:' + known.id);
+    await waitFor('the page shown', () => W.shown.includes(knownEntry.id));
+    await shot('reader-show', '.reader-actions');
+
     // An edit made in Foundry waits for the DM in the live panel (opened from the sidebar).
     const page = [...letter.pages.values()][0];
     await letter.updateEmbeddedDocuments(
@@ -323,6 +381,52 @@ run(async (args) => {
     await sleep(800);
     assert.equal(foundry().edits.length, 0, 'Waypoint’s own sync is not an edit to review');
 
+    // A shared pin's note moved in Foundry moves the pin; a note the GM adds there can become a party pin.
+    const dock = [...scene.notes.values()].find((n) => n.text === 'Old dock');
+    await dock.update({ x: 300, y: 400 }, {});
+    await waitFor('the pin to move', () => {
+      const p = camp().memory.maps[0].pins.find((x) => x.id === 'p1');
+      return p.x === 0.3 && p.y === 0.5;
+    });
+    await scene.createEmbeddedDocuments(
+      'Note',
+      [{ _id: 'gmStair000000001', text: 'Hidden stair', x: 500, y: 200, flags: {} }],
+      { keepId: true },
+    );
+    const offers = '.modal [aria-label="Notes added in Foundry"]';
+    await waitFor('the note offer', async () => /Hidden stair/.test(await text(offers)));
+    await shot('note-offer', offers);
+    await click('Pin for the party', offers);
+    const stairPin = await waitFor('the party pin', () =>
+      camp().memory.maps[0].pins.find((p) => p.id === 'fvtt-gmStair000000001'),
+    );
+    assert.deepEqual(
+      [stairPin.label, stairPin.x, stairPin.y, stairPin.shared, foundry().pins.length],
+      ['Hidden stair', 0.5, 0.25, true, 0],
+    );
+    await waitFor(
+      'the note tagged as the pin',
+      () => key(scene.notes.get('gmStair000000001')) === 'pin:m-quays:fvtt-gmStair000000001',
+    );
+    await sleep(2500);
+    assert.equal(
+      [...scene.notes.values()].filter((n) => n.text === 'Hidden stair').length,
+      1,
+      'The sync updates that note rather than adding another',
+    );
+
+    // The party comes from Foundry's player characters.
+    await click('Bring the party from Foundry', '.modal');
+    const party = '.modal [aria-label="Party from Foundry"]';
+    await waitFor('the characters', async () => /Wren/.test(await text(party)));
+    await click('Add 1 to the party', party);
+    await waitFor('Wren in the roster', () =>
+      (camp().memory.roster || []).some((r) => r.name === 'Wren' && r.level === 3),
+    );
+    await waitFor('the note', async () =>
+      /Brought Wren into the party roster\./.test(await text('.modal .foundry-live')),
+    );
+
     // A journal made in Foundry comes into the wiki; the players' one as Party knows.
     await W.create('JournalEntry', {
       _id: 'ownRumours000001',
@@ -339,14 +443,16 @@ run(async (args) => {
       ],
     });
     await click('Bring Foundry journals into the wiki', '.modal');
-    await waitFor('the list', async () => /Tavern rumours/.test(await text('.foundry-import')));
+    await waitFor('the list', async () =>
+      /Tavern rumours/.test(await text('[aria-label="Journals from Foundry"]')),
+    );
     assert.equal(
       await s.run(
         "(()=>{const l=[...document.querySelectorAll('.foundry-import label')].find(l=>/Tavern rumours/.test(l.textContent));l.querySelector('input').click();return l.textContent})()",
       ),
       'Tavern rumours · players can read it',
     );
-    await click('Bring 1 into the wiki', '.foundry-import');
+    await click('Bring 1 into the wiki', '[aria-label="Journals from Foundry"]');
     await waitFor('the wiki page', () =>
       camp().memory.pages.find((p) => p.id === 'foundry-ownRumours000001'),
     );
@@ -374,7 +480,7 @@ run(async (args) => {
       async () => !(await s.run("!!document.querySelector('.foundry-status')")),
     );
     console.log(
-      'Foundry live UI passed: turning on, the module zip, pairing with a code, a sync that keeps DM-only pages and pins GM-only, Foundry chat in the table log and a line back, a GM roll, an encounter in the tracker, a handout and a map shown, a Foundry edit reviewed and synced back, a Foundry journal brought into the wiki, unpairing and turning off.',
+      'Foundry live UI passed: turning on, the module zip, pairing with a code, a sync that keeps DM-only pages and pins GM-only, Foundry chat in the table log and a line back, a GM roll, an encounter as hidden tokens with hit points and conditions coming back, a handout, a map and a wiki page shown, a Foundry edit reviewed and synced back, a pin moved and a note pinned for the party, the party and a Foundry journal brought in, unpairing and turning off.',
     );
   } finally {
     s.close();

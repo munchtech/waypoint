@@ -1,6 +1,7 @@
 import MarkdownIt from 'markdown-it';
 import type { Campaign } from './campaign';
 import { kindTitles, partyKnows } from './campaign-book';
+import { creatureSheet, dnd5eActor, type Dnd5eActor } from './foundry-actor';
 import { bestiaryOf } from './homebrew';
 import { memoryOf, pageKinds, type WikiPage } from './memory';
 import { pageName } from './page-name';
@@ -85,6 +86,8 @@ export type FoundryCreature = {
   speed: number | null;
   abilities: Partial<Abilities>;
   biography: string;
+  // The full dnd5e NPC (lib/foundry-actor.ts): system data, items and token. Older files have only the numbers above.
+  dnd5e?: Dnd5eActor;
   flags: Flags;
 };
 export type FoundryBundle = {
@@ -174,6 +177,60 @@ export function creatureStats(block: Pick<StatBlock, 'body' | 'cr'>) {
       .replace(/^(\d+d\d+)\s*([+-])\s*/, '$1 $2 '),
     speed: speed ? Number(speed[1]) : null,
     abilities,
+  };
+}
+
+// A stat block as a Foundry creature, with the full dnd5e NPC. `id` makes the campaign's ids.
+export function foundryCreature(
+  b: Pick<StatBlock, 'id' | 'name' | 'body' | 'cr'>,
+  id: (key: string) => string,
+  folder: string | null,
+  biography: string,
+): FoundryCreature {
+  return {
+    _id: id('actor:' + b.id),
+    name: b.name,
+    folder,
+    ...creatureStats(b),
+    biography,
+    dnd5e: dnd5eActor(creatureSheet(b), b.name, {
+      id: (key) => id('actor:' + b.id + ':' + key),
+      html: foundryHtml,
+    }),
+    flags: { world: { waypoint: 'actor:' + b.id } },
+  };
+}
+// A rules library creature (lib/rules-import.ts) under an encounter's name, for a fight in Foundry. Its ids come from
+// the library entry and the name, not a campaign, so every campaign's fights use the same actor.
+export const rulesActorFolder: FoundryFolder = {
+  _id: foundryId('waypoint:rules-folder'),
+  name: 'Waypoint rules library',
+  type: 'Actor',
+  folder: null,
+  sorting: 'a',
+  sort: 0,
+  flags: { world: { waypoint: 'folder:rules' } },
+};
+export function foundryRulesCreature(
+  entry: { id: string; name: string; body: string; summary: string },
+  name = entry.name,
+): FoundryCreature {
+  const key = 'rules:' + entry.id + ':' + name,
+    cr = entry.summary.match(/\bCR\s*(\d+(?:\s*\/\s*\d+)?)/i)?.[1] || '',
+    id = (k: string) => foundryId(key + ':' + k);
+  const body = entry.body;
+  return {
+    _id: foundryId(key),
+    name,
+    folder: rulesActorFolder._id,
+    ...creatureStats({ body, cr }),
+    biography:
+      '<p><em>' + escape(entry.name) + ' from the rules library.</em></p>' + foundryHtml(body),
+    dnd5e: dnd5eActor(creatureSheet({ body, cr, summary: entry.summary }), name, {
+      id,
+      html: foundryHtml,
+    }),
+    flags: { world: { waypoint: 'rules:' + entry.name } },
   };
 }
 
@@ -370,14 +427,9 @@ export function foundryBundle(
     flags: flags('table:' + t.id),
   }));
   const actorRoot = blocks.length ? folder('actors', rootName, 'Actor', null) : null;
-  const actors: FoundryCreature[] = blocks.map((b) => ({
-    _id: id('actor:' + b.id),
-    name: b.name,
-    folder: actorRoot,
-    ...creatureStats(b),
-    biography: html(b.body, 'creature:' + b.name),
-    flags: flags('actor:' + b.id),
-  }));
+  const actors: FoundryCreature[] = blocks.map((b) =>
+    foundryCreature(b, id, actorRoot, html(b.body, 'creature:' + b.name)),
+  );
   return {
     format: 'waypoint-foundry',
     version: 1,

@@ -263,7 +263,7 @@
   border-radius: 6px;
   font-size: 13px;
 }
-.foundry-turns li > span {
+.foundry-turns li > span:first-child {
   text-align: right;
   font-variant-numeric: tabular-nums;
   color: var(--muted);
@@ -278,6 +278,27 @@
 .foundry-turns li.defeated strong {
   text-decoration: line-through;
   opacity: 0.6;
+}
+/* Hit points and conditions from Foundry, under the name. */
+.foundry-turns .foundry-hp {
+  grid-column: 2 / -1;
+  width: 100%;
+  height: 6px;
+}
+.foundry-conditions {
+  grid-column: 2 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+}
+.foundry-condition {
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 11px;
+  text-transform: capitalize;
+  background: light-dark(#f3e6d6, #3a2f22);
+  color: light-dark(#6b4a1f, #f0d3a8);
 }
 .foundry-roll {
   display: flex;

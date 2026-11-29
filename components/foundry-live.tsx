@@ -10,6 +10,7 @@ import {
   Eye,
   FileDown,
   Import,
+  MapPin,
   PlugZap,
   RefreshCw,
   Send,
@@ -23,24 +24,30 @@ import {
 import type { Campaign, Session } from '../lib/campaign';
 import type { DiceSpec } from '../lib/dice';
 import type { EncounterCreature } from '../lib/combat';
-import { memoryOf } from '../lib/memory';
+import { memoryOf, type FoundryPin } from '../lib/memory';
 import { htmlToMarkdown } from '../lib/foundry-html';
 import {
   addFoundryEdit,
   addFoundryLog,
-  foundryDocId,
+  addFoundryPin,
+  foundryCharacters,
   foundryOf,
+  importFoundryCharacters,
   importFoundryEntries,
   livePartLabels,
   liveParts,
   logEntryFrom,
+  moveFoundryPin,
   resolveFoundryEdit,
+  resolveFoundryPin,
   setFoundry,
+  type FoundryCharacter,
   type FoundryEntry,
   type LivePart,
   type TableEvent,
 } from '../lib/foundry-sync';
 import {
+  fightCommand,
   foundryCall,
   foundryDo,
   foundryFormula,
@@ -52,6 +59,7 @@ import {
   useFoundryLive,
 } from '../lib/foundry-live';
 import { isDesktop } from '../lib/transport';
+import { loadBase } from './creature-stats';
 
 const errorText = (e: unknown, fallback: string) => (e instanceof Error ? e.message : fallback);
 const clock = (at: number) =>
@@ -101,6 +109,17 @@ export function FoundryKeeper({
                 c.id === e.campaign
                   ? addFoundryEdit(c, e as Parameters<typeof addFoundryEdit>[1])
                   : c,
+              ),
+            );
+          // A pin dragged in Foundry moves on the map; a note added there waits to become a pin.
+          if (e.type === 'pin' || e.type === 'note')
+            setCampaigns((cs) =>
+              cs.map((c) =>
+                c.id !== e.campaign
+                  ? c
+                  : e.type === 'pin'
+                    ? moveFoundryPin(c, e as Parameters<typeof moveFoundryPin>[1])
+                    : addFoundryPin(c, e as Parameters<typeof addFoundryPin>[1]),
               ),
             );
           // A world paired while a campaign with no world is open becomes that campaign's world.
@@ -203,7 +222,9 @@ export function FoundryLivePanel({
   const [busy, setBusy] = useState(''),
     [note, setNote] = useState(''),
     [entries, setEntries] = useState<FoundryEntry[] | null>(null),
-    [chosen, setChosen] = useState<string[]>([]);
+    [chosen, setChosen] = useState<string[]>([]),
+    [heroes, setHeroes] = useState<FoundryCharacter[] | null>(null),
+    [picked, setPicked] = useState<string[]>([]);
   if (!isDesktop())
     return (
       <section className="campaign-book-panel foundry-live" aria-label="Foundry live link">
@@ -245,7 +266,24 @@ export function FoundryLivePanel({
         : 'Foundry already has everything.';
     });
   const pending = f.edits;
-  const wikiIds = new Set(memoryOf(campaign).pages.map((p) => p.id));
+  const mem = memoryOf(campaign);
+  const wikiIds = new Set(mem.pages.map((p) => p.id));
+  const partyNames = new Set((mem.roster || []).map((r) => r.name.trim().toLowerCase()));
+  // A note added in Foundry becomes a pin; a party pin's note is tagged as that pin first, so the next sync keeps it.
+  const takePin = (p: FoundryPin, as: 'dm' | 'party' | null) =>
+    run('pin', async () => {
+      const r = resolveFoundryPin(campaign, p.id, as);
+      if (r.full) return 'That map has as many pins as it can hold.';
+      if (r.pin && as === 'party' && pairing && online)
+        await foundryDo(pairing.id, [
+          { type: 'tag', scene: p.scene, id: p.id, key: 'pin:' + p.map + ':' + r.pin.id },
+        ]).catch(() => {});
+      update((c) => resolveFoundryPin(c, p.id, as).campaign);
+      if (!r.pin) return '';
+      return as === 'party'
+        ? 'Pinned for the party. The note in Foundry is that pin now.'
+        : 'Pinned for you only. The note in Foundry stays yours.';
+    });
   return (
     <section className="campaign-book-panel foundry-live" aria-label="Foundry live link">
       <div className="foundry-live-head">
@@ -491,6 +529,99 @@ export function FoundryLivePanel({
           ))}
         </section>
       )}
+      {f.pins.length > 0 && (
+        <section className="foundry-edits" aria-label="Notes added in Foundry">
+          <h4>Notes added in Foundry</h4>
+          {f.pins.map((p) => (
+            <div className="foundry-edit" key={p.id}>
+              <strong>{p.text || 'A note without a name'}</strong>
+              <p>
+                On {(mem.maps || []).find((x) => x.id === p.map)?.title || 'a map'}. Pin it on
+                Waypoint’s map too?
+              </p>
+              <div className="book-actions">
+                <button className="button" disabled={!!busy} onClick={() => takePin(p, 'party')}>
+                  <MapPin size={14} /> Pin for the party
+                </button>
+                <button className="text-button" disabled={!!busy} onClick={() => takePin(p, 'dm')}>
+                  Pin for me only
+                </button>
+                <button className="text-button" disabled={!!busy} onClick={() => takePin(p, null)}>
+                  <X size={14} /> Leave it in Foundry
+                </button>
+              </div>
+            </div>
+          ))}
+        </section>
+      )}
+      {pairing && online && (
+        <section className="foundry-import" aria-label="Party from Foundry">
+          {!heroes ? (
+            <button
+              className="text-button"
+              disabled={!!busy}
+              onClick={() =>
+                run('party', async () => {
+                  const [r] = await foundryDo(pairing.id, [{ type: 'characters' }]);
+                  const list = foundryCharacters(r.characters);
+                  setHeroes(list);
+                  setPicked(list.map((h) => h.id));
+                  return list.length ? '' : 'That world has no player characters yet.';
+                })
+              }
+            >
+              <Import size={14} /> Bring the party from Foundry
+            </button>
+          ) : (
+            <fieldset>
+              <legend>Player characters in Foundry</legend>
+              {heroes.map((h) => (
+                <label key={h.id}>
+                  <input
+                    type="checkbox"
+                    checked={picked.includes(h.id)}
+                    onChange={(ev) =>
+                      setPicked((now) =>
+                        ev.target.checked ? [...now, h.id] : now.filter((x) => x !== h.id),
+                      )
+                    }
+                  />
+                  {h.name}
+                  <small>
+                    {' · '}
+                    {h.classes || 'level ' + h.level}
+                    {h.player ? ' · ' + h.player : ''}
+                    {partyNames.has(h.name.toLowerCase())
+                      ? ' · in the party (updates the level)'
+                      : ''}
+                  </small>
+                </label>
+              ))}
+              <div className="book-actions">
+                <button
+                  className="button"
+                  disabled={!picked.length}
+                  onClick={() => {
+                    const chosenHeroes = heroes.filter((h) => picked.includes(h.id));
+                    update((c) => importFoundryCharacters(c, chosenHeroes));
+                    setHeroes(null);
+                    setNote(
+                      'Brought ' +
+                        chosenHeroes.map((h) => h.name).join(', ') +
+                        ' into the party roster.',
+                    );
+                  }}
+                >
+                  Add {picked.length || ''} to the party
+                </button>
+                <button className="text-button" onClick={() => setHeroes(null)}>
+                  Cancel
+                </button>
+              </div>
+            </fieldset>
+          )}
+        </section>
+      )}
       {pairing && online && (
         <section className="foundry-import" aria-label="Journals from Foundry">
           {!entries ? (
@@ -570,12 +701,15 @@ export function FoundryLivePanel({
 export function FoundryShowButton({
   campaign,
   handout,
+  page,
   map,
   label = 'Show in Foundry',
   disabled = '',
 }: {
   campaign: Campaign;
   handout?: string;
+  // A wiki page; only one the party knows can be shown.
+  page?: string;
   map?: string;
   label?: string;
   // Why it cannot be shown yet, if it cannot.
@@ -584,7 +718,7 @@ export function FoundryShowButton({
   const { pairing, online } = useFoundryWorld(campaign);
   const [state, setState] = useState<{ busy: boolean; said: string }>({ busy: false, said: '' });
   if (!pairing || !online) return null;
-  const part: LivePart = map ? 'maps' : 'handouts';
+  const part: LivePart = map ? 'maps' : page ? 'wiki' : 'handouts';
   if (!foundryOf(campaign).parts.includes(part)) return null;
   return (
     <span className="foundry-show">
@@ -597,7 +731,7 @@ export function FoundryShowButton({
         }
         onClick={() => {
           setState({ busy: true, said: '' });
-          showInFoundry(campaign, pairing.id, { handout, map }).then(
+          showInFoundry(campaign, pairing.id, { handout, page, map }).then(
             () =>
               setState({ busy: false, said: map ? 'Players see this map.' : 'Shown to players.' }),
             (e) => setState({ busy: false, said: errorText(e, 'Foundry could not show it.') }),
@@ -618,10 +752,12 @@ export function FoundryShowButton({
 // Runs an encounter in Foundry's combat tracker and follows the fight there: whose turn, next, back, end.
 export function FoundryFight({
   campaign,
+  fight: fightId,
   title,
   creatures,
 }: {
   campaign: Campaign;
+  fight: string;
   title: string;
   creatures: EncounterCreature[];
 }) {
@@ -647,23 +783,28 @@ export function FoundryFight({
   };
   const start = () =>
     act(async () => {
-      // Waypoint's creatures go over first, so the fight uses their stat blocks.
+      // Synced creatures go over first, so the fight uses their newest stat blocks; the fight brings any it still needs.
       if (foundryOf(campaign).parts.includes('creatures')) await syncCampaign(campaign, pairing.id);
       const [r] = await foundryDo(pairing.id, [
-        {
-          type: 'combat',
-          start: true,
-          creatures: creatures.map((c) => ({
-            name: c.name,
-            count: c.count,
-            ...(c.statblock ? { actor: foundryDocId(campaign, 'actor:' + c.statblock) } : {}),
-          })),
-        },
+        await fightCommand(campaign, fightId, creatures, loadBase),
       ]);
       const missing = Array.isArray(r.missing) ? (r.missing as string[]) : [];
-      return missing.length
-        ? 'No actor in Foundry for ' + missing.join(', ') + ', so they have no stat block.'
-        : '';
+      const placed = Number(r.placed) || 0;
+      return [
+        placed
+          ? placed +
+            ' hidden token' +
+            (placed === 1 ? '' : 's') +
+            ' placed on ' +
+            (String(r.scene || '') || 'the scene') +
+            '. Reveal them in Foundry when the party sees them.'
+          : '',
+        missing.length
+          ? 'No actor in Foundry for ' + missing.join(', ') + ', so they have no stat block.'
+          : '',
+      ]
+        .filter(Boolean)
+        .join(' ');
     });
   const turn = (action: string) =>
     act(() => foundryDo(pairing.id, [{ type: 'turn', action }]).then(() => ''));
@@ -707,6 +848,29 @@ export function FoundryFight({
                   {c.player ? 'player' : c.hidden ? 'hidden from players' : ''}
                   {c.hp ? ' · ' + c.hp.value + '/' + c.hp.max + ' hp' : ''}
                 </small>
+                {c.hp && c.hp.max > 0 && (
+                  <meter
+                    className="foundry-hp"
+                    min={0}
+                    max={c.hp.max}
+                    low={c.hp.max / 4}
+                    high={c.hp.max / 2}
+                    optimum={c.hp.max}
+                    value={Math.max(0, c.hp.value)}
+                    aria-label={c.name + ' hit points'}
+                  />
+                )}
+                {(c.conditions || []).some((x) => typeof x === 'string') && (
+                  <span className="foundry-conditions">
+                    {(c.conditions || [])
+                      .filter((x) => typeof x === 'string')
+                      .map((x) => (
+                        <span key={x} className="foundry-condition">
+                          {x}
+                        </span>
+                      ))}
+                  </span>
+                )}
               </li>
             ))}
           </ol>
@@ -717,8 +881,8 @@ export function FoundryFight({
             <Swords size={15} /> {busy ? 'Setting up…' : 'Run in Foundry'}
           </button>
           <span className="muted">
-            Adds {title}’s creatures, hidden and with initiative rolled, and the party’s tokens on
-            the scene you are viewing.
+            Puts {title}’s creatures on the scene you are viewing as hidden tokens with their stat
+            blocks, rolls their initiative and adds the party’s tokens there.
           </span>
         </div>
       )}
