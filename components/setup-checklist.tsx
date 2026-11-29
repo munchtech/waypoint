@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { ArrowRight, Check, FileUp, MessageCircleQuestion } from 'lucide-react';
+import { ArrowRight, Check, FileText, FileUp, MessageCircleQuestion } from 'lucide-react';
 import type { Campaign } from '../lib/campaign';
 import { setupSteps, type SetupStep } from '../lib/setup-steps';
 import WorldSketch from './world-sketch';
+import DocImport from './doc-import';
 
 const key = (id: string) => 'waypoint-setup-hidden:' + id;
 function hiddenFor(id: string) {
@@ -33,11 +34,13 @@ export default function SetupChecklist({
 }) {
   const [hidden, setHidden] = useState(() => hiddenFor(campaign.id)),
     [hiddenFor_, setHiddenFor] = useState(campaign.id),
-    [sketching, setSketching] = useState(false);
+    [sketching, setSketching] = useState(false),
+    [importing, setImporting] = useState(false);
   if (hiddenFor_ !== campaign.id) {
     setHiddenFor(campaign.id);
     setHidden(hiddenFor(campaign.id));
     setSketching(false);
+    setImporting(false);
   }
   const steps = setupSteps(campaign),
     done = steps.filter((s) => s.done).length;
@@ -106,23 +109,47 @@ export default function SetupChecklist({
       </ol>
       <div className="setup-import">
         <p>
-          <strong>Already have notes?</strong> Bring them in and Waypoint proposes wiki pages from
-          them. Nothing is added until you approve it.
+          <strong>Already have notes?</strong> Turn a document into wiki pages, one for each
+          heading, or let Claude read your notes and propose pages. Nothing is added until you
+          choose it.
         </p>
-        <div className="setup-import-actions">
-          <button className="button" onClick={onImport}>
-            <FileUp size={14} />
-            Import a notes file
-          </button>
-          <button className="button" onClick={onAsk}>
-            <MessageCircleQuestion size={14} />
-            Attach a document in Ask
-          </button>
-        </div>
-        <p className="tiny muted">
-          A notes file (.txt or .md) goes into the Session journal; press Find what’s new to read
-          it. In Ask, choose Make changes to attach a PDF, a document or a photo of your notes.
-        </p>
+        {importing ? (
+          <DocImport
+            campaign={campaign}
+            update={update}
+            onCancel={() => setImporting(false)}
+            onDone={(n) => {
+              setImporting(false);
+              notify(
+                n
+                  ? `${n} ${n === 1 ? 'page' : 'pages'} added to the World wiki from your document.`
+                  : 'Those pages are already in the wiki.',
+              );
+            }}
+          />
+        ) : (
+          <>
+            <div className="setup-import-actions">
+              <button className="button" onClick={() => setImporting(true)}>
+                <FileText size={14} />
+                Turn a document into pages
+              </button>
+              <button className="button" onClick={onImport}>
+                <FileUp size={14} />
+                Import a notes file
+              </button>
+              <button className="button" onClick={onAsk}>
+                <MessageCircleQuestion size={14} />
+                Attach a document in Ask
+              </button>
+            </div>
+            <p className="tiny muted">
+              Turning a document into pages works on its headings and doesn’t use Claude. A notes
+              file (.txt or .md) goes into the Session journal; press Find what’s new to read it. In
+              Ask, choose Make changes to attach a PDF, a document or a photo of your notes.
+            </p>
+          </>
+        )}
       </div>
     </section>
   );

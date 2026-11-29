@@ -83,6 +83,7 @@ import {
 } from '../lib/player-site';
 import { rememberSitePath, siteFileName, sitePathFor } from '../lib/site-file';
 import { sketchPages } from '../lib/world-sketch';
+import { docPages, docSections } from '../lib/doc-import';
 import { setupSteps } from '../lib/setup-steps';
 import {
   breakDue,
@@ -3286,6 +3287,140 @@ test('a player site without a pack shows the welcome, the DM’s own pages and t
   const sent = sendEntry(c, pageDraft(memoryOf(c).pages[0]), 'session-demo');
   assert.deepEqual(siteExtras(sent), siteExtras(c));
   assert.deepEqual(siteExtras(takeDown(sent, sentEntries(sent)[0].id)), siteExtras(c));
+});
+test('A campaign document becomes wiki pages, one for each heading, without Claude', () => {
+  const fresh: Campaign = { ...demo, id: 'fresh', memory: undefined },
+    NL = String.fromCharCode(10);
+  const doc = [
+    '---',
+    'title: front matter is skipped',
+    '---',
+    'The Bell Below',
+    '==============',
+    'A drowned bell rings under a marsh town.',
+    '',
+    '## People',
+    '### Mira',
+    'The lamplighter who hires the party.',
+    '',
+    '### Old Tam',
+    '## Places',
+    '### Saltmarsh',
+    'A marsh town.',
+    '',
+    '```',
+    '# not a heading inside code',
+    '```',
+    '### The Rusty Anchor Inn',
+    'Where the party sleeps.',
+    '',
+    '***',
+    '## Factions',
+    '### The Tide Cult',
+    'Want the bell rung.',
+    '## House rules',
+    '### Flanking',
+    'Flanking gives advantage.',
+    '',
+    'Hooks',
+    '-----',
+    '### Find the bell',
+    'Mira pays 50 gp.',
+    '## Mira',
+    'Also keeps the lighthouse.',
+  ].join(NL);
+  const { sections, more } = docSections(fresh, doc);
+  assert.equal(more, 0);
+  assert.deepEqual(
+    sections.map((s) => [s.title, s.kind, s.group]),
+    [
+      ['The Bell Below', 'Lore', ''],
+      ['Mira', 'NPC', 'People'],
+      ['Old Tam', 'NPC', 'People'],
+      ['Saltmarsh', 'Location', 'Places'],
+      ['The Rusty Anchor Inn', 'Location', 'Places'],
+      ['The Tide Cult', 'Faction', 'Factions'],
+      ['Flanking', 'Ruling', 'House rules'],
+      ['Find the bell', 'Quest', 'Hooks'],
+    ],
+  );
+  const mira = sections.find((s) => s.title === 'Mira')!;
+  assert.equal(
+    mira.body,
+    'The lamplighter who hires the party.' + NL + NL + 'Also keeps the lighthouse.',
+  );
+  assert.equal(sections.find((s) => s.title === 'Saltmarsh')!.body.includes('not a heading'), true);
+  assert.equal(
+    sections.find((s) => s.title === 'The Rusty Anchor Inn')!.body,
+    'Where the party sleeps.',
+  );
+  // Plain text, as copied from a word processor: capitals or a colon make a group heading.
+  const plain = docSections(
+    fresh,
+    [
+      'PEOPLE',
+      '',
+      'Mira',
+      'The lamplighter.',
+      '',
+      'Places:',
+      'Saltmarsh',
+      'A marsh town.',
+      'It floods.',
+    ].join(NL),
+  ).sections;
+  assert.deepEqual(
+    plain.map((s) => [s.title, s.kind]),
+    [
+      ['Mira', 'NPC'],
+      ['Saltmarsh', 'Location'],
+    ],
+  );
+  assert.equal(
+    docSections(fresh, 'Just one paragraph with no headings at all.').sections.length,
+    0,
+  );
+  let n = 0;
+  const pages = docPages(
+    fresh,
+    sections.map((s) => ({ ...s, known: s.title === 'Saltmarsh' })),
+    '2026-11-28T00:00:00.000Z',
+    () => 'doc' + ++n,
+  );
+  assert.equal(pages.length, 8);
+  for (const p of pages) assert.ok(wikiPage.safeParse(p).success);
+  assert.deepEqual(
+    pages
+      .filter((p) => ['Saltmarsh', 'Mira', 'Find the bell'].includes(p.title))
+      .map((p) => [p.title, p.status, p.visibility]),
+    [
+      ['Mira', 'Planned', 'DM only'],
+      ['Saltmarsh', 'Confirmed', 'Party knows'],
+      ['Find the bell', 'Unresolved', 'DM only'],
+    ],
+  );
+  // A title the wiki already has is marked and never added again.
+  const filled: Campaign = { ...fresh, memory: { ...memoryOf(fresh), pages } };
+  const again = docSections(
+    filled,
+    '## mira' + NL + 'Again.' + NL + '## Pellmoor' + NL + 'A new town.',
+  ).sections;
+  assert.deepEqual(
+    again.map((s) => [s.title, s.existing]),
+    [
+      ['mira', true],
+      ['Pellmoor', false],
+    ],
+  );
+  assert.deepEqual(
+    docPages(
+      filled,
+      again.map((s) => ({ ...s, known: false })),
+      '2026-11-28T00:00:00.000Z',
+      () => 'x',
+    ).map((p) => p.title),
+    ['Pellmoor'],
+  );
 });
 test('Sketch your world adds linked pages, with what players know marked Party knows', () => {
   const fresh: Campaign = { ...demo, id: 'fresh', memory: undefined };

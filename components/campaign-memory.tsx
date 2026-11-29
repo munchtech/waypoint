@@ -5,6 +5,7 @@ import MentionedIn from './mentioned-in';
 import BookText from './book-text';
 import { useWikiDraft } from './use-wiki-draft';
 import WorldSketch from './world-sketch';
+import DocImport from './doc-import';
 import { isDesktop } from '../lib/transport';
 import { plainPreview } from '../lib/plain-text';
 import { pageName } from '../lib/page-name';
@@ -23,6 +24,7 @@ import {
   ArrowRight,
   Send,
   Dices,
+  FileUp,
 } from 'lucide-react';
 import { pageDraft, type WikiDraft } from '../lib/player-site';
 import type { Campaign } from '../lib/campaign';
@@ -104,6 +106,7 @@ export default function CampaignMemory({
     [title, setTitle] = useState(''),
     [message, setMessage] = useState(''),
     [sketching, setSketching] = useState(false),
+    [importing, setImporting] = useState(false),
     [noteSession, setNoteSession] = useState(sessionId);
   const [noteSessionFor, setNoteSessionFor] = useState(sessionId);
   if (noteSessionFor !== sessionId) {
@@ -454,6 +457,9 @@ export default function CampaignMemory({
               <option value="campaign">Campaign order</option>
               <option value="title">Title order</option>
             </select>
+            <button className="button" onClick={() => setImporting(true)}>
+              <FileUp size={16} /> Import a document
+            </button>
             <button className="button" onClick={newLootTable}>
               <Dices size={16} /> New loot table
             </button>
@@ -463,6 +469,24 @@ export default function CampaignMemory({
           </div>
           <div className="memory-columns">
             <section className="wiki-cards">
+              {importing && (
+                <div className="paper doc-import-panel">
+                  <h3>Import a document</h3>
+                  <DocImport
+                    campaign={campaign}
+                    update={update}
+                    onCancel={() => setImporting(false)}
+                    onDone={(n) => {
+                      setImporting(false);
+                      setMessage(
+                        n
+                          ? `${n} ${n === 1 ? 'page' : 'pages'} added from your document.`
+                          : 'Nothing to add.',
+                      );
+                    }}
+                  />
+                </div>
+              )}
               {shownPages
                 .sort((a, b) =>
                   order === 'title'
@@ -502,6 +526,7 @@ export default function CampaignMemory({
                 </div>
               )}
               {!m.pages.length &&
+                !importing &&
                 (sketching ? (
                   <div className="paper">
                     <h3>Sketch your world</h3>
@@ -524,12 +549,15 @@ export default function CampaignMemory({
                     <BookOpen size={30} />
                     <h3>No wiki pages yet</h3>
                     <p>
-                      Sketch the basics in a few lines, add a page, or review discoveries from your
-                      session journal. Rumors and plans are kept apart from confirmed facts.
+                      Sketch the basics in a few lines, bring in a document you already have, or add
+                      a page. Rumors and plans are kept apart from confirmed facts.
                     </p>
                     <div className="empty-actions">
                       <button className="button primary" onClick={() => setSketching(true)}>
                         Sketch your world
+                      </button>
+                      <button className="button" onClick={() => setImporting(true)}>
+                        Import a document
                       </button>
                       <button className="button" onClick={newPage}>
                         Create a page
