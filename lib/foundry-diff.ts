@@ -43,29 +43,29 @@ export function keyPart(key: string) {
   return null;
 }
 
-export function diffBundle<D extends Flagged>(
-  bundle: LiveBundle<D>,
+export function diffBundle<B extends LiveBundle>(
+  bundle: B,
   have: ReportedDoc[],
   parts: readonly string[],
   full = false,
 ) {
   const known = new Map(have.map((d) => [d.id, d]));
   let same = 0;
-  const changed = <T extends D>(list: T[]) =>
+  const changed = <T extends Flagged>(list: T[]) =>
     list.filter((d) => {
       const k = known.get(d._id);
       const fresh = full || !k || k.retired || k.hash !== d.flags.world.waypointHash;
       if (!fresh) same++;
       return fresh;
     });
-  const out: LiveBundle<D> = {
+  const out = {
     ...bundle,
     folders: changed(bundle.folders),
     journal: changed(bundle.journal),
     tables: changed(bundle.tables),
     actors: changed(bundle.actors),
     scenes: changed(bundle.scenes),
-  };
+  } as B;
   const ids = new Set(
     [bundle.folders, bundle.journal, bundle.tables, bundle.actors, bundle.scenes].flatMap((l) =>
       l.map((d) => d._id),

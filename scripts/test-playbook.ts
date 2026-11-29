@@ -128,6 +128,22 @@ import {
   foundrySummary,
 } from '../lib/foundry-export';
 import { foundryMacro } from '../lib/foundry-macro';
+import http from 'node:http';
+import { FoundryBridge, crc32, type BridgeSaved } from '../desktop/foundry-bridge';
+import { foundryLink, moduleFiles } from '../desktop/foundry-link';
+import { diffBundle, keyPart, type LiveBundle } from '../lib/foundry-diff';
+import { htmlToMarkdown } from '../lib/foundry-html';
+import {
+  addFoundryEdit,
+  addFoundryLog,
+  foundryDocId,
+  foundryOf,
+  importFoundryEntries,
+  liveBundle,
+  liveParts,
+  logEntryFrom,
+  resolveFoundryEdit,
+} from '../lib/foundry-sync';
 
 const pack = updatePackSchema.parse(packJson);
 let failures = 0;
@@ -2443,6 +2459,1115 @@ await asyncTest(
     assert.deepEqual(old.last(), ['error', 'Waypoint imports need Foundry VTT 10 or newer.']);
   },
 );
+
+// The Foundry live link: the campaign as a live bundle, what a sync sends, the bridge's pairing and the Waypoint Bridge
+// module itself, run against a stand-in for the parts of Foundry it uses.
+const PNG =
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+// One page the party knows, one only the DM does.
+const liveSecret = memoryOf(installed).pages.find(
+  (p) => p.visibility === 'DM only' && p.status === 'Confirmed',
+)!;
+const liveKnown = {
+  ...memoryOf(installed).pages.find((p) => p.status === 'Confirmed' && p.id !== liveSecret.id)!,
+  visibility: 'Party knows' as const,
+};
+const live: Campaign = {
+  ...installed,
+  memory: {
+    ...memoryOf(installed),
+    pages: memoryOf(installed).pages.map((p) => (p.id === liveKnown.id ? liveKnown : p)),
+    handouts: [
+      { id: 'h1', title: 'A letter', body: 'Come alone.', sourcePageIds: [], updated: 'T' },
+    ],
+    maps: [
+      {
+        id: 'm1',
+        title: 'Harbour',
+        image: 'data:image/png;base64,' + PNG,
+        width: 1000,
+        height: 800,
+        updated: 'T',
+        pins: [
+          { id: 'p1', x: 0.1, y: 0.2, label: 'Dock', pageId: liveKnown.id, note: '', shared: true },
+          {
+            id: 'p2',
+            x: 0.5,
+            y: 0.5,
+            label: 'Smugglers’ cave',
+            note: 'The cult hides here.',
+            shared: false,
+          },
+          { id: 'p3', x: 0.7, y: 0.3, label: 'Lighthouse', note: 'Tall.', shared: true },
+          {
+            id: 'p4',
+            x: 0.9,
+            y: 0.9,
+            label: 'Old gate',
+            pageId: liveSecret.id,
+            note: '',
+            shared: true,
+          },
+        ],
+      },
+    ],
+  },
+};
+type AnyBundle = ReturnType<typeof liveBundle>['bundle'];
+const docsOf = (b: AnyBundle) =>
+  (
+    [
+      ['Folder', b.folders],
+      ['JournalEntry', b.journal],
+      ['RollTable', b.tables],
+      ['Actor', b.actors],
+      ['Scene', b.scenes],
+    ] as const
+  ).flatMap(([type, list]) =>
+    (list as LiveBundle['journal']).map((d) => ({
+      id: d._id,
+      type,
+      key: d.flags.world.waypoint,
+      hash: d.flags.world.waypointHash || '',
+      campaign: d.flags.world.waypointCampaign || '',
+    })),
+  );
+
+test('a live sync keeps DM-only pages and pins GM-only, and puts only shared pins on the scene', () => {
+  assert.ok(liveKnown && liveSecret);
+  const { bundle, assets } = liveBundle(live, [...liveParts], 'T');
+  const entries = new Map(bundle.journal.map((j) => [j._id, j]));
+  const byKey = (b: AnyBundle, key: string) =>
+    b.journal.find((j) => j.flags.world.waypoint === key)!;
+  assert.equal(byKey(bundle, 'page:' + liveSecret.id).ownership.default, NONE);
+  assert.equal(byKey(bundle, 'page:' + liveKnown.id).ownership.default, OBSERVER);
+  const dm = byKey(bundle, 'mapdm:m1'),
+    pins = byKey(bundle, 'mappins:m1');
+  assert.equal(dm.ownership.default, NONE);
+  assert.deepEqual(
+    dm.pages.map((p) => p.name),
+    ['Dock', 'Smugglers’ cave', 'Lighthouse', 'Old gate'],
+  );
+  assert.match(dm.pages[1].text.content, /Only you see this pin[^]*The cult hides here/);
+  assert.equal(pins.ownership.default, OBSERVER);
+  // A shared pin on a DM-only page gets a page of its own with only its name.
+  assert.deepEqual(
+    pins.pages.map((p) => [p.name, p.text.content]),
+    [
+      ['Lighthouse', '<p>Lighthouse</p>'],
+      ['Old gate', '<p>Old gate</p>'],
+    ],
+  );
+  const scene = bundle.scenes[0];
+  assert.deepEqual(
+    scene.notes.map((n) => [n.text, n.x, n.y]),
+    [
+      ['Dock', 100, 160],
+      ['Lighthouse', 700, 240],
+      ['Old gate', 900, 720],
+    ],
+  );
+  // Every note opens an entry players may read, so no note shows what they shouldn't see.
+  for (const n of scene.notes) assert.equal(entries.get(n.entryId)!.ownership.default, OBSERVER);
+  assert.equal(scene.notes[0].entryId, byKey(bundle, 'page:' + liveKnown.id)._id);
+  assert.equal(scene.notes[0].pageId, foundryDocId(live, 'page:' + liveKnown.id + ':text'));
+  assert.ok(!JSON.stringify([scene, pins]).includes('cult'));
+  assert.deepEqual(
+    [scene.ownership.default, scene.navigation, scene.background.src],
+    [NONE, false, null],
+  );
+  assert.deepEqual(Object.keys(assets), [scene.asset!.id]);
+  assert.equal(scene.asset!.name, scene.asset!.id + '.png');
+  assert.equal(scene._id, foundryDocId(live, 'scene:m1'));
+  // Hashes don't depend on when, so an unchanged campaign sends nothing.
+  const later = liveBundle(live, [...liveParts], 'T2').bundle;
+  assert.deepEqual(docsOf(later), docsOf(bundle));
+  assert.ok(docsOf(bundle).every((d) => d.campaign === live.id && d.hash.length === 16));
+  // Without the wiki, shared pins open the map's own pin entry.
+  const mapsOnly = liveBundle(live, ['maps'], 'T').bundle;
+  assert.ok(mapsOnly.scenes[0].notes.every((n) => n.entryId === byKey(mapsOnly, 'mappins:m1')._id));
+  assert.equal(mapsOnly.tables.length + mapsOnly.actors.length, 0);
+  assert.equal(liveBundle(live, ['wiki'], 'T').bundle.scenes.length, 0);
+});
+
+test('a live sync sends only what changed and retires only what Waypoint dropped', () => {
+  const { bundle } = liveBundle(live, [...liveParts], 'T');
+  const have = docsOf(bundle);
+  assert.equal(diffBundle(bundle, [], liveParts).send, have.length);
+  const same = diffBundle(bundle, have, liveParts);
+  assert.deepEqual([same.empty, same.same, same.send, same.retire], [true, have.length, 0, 0]);
+  assert.equal(diffBundle(bundle, have, liveParts, true).send, have.length);
+  const changed = structuredClone(live);
+  const cm = memoryOf(changed);
+  cm.pages = cm.pages
+    .filter((p) => p.id !== liveSecret.id)
+    .map((p) => (p.id === liveKnown.id ? { ...p, body: 'Changed.' } : p));
+  const next = liveBundle(changed, [...liveParts], 'T').bundle;
+  const d = diffBundle(next, have, liveParts);
+  assert.ok(d.bundle.journal.some((j) => j.flags.world.waypoint === 'page:' + liveKnown.id));
+  assert.ok(d.send < have.length / 2, 'only the changed documents: ' + d.send);
+  assert.deepEqual(d.bundle.retire, [
+    { type: 'JournalEntry', id: foundryDocId(live, 'page:' + liveSecret.id) },
+  ]);
+  assert.deepEqual(
+    d.bundle.retiredFolders.map((f) => (f as unknown as { type: string }).type),
+    ['JournalEntry'],
+  );
+  // Turning the wiki off doesn't retire it, nor are another campaign's documents touched.
+  assert.equal(diffBundle(liveBundle(changed, ['maps'], 'T').bundle, have, ['maps']).retire, 0);
+  assert.equal(
+    diffBundle(
+      next,
+      have.map((h) => ({ ...h, campaign: 'other' })),
+      liveParts,
+    ).retire,
+    0,
+  );
+  // What was retired and comes back is sent again.
+  const secretId = foundryDocId(live, 'page:' + liveSecret.id);
+  const back = diffBundle(
+    bundle,
+    have.map((h) => (h.id === secretId ? { ...h, retired: true } : h)),
+    liveParts,
+  );
+  assert.deepEqual(
+    back.bundle.journal.map((j) => j._id),
+    [secretId],
+  );
+  assert.deepEqual(
+    ['page:x', 'handout:x', 'sessions', 'actor:x', 'table:x', 'mapdm:x', 'folder:x'].map(keyPart),
+    ['wiki', 'handouts', 'sessions', 'creatures', 'tables', 'maps', null],
+  );
+});
+
+test('Foundry journal HTML comes back as Markdown, without scripts or unsafe links', () => {
+  assert.equal(
+    htmlToMarkdown(
+      '<h2>The Dock</h2><p>Smells of <strong>tar</strong> &amp; <em>fish</em>.<br>Ask @UUID[JournalEntry.abc]{Mara}.</p>' +
+        '<ul><li>One<ul><li>Inner</li></ul></li><li>Two</li></ul><script>alert(1)</script>' +
+        '<p><a href="javascript:alert(1)">bad</a> and <a href="https://example.com/a b">good</a></p>',
+    ),
+    '## The Dock\n\nSmells of **tar** & *fish*.  \nAsk Mara.\n\n- One\n  - Inner\n- Two\n\nbad and [good](https://example.com/a%20b)',
+  );
+  assert.equal(
+    htmlToMarkdown(
+      '<blockquote><p>Quoted</p></blockquote><ol><li>a</li><li>b</li></ol><hr><p>&#8212;end&nbsp;</p>',
+    ),
+    '> Quoted\n\n1. a\n2. b\n\n---\n\n—end',
+  );
+  assert.equal(htmlToMarkdown(''), '');
+});
+
+// A request to the bridge as a browser would send it, with the Host and Origin it sets.
+type Answer = {
+  status: number;
+  body: Record<string, unknown> & { error?: string };
+  raw: Buffer;
+  headers: http.IncomingHttpHeaders;
+};
+const bridgeCall = (
+  port: number,
+  method: string,
+  at: string,
+  o: { body?: unknown; headers?: Record<string, string>; host?: string } = {},
+) =>
+  new Promise<Answer>((resolve, reject) => {
+    const data = o.body === undefined ? undefined : Buffer.from(JSON.stringify(o.body));
+    const r = http.request(
+      {
+        host: '127.0.0.1',
+        port,
+        method,
+        path: at,
+        headers: {
+          Host: o.host ?? '127.0.0.1:' + port,
+          ...(data ? { 'Content-Type': 'application/json', 'Content-Length': data.length } : {}),
+          ...o.headers,
+        },
+      },
+      (res) => {
+        const chunks: Buffer[] = [];
+        res.on('data', (c: Buffer) => chunks.push(c));
+        res.on('end', () => {
+          const raw = Buffer.concat(chunks);
+          let body = {};
+          try {
+            body = JSON.parse(raw.toString('utf8'));
+          } catch {
+            // Not JSON.
+          }
+          resolve({ status: res.statusCode || 0, body, raw, headers: res.headers });
+        });
+      },
+    );
+    r.on('error', reject);
+    r.end(data);
+  });
+const readZip = (zip: Buffer) => {
+  const out: Record<string, string> = {};
+  let at = 0;
+  while (zip.readUInt32LE(at) === 0x04034b50) {
+    const crc = zip.readUInt32LE(at + 14),
+      size = zip.readUInt32LE(at + 18),
+      n = zip.readUInt16LE(at + 26),
+      extra = zip.readUInt16LE(at + 28);
+    const name = zip.subarray(at + 30, at + 30 + n).toString('utf8');
+    const data = zip.subarray(at + 30 + n + extra, at + 30 + n + extra + size);
+    assert.equal(crc32(data), crc, 'crc of ' + name);
+    out[name] = data.toString('utf8');
+    at += 30 + n + extra + size;
+  }
+  assert.equal(zip.readUInt32LE(zip.length - 22), 0x06054b50);
+  assert.equal(zip.readUInt16LE(zip.length - 12), Object.keys(out).length);
+  return out;
+};
+const pause = (ms: number) => new Promise((done) => setTimeout(done, ms));
+
+await asyncTest(
+  'the Foundry bridge answers only on 127.0.0.1 and pairs a world once, with a short-lived code',
+  async () => {
+    let clock = 1_000_000;
+    let saved: BridgeSaved | null = null;
+    const bridge = new FoundryBridge({
+      save: (s) => (saved = structuredClone(s)),
+      version: '9.9',
+      module: moduleFiles,
+      wait: 60,
+      now: () => clock,
+    });
+    const started = await bridge.start(0);
+    const port = started.port,
+      O = 'http://localhost:30000';
+    try {
+      assert.deepEqual([started.on, started.url], [true, 'http://127.0.0.1:' + port]);
+      assert.equal(crc32(Buffer.from('123456789')), 0xcbf43926);
+      assert.deepEqual((await bridgeCall(port, 'GET', '/v1/ping')).body, {
+        app: 'waypoint',
+        bridge: 1,
+        version: '9.9',
+      });
+      // A page on another name for this computer (DNS rebinding) gets nothing.
+      assert.equal(
+        (await bridgeCall(port, 'GET', '/v1/ping', { host: 'evil.example:' + port })).status,
+        421,
+      );
+      const pre = await bridgeCall(port, 'OPTIONS', '/v1/hello', { headers: { Origin: O } });
+      assert.deepEqual(
+        [
+          pre.status,
+          pre.headers['access-control-allow-origin'],
+          pre.headers['access-control-allow-private-network'],
+        ],
+        [204, O, 'true'],
+      );
+      const pair = (code: string, origin = O) =>
+        bridgeCall(port, 'POST', '/v1/pair', {
+          headers: origin ? { Origin: origin } : {},
+          body: { code, world: 'bell', title: 'The Seventh Bell', user: 'Gamemaster' },
+        });
+      assert.match((await pair('AAAA-AAAA')).body.error!, /No pairing code/);
+      // Five wrong tries end the code.
+      const first = bridge.pairCode().code;
+      assert.match(first, /^[A-HJKMNP-Z2-9]{4}-[A-HJKMNP-Z2-9]{4}$/);
+      for (let i = 0; i < 4; i++)
+        assert.match((await pair('WRON-GCOD')).body.error!, /not the code/);
+      assert.match((await pair('WRON-GCOD')).body.error!, /Too many/);
+      assert.match((await pair(first)).body.error!, /No pairing code/);
+      // A code lasts ten minutes.
+      const second = bridge.pairCode().code;
+      clock += 10 * 60 * 1000;
+      assert.equal(bridge.status().code, null);
+      assert.match((await pair(second)).body.error!, /No pairing code/);
+      // Only from a page, typed in any case, and once.
+      const third = bridge.pairCode().code;
+      assert.match((await pair(third, '')).body.error!, /in a browser/);
+      const ok = await pair(third.toLowerCase().replace('-', ' '));
+      assert.equal(ok.status, 200);
+      const token = ok.body.token as string;
+      assert.match(token, /^[a-f0-9]{16}\.[\w-]{43}$/);
+      assert.match((await pair(third)).body.error!, /No pairing code/);
+      // Waypoint keeps a hash of the token, never the token.
+      assert.equal(saved!.pairings.length, 1);
+      assert.ok(!JSON.stringify(saved).includes(token.split('.')[1]));
+      const auth = (t = token, origin = O) => ({ Authorization: 'Bearer ' + t, Origin: origin });
+      const hello = {
+        fresh: true,
+        world: 'bell',
+        title: 'The Seventh Bell',
+        system: 'dnd5e',
+        foundry: '13.350',
+        module: '1.0.0',
+        user: 'Gamemaster',
+        docs: [{ id: 'a', type: 'JournalEntry', key: 'page:x:text', hash: 'h', campaign: 'c' }],
+      };
+      const helloWith = (headers: Record<string, string>) =>
+        bridgeCall(port, 'POST', '/v1/hello', { headers, body: hello });
+      assert.equal((await helloWith({ Origin: O })).status, 401);
+      assert.equal((await helloWith(auth(token, 'http://evil.example'))).status, 401);
+      assert.equal((await helloWith(auth(token.slice(0, -3) + 'abc'))).status, 401);
+      assert.deepEqual((await helloWith(auth())).body, { seq: 0 });
+      const p = bridge.status().pairings[0];
+      assert.deepEqual(
+        [p.online, p.world, p.docs, p.hello?.system, 'hash' in p],
+        [true, 'bell', 1, 'dnd5e', false],
+      );
+      assert.equal(bridge.hello(p.id)!.docs[0].key, 'page:x:text');
+      // Commands wait for the world, which long-polls for them.
+      const waiting = bridgeCall(port, 'GET', '/v1/next?after=0', { headers: auth() });
+      await pause(15);
+      assert.deepEqual(bridge.send(p.id, [{ type: 'chat', text: 'Hi' }]), [1]);
+      assert.deepEqual((await waiting).body.commands, [{ type: 'chat', text: 'Hi', seq: 1 }]);
+      assert.deepEqual(
+        (await bridgeCall(port, 'GET', '/v1/next?after=1', { headers: auth() })).body.commands,
+        [],
+      );
+      assert.throws(() => bridge.send('nobody', [{ type: 'chat' }]), /not paired/);
+      await bridgeCall(port, 'POST', '/v1/events', {
+        headers: auth(),
+        body: { events: [{ type: 'chat', text: 'Hello' }, { nope: 1 }] },
+      });
+      assert.deepEqual(
+        bridge.drain().map((e) => [e.type, e.world, e.pairing]),
+        [
+          ['paired', 'bell', p.id],
+          ['hello', 'bell', p.id],
+          ['chat', 'bell', p.id],
+        ],
+      );
+      assert.deepEqual(bridge.drain(), []);
+      // The module installs from the bridge: its manifest and a zip Foundry can unpack.
+      const manifest = (await bridgeCall(port, 'GET', '/module.json')).body;
+      assert.deepEqual(
+        [manifest.id, manifest.manifest, manifest.download],
+        [
+          'waypoint-bridge',
+          'http://127.0.0.1:' + port + '/module.json',
+          'http://127.0.0.1:' + port + '/waypoint-bridge.zip',
+        ],
+      );
+      const zip = await bridgeCall(port, 'GET', '/waypoint-bridge.zip');
+      assert.equal(zip.headers['content-type'], 'application/zip');
+      const files = readZip(zip.raw);
+      assert.deepEqual(Object.keys(files), ['module.json', 'scripts/waypoint-bridge.js']);
+      assert.deepEqual(JSON.parse(files['module.json']), manifest);
+      assert.ok(files['scripts/waypoint-bridge.js'].includes("'http://127.0.0.1:" + port + "'"));
+      assert.ok(!files['scripts/waypoint-bridge.js'].includes('__WAYPOINT_URL__'));
+      new Function(files['scripts/waypoint-bridge.js']);
+      // Map images, only to the paired world.
+      assert.equal(bridge.putAsset('img1', 'data:image/png;base64,' + PNG), true);
+      assert.equal(bridge.putAsset('bad id!', 'data:image/png;base64,' + PNG), false);
+      assert.equal(bridge.putAsset('img2', 'data:text/html;base64,PGI+'), false);
+      const img = await bridgeCall(port, 'GET', '/v1/asset/img1', { headers: auth() });
+      assert.deepEqual(
+        [img.headers['content-type'], img.raw.equals(Buffer.from(PNG, 'base64'))],
+        ['image/png', true],
+      );
+      assert.equal((await bridgeCall(port, 'GET', '/v1/asset/img1')).status, 401);
+      // Unpairing ends the token.
+      assert.equal(bridge.unpair(p.id), true);
+      assert.equal((await helloWith(auth())).status, 401);
+      assert.equal(saved!.pairings.length, 0);
+      // A taken port moves the bridge to the next one.
+      const other = new FoundryBridge({ version: '9.9', module: moduleFiles });
+      const moved = await other.start(port);
+      assert.ok(moved.port > port && moved.port < port + 10, String(moved.port));
+      await other.stop();
+    } finally {
+      await bridge.stop();
+    }
+    assert.deepEqual([bridge.status().on, saved!.on], [false, false]);
+    // The saved pairings and the choice to listen come back with the app.
+    const again = new FoundryBridge({ load: () => saved, version: '9.9', module: moduleFiles });
+    assert.equal(again.wantsOn, false);
+  },
+);
+
+// A stand-in for the parts of Foundry 13 the Waypoint Bridge module uses: documents with embedded pages and notes,
+// settings, hooks, chat, rolls, the combat tracker, the file picker and the pairing dialog.
+/* eslint-disable @typescript-eslint/no-explicit-any */
+function mockWorld(origin: string) {
+  const hooks: Record<string, ((...a: any[]) => unknown)[]> = {};
+  const Hooks = {
+    on: (n: string, fn: (...a: any[]) => unknown) => void (hooks[n] = hooks[n] || []).push(fn),
+    once: (n: string, fn: (...a: any[]) => unknown) => {
+      const once = (...a: any[]) => {
+        hooks[n] = hooks[n].filter((f) => f !== once);
+        return fn(...a);
+      };
+      Hooks.on(n, once);
+    },
+    call: (n: string, ...a: any[]) => {
+      for (const fn of [...(hooks[n] || [])]) fn(...a);
+    },
+  };
+  const notes: [string, string][] = [],
+    shown: string[] = [],
+    activated: string[] = [],
+    uploads: { path: string; size: number; type: string }[] = [],
+    messages: { msg: any; options: any }[] = [];
+  const merge = (to: any, from: any) => {
+    for (const [k, v] of Object.entries(from)) {
+      if (
+        v &&
+        typeof v === 'object' &&
+        !Array.isArray(v) &&
+        to[k] &&
+        typeof to[k] === 'object' &&
+        !(to[k] instanceof Map)
+      )
+        merge(to[k], v);
+      else to[k] = structuredClone(v);
+    }
+    return to;
+  };
+  const nested: Record<string, [string, string]> = {
+    JournalEntry: ['pages', 'JournalEntryPage'],
+    RollTable: ['results', 'TableResult'],
+    Scene: ['notes', 'Note'],
+  };
+  const store: Record<string, Docs<any>> = {
+    Folder: new Docs(),
+    JournalEntry: new Docs(),
+    RollTable: new Docs(),
+    Actor: new Docs(),
+    Scene: new Docs(),
+  };
+  const make = (type: string, data: any) => {
+    const doc: any = { ...structuredClone(data), id: data._id };
+    const n = nested[type];
+    if (n) {
+      const [field, sub] = n;
+      const list = new Docs<any>();
+      const child = (e: any) => ({ ...structuredClone(e), id: e._id, parent: doc });
+      for (const e of data[field] || []) list.set(e._id, child(e));
+      doc[field] = list;
+      doc.createEmbeddedDocuments = async (t: string, add: any[], o: any) => {
+        assert.equal(t, sub);
+        assert.ok(o?.keepId, 'embedded ids kept');
+        for (const e of add) {
+          if (list.has(e._id)) throw Error('Duplicate ' + e._id);
+          list.set(e._id, child(e));
+        }
+      };
+      doc.updateEmbeddedDocuments = async (t: string, change: any[], o: any) => {
+        assert.equal(t, sub);
+        for (const e of change) {
+          const old = list.get(e._id);
+          if (!old) throw Error('No ' + e._id);
+          merge(old, e);
+          if (t === 'JournalEntryPage')
+            Hooks.call('updateJournalEntryPage', old, e, o || {}, 'gm1');
+        }
+      };
+      doc.deleteEmbeddedDocuments = async (t: string, ids: string[]) => {
+        assert.equal(t, sub);
+        for (const id of ids) list.delete(id);
+      };
+    }
+    if (type === 'Scene') {
+      doc.tokens = new Docs<any>();
+      doc.activate = async () => void activated.push(doc.id);
+      doc.view = async () => {};
+    }
+    return doc;
+  };
+  const documentClass = (type: string) => ({
+    createDocuments: async (list: any[], o: any) => {
+      assert.ok(o?.keepId, 'ids kept');
+      for (const d of list) {
+        if (store[type].has(d._id)) throw Error('Duplicate ' + d._id);
+        if (d.folder && !store.Folder.has(d.folder)) throw Error('No folder ' + d.folder);
+        store[type].set(d._id, make(type, d));
+      }
+      return list;
+    },
+    updateDocuments: async (list: any[]) => {
+      for (const d of list) {
+        const doc = store[type].get(d._id);
+        if (!doc) throw Error('No ' + d._id);
+        if (nested[type] && nested[type][0] in d) throw Error('Embedded documents in an update');
+        merge(doc, d);
+      }
+      return list;
+    },
+  });
+  // The party: one player's character, with a token on the scene the GM is looking at.
+  const pc = {
+    _id: 'pcWren0000000000',
+    id: 'pcWren0000000000',
+    name: 'Wren',
+    hasPlayerOwner: true,
+    flags: {},
+    system: { attributes: { hp: { value: 9, max: 12 } } },
+  };
+  store.Actor.set(pc.id, pc);
+  const tavern = make('Scene', { _id: 'tavern0000000000', name: 'Tavern', flags: {} });
+  tavern.tokens.set('tokWren', { id: 'tokWren', actorId: pc.id, actor: pc });
+  store.Scene.set(tavern.id, tavern);
+  let combat: any = null,
+    fights = 0;
+  const makeCombat = (data: any) => {
+    const combatants = new Docs<any>();
+    const c: any = {
+      id: 'combat' + ++fights,
+      scene: data.scene,
+      round: 0,
+      turn: 0,
+      started: false,
+      combatants,
+      get turns() {
+        return [...combatants.values()].sort(
+          (a, b) => (b.initiative ?? -99) - (a.initiative ?? -99),
+        );
+      },
+      get combatant() {
+        return c.started ? c.turns[c.turn] : undefined;
+      },
+      createEmbeddedDocuments: async (t: string, list: any[]) => {
+        assert.equal(t, 'Combatant');
+        for (const d of list) {
+          const actor = d.actorId ? store.Actor.get(d.actorId) : null;
+          const cb = {
+            id: 'cb' + (combatants.size + 1),
+            name: d.name ?? actor?.name,
+            actorId: d.actorId,
+            actor,
+            tokenId: d.tokenId,
+            hidden: !!d.hidden,
+            initiative: null as number | null,
+          };
+          combatants.set(cb.id, cb);
+          Hooks.call('createCombatant', cb);
+        }
+      },
+      rollNPC: async () => {
+        let n = 20;
+        for (const t of c.turns) if (!t.actor?.hasPlayerOwner) t.initiative = n--;
+        Hooks.call('updateCombatant');
+      },
+      startCombat: async () => {
+        Object.assign(c, { started: true, round: 1, turn: 0 });
+        Hooks.call('updateCombat', c);
+      },
+      nextTurn: async () => {
+        c.turn++;
+        if (c.turn >= c.turns.length) Object.assign(c, { turn: 0, round: c.round + 1 });
+        Hooks.call('updateCombat', c);
+      },
+      previousTurn: async () => {
+        c.turn = Math.max(0, c.turn - 1);
+        Hooks.call('updateCombat', c);
+      },
+      delete: async () => {
+        combat = null;
+        Hooks.call('deleteCombat', c);
+      },
+    };
+    return c;
+  };
+  const ChatMessage: any = {
+    getSpeaker: () => ({ alias: 'Gamemaster' }),
+    getWhisperRecipients: (who: string) => (who === 'GM' ? [{ id: 'gm1' }] : []),
+    create: async (data: any, options: any = {}) => {
+      const msg = {
+        id: 'msg' + (messages.length + 1),
+        author: { name: data.author || 'Gamemaster' },
+        whisper: [],
+        rolls: [],
+        ...data,
+      };
+      messages.push({ msg, options });
+      Hooks.call('createChatMessage', msg, options, 'gm1');
+      return msg;
+    },
+  };
+  ChatMessage.implementation = ChatMessage;
+  class Roll {
+    total = 0;
+    dice: { results: { result: number }[] }[] = [];
+    constructor(public formula: string) {}
+    async evaluate() {
+      const m = /^(\d+)d(\d+)([+-]\d+)?$/.exec(this.formula.replace(/\s/g, ''));
+      if (!m) throw Error('Unreadable roll');
+      const results = Array.from({ length: +m[1] }, () => ({ result: Math.ceil(+m[2] / 2) }));
+      this.dice = [{ results }];
+      this.total = results.reduce((s, r) => s + r.result, 0) + Number(m[3] || 0);
+      return this;
+    }
+    async toMessage(data: any, o: any) {
+      return ChatMessage.create({
+        ...data,
+        rolls: [{ formula: this.formula, total: this.total }],
+        rollMode: o.rollMode,
+      });
+    }
+  }
+  const settings = new Map<string, { cfg: any; value: unknown }>();
+  const mod: any = {};
+  let code = '';
+  const game: any = {
+    user: { id: 'gm1', name: 'Gamemaster', isGM: true },
+    world: { id: 'seventh-bell', title: 'The Seventh Bell' },
+    system: { id: 'dnd5e', version: '5.1.0' },
+    version: '13.350',
+    release: { generation: 13 },
+    modules: { get: (id: string) => (id === 'waypoint-bridge' ? mod : undefined) },
+    settings: {
+      register: (m: string, k: string, cfg: any) =>
+        void settings.set(m + '.' + k, { cfg, value: undefined }),
+      get: (m: string, k: string) => {
+        const s = settings.get(m + '.' + k)!;
+        return s.value ?? s.cfg.default;
+      },
+      set: async (m: string, k: string, v: unknown) => {
+        const s = settings.get(m + '.' + k)!;
+        s.value = v;
+        s.cfg.onChange?.(v);
+        return v;
+      },
+    },
+    collections: { get: (t: string) => store[t] },
+    journal: store.JournalEntry,
+    tables: store.RollTable,
+    actors: store.Actor,
+    scenes: Object.assign(store.Scene, { viewed: tavern }),
+    get combat() {
+      return combat;
+    },
+  };
+  const CONFIG: any = Object.fromEntries(
+    Object.keys(store).map((t) => [t, { documentClass: documentClass(t) }]),
+  );
+  CONFIG.Combat = {
+    documentClass: {
+      create: async (data: any, o: any) => {
+        combat = makeCombat(data);
+        Hooks.call('createCombat', combat, o);
+        return combat;
+      },
+    },
+  };
+  const foundry = {
+    documents: {
+      collections: {
+        Journal: {
+          show: async (entry: any, o: any) => {
+            assert.equal(o.force, true);
+            shown.push(entry.id);
+          },
+        },
+      },
+    },
+    applications: {
+      api: { DialogV2: { prompt: async () => code } },
+      apps: {
+        FilePicker: {
+          implementation: {
+            createDirectory: async () => {
+              throw Error('EEXIST');
+            },
+            upload: async (source: string, dir: string, file: File) => {
+              assert.equal(source, 'data');
+              uploads.push({ path: dir + '/' + file.name, size: file.size, type: file.type });
+              return { path: dir + '/' + file.name };
+            },
+          },
+        },
+      },
+    },
+  };
+  const ui = {
+    notifications: Object.fromEntries(
+      ['info', 'warn', 'error'].map((l) => [l, (t: string) => void notes.push([l, t])]),
+    ),
+  };
+  // The browser sends the page's origin with every request; Node doesn't, so the stand-in adds it.
+  const pageFetch = (url: string, init: any = {}) =>
+    fetch(url, { ...init, headers: { ...init.headers, Origin: origin } });
+  const globals = {
+    game,
+    ui,
+    Hooks,
+    foundry,
+    CONFIG,
+    ChatMessage,
+    Roll,
+    fetch: pageFetch,
+    console: { warn: (...a: unknown[]) => void notes.push(['console', a.join(' ')]) },
+  };
+  return {
+    store,
+    notes,
+    shown,
+    activated,
+    uploads,
+    messages,
+    game,
+    Hooks,
+    load: (script: string) =>
+      new Function(...Object.keys(globals), script)(...Object.values(globals)),
+    setCode: (c: string) => void (code = c),
+    create: (type: string, data: any) =>
+      documentClass(type).createDocuments([data], { keepId: true }),
+    say: (author: string, text: string, extra: any = {}) =>
+      ChatMessage.create({
+        author,
+        speaker: { alias: author },
+        content: '<p>' + text + '</p>',
+        ...extra,
+      }),
+  };
+}
+
+await asyncTest(
+  'the Waypoint Bridge module pairs, syncs, shows, talks and runs a fight in a stand-in Foundry',
+  async () => {
+    let savedZip: Buffer | null = null;
+    const link = foundryLink({
+      version: '9.9',
+      port: 0,
+      wait: 150,
+      saveZip: async (zip, name) => {
+        savedZip = zip;
+        return 'C:/Downloads/' + name;
+      },
+    });
+    const api = async (at: string, body?: unknown) =>
+      (await link.route({
+        path: '/api/foundry/' + at,
+        method: body === undefined ? 'GET' : 'POST',
+        body: body === undefined ? undefined : JSON.stringify(body),
+      }))!.body as any;
+    const got: any[] = [];
+    const until = async <T>(
+      what: string,
+      fn: () => T | Promise<T>,
+      ms = 5000,
+    ): Promise<NonNullable<T>> => {
+      const end = Date.now() + ms;
+      for (;;) {
+        got.push(...(await api('poll')).events);
+        const v = await fn();
+        if (v) return v as NonNullable<T>;
+        if (Date.now() > end) throw Error('Timed out waiting for ' + what);
+        await pause(20);
+      }
+    };
+    const result = (seq: number) =>
+      until('the answer to ' + seq, () => got.find((e) => e.type === 'result' && e.for === seq));
+    const send = async (commands: unknown[]) =>
+      (await api('send', { pairing, commands })).seqs as number[];
+    const lastCombat = () => got.filter((e) => e.type === 'combat').at(-1);
+    let pairing = '';
+    try {
+      const on = await api('bridge', { on: true });
+      assert.equal(on.on, true);
+      assert.deepEqual(await api('module', {}), {
+        saved: true,
+        path: 'C:/Downloads/waypoint-bridge.zip',
+      });
+      assert.deepEqual(Object.keys(readZip(savedZip!)), [
+        'module.json',
+        'scripts/waypoint-bridge.js',
+      ]);
+      const W = mockWorld('http://localhost:30000');
+      W.load(moduleFiles(on.url).files['scripts/waypoint-bridge.js']);
+      W.Hooks.call('init');
+      W.Hooks.call('ready');
+      assert.match(W.notes.at(-1)![1], /not paired yet/);
+      assert.equal(typeof W.game.modules.get('waypoint-bridge').api.pair, 'function');
+      // The DM makes a code in Waypoint and types it into Foundry.
+      W.setCode((await api('pair-code', {})).code.code);
+      await W.game.settings.set('waypoint-bridge', 'pair', true);
+      const st = await until('the world to come online', async () => {
+        const s = await api('status');
+        return s.pairings[0]?.online && s.pairings[0].hello && s;
+      });
+      pairing = st.pairings[0].id;
+      assert.deepEqual(
+        [
+          st.pairings[0].world,
+          st.pairings[0].hello.foundry,
+          W.game.settings.get('waypoint-bridge', 'pair'),
+        ],
+        ['seventh-bell', '13.350', false],
+      );
+      assert.match(W.game.settings.get('waypoint-bridge', 'token'), /^[a-f0-9]{16}\./);
+      await until('paired and hello', () =>
+        ['paired', 'hello'].every((t) => got.some((e) => e.type === t)),
+      );
+      assert.ok(W.notes.some(([l, t]) => l === 'info' && /connected to Waypoint/.test(t)));
+
+      // The first sync: the map image goes over once, when the bridge asks for it.
+      const parts = [...liveParts];
+      const { bundle, assets } = liveBundle(live, parts, 'T');
+      const total = docsOf(bundle).length;
+      assert.deepEqual(await api('sync', { pairing, bundle, parts }), {
+        need: Object.keys(assets),
+      });
+      const sent = await api('sync', { pairing, bundle, parts, assets });
+      assert.deepEqual([sent.send, sent.same, sent.retire], [total, 0, 0]);
+      const r1 = await result(sent.seq);
+      assert.deepEqual([r1.ok, r1.error, r1.created, r1.failed], [true, undefined, total, []]);
+      const entry = (key: string) =>
+        W.store.JournalEntry.contents.find((j) => j.flags.world.waypoint === key);
+      assert.equal(entry('page:' + liveSecret.id).ownership.default, NONE);
+      assert.equal(entry('page:' + liveKnown.id).ownership.default, OBSERVER);
+      assert.equal(entry('mapdm:m1').ownership.default, NONE);
+      const scene = W.store.Scene.get(foundryDocId(live, 'scene:m1'));
+      assert.equal(scene.background.src, 'waypoint/' + Object.keys(assets)[0] + '.png');
+      assert.deepEqual(W.uploads, [
+        { path: scene.background.src, size: Buffer.from(PNG, 'base64').length, type: 'image/png' },
+      ]);
+      assert.deepEqual(
+        scene.notes.contents.map((n: any) => n.text),
+        ['Dock', 'Lighthouse', 'Old gate'],
+      );
+      for (const n of scene.notes.contents)
+        assert.equal(W.store.JournalEntry.get(n.entryId).ownership.default, OBSERVER);
+      // Nothing changed, nothing sent.
+      await until(
+        'the world to report',
+        async () => (await api('status')).pairings[0].docs === total,
+      );
+      assert.deepEqual(await api('sync', { pairing, bundle, parts }), {
+        seq: 0,
+        send: 0,
+        same: total,
+        retire: 0,
+      });
+
+      // The DM gives the scene a grid and puts it in the scene bar; Waypoint changes keep both.
+      scene.navigation = true;
+      scene.grid = { type: 1, size: 70 };
+      const changed = structuredClone(live);
+      const cm = memoryOf(changed);
+      cm.pages = cm.pages
+        .filter((p) => p.id !== liveSecret.id)
+        .map((p) => (p.id === liveKnown.id ? { ...p, body: 'The dock is **busy**.' } : p));
+      cm.maps = cm.maps!.map((m) => ({
+        ...m,
+        title: 'Harbour at night',
+        pins: m.pins.filter((p) => p.id !== 'p3'),
+      }));
+      const s2 = await api('sync', {
+        pairing,
+        bundle: liveBundle(changed, parts, 'T2').bundle,
+        parts,
+      });
+      assert.equal(s2.retire, 1);
+      const r2 = await result(s2.seq);
+      assert.deepEqual([r2.ok, r2.retired, r2.failed], [true, 1, []]);
+      const gone = W.store.JournalEntry.get(foundryDocId(live, 'page:' + liveSecret.id));
+      assert.deepEqual(
+        [
+          gone.ownership.default,
+          gone.flags.world.waypointRetired,
+          gone.flags.world.waypoint,
+          W.store.Folder.get(gone.folder).name,
+        ],
+        [NONE, true, 'page:' + liveSecret.id, 'Removed from Waypoint'],
+      );
+      assert.equal(
+        entry('page:' + liveKnown.id).pages.contents[0].text.content,
+        '<p>The dock is <strong>busy</strong>.</p>',
+      );
+      assert.deepEqual(
+        [scene.name, scene.navigation, scene.grid.type],
+        ['Harbour at night', true, 1],
+      );
+      assert.deepEqual(
+        scene.notes.contents.map((n: any) => n.text),
+        ['Dock', 'Old gate'],
+      );
+      assert.equal(W.uploads.length, 1);
+
+      // Show a handout to everyone; Foundry refuses to show a GM-only entry too.
+      const [show, refuse] = await send([
+        { type: 'show', id: foundryDocId(live, 'handout:h1') },
+        { type: 'show', id: foundryDocId(live, 'mapdm:m1') },
+      ]);
+      assert.equal((await result(show)).ok, true);
+      assert.match((await result(refuse)).error, /Players cannot see/);
+      assert.deepEqual(W.shown, [foundryDocId(live, 'handout:h1')]);
+      const [map] = await send([{ type: 'scene', id: scene.id, activate: true }]);
+      assert.equal((await result(map)).shown, 'Harbour at night');
+      assert.deepEqual(W.activated, [scene.id]);
+
+      // Chat both ways; Waypoint's own lines don't come back to it.
+      const [, whisper] = await send([
+        { type: 'chat', text: 'The bell <tolls>.', alias: 'Narrator' },
+        { type: 'chat', text: 'Only you.', whisper: true },
+      ]);
+      await result(whisper);
+      assert.deepEqual(
+        W.messages.map(({ msg }) => [msg.content, msg.speaker, msg.whisper]),
+        [
+          ['<p>The bell &lt;tolls&gt;.</p>', { alias: 'Narrator' }, []],
+          ['<p>Only you.</p>', { alias: 'Gamemaster' }, ['gm1']],
+        ],
+      );
+      await W.say('Sam', 'I search the <em>crates</em>.');
+      await W.say('Sam', '', {
+        flavor: 'Perception check',
+        rolls: [{ formula: '1d20 + 3', total: 17 }],
+      });
+      const [roll] = await send([{ type: 'roll', formula: '2d6+1', flavor: 'Falling rocks' }]);
+      const rolled = await result(roll);
+      assert.deepEqual([rolled.total, rolled.formula, rolled.dice], [7, '2d6+1', [[3, 3]]]);
+      assert.equal(W.messages.at(-1)!.msg.rollMode, 'gmroll');
+      const chats = got.filter((e) => e.type === 'chat');
+      assert.equal(chats.length, 2);
+      const logged = addFoundryLog(
+        live,
+        chats.map((e) => logEntryFrom(e, 'session-1')!),
+      );
+      assert.deepEqual(
+        foundryOf(logged).log.map((l) => [l.who, l.text, l.roll ?? '', l.sessionId]),
+        [
+          ['Sam', 'I search the crates.', '', 'session-1'],
+          ['Sam', 'Perception check', '1d20 + 3 = 17', 'session-1'],
+        ],
+      );
+      assert.equal(foundryOf(addFoundryLog(logged, [logEntryFrom(chats[0])!])).log.length, 2);
+
+      // A fight: Waypoint's creature (hidden, rolled), one Foundry doesn't have, and the party's token.
+      const beast = bundle.actors[0];
+      const [fight] = await send([
+        {
+          type: 'combat',
+          creatures: [
+            { name: beast.name, actor: beast._id, count: 2 },
+            { name: 'Bandit', count: 1 },
+          ],
+          start: true,
+        },
+      ]);
+      const fr = await result(fight);
+      assert.deepEqual([fr.ok, fr.combatants, fr.missing, fr.rolled], [true, 4, ['Bandit'], true]);
+      const tracker = await until('the tracker', () => lastCombat()?.started && lastCombat());
+      assert.deepEqual(
+        tracker.combatants.map((c: any) => [c.name, c.hidden, c.player, c.current, c.initiative]),
+        [
+          [beast.name + ' 1', true, false, true, 20],
+          [beast.name + ' 2', true, false, false, 19],
+          ['Bandit', true, false, false, 18],
+          ['Wren', false, true, false, null],
+        ],
+      );
+      assert.deepEqual(tracker.combatants[3].hp, { value: 9, max: 12 });
+      const [next] = await send([{ type: 'turn', action: 'next' }]);
+      await result(next);
+      await until('the next turn', () => lastCombat()?.combatants?.[1]?.current);
+      const [end] = await send([{ type: 'turn', action: 'end' }]);
+      await result(end);
+      await until('the fight to end', () => lastCombat()?.active === false);
+      const [none] = await send([{ type: 'turn', action: 'next' }]);
+      assert.match((await result(none)).error, /No fight/);
+
+      // An edit in Foundry to a page Waypoint made comes back for the DM to accept; sync's own updates don't.
+      assert.equal(got.filter((e) => e.type === 'page').length, 0);
+      const knownEntry = entry('page:' + liveKnown.id);
+      await knownEntry.updateEmbeddedDocuments(
+        'JournalEntryPage',
+        [
+          {
+            _id: knownEntry.pages.contents[0].id,
+            text: { content: '<p>The dock is <em>quiet</em>.</p>' },
+          },
+        ],
+        {},
+      );
+      const edited = await until('the edit', () => got.find((e) => e.type === 'page'));
+      assert.deepEqual([edited.key, edited.campaign], ['page:' + liveKnown.id + ':text', live.id]);
+      const withEdit = addFoundryEdit(changed, edited);
+      const edit = foundryOf(withEdit).edits[0];
+      assert.equal(edit.key, edited.key);
+      const accepted = resolveFoundryEdit(withEdit, edit.id, true, 'T3');
+      const page = memoryOf(accepted).pages.find((p) => p.id === liveKnown.id)!;
+      assert.deepEqual(
+        [page.body, page.history[0].body, page.updated, foundryOf(accepted).edits.length],
+        ['The dock is *quiet*.', 'The dock is **busy**.', 'T3', 0],
+      );
+      const dismissed = resolveFoundryEdit(withEdit, edit.id, false);
+      assert.equal(
+        memoryOf(dismissed).pages.find((p) => p.id === liveKnown.id)!.body,
+        'The dock is **busy**.',
+      );
+      assert.equal(foundryOf(dismissed).edits.length, 0);
+      assert.equal(foundryOf(addFoundryEdit(accepted, edited)).edits.length, 0);
+      assert.equal(foundryOf(addFoundryEdit({ ...changed, id: 'other' }, edited)).edits.length, 0);
+
+      // The DM's own Foundry journals come into the wiki, players' ones as Party knows.
+      await W.create('JournalEntry', {
+        _id: 'dmOwnEntry000000',
+        name: 'Rumours',
+        ownership: { default: 2 },
+        flags: {},
+        pages: [
+          {
+            _id: 'pg1',
+            name: 'Rumours',
+            type: 'text',
+            text: { content: '<p>The <strong>bell</strong> rang twice.</p>' },
+          },
+          { _id: 'pg2', name: 'Sketch', type: 'image', src: 'x.png' },
+        ],
+      });
+      await W.create('JournalEntry', {
+        _id: 'dmSecret00000000',
+        name: 'Twist',
+        ownership: { default: 0 },
+        flags: {},
+        pages: [
+          { _id: 'pg3', name: 'Notes', type: 'text', text: { content: '<p>The abbess lies.</p>' } },
+        ],
+      });
+      const [list] = await send([{ type: 'list' }]);
+      const listed = await result(list);
+      assert.deepEqual(
+        listed.entries.map((e: any) => [e.name, e.players, e.pages.length]),
+        [
+          ['Rumours', true, 1],
+          ['Twist', false, 1],
+        ],
+      );
+      const imported = importFoundryEntries(changed, listed.entries, 'T4');
+      const brought = (id: string) =>
+        memoryOf(imported).pages.find((p) => p.id === 'foundry-' + id)!;
+      assert.deepEqual(
+        [brought('dmOwnEntry000000').body, brought('dmOwnEntry000000').visibility],
+        ['The **bell** rang twice.', 'Party knows'],
+      );
+      assert.deepEqual(
+        [brought('dmSecret00000000').body, brought('dmSecret00000000').visibility],
+        ['## Notes\n\nThe abbess lies.', 'DM only'],
+      );
+      assert.ok(wikiPage.safeParse(brought('dmOwnEntry000000')).success);
+      assert.equal(
+        memoryOf(importFoundryEntries(imported, listed.entries)).pages.length,
+        memoryOf(imported).pages.length,
+      );
+
+      // Waypoint sends only the commands it knows.
+      assert.match(
+        (await api('send', { pairing, commands: [{ type: 'eval', code: '1' }] })).error,
+        /Nothing/,
+      );
+      // Unpairing in Waypoint ends the link; the module asks to pair again.
+      await api('unpair', { pairing });
+      await until('the module to notice', () =>
+        W.notes.some(([, t]) => /no longer knows this world/.test(t)),
+      );
+      assert.equal(W.game.settings.get('waypoint-bridge', 'token'), '');
+      assert.equal((await api('status')).pairings.length, 0);
+      assert.equal((await api('bridge', { on: false })).on, false);
+    } finally {
+      await link.stop();
+    }
+  },
+);
+/* eslint-enable @typescript-eslint/no-explicit-any */
 
 test('each campaign keeps its own site file, and the old single file goes only to the campaign it holds', () => {
   assert.equal(siteFileName('The Drowned Coast'), 'the-drowned-coast.html');

@@ -147,7 +147,8 @@ export const foundryApplyCore = String.raw`async function waypointApply(data, op
     scenes.push(scene);
   }
   if (scenes.length) {
-    const knownScenes = await save('Scene', scenes, without('notes'));
+    // A scene that is already there keeps the DM's grid, lighting, ownership and scene-bar choices.
+    const knownScenes = await save('Scene', scenes, without('notes', 'navigation', 'ownership', 'grid', 'padding', 'tokenVision'));
     for (const s of knownScenes) {
       const scene = game.scenes.get(s._id);
       if (scene) await embed(scene, 'Note', 'notes', s.notes, 'Scene "' + s.name + '" pins', true);

@@ -8,10 +8,12 @@ import {
   foundryParts,
   NONE,
   OBSERVER,
+  type FoundryCreature,
   type FoundryFolder,
   type FoundryJournal,
   type FoundryPage,
   type FoundryPart,
+  type FoundryTable,
 } from './foundry-export';
 import type { LiveBundle } from './foundry-diff';
 import { htmlToMarkdown } from './foundry-html';
@@ -75,6 +77,18 @@ export type FoundryScene = {
   flags: Flags;
 };
 type AnyDoc = { _id: string; name: string; flags: Flags };
+// What liveBundle makes, with each list's own document type.
+export type FoundryLiveBundle = Omit<
+  LiveBundle,
+  'folders' | 'journal' | 'tables' | 'actors' | 'scenes' | 'retiredFolders'
+> & {
+  folders: FoundryFolder[];
+  journal: FoundryJournal[];
+  tables: FoundryTable[];
+  actors: FoundryCreature[];
+  scenes: FoundryScene[];
+  retiredFolders: FoundryFolder[];
+};
 
 const extOf = (dataUrl: string) =>
   ({ 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/gif': 'gif' })[
@@ -243,7 +257,7 @@ export function liveBundle(
     out.flags.world = { ...out.flags.world, waypointHash: hash, waypointRetired: false };
     return out;
   };
-  const bundle: LiveBundle = {
+  const bundle: FoundryLiveBundle = {
     format: 'waypoint-foundry',
     version: 2,
     campaign: c.name,
