@@ -14,7 +14,7 @@ type Props = {
   open?: boolean;
 };
 // "Last time": the recap to open with and the DM's own notes from the session before, drafted from what the table recorded (lib/recap.ts).
-export function lastTimeOf(campaign: Campaign, session: Session) {
+function lastTimeOf(campaign: Campaign, session: Session) {
   const index = campaign.sessions.findIndex((s) => s.id === session.id),
     prev = index > 0 ? campaign.sessions[index - 1] : undefined;
   if (!prev) return null;

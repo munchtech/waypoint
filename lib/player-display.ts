@@ -2,7 +2,7 @@ import { z } from 'zod';
 import MarkdownIt from 'markdown-it';
 import { MAP_IMAGE_MAX, PIN_LIMIT, mapImage } from './maps';
 // A map (lib/maps playerMap) adds its image and the pins the DM chose to show.
-export const displaySchema = z
+const displaySchema = z
   .object({
     title: z.string().max(200),
     body: z.string().max(30000),

@@ -1,3 +1,4 @@
+import type { appFetch } from './transport';
 import type { Campaign } from './campaign';
 import { memoryOf, type Memory, type SitePage, type WikiPage } from './memory';
 import { plainPreview } from './plain-text';
@@ -7,7 +8,7 @@ import { wikiKinds, type PlayerEntry } from './playbook-schema';
 
 // The player site is one self-contained site.html the DM uploads: the wiki entries the DM has sent, plus the fixed pages (handouts,
 // map) when an installed pack ships them. Nothing reaches it unless the DM pressed "Send to wiki"; the text sent is exactly the text shown.
-export type SentEntry = NonNullable<Memory['site']>['entries'][number];
+type SentEntry = NonNullable<Memory['site']>['entries'][number];
 export type WikiDraft = Pick<SentEntry, 'id' | 'title' | 'kind' | 'body'>;
 
 const esc = (t: string) =>
@@ -20,7 +21,7 @@ const inline = (t: string) =>
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/\*(.+?)\*/g, '<em>$1</em>');
 // Plain paragraphs, **bold**, *italic* and "- " lists: all a wiki entry needs, and everything is escaped first.
-export function markdown(md: string) {
+function markdown(md: string) {
   return md
     .trim()
     .split(/\n\s*\n/)
@@ -39,12 +40,7 @@ export function markdown(md: string) {
 // Hover definitions: the first use of each glossary term in an entry gets a short, player-safe definition, and a link to its own
 // wiki entry once that entry is public. Only text between tags is touched, and an entry never defines its own subject.
 type Glossary = NonNullable<NonNullable<NonNullable<Memory['playbook']>['site']>['glossary']>;
-export function withTerms(
-  html: string,
-  glossary: Glossary,
-  entryId: string,
-  publicIds: Set<string>,
-) {
+function withTerms(html: string, glossary: Glossary, entryId: string, publicIds: Set<string>) {
   const words = glossary
     .flatMap((g) => (g.entry === entryId ? [] : g.match.map((m) => ({ m, g }))))
     .sort((a, b) => b.m.length - a.m.length);
@@ -76,7 +72,7 @@ export function withTerms(
 }
 export const sentEntries = (c: Campaign) => memoryOf(c).site?.entries || [];
 // A DM wiki page's kind, as the player wiki files it.
-export const wikiKindOf = (k: string): WikiDraft['kind'] =>
+const wikiKindOf = (k: string): WikiDraft['kind'] =>
   k === 'NPC' || k === 'Character'
     ? 'Person'
     : k === 'Location'
@@ -126,7 +122,7 @@ export function takeDown(c: Campaign, id: string): Campaign {
   };
 }
 // What the DM writes for the site itself: the welcome on the home page, their own pages and whether the party is listed.
-export type SiteExtras = { intro?: string; pages?: SitePage[]; party?: boolean };
+type SiteExtras = { intro?: string; pages?: SitePage[]; party?: boolean };
 export const siteExtras = (c: Campaign): SiteExtras => {
   const s = memoryOf(c).site;
   return { intro: s?.intro, pages: s?.pages, party: s?.party };
@@ -142,7 +138,7 @@ export function partyList(c: Campaign) {
 
 // Where a prepared entry stands: already public, due, or not yet. An entry belongs AFTER its session, so it is due only once that
 // session is marked done or the DM has moved on to a later one; entries with no session are session-zero knowledge.
-export type EntryStatus = 'sent' | 'due' | 'later' | 'waiting';
+type EntryStatus = 'sent' | 'due' | 'later' | 'waiting';
 const holdsNow = (c: Campaign, e: PlayerEntry) => {
   const pb = memoryOf(c).playbook;
   return !pb || !e.when?.length || e.when.every((w) => holds(w, stateOf(pb)));
@@ -187,7 +183,7 @@ p{margin:0 0 1rem}ul{margin:0 0 1rem;padding-left:1.3rem}li{margin-bottom:.35rem
 .box{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1rem 1.2rem;margin:0 0 1rem}.box p:last-child{margin-bottom:0}
 footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}`;
 // The site a campaign publishes: its pack's pages and look when a pack ships them, otherwise a plain site named after the campaign.
-export function siteOf(c: Campaign): NonNullable<NonNullable<Memory['playbook']>['site']> {
+function siteOf(c: Campaign): NonNullable<NonNullable<Memory['playbook']>['site']> {
   return memoryOf(c).playbook?.site || { title: c.name, css: plainCss, pages: [] };
 }
 // The whole site as one HTML file. Pack page bodies come from the installed pack; wiki entries are escaped Markdown.
@@ -221,7 +217,7 @@ export function siteHtml(c: Campaign, now = new Date()) {
 }
 
 // Writes the campaign's site file where the DM chose (asked once per campaign); the desktop app keeps each campaign's path.
-type Fetcher = (path: string, init: RequestInit) => Promise<Response>;
+type Fetcher = typeof appFetch;
 type Named = Pick<Campaign, 'id' | 'name'>;
 const who = (c: Named) => ({ id: c.id, name: c.name });
 export async function publishSite(c: Campaign, fetcher: Fetcher, choose = false) {

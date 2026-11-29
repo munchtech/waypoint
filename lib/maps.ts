@@ -4,10 +4,10 @@ import { z } from 'zod';
 // Positions are fractions of the image's width and height, so a pin stays put however large the map is drawn.
 export const MAP_IMAGE_MAX = 6_000_000,
   MAP_LIMIT = 24,
-  PIN_LIMIT = 300,
-  MAP_SIDE = 2400;
+  PIN_LIMIT = 300;
+const MAP_SIDE = 2400;
 export const mapImage = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/;
-export const mapPin = z.object({
+const mapPin = z.object({
   id: z.string(),
   x: z.number().min(0).max(1),
   y: z.number().min(0).max(1),

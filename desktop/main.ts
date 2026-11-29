@@ -42,6 +42,24 @@ function trusted(event: Electron.IpcMainInvokeEvent) {
   if (!win || event.sender !== win.webContents || event.senderFrame !== win.webContents.mainFrame)
     throw new Error('Unknown application window.');
 }
+// The page saves edits once typing pauses, so before the window closes it is asked to write the ones still waiting.
+// A crashed page is not asked, and one that does not answer within a few seconds is not waited for.
+function flushEdits(win: BrowserWindow) {
+  return new Promise<void>((resolve) => {
+    if (win.webContents.isCrashed()) return resolve();
+    const answered = (event: Electron.IpcMainEvent) => {
+      if (event.sender === win.webContents) finish();
+    };
+    const timer = setTimeout(finish, 4000);
+    function finish() {
+      clearTimeout(timer);
+      ipcMain.removeListener('waypoint:flushed', answered);
+      resolve();
+    }
+    ipcMain.on('waypoint:flushed', answered);
+    win.webContents.send('waypoint:flush');
+  });
+}
 ipcMain.handle('waypoint:request', async (event, req) => {
   trusted(event);
   try {
@@ -76,10 +94,9 @@ else {
     } catch (e) {
       state.storeError = e instanceof Error ? e.message : 'Campaign migration failed';
     }
-    // The speech helper is too large to ship inside the app. The portable exe looks beside itself; the installed app looks
-    // in %LOCALAPPDATA%\Waypoint, because an update replaces everything in its install folder.
+    // The speech helper is too large to ship inside the app. The installed app looks in %LOCALAPPDATA%\Waypoint, because
+    // an update replaces everything in its install folder.
     const speechRoots = [
-      process.env.PORTABLE_EXECUTABLE_DIR,
       path.join(process.env.LOCALAPPDATA || app.getPath('appData'), 'Waypoint'),
       app.isPackaged
         ? path.dirname(app.getPath('exe'))
@@ -88,7 +105,13 @@ else {
       .filter((dir): dir is string => Boolean(dir))
       .map((dir) => path.join(dir, 'Waypoint-Speech'));
     const speechScript = path.join(dataDir, 'speech-worker.py');
-    fs.writeFileSync(speechScript, fs.readFileSync(path.join(__dirname, 'speech-worker.py')));
+    // Rewritten only when this version ships a different helper, so a normal launch does not write it.
+    const speechSource = fs.readFileSync(path.join(__dirname, 'speech-worker.py'));
+    let speechWritten: Buffer | undefined;
+    try {
+      speechWritten = fs.readFileSync(speechScript);
+    } catch {}
+    if (!speechWritten?.equals(speechSource)) fs.writeFileSync(speechScript, speechSource);
     const library = (state.library = new RecordingLibrary(dataDir, speechRoots, speechScript));
     protocol.handle('waypoint-audio', (request) => {
       try {
@@ -152,6 +175,9 @@ else {
         sandbox: true,
       },
     }));
+    // Whether the page has written its waiting edits for this close, and whether it is writing them now.
+    let flushed = false,
+      flushing = false;
     Menu.setApplicationMenu(
       Menu.buildFromTemplate([
         {
@@ -202,7 +228,10 @@ else {
           'Keep Waypoint open until saving finishes. If saving has failed, export a backup first.',
       });
       if (choice === 1) event.preventDefault();
-      else cancelRestart();
+      else {
+        flushed = false;
+        cancelRestart();
+      }
     });
     win.webContents.on('will-navigate', (e) => e.preventDefault());
     win.webContents.session.setPermissionRequestHandler((wc, permission, callback) =>
@@ -247,7 +276,17 @@ else {
           message: 'Stop recording or transcription before closing Waypoint.',
           detail: 'Your saved audio stays on disk. Use Stop & save or Stop transcription first.',
         });
+        return;
       }
+      if (flushed) return;
+      event.preventDefault();
+      if (flushing) return;
+      flushing = true;
+      void flushEdits(win).then(() => {
+        flushing = false;
+        flushed = true;
+        if (!win.isDestroyed()) win.close();
+      });
     });
 
     win.webContents.on('did-fail-load', (_e, code, description) => {

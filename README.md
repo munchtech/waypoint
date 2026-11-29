@@ -67,9 +67,9 @@ node scripts/build-desktop.mjs
 node node_modules/electron-builder/cli.js --config desktop/electron-builder.json --publish never
 ```
 
-This writes the installer `Waypoint-Setup-<version>.exe`, its `.blockmap` and `latest.yml` to `../waypoint-packaged`. The installer needs no administrator rights: it installs Waypoint for the current Windows account in `%LOCALAPPDATA%\Programs\Waypoint` and adds Start menu and desktop shortcuts. Uninstalling keeps `%APPDATA%\Waypoint`. Add `--win portable` to build the portable `Waypoint.exe` instead, which never updates itself.
+This writes the installer `Waypoint-Setup-<version>.exe`, its `.blockmap` and `latest.yml` to `../waypoint-packaged`. The installer needs no administrator rights: it installs Waypoint for the current Windows account in `%LOCALAPPDATA%\Programs\Waypoint` and adds Start menu and desktop shortcuts. Uninstalling keeps `%APPDATA%\Waypoint`.
 
-Session transcription needs the `Waypoint-Speech` folder, which is too large to ship in the app. The installed app looks for it at `%LOCALAPPDATA%\Waypoint\Waypoint-Speech` (an update replaces the install folder, so it must not go there); the portable exe looks beside itself.
+Session transcription needs the `Waypoint-Speech` folder, which is too large to ship in the app. The installed app looks for it at `%LOCALAPPDATA%\Waypoint\Waypoint-Speech` (an update replaces the install folder, so it must not go there).
 
 ## Updates
 
@@ -99,3 +99,5 @@ Everything is stored in `%APPDATA%\Waypoint`:
 ## Licences
 
 The bundled rules data is an SRD subset under CC BY 4.0. See `desktop/data/SRD-NOTICE.txt`. Waypoint is not endorsed by Wizards of the Coast.
+
+`scripts/fetch-srd.py` rebuilds that subset. It downloads the 5etools data at its newest commit, keeps only the entries marked SRD and writes `desktop/data/srd-5etools.json`, with the commit and date in `_meta`. Run `python scripts/fetch-srd.py` from the repository root, then compare the counts it prints with the old file before committing.

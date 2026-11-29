@@ -14,7 +14,7 @@ export function responseSections(body: string) {
   return sections;
 }
 
-export type TextBlock =
+type TextBlock =
   | { kind: 'text'; text: string }
   | { kind: 'table'; head: string[]; rows: string[][] };
 const tableRule = /^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?$/;

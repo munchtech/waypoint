@@ -7,6 +7,7 @@ const root = process.cwd(),
   out = path.join(root, 'desktop/build');
 // The app version lives in package.json only; the packaged app reads it from the manifest written below.
 const { version } = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+const builtins = [...builtinModules, ...builtinModules.map((m) => 'node:' + m)];
 fs.mkdirSync(out, { recursive: true });
 // The main process runs in Node, so packages must resolve to their Node entry points: without this, a package's `browser` field
 // swaps in browser stubs. It must also be one file, because the packaged app ships main.cjs and nothing beside it.
@@ -28,7 +29,7 @@ await build({
       fileName: () => 'main.cjs',
     },
     rolldownOptions: {
-      external: ['electron', ...builtinModules, ...builtinModules.map((m) => 'node:' + m)],
+      external: ['electron', ...builtins],
       output: { codeSplitting: false },
     },
     target: 'node22',
@@ -43,14 +44,6 @@ if (stray.length)
 fs.copyFileSync('desktop/speech-worker.py', path.join(out, 'speech-worker.py'));
 fs.copyFileSync('desktop/preload.cjs', path.join(out, 'preload.cjs'));
 fs.cpSync('desktop/data', path.join(out, 'data'), { recursive: true });
-await build({
-  configFile: false,
-  root: path.join(root, 'desktop/renderer'),
-  base: './',
-  publicDir: path.join(root, 'public'),
-  plugins: [react()],
-  build: { outDir: path.join(out, 'renderer'), emptyOutDir: true, target: 'chrome130' },
-});
 fs.writeFileSync(
   path.join(out, 'package.json'),
   JSON.stringify(
@@ -67,199 +60,58 @@ fs.writeFileSync(
     2,
   ),
 );
-await build({
-  configFile: false,
-  root,
-  publicDir: false,
-  resolve: nodeResolve,
-  build: {
-    outDir: path.join(root, '.sites-runtime/desktop-tests'),
-    emptyOutDir: true,
-    lib: {
-      entry: path.join(root, 'desktop/cloud-engine.ts'),
-      formats: ['es'],
-      fileName: () => 'cloud-engine.mjs',
-    },
-    rolldownOptions: {
-      external: [...builtinModules, ...builtinModules.map((m) => 'node:' + m)],
-      output: { codeSplitting: false },
-    },
-    target: 'node22',
-    minify: false,
-  },
-});
-console.log('Desktop app and isolated test module built.');
 
-await build({
-  configFile: false,
-  root,
-  publicDir: false,
-  build: {
-    outDir: path.join(root, '.sites-runtime/memory-tests'),
-    emptyOutDir: true,
-    lib: {
-      entry: path.join(root, 'scripts/test-memory.ts'),
-      formats: ['es'],
-      fileName: () => 'test-memory.mjs',
+// A Node module for the tests or the UI harness, built into its own folder under .sites-runtime.
+const nodeModule = (dir, lib, { external = builtins, rolldownOptions, ...options } = {}) =>
+  build({
+    configFile: false,
+    root,
+    publicDir: false,
+    logLevel: 'warn',
+    ...options,
+    build: {
+      outDir: path.join(root, '.sites-runtime', dir),
+      emptyOutDir: true,
+      lib: { formats: ['es'], ...lib },
+      rolldownOptions: { external, ...rolldownOptions },
+      target: 'node22',
+      minify: false,
     },
-    rolldownOptions: { external: [...builtinModules, ...builtinModules.map((m) => 'node:' + m)] },
-    target: 'node22',
-    minify: false,
-  },
-});
-
-await build({
-  configFile: false,
-  root,
-  publicDir: false,
-  build: {
-    outDir: path.join(root, '.sites-runtime/playbook-tests'),
-    emptyOutDir: true,
-    lib: {
-      entry: path.join(root, 'scripts/test-playbook.ts'),
-      formats: ['es'],
-      fileName: () => 'test-playbook.mjs',
+  });
+const one = (entry, name) => ({ entry: path.join(root, entry), fileName: () => name });
+// The renderer and the modules write to separate folders, so they build side by side.
+await Promise.all([
+  build({
+    configFile: false,
+    root: path.join(root, 'desktop/renderer'),
+    base: './',
+    publicDir: path.join(root, 'public'),
+    plugins: [react()],
+    build: { outDir: path.join(out, 'renderer'), emptyOutDir: true, target: 'chrome130' },
+  }),
+  // The cloud engine resolves packages as the main process does, into one file.
+  nodeModule('desktop-tests', one('desktop/cloud-engine.ts', 'cloud-engine.mjs'), {
+    resolve: nodeResolve,
+    rolldownOptions: { output: { codeSplitting: false } },
+  }),
+  nodeModule('memory-tests', one('scripts/test-memory.ts', 'test-memory.mjs')),
+  nodeModule('playbook-tests', one('scripts/test-playbook.ts', 'test-playbook.mjs')),
+  nodeModule('campaign-tests', one('lib/campaign.ts', 'campaign.mjs')),
+  nodeModule('rules-tests', one('scripts/test-rules.ts', 'test-rules.mjs')),
+  nodeModule('book-tests', one('scripts/test-book-text.tsx', 'test-book-text.mjs'), {
+    external: ['react', 'react/jsx-runtime', 'react-dom/server', ...builtins],
+    esbuild: { jsx: 'automatic' },
+  }),
+  // The UI harness runs these for real: the rules library, the player display, campaign search from the full-text
+  // index, and the packs.
+  nodeModule('ui-harness', {
+    entry: {
+      'rules-store': path.join(root, 'desktop/rules-store.ts'),
+      'player-display': path.join(root, 'lib/player-display.ts'),
+      'campaign-store': path.join(root, 'desktop/campaign-store.ts'),
+      packs: path.join(root, 'desktop/packs.ts'),
     },
-    rolldownOptions: { external: [...builtinModules, ...builtinModules.map((m) => 'node:' + m)] },
-    target: 'node22',
-    minify: false,
-  },
-});
-
-await build({
-  configFile: false,
-  root,
-  publicDir: false,
-  build: {
-    outDir: path.join(root, '.sites-runtime/campaign-tests'),
-    emptyOutDir: true,
-    lib: {
-      entry: path.join(root, 'lib/campaign.ts'),
-      formats: ['es'],
-      fileName: () => 'campaign.mjs',
-    },
-    target: 'node22',
-    minify: false,
-  },
-});
-
-await build({
-  configFile: false,
-  root,
-  publicDir: false,
-  build: {
-    outDir: path.join(root, '.sites-runtime/rules-tests'),
-    emptyOutDir: true,
-    lib: {
-      entry: path.join(root, 'scripts/test-rules.ts'),
-      formats: ['es'],
-      fileName: () => 'test-rules.mjs',
-    },
-    rolldownOptions: { external: [...builtinModules, ...builtinModules.map((m) => 'node:' + m)] },
-    target: 'node22',
-    minify: false,
-  },
-});
-
-await build({
-  configFile: false,
-  root,
-  publicDir: false,
-  build: {
-    outDir: path.join(root, '.sites-runtime/ui-harness'),
-    emptyOutDir: true,
-    lib: {
-      entry: path.join(root, 'desktop/rules-store.ts'),
-      formats: ['es'],
-      fileName: () => 'rules-store.mjs',
-    },
-    rolldownOptions: { external: [...builtinModules, ...builtinModules.map((m) => 'node:' + m)] },
-    target: 'node22',
-    minify: false,
-  },
-});
-
-await build({
-  configFile: false,
-  root,
-  publicDir: false,
-  build: {
-    outDir: path.join(root, '.sites-runtime/ui-harness'),
-    emptyOutDir: false,
-    lib: {
-      entry: path.join(root, 'lib/player-display.ts'),
-      formats: ['es'],
-      fileName: () => 'player-display.mjs',
-    },
-    rolldownOptions: { external: [...builtinModules, ...builtinModules.map((m) => 'node:' + m)] },
-    target: 'node22',
-    minify: false,
-  },
-});
-
-// The campaign store, so the UI harness answers campaign search from the real full-text index.
-await build({
-  configFile: false,
-  root,
-  publicDir: false,
-  build: {
-    outDir: path.join(root, '.sites-runtime/ui-harness'),
-    emptyOutDir: false,
-    lib: {
-      entry: {
-        'campaign-store': path.join(root, 'desktop/campaign-store.ts'),
-        packs: path.join(root, 'desktop/packs.ts'),
-      },
-      formats: ['es'],
-      fileName: (_format, name) => name + '.mjs',
-    },
-    rolldownOptions: { external: [...builtinModules, ...builtinModules.map((m) => 'node:' + m)] },
-    target: 'node22',
-    minify: false,
-  },
-});
-
-await build({
-  configFile: false,
-  root,
-  publicDir: false,
-  build: {
-    outDir: path.join(root, '.sites-runtime/pdf-tests'),
-    emptyOutDir: true,
-    lib: {
-      entry: path.join(root, 'scripts/test-pdf.ts'),
-      formats: ['es'],
-      fileName: () => 'test-pdf.mjs',
-    },
-    rolldownOptions: { external: [...builtinModules, ...builtinModules.map((m) => 'node:' + m)] },
-    target: 'node22',
-    minify: false,
-  },
-});
-
-await build({
-  configFile: false,
-  root,
-  publicDir: false,
-  build: {
-    outDir: path.join(root, '.sites-runtime/book-tests'),
-    emptyOutDir: true,
-    lib: {
-      entry: path.join(root, 'scripts/test-book-text.tsx'),
-      formats: ['es'],
-      fileName: () => 'test-book-text.mjs',
-    },
-    rolldownOptions: {
-      external: [
-        'react',
-        'react/jsx-runtime',
-        'react-dom/server',
-        ...builtinModules,
-        ...builtinModules.map((m) => 'node:' + m),
-      ],
-    },
-    target: 'node22',
-    minify: false,
-  },
-  esbuild: { jsx: 'automatic' },
-});
+    fileName: (_format, name) => name + '.mjs',
+  }),
+]);
+console.log('Desktop app, test modules and UI harness modules built.');

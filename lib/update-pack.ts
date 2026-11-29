@@ -146,7 +146,7 @@ export const updatePackSchema = z.object({
 export type UpdatePack = z.infer<typeof updatePackSchema>;
 // A renamed term ("Tongue" → "Heart") is applied to the DM's text first, and every edit is matched against the renamed text, so edits
 // written in the new words still find their anchors. Phrases in `keep` (a spell name, an idiom) are left alone. The chronicle is history and is never renamed.
-export function renameTerms(text: string, t?: UpdatePack['terms']) {
+function renameTerms(text: string, t?: UpdatePack['terms']) {
   if (!t || !text) return text;
   const keep = (t.keep || []).filter((k) => text.includes(k));
   let out = text;
@@ -212,7 +212,7 @@ function renameCampaign(c: Campaign, t?: UpdatePack['terms']): Campaign {
     },
   };
 }
-export type PlannedChange = {
+type PlannedChange = {
   id: string;
   group:
     | 'Prep playbook'
@@ -257,7 +257,7 @@ const chain = (text: string, edits: TextEdit[]) => {
   });
 };
 // Cuts a section from its heading line to the next heading of the same or a higher level (or the end), with the blank lines and rule before it.
-export function withoutSection(text: string, heading: string, until?: string) {
+function withoutSection(text: string, heading: string, until?: string) {
   const lines = text.split('\n'),
     at = lines.findIndex((l) => l.trim() === heading);
   if (at < 0) return text;

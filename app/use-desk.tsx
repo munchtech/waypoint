@@ -30,7 +30,7 @@ import {
   type WikiPage,
 } from '../lib/memory';
 import { type GoPlace } from '../lib/go-links';
-import { appFetch, isDesktop } from '../lib/transport';
+import { appFetch } from '../lib/transport';
 import {
   FileText,
   BookOpen,
@@ -58,7 +58,7 @@ const oldTabs: Record<string, string> = {
   'At the table': 'Table log',
   'Quick help': '',
 };
-export const deskTabName = (t: string) => (t in oldTabs ? oldTabs[t] : t);
+const deskTabName = (t: string) => (t in oldTabs ? oldTabs[t] : t);
 export function useDesk() {
   const [targetHit, setTargetHit] = useState<SearchHit | null>(null);
   const setView = (next: View) => navigate(next);
@@ -268,7 +268,7 @@ export function useDesk() {
     setProgress('');
     setError('');
     try {
-      if (isDesktop() && !(await aiStatus.refresh())) {
+      if (!(await aiStatus.refresh())) {
         setError(
           'This action uses Claude. Add your Anthropic API key below. Your draft is still here.',
         );
@@ -277,7 +277,6 @@ export function useDesk() {
       }
       const r = await appFetch('/api/generate', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           mode,
           prompt,
@@ -1021,8 +1020,8 @@ export function useDesk() {
     reviewCount,
   };
 }
-export type Answer = { question: string; answer: string; pages: { id: string; title: string }[] };
-export type Desk = ReturnType<typeof useDesk>;
+type Answer = { question: string; answer: string; pages: { id: string; title: string }[] };
+type Desk = ReturnType<typeof useDesk>;
 export const DeskContext = createContext<Desk | null>(null);
 // Views and dialogs read the desk from here; the shell provides it.
 export function useDeskContext() {

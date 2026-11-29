@@ -211,6 +211,8 @@ app.whenReady().then(async () => {
       offscreen: true,
       backgroundThrottling: false,
       preload: path.resolve('desktop/build/preload.cjs'),
+      // Save each edit at once, so the suites can check what was saved straight after it.
+      additionalArguments: ['--waypoint-save-delay=0'],
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true,

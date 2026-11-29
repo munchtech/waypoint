@@ -4,7 +4,7 @@
 export type SiteStore = { path?: string; campaigns?: Record<string, string> };
 
 // The page title of a written site.html, which is the campaign's site title.
-export function titleOf(html: string) {
+function titleOf(html: string) {
   const m = /<title>([^<]*)<\/title>/.exec(html);
   return m ? m[1].trim() : '';
 }
@@ -29,7 +29,12 @@ export function sitePathFor(
 ): { path: string; store: SiteStore } {
   const own = store.campaigns?.[campaignId];
   if (own) return { path: own, store };
-  if (store.path && legacyHtml !== null && titleOf(legacyHtml) && titleOf(legacyHtml) === titleOf(html)) {
+  if (
+    store.path &&
+    legacyHtml !== null &&
+    titleOf(legacyHtml) &&
+    titleOf(legacyHtml) === titleOf(html)
+  ) {
     const next: SiteStore = { campaigns: { ...store.campaigns, [campaignId]: store.path } };
     return { path: store.path, store: next };
   }

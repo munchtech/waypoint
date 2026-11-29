@@ -15,7 +15,7 @@ export type DocSection = {
   existing: boolean;
 };
 export const DOC_LIMIT = 400000;
-export const DOC_PAGES = 300;
+const DOC_PAGES = 300;
 
 // Words in a heading that say what the pages under it are. Checked in order, so "House rules" is a Ruling, not a Faction.
 const groupCues: [Kind, RegExp][] = [

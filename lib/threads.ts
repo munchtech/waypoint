@@ -3,11 +3,11 @@ import type { RosterMember } from './playbook-schema';
 
 // Personal threads: each character's own story, kept on the roster. The goal is what they want (or want back);
 // a beat is a scene that moved it. A character is due a beat once THREAD_GAP played sessions have gone by without one.
-export const THREAD_GAP = 5,
-  BEAT_LIMIT = 12;
-export type Thread = NonNullable<RosterMember['thread']>;
-export type Beat = Thread['beats'][number];
-export type ThreadStatus = {
+export const THREAD_GAP = 5;
+const BEAT_LIMIT = 12;
+type Thread = NonNullable<RosterMember['thread']>;
+type Beat = Thread['beats'][number];
+type ThreadStatus = {
   member: RosterMember;
   goal: string;
   beats: number;
@@ -17,8 +17,7 @@ export type ThreadStatus = {
   due: boolean;
 };
 
-export const threadOf = (m: RosterMember): Thread =>
-  m.thread || { goal: '', beats: [] };
+export const threadOf = (m: RosterMember): Thread => m.thread || { goal: '', beats: [] };
 
 // Add a beat to a character's thread, newest last; the oldest drop off past BEAT_LIMIT.
 export function addBeat(
@@ -60,9 +59,7 @@ export function threadStatus(
     .map((member) => {
       const t = threadOf(member),
         // Beats from tonight or earlier; one with no session (or a removed one) counts from the start.
-        placed = t.beats
-          .map((b) => ({ b, i: index(b.sessionId) }))
-          .filter(({ i }) => i <= now),
+        placed = t.beats.map((b) => ({ b, i: index(b.sessionId) })).filter(({ i }) => i <= now),
         lastPlaced = placed.reduce<{ b: Beat; i: number } | undefined>(
           (best, p) => (!best || p.i >= best.i ? p : best),
           undefined,

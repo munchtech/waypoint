@@ -15,7 +15,7 @@ import {
 } from '../lib/standing';
 
 // The session being played or prepared: the first one not marked done, else the last.
-export const currentSession = (c: Campaign) => c.sessions.find((s) => !s.done) || c.sessions.at(-1);
+const currentSession = (c: Campaign) => c.sessions.find((s) => !s.done) || c.sessions.at(-1);
 
 function Scale({ value }: { value: number }) {
   return (

@@ -28,7 +28,7 @@ export const kindTitles: Record<WikiPage['kind'], string> = {
   Lore: 'Lore',
   Ruling: 'Rulings',
 };
-export type BookSession = {
+type BookSession = {
   session: Session;
   number: number;
   encounters: Encounter[];

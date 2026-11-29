@@ -11,10 +11,10 @@ export const standingLevels = [
   'Allied',
 ] as const;
 export const standingMin = -3,
-  standingMax = 3,
-  standingLogLimit = 40;
-export type Standing = NonNullable<WikiPage['standing']>;
-export type StandingChange = Standing['log'][number];
+  standingMax = 3;
+const standingLogLimit = 40;
+type Standing = NonNullable<WikiPage['standing']>;
+type StandingChange = Standing['log'][number];
 
 const clamp = (v: number) => Math.max(standingMin, Math.min(standingMax, Math.round(v)));
 export const standingLabel = (value: number) => standingLevels[clamp(value) - standingMin];

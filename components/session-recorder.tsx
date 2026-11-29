@@ -12,7 +12,7 @@ import { importTranscript, timestamp } from '../lib/transcript-import';
 import TranscriptReview from './transcript-review';
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { ChevronDown, Mic, Square, Pause, Play, Flag, Upload, FileText } from 'lucide-react';
-import { appFetch, isDesktop } from '../lib/transport';
+import { appFetch } from '../lib/transport';
 import { memoryOf } from '../lib/memory';
 import { count } from '../lib/plural';
 import type { Campaign } from '../lib/campaign';
@@ -81,7 +81,6 @@ export default function SessionRecorder({
     pauseStart = useRef(0),
     pauseTotal = useRef(0);
   async function refresh() {
-    if (!isDesktop()) return;
     try {
       const data = await api('list', { campaignId: campaign.id });
       if (currentCampaign.current !== campaign.id) return;
@@ -278,10 +277,6 @@ export default function SessionRecorder({
     );
   }
 
-  if (!isDesktop())
-    return visible ? (
-      <div className="paper">Recording is available in the Waypoint desktop app.</div>
-    ) : null;
   return (
     <details
       open={active ? true : undefined}

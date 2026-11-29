@@ -6,7 +6,7 @@ import { mentionIndex, splitMentions, titleNames } from './wiki-mentions';
 // Links run both ways: a page that names another links to it as it is read (lib/wiki-mentions), and the page it names
 // lists every page and source note that does so. `target` is a page id, or `creature:<name>` for a stat block.
 type Index = ReturnType<typeof mentionIndex>;
-export type Backlink = {
+type Backlink = {
   kind: 'Wiki' | 'Journal';
   id: string;
   title: string;
@@ -28,7 +28,7 @@ export function sharedIndex(pages: WikiPage[], creatures?: string[]) {
 }
 
 // The lower-case names that link to `target`, so a text is split only when it could name it.
-export function linkingNames(index: Index, target: string) {
+function linkingNames(index: Index, target: string) {
   return [...index.byName].filter(([, id]) => id === target).map(([name]) => name);
 }
 
@@ -112,8 +112,8 @@ export function creatureEncounters(name: string, pb?: Bestiary) {
 }
 
 // What the @ picker offers. Each page is offered under a name that links back to it, so picking one always makes a link.
-export type LinkOption = { id: string; name: string; kind: string; hint: string };
-export function linkName(page: WikiPage, index: Index) {
+type LinkOption = { id: string; name: string; kind: string; hint: string };
+function linkName(page: WikiPage, index: Index) {
   const aliases = page.aliases.split(/[,;\n]/).map((a) => a.trim());
   for (const name of [pageName(page), ...titleNames(page).names, page.title, ...aliases]) {
     const key = name.toLocaleLowerCase(),

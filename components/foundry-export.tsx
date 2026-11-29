@@ -2,7 +2,7 @@
 import { useMemo, useState } from 'react';
 import { Copy, FileDown } from 'lucide-react';
 import type { Campaign } from '../lib/campaign';
-import { appFetch, isDesktop } from '../lib/transport';
+import { appFetch } from '../lib/transport';
 import {
   foundryBundle,
   foundryFileName,
@@ -25,29 +25,17 @@ export default function FoundryExportPanel({ campaign }: { campaign: Campaign })
     try {
       const bundle = foundryBundle(campaign, parts),
         fileName = foundryFileName(campaign.name);
-      if (isDesktop()) {
-        const response = await appFetch('/api/foundry-export', {
-          method: 'POST',
-          body: JSON.stringify({ fileName, bundle }),
-        });
-        const result = (await response.json()) as {
-          saved?: boolean;
-          path?: string;
-          error?: string;
-        };
-        if (!response.ok) throw Error(result.error || 'The file could not be saved.');
-        if (result.saved && result.path) setMessage('Saved to ' + result.path);
-      } else {
-        const url = URL.createObjectURL(
-          new Blob([JSON.stringify(bundle)], { type: 'application/json' }),
-        );
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = fileName;
-        link.click();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        setMessage('Downloaded ' + fileName);
-      }
+      const response = await appFetch('/api/foundry-export', {
+        method: 'POST',
+        body: JSON.stringify({ fileName, bundle }),
+      });
+      const result = (await response.json()) as {
+        saved?: boolean;
+        path?: string;
+        error?: string;
+      };
+      if (!response.ok) throw Error(result.error || 'The file could not be saved.');
+      if (result.saved && result.path) setMessage('Saved to ' + result.path);
     } catch (e) {
       setMessage(e instanceof Error ? e.message : 'The file could not be saved.');
     } finally {
@@ -98,7 +86,7 @@ export default function FoundryExportPanel({ campaign }: { campaign: Campaign })
           disabled={busy || !summary.length}
         >
           <FileDown size={15} />
-          {busy ? 'Saving…' : isDesktop() ? 'Save for Foundry' : 'Download for Foundry'}
+          {busy ? 'Saving…' : 'Save for Foundry'}
         </button>
         <button
           className="button"

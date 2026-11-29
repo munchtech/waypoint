@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { BookOpen, RefreshCw } from 'lucide-react';
 import BookText from './book-text';
 import RuleBody from './rule-body';
-import { appFetch, isDesktop } from '../lib/transport';
+import { appFetch } from '../lib/transport';
 import type { RuleEntry } from '../lib/rules';
 import { isHomebrew, type Bestiary } from '../lib/homebrew';
 import type { EncounterCreature } from '../lib/combat';
@@ -54,7 +54,6 @@ export default function CreatureStats({
     .map((name) => name.trim())
     .filter(Boolean);
   useEffect(() => {
-    if (!isDesktop()) return;
     let current = true;
     void Promise.all(
       creature.base
@@ -123,68 +122,55 @@ export default function CreatureStats({
           <BookText text={block.body} />
         </details>
       ))}
-      {isDesktop()
-        ? bases.map((name) => {
-            const result =
-              loaded.base === creature.base
-                ? loaded.entries.find((entry) => entry.name === name)
-                : undefined;
-            const body = result?.entry ? (
-              <>
-                <p className="rule-source">
-                  {result.entry.name} · {result.entry.edition} · {result.entry.source}
-                  {result.entry.page ? ' · page ' + result.entry.page : ''}
-                </p>
-                {result.entry.summary && <p className="rule-summary">{result.entry.summary}</p>}
-                {result.entry.warnings.map((warning) => (
-                  <p className="rule-warning" key={warning}>
-                    {warning}
-                  </p>
-                ))}
-                <RuleBody body={result.entry.body} />
-              </>
-            ) : result?.error ? (
-              <div className="info-box">
-                <p role="status">{result.error}</p>
-                <div className="flow-actions">
-                  <button
-                    className="button small"
-                    onClick={() => setRevision((value) => value + 1)}
-                  >
-                    <RefreshCw size={13} />
-                    Retry
-                  </button>
-                  {onBrowse && (
-                    <button className="button small" onClick={() => onBrowse(name)}>
-                      <BookOpen size={13} />
-                      Find in library
-                    </button>
-                  )}
-                </div>
-              </div>
-            ) : (
-              <p role="status">Loading {name} stat block…</p>
-            );
-            return custom ? (
-              <details
-                key={name}
-                open={inherited && related.length === 0}
-                className="base-statblock"
-              >
-                <summary>Base reference · {name}</summary>
-                {body}
-              </details>
-            ) : (
-              <section key={name} className="base-statblock">
-                {body}
-              </section>
-            );
-          })
-        : !custom && (
-            <p className="info-box">
-              Open the desktop app to read the offline {creature.base} stat block.
+      {bases.map((name) => {
+        const result =
+          loaded.base === creature.base
+            ? loaded.entries.find((entry) => entry.name === name)
+            : undefined;
+        const body = result?.entry ? (
+          <>
+            <p className="rule-source">
+              {result.entry.name} · {result.entry.edition} · {result.entry.source}
+              {result.entry.page ? ' · page ' + result.entry.page : ''}
             </p>
-          )}
+            {result.entry.summary && <p className="rule-summary">{result.entry.summary}</p>}
+            {result.entry.warnings.map((warning) => (
+              <p className="rule-warning" key={warning}>
+                {warning}
+              </p>
+            ))}
+            <RuleBody body={result.entry.body} />
+          </>
+        ) : result?.error ? (
+          <div className="info-box">
+            <p role="status">{result.error}</p>
+            <div className="flow-actions">
+              <button className="button small" onClick={() => setRevision((value) => value + 1)}>
+                <RefreshCw size={13} />
+                Retry
+              </button>
+              {onBrowse && (
+                <button className="button small" onClick={() => onBrowse(name)}>
+                  <BookOpen size={13} />
+                  Find in library
+                </button>
+              )}
+            </div>
+          </div>
+        ) : (
+          <p role="status">Loading {name} stat block…</p>
+        );
+        return custom ? (
+          <details key={name} open={inherited && related.length === 0} className="base-statblock">
+            <summary>Base reference · {name}</summary>
+            {body}
+          </details>
+        ) : (
+          <section key={name} className="base-statblock">
+            {body}
+          </section>
+        );
+      })}
       {!custom && creature.statblock && (
         <p className="tiny muted">
           The campaign’s custom profile is unavailable. The installed base creature is shown above.

@@ -9,7 +9,7 @@ export const placeOf = (key: string) => places.get(key);
 
 let turn = 0;
 // A jump, a click or the wheel means the DM is going somewhere else, so a place still being restored gives way.
-export const cancelScroll = () => {
+const cancelScroll = () => {
   turn++;
 };
 // A jump to a heading claims the scroll, so the change of screen that came with it doesn't pull the page back.

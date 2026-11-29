@@ -85,12 +85,11 @@ const note = z.object({
   summary: z.string(),
   proposals: z.array(proposal),
 });
-export const tableSchema = z.object({
+const tableSchema = z.object({
   actors: z.array(z.object({ id: z.string(), name: z.string(), initiative: z.number() })),
   current: z.string(),
   round: z.number(),
 });
-export type TableState = z.infer<typeof tableSchema>;
 export const handoutSchema = z.object({
   id: z.string(),
   title: z.string().max(200),

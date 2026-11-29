@@ -98,6 +98,17 @@ store = new CampaignStore(dir);
 assert.deepEqual(store.read(), upgraded);
 assert.throws(() => store.save({ campaigns: [{ ...demo, memory: { notes: 'broken' } }] }));
 assert.deepEqual(store.read(), upgraded);
+// Only changed campaigns are validated again, and a broken one is still named by its place among all of them.
+assert.throws(
+  () =>
+    store.save({
+      ...upgraded,
+      campaigns: [...upgraded.campaigns, { ...demo, id: 'second', name: '', memory: 'broken' }],
+    }),
+  /\(campaign 2 /,
+);
+assert.throws(() => store.save({ ...upgraded, campaigns: [] }), /no campaigns/);
+assert.deepEqual(store.read(), upgraded);
 store.close();
 assert.deepEqual(
   JSON.parse(fs.readFileSync(path.join(dir, 'campaigns.json'), 'utf8')),
@@ -313,32 +324,65 @@ console.log(
   'Session review matching, append history, privacy, repeat protection and prioritized threads passed.',
 );
 
-const queue = new SaveQueue(),
-  writes: number[] = [];
-let unblock!: () => void;
-const first = queue.enqueue(async () => {
-  await new Promise<void>((resolve) => {
-    unblock = resolve;
-  });
-  writes.push(1);
-});
-const second = queue.enqueue(async () => {
-  writes.push(2);
-});
-await Promise.resolve();
-assert.deepEqual([...writes], []);
-unblock();
-await Promise.all([first, second]);
-assert.deepEqual([...writes], [1, 2]);
-await assert.rejects(
-  queue.enqueue(async () => {
-    throw new Error('disk full');
-  }),
-);
-await queue.enqueue(async () => {
-  writes.push(3);
-});
-assert.deepEqual([...writes], [1, 2, 3]);
+{
+  // Saves wait for edits to pause and write only the newest, one write at a time; flush writes at once.
+  const writes: string[] = [],
+    settled: [string, boolean, boolean][] = [];
+  let release = () => {},
+    fail = false;
+  const queue = new SaveQueue<string>(
+    async (value) => {
+      if (value === 'slow') await new Promise<void>((resolve) => (release = resolve));
+      if (fail) throw new Error('disk full');
+      writes.push(value);
+    },
+    (value, failed, latest) => settled.push([value, failed, latest]),
+    30,
+    80,
+  );
+  const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+  queue.push('a');
+  queue.push('b');
+  queue.push('c');
+  assert(queue.unsaved);
+  await pause(10);
+  assert.deepEqual(writes, [], 'Writes wait for edits to pause');
+  await pause(50);
+  assert.deepEqual(writes, ['c'], 'A burst of edits is written once, newest only');
+  assert(!queue.unsaved);
+  for (let i = 0; i < 8; i++) {
+    queue.push('stream' + i);
+    await pause(20);
+  }
+  assert(writes.length > 2, 'Steady edits must still be saved within the longest wait');
+  await queue.flush();
+  assert.equal(writes[writes.length - 1], 'stream7');
+  writes.length = 0;
+  queue.push('slow');
+  const flushed = queue.flush();
+  queue.push('x');
+  queue.push('y');
+  await pause(50);
+  assert.deepEqual(writes, [], 'A second write must not start before the first finishes');
+  release();
+  await flushed;
+  assert.deepEqual(writes, ['slow', 'y'], 'Edits made during a write follow it, newest only');
+  assert.deepEqual(
+    settled.find(([value]) => value === 'slow'),
+    ['slow', false, false],
+    'A write with a newer one waiting is not the latest',
+  );
+  fail = true;
+  queue.push('lost');
+  await queue.flush();
+  assert(queue.unsaved, 'A failed write leaves the changes unsaved');
+  assert.deepEqual(settled[settled.length - 1], ['lost', true, true]);
+  fail = false;
+  queue.push('retry');
+  await queue.flush();
+  assert(!queue.unsaved);
+  assert.equal(writes[writes.length - 1], 'retry');
+}
 const rid = '11111111-1111-4111-8111-111111111111';
 const recording = {
   id: rid,

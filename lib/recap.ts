@@ -4,7 +4,7 @@
 import type { Campaign } from './campaign';
 import { memoryOf } from './memory';
 
-export type Recap = { happened: string[]; lost: string[]; owed: string[] };
+type Recap = { happened: string[]; lost: string[]; owed: string[] };
 const clock = (iso: string) =>
   new Date(iso).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 const unique = (list: string[]) => [...new Set(list.map((t) => t.trim()).filter(Boolean))];
@@ -57,7 +57,7 @@ export function recapText(r: Recap) {
 
 // What the DM left for themself last time: the wrap-up reflections and the open Follow up markers.
 // Not read aloud; the prep brief shows it under the recap, and the wrap-up previews it.
-export type CarryOver = { notes: [string, string][]; followUps: string[] };
+type CarryOver = { notes: [string, string][]; followUps: string[] };
 export function carryOver(campaign: Campaign, sessionId: string): CarryOver {
   const d = campaign.sessions.find((s) => s.id === sessionId)?.debrief;
   return {

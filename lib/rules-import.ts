@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import type { RuleEntry } from './rules';
-export const ruleKinds: Record<string, string> = {
+const ruleKinds: Record<string, string> = {
   spell: 'Spell',
   monster: 'Creature',
   item: 'Item',

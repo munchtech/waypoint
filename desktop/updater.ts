@@ -1,14 +1,14 @@
 // Updates for the installed build. On launch, and every six hours while it is open, Waypoint asks GitHub Releases for
 // a newer version and downloads it in the background. The update installs when Waypoint quits, or straight away from
-// "Restart to update". The portable exe, development builds and the self-test never check, except a development
-// build that holds a dev-app-update.yml (written by the update test, which points it at a local feed).
+// "Restart to update". Development builds and the self-test never check, except a development build that holds a
+// dev-app-update.yml (written by the update test, which points it at a local feed).
 import { app } from 'electron';
-import { autoUpdater } from 'electron-updater';
+import type { AppUpdater } from 'electron-updater';
 import fs from 'node:fs';
 import path from 'node:path';
-import { smoke, state, type Route } from './runtime';
+import { routeTable, smoke, state } from './runtime';
 
-export type UpdateState = 'off' | 'checking' | 'current' | 'downloading' | 'ready' | 'error';
+type UpdateState = 'off' | 'checking' | 'current' | 'downloading' | 'ready' | 'error';
 type Status = {
   state: UpdateState;
   available?: string;
@@ -20,11 +20,11 @@ type Status = {
 const sixHours = 6 * 60 * 60 * 1000;
 let status: Status = { state: 'off', reason: 'Updates have not started.' };
 let restartAfterQuit = false;
+// electron-updater loads once updates start, so a launch that never checks skips it.
+let updater: AppUpdater | undefined;
 
 function offReason() {
   if (smoke) return 'The self-test does not check for updates.';
-  if (process.env.PORTABLE_EXECUTABLE_DIR)
-    return 'The portable Waypoint.exe does not update itself. Install Waypoint to get updates.';
   if (!app.isPackaged && !fs.existsSync(path.join(app.getAppPath(), 'dev-app-update.yml')))
     return 'Development builds do not check for updates.';
   return '';
@@ -41,10 +41,10 @@ function brief(e: unknown) {
 }
 
 async function check() {
-  if (['off', 'checking', 'downloading', 'ready'].includes(status.state)) return;
+  if (!updater || ['off', 'checking', 'downloading', 'ready'].includes(status.state)) return;
   status = { state: 'checking' };
   try {
-    const result = await autoUpdater.checkForUpdates();
+    const result = await updater.checkForUpdates();
     // The download runs on; its failure arrives as an 'error' event.
     result?.downloadPromise?.catch(() => {});
   } catch (e) {
@@ -59,27 +59,33 @@ export function startUpdates() {
     status = { state: 'off', reason };
     return;
   }
-  autoUpdater.autoDownload = true;
-  autoUpdater.autoInstallOnAppQuit = true;
-  autoUpdater.disableWebInstaller = true;
-  autoUpdater.forceDevUpdateConfig = !app.isPackaged;
-  autoUpdater.on('update-not-available', () => (status = { state: 'current' }));
-  autoUpdater.on(
-    'update-available',
-    (info) => (status = { state: 'downloading', available: info.version, percent: 0 }),
+  void import('electron-updater').then(
+    ({ autoUpdater }) => {
+      autoUpdater.autoDownload = true;
+      autoUpdater.autoInstallOnAppQuit = true;
+      autoUpdater.disableWebInstaller = true;
+      autoUpdater.forceDevUpdateConfig = !app.isPackaged;
+      autoUpdater.on('update-not-available', () => (status = { state: 'current' }));
+      autoUpdater.on(
+        'update-available',
+        (info) => (status = { state: 'downloading', available: info.version, percent: 0 }),
+      );
+      autoUpdater.on('download-progress', (progress) => {
+        if (status.state === 'downloading')
+          status = { ...status, percent: Math.floor(progress.percent) };
+      });
+      autoUpdater.on(
+        'update-downloaded',
+        (info) => (status = { state: 'ready', available: info.version }),
+      );
+      autoUpdater.on('error', (e) => (status = { state: 'error', error: brief(e) }));
+      updater = autoUpdater;
+      status = { state: 'current' };
+      void check();
+      setInterval(() => void check(), sixHours).unref();
+    },
+    (e) => (status = { state: 'off', reason: 'The updater could not start: ' + brief(e) }),
   );
-  autoUpdater.on('download-progress', (progress) => {
-    if (status.state === 'downloading')
-      status = { ...status, percent: Math.floor(progress.percent) };
-  });
-  autoUpdater.on(
-    'update-downloaded',
-    (info) => (status = { state: 'ready', available: info.version }),
-  );
-  autoUpdater.on('error', (e) => (status = { state: 'error', error: brief(e) }));
-  status = { state: 'current' };
-  void check();
-  setInterval(() => void check(), sixHours).unref();
 }
 
 // The DM chose to keep Waypoint open when asked about unsaved changes, so the restart is off.
@@ -89,12 +95,14 @@ export function cancelRestart() {
 
 // Called from will-quit, after the stores close. Without a restart request, electron-updater installs on quit itself.
 export function installOnQuit() {
-  if (restartAfterQuit && status.state === 'ready') autoUpdater.quitAndInstall(true, true);
+  if (restartAfterQuit && status.state === 'ready') updater?.quitAndInstall(true, true);
 }
 
-export const updateRoute: Route = async (req) => {
-  if (req.path !== '/api/update') return;
-  if (req.method === 'POST') {
+const updateStatus = () => ({ status: 200, body: { version: app.getVersion(), ...status } });
+
+export const updateRoute = routeTable({
+  'GET /api/update': async () => updateStatus(),
+  'POST /api/update': async (req) => {
     const { action } = JSON.parse(req.body || '{}') as { action?: unknown };
     if (action === 'check') {
       if (status.state === 'off') return { status: 409, body: { error: status.reason } };
@@ -111,6 +119,6 @@ export const updateRoute: Route = async (req) => {
       // The usual quit sequence: the window asks about unsaved changes, then the stores close.
       setImmediate(() => app.quit());
     } else return { status: 400, body: { error: 'Choose check or restart.' } };
-  }
-  return { status: 200, body: { version: app.getVersion(), ...status } };
-};
+    return updateStatus();
+  },
+});

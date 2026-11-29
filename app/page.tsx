@@ -3,7 +3,6 @@ import { CampaignLinks } from '../components/campaign-links';
 import ReferencePanel from '../components/reference-panel';
 import { Suspense, useMemo } from 'react';
 import SessionRecorder from '../components/session-recorder';
-import { isDesktop } from '../lib/transport';
 import { guideSections } from '../lib/session-notes';
 import { jumpToHeading } from '../lib/plan-jump';
 import {
@@ -354,13 +353,7 @@ function HomeScreen() {
                 <div>
                   Dungeon Master
                   <small>
-                    {saving
-                      ? 'Saving…'
-                      : autoSaved
-                        ? isDesktop()
-                          ? 'Saved on this computer'
-                          : 'Saved in this browser'
-                        : 'Backup needed'}
+                    {saving ? 'Saving…' : autoSaved ? 'Saved on this computer' : 'Backup needed'}
                   </small>
                 </div>
                 <span className="status-dot" />
@@ -578,11 +571,9 @@ function HomeScreen() {
               <small className="generating-progress">
                 {progress || 'You can keep reading your notes.'}
               </small>
-              {isDesktop() && (
-                <button className="cancel-generation" onClick={() => window.waypoint?.cancel()}>
-                  Stop waiting
-                </button>
-              )}
+              <button className="cancel-generation" onClick={() => window.waypoint?.cancel()}>
+                Stop waiting
+              </button>
             </div>
           )}
           {modal && (

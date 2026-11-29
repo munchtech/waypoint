@@ -66,7 +66,7 @@ const stop = new Set([
   'by',
   'if',
 ]);
-export function terms(text: string) {
+function terms(text: string) {
   return [
     ...new Set(
       (

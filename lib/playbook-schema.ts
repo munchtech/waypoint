@@ -3,14 +3,14 @@ import { z } from 'zod';
 // Stored shapes for playbooks, party rosters, the memory ledger and the bargain log. Logic lives in playbook.ts.
 const text = (max = 6000) => z.string().max(max);
 const value = z.union([z.string().max(80), z.number()]);
-export const condSchema = z.object({
+const condSchema = z.object({
   flag: text(80),
   in: z.array(text(80)).max(20).optional(),
   not: z.array(text(80)).max(20).optional(),
   min: z.number().optional(),
   max: z.number().optional(),
 });
-export const effectSchema = z.object({
+const effectSchema = z.object({
   flag: text(80),
   set: text(80).optional(),
   add: z.number().optional(),
@@ -116,7 +116,7 @@ const logSchema = z.object({
 });
 // The player site: prepared player-safe wiki entries (each with a suggested session to send it after) and the site's fixed pages.
 export const wikiKinds = ['Place', 'Person', 'Group', 'Thing', 'Event', 'Lore'] as const;
-export const playerEntrySchema = z.object({
+const playerEntrySchema = z.object({
   id: text(120),
   title: text(200),
   kind: z.enum(wikiKinds),
@@ -246,13 +246,10 @@ export const bargainSchema = z
   .max(300);
 export type Cond = z.infer<typeof condSchema>;
 export type Effect = z.infer<typeof effectSchema>;
-export type Flag = z.infer<typeof flagSchema>;
 export type Encounter = z.infer<typeof encounterSchema>;
 export type StatBlock = z.infer<typeof statblockSchema>;
 export type Brief = z.infer<typeof briefSchema>;
-export type Ending = z.infer<typeof endingSchema>;
 export type Playbook = z.infer<typeof playbookSchema>;
-export type LogEntry = Playbook['log'][number];
 export type PlayFields = Partial<{
   origin: 'playbook' | 'ai' | 'dm';
   scene: string;
@@ -264,7 +261,4 @@ export type PlayFields = Partial<{
   effects: Effect[];
 }>;
 export type PlayerEntry = z.infer<typeof playerEntrySchema>;
-export type Site = z.infer<typeof siteSchema>;
 export type RosterMember = z.infer<typeof rosterSchema>[number];
-export type LedgerEntry = z.infer<typeof ledgerSchema>[number];
-export type Bargain = z.infer<typeof bargainSchema>[number];

@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { updatePackSchema, type UpdatePack } from '../lib/update-pack';
 
-export type PackInfo = { id: string; title: string; match: UpdatePack['match'] };
+type PackInfo = { id: string; title: string; match: UpdatePack['match'] };
 const LIMIT = 8_000_000;
 
 export class PackFolders {

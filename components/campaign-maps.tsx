@@ -13,7 +13,7 @@ import {
 import { uid, type Campaign } from '../lib/campaign';
 import { memoryOf } from '../lib/memory';
 import { pageName } from '../lib/page-name';
-import { appFetch, isDesktop } from '../lib/transport';
+import { appFetch } from '../lib/transport';
 import {
   MAP_IMAGE_MAX,
   MAP_LIMIT,
@@ -120,7 +120,6 @@ export default function CampaignMaps({
   const file = useRef<HTMLInputElement>(null);
   const map = maps.find((m) => m.id === mapId) || maps[0];
   const pin = map?.pins.find((p) => p.id === pinId);
-  const desktop = isDesktop();
 
   const saveMaps = (fn: (list: CampaignMap[]) => CampaignMap[]) =>
     update((c) => {
@@ -253,7 +252,7 @@ export default function CampaignMaps({
       />
       <button
         className={'button' + (maps.length ? '' : ' primary')}
-        disabled={busy || !desktop}
+        disabled={busy}
         onClick={() => file.current?.click()}
       >
         <ImagePlus size={15} /> {busy ? 'Adding…' : 'Add a map'}
@@ -270,7 +269,7 @@ export default function CampaignMaps({
           Add a map image (PNG, JPEG or WebP), then pin places, people and secrets on it. A pin can
           open its wiki page, and you choose which pins the players see.
         </p>
-        {desktop ? picker : <p className="tiny muted">Add maps in the Waypoint desktop app.</p>}
+        {picker}
         {error && (
           <p className="error-text" role="alert">
             {error}
@@ -347,11 +346,9 @@ export default function CampaignMaps({
                 <Plus size={15} />
               </button>
             </div>
-            {desktop && (
-              <button className="button" disabled={busy} onClick={() => void showPlayers()}>
-                <Monitor size={15} /> Show to players
-              </button>
-            )}
+            <button className="button" disabled={busy} onClick={() => void showPlayers()}>
+              <Monitor size={15} /> Show to players
+            </button>
           </div>
           <div className="map-scroll">
             <div

@@ -1,6 +1,6 @@
 import type { WikiPage } from './memory';
 
-export type Mention = { text: string; pageId?: string };
+type Mention = { text: string; pageId?: string };
 const genericAliases = new Set([
   'keep',
   'change',

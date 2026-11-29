@@ -106,7 +106,6 @@ import { atQuery, backlinks, creatureEncounters, linkOptions, sharedIndex } from
 import { splitMentions } from '../lib/wiki-mentions';
 import { bookContents, bookFileName, bookParts } from '../lib/campaign-book';
 import {
-  campaignTables,
   dieInHead,
   dieInLabel,
   lootTemplate,
@@ -115,8 +114,8 @@ import {
   rollText,
   rollTextPlain,
   rowRange,
-  tablesInText,
 } from '../lib/roll-tables';
+import { campaignTables, tablesInText } from '../lib/campaign-tables';
 import { diceLabel, diceSpec, parseDice, randomDie, rollAnnouncement, rollDice } from '../lib/dice';
 import {
   NONE,

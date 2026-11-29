@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { uid, type Campaign, type Session } from '../lib/campaign';
 import { memoryOf } from '../lib/memory';
-import { appFetch, isDesktop } from '../lib/transport';
+import { appFetch } from '../lib/transport';
 import { plainPreview } from '../lib/plain-text';
 import { count } from '../lib/plural';
 import { wikiKinds, type PlayerEntry } from '../lib/playbook-schema';
@@ -57,13 +57,6 @@ export async function sendManyToWiki(
 ) {
   const next = drafts.reduce((c, d) => sendEntry(c, d, sessionId), campaign);
   update(() => next);
-  if (!isDesktop()) {
-    notify(
-      count(drafts.length, 'entry', 'entries') +
-        ' on the wiki list. Open the desktop app to write the site file.',
-    );
-    return;
-  }
   try {
     const r = await publishSite(next, appFetch);
     notify(
@@ -85,12 +78,6 @@ export async function sendToWiki(
 ) {
   const next = sendEntry(campaign, draft, sessionId);
   update(() => next);
-  if (!isDesktop()) {
-    notify(
-      '“' + draft.title + '” is on the wiki list. Open the desktop app to write the site file.',
-    );
-    return;
-  }
   try {
     const r = await publishSite(next, appFetch);
     notify(
@@ -154,7 +141,6 @@ export default function PlayerSite({
     if (seed) onSeedUsed?.();
   }, [seed, onSeedUsed]);
   useEffect(() => {
-    if (!isDesktop()) return;
     let live = true;
     void siteWhere({ id: cid, name: cname }, appFetch)
       .then((p) => {
@@ -230,7 +216,7 @@ export default function PlayerSite({
   async function saveExtras(change: Parameters<typeof setSiteExtras>[1], done: string) {
     const next = setSiteExtras(campaign, change);
     update(() => next);
-    if (!isDesktop() || !where) {
+    if (!where) {
       notify(done + ' Write the site to put it in the file.');
       return;
     }
@@ -263,13 +249,11 @@ export default function PlayerSite({
   async function remove(id: string, title: string) {
     const next = takeDown(campaign, id);
     update(() => next);
-    if (isDesktop()) {
-      try {
-        await publishSite(next, appFetch);
-        notify('“' + title + '” is off the wiki. The player site is updated.');
-      } catch (e) {
-        fail(e instanceof Error ? e.message : 'The player site could not be written.');
-      }
+    try {
+      await publishSite(next, appFetch);
+      notify('“' + title + '” is off the wiki. The player site is updated.');
+    } catch (e) {
+      fail(e instanceof Error ? e.message : 'The player site could not be written.');
     }
   }
   const row = (e: PlayerEntry, ready: boolean) => (
@@ -317,29 +301,27 @@ export default function PlayerSite({
             the text you sent.
           </p>
         </div>
-        {isDesktop() && (
-          <div className="heading-actions">
-            <button className="button" disabled={busy} onClick={() => void rewrite(false)}>
-              <RefreshCw size={14} />
-              Write the site now
-            </button>
-            {where && (
-              <>
-                <button className="text-button" onClick={() => void open(false)}>
-                  <ExternalLink size={13} />
-                  Open in browser
-                </button>
-                <button className="text-button" onClick={() => void open(true)}>
-                  <FolderOpen size={13} />
-                  Show in folder
-                </button>
-                <button className="text-button" disabled={busy} onClick={() => void rewrite(true)}>
-                  Change where it’s saved
-                </button>
-              </>
-            )}
-          </div>
-        )}
+        <div className="heading-actions">
+          <button className="button" disabled={busy} onClick={() => void rewrite(false)}>
+            <RefreshCw size={14} />
+            Write the site now
+          </button>
+          {where && (
+            <>
+              <button className="text-button" onClick={() => void open(false)}>
+                <ExternalLink size={13} />
+                Open in browser
+              </button>
+              <button className="text-button" onClick={() => void open(true)}>
+                <FolderOpen size={13} />
+                Show in folder
+              </button>
+              <button className="text-button" disabled={busy} onClick={() => void rewrite(true)}>
+                Change where it’s saved
+              </button>
+            </>
+          )}
+        </div>
       </div>
       {where && <p className="tiny muted">Saved to {where}</p>}
       <details className="site-share" open={!where}>

@@ -9,17 +9,17 @@ import { campaignsProblem } from '../lib/campaign';
 // rather than the whole save. A row holds its value with each child row replaced by a reference, so reading the rows
 // back rebuilds the saved document exactly, key order included.
 
-export type RestoreReason = 'opened' | 'autosave' | 'update';
-export type RestorePoint = {
+type RestoreReason = 'opened' | 'autosave' | 'update';
+type RestorePoint = {
   id: number;
   created: number;
   reason: RestoreReason;
   campaigns: { name: string; sessions: number }[];
   bytes: number;
 };
-export type StoreHit = { campaign: string; kind: string; id: string; title: string; text: string };
-export const RESTORE_INTERVAL = 15 * 60 * 1000,
-  RESTORE_RECENT = 24,
+type StoreHit = { campaign: string; kind: string; id: string; title: string; text: string };
+const RESTORE_INTERVAL = 15 * 60 * 1000;
+export const RESTORE_RECENT = 24,
   RESTORE_DAYS = 14;
 const dayKey = (time: number) => {
   const d = new Date(time);
@@ -63,14 +63,16 @@ const isObject = (v: unknown): v is Record<string, unknown> =>
   !!v && typeof v === 'object' && !Array.isArray(v);
 const join = (key: string, field: string) => (key ? key + '/' + field : field);
 
-export function rowsOf(document: unknown) {
+// The id a list item's rows are filed under, or '' when it has none.
+const idOf = (item: unknown) => (isObject(item) && typeof item.id === 'string' ? item.id : '');
+function rowsOf(document: unknown) {
   const rows = new Map<string, Row>();
   const walk = (value: unknown, shape: string, key: string, campaign: string): unknown => {
     const how = layout[shape];
     if (how && how !== 'split' && Array.isArray(value)) {
       const seen = new Set<string>();
       return value.map((item, i) => {
-        const raw = isObject(item) && typeof item.id === 'string' && item.id ? item.id : '';
+        const raw = idOf(item);
         let id = raw ? encodeURIComponent(raw) : '#' + i;
         while (seen.has(id)) id += '+';
         seen.add(id);
@@ -122,7 +124,7 @@ export function rowsOf(document: unknown) {
 }
 
 // Rebuild the document from its rows. Only the root and campaign rows hold references.
-export function documentOf(rows: Map<string, { kind: string; content: string }>) {
+function documentOf(rows: Map<string, { kind: string; content: string }>) {
   const root = rows.get('root');
   if (!root) return null;
   const resolve = (value: unknown): unknown => {
@@ -375,8 +377,8 @@ export class CampaignStore {
     if (!row) throw new Error('That restore point is no longer available.');
     return JSON.parse(zlib.gunzipSync(row.content).toString('utf8'));
   }
-  private validate(value: unknown) {
-    const problem = campaignsProblem((value as { campaigns?: unknown } | null)?.campaigns);
+  private validate(value: unknown, check?: (campaign: unknown) => boolean) {
+    const problem = campaignsProblem((value as { campaigns?: unknown } | null)?.campaigns, check);
     if (problem)
       throw new Error(
         `Campaign data is invalid (${problem}). Original data has not been overwritten.`,
@@ -386,14 +388,16 @@ export class CampaignStore {
     return documentOf(this.rows);
   }
   save(value: unknown) {
-    this.validate(value);
     const rows = rowsOf(value),
       old = this.rows;
-    const changed =
-      rows.size !== old.size ||
-      [...rows].some(([key, row]) => old.get(key)?.content !== row.content);
+    // Only the campaigns with a changed row are validated again: the others are exactly what was saved before.
+    const touched = new Set<string>();
+    for (const [key, row] of rows)
+      if (old.get(key)?.content !== row.content) touched.add(row.campaign);
+    for (const [key, row] of old) if (!rows.has(key)) touched.add(row.campaign);
     this.lastWrite = 0;
-    if (!changed) return;
+    if (!touched.size) return;
+    this.validate(value, (c) => touched.has(idOf(c)));
     this.db.exec('BEGIN IMMEDIATE');
     try {
       const newest = this.db

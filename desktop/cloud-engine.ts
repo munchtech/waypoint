@@ -1,6 +1,6 @@
 // Claude generation for the desktop app, through the official Anthropic SDK.
 // The API key is passed in by the caller: desktop/main.ts keeps it encrypted on disk, and nothing here reads the disk or the environment.
-import Anthropic from '@anthropic-ai/sdk';
+import type AnthropicSdk from '@anthropic-ai/sdk';
 import {
   answerPacket,
   answerSchema,
@@ -13,6 +13,15 @@ import {
   progressOf,
   schema,
 } from '../lib/generation-contract';
+
+// The SDK loads the first time Waypoint talks to Anthropic, so a launch that never does skips it. Its errors can only
+// come from a loaded SDK.
+type Sdk = typeof AnthropicSdk;
+let sdk: Sdk | undefined;
+async function loadSdk() {
+  if (!sdk) sdk = (await import('@anthropic-ai/sdk')).default;
+  return sdk;
+}
 
 export const MODELS = [
   {
@@ -31,7 +40,7 @@ export const MODELS = [
     note: 'The fastest and by far the cheapest, with plainer writing.',
   },
 ] as const;
-export type ModelId = (typeof MODELS)[number]['id'];
+type ModelId = (typeof MODELS)[number]['id'];
 export type Settings = { model: ModelId };
 export const DEFAULT_MODEL: ModelId = 'claude-opus-5-5';
 
@@ -174,7 +183,7 @@ export function parseChanges(raw: string) {
 }
 
 // The attachment as Claude reads it: notes as a text document, a PDF as a document, a photo as an image.
-export function attachmentBlock(a: Attachment) {
+function attachmentBlock(a: Attachment) {
   if (a.mediaType === 'text/plain')
     return {
       type: 'document' as const,
@@ -284,14 +293,21 @@ export function readMessage(message: Reply) {
 }
 
 // Anthropic's own explanation from an error response, when it sent one.
-function apiDetail(error: InstanceType<typeof Anthropic.APIError>) {
+function apiDetail(error: InstanceType<Sdk['APIError']>) {
   const body = error.error as { error?: { message?: unknown } } | undefined;
   const message = body?.error?.message;
   return typeof message === 'string' && message ? message.slice(0, 300) : '';
 }
 
-// One plain sentence per failure the DM can act on. Most specific classes first.
+// One plain sentence per failure the DM can act on.
 export function explain(error: unknown): string {
+  return (
+    (sdk && sdkReason(sdk, error)) ||
+    (error instanceof Error ? error.message : 'Generation could not finish. Your campaign is safe.')
+  );
+}
+// The SDK's own failures, most specific classes first. Empty for anything else.
+function sdkReason(Anthropic: Sdk, error: unknown) {
   if (error instanceof Anthropic.APIUserAbortError)
     return 'Generation stopped. Your campaign was not changed.';
   if (error instanceof Anthropic.APIConnectionTimeoutError)
@@ -322,13 +338,12 @@ export function explain(error: unknown): string {
       (error.status ? ' (' + error.status + ')' : '') +
       '. Nothing was changed. Try again.'
     );
-  return error instanceof Error
-    ? error.message
-    : 'Generation could not finish. Your campaign is safe.';
+  return '';
 }
 
 // Checks the key and the chosen model without generating anything, so the check costs nothing.
 export async function testKey(settings: Settings, apiKey: string) {
+  const Anthropic = await loadSdk();
   const client = new Anthropic({ apiKey, maxRetries: 1 });
   try {
     const model = await client.models.retrieve(settings.model);
@@ -350,6 +365,7 @@ export async function generateCloud(
   onProgress: (label: string) => void = () => {},
 ) {
   const { data, params } = buildRequest(settings.model, request);
+  const Anthropic = await loadSdk();
   const client = new Anthropic({ apiKey, maxRetries: 1 });
   // The banner changes only when the label does: when a new path or card title has arrived.
   let last = '';

@@ -1,13 +1,10 @@
-import MarkdownIt from 'markdown-it';
-import type { Campaign } from './campaign';
-import { memoryOf } from './memory';
-import { pageName } from './page-name';
+import type MarkdownIt from 'markdown-it';
 
 // Rollable tables. A Markdown table whose first column is a die ("d6", "d20", "d100", "d%"), or a numbered list right after a
 // line that names its die and ends in a colon ("**Rumours (d6), round Yara's fire:**"). Rolling picks a row, and any dice in
 // that row ("3d6 × 10 gp", "1d4 + 1 potions") roll too, so a loot table hands over the amounts.
 type Token = ReturnType<InstanceType<typeof MarkdownIt>['parse']>[number];
-export type Rng = () => number;
+type Rng = () => number;
 export type RollTable = { sides: number; ranges: [number, number][]; entries: string[] };
 export type RollMeta = { roll?: RollTable; row?: number };
 export type FoundTable = { id: string; title: string; source: string; table: RollTable };
@@ -169,22 +166,6 @@ export function markRollTables(tokens: Token[]): { title: string; table: RollTab
   return found;
 }
 
-const markdown = new MarkdownIt({ html: false, linkify: false, breaks: false });
-export const tablesInText = (text: string) => markRollTables(markdown.parse(text, {}));
-// Every rollable table in the campaign: wiki pages, session notes and table cards.
-export function campaignTables(c: Campaign): FoundTable[] {
-  const found: FoundTable[] = [];
-  const add = (id: string, source: string, text: string) =>
-    tablesInText(text).forEach((t, n) =>
-      found.push({ id: id + ':' + n, source, title: t.title || source, table: t.table }),
-    );
-  for (const p of memoryOf(c).pages) add('page:' + p.id, pageName(p), p.body);
-  c.sessions.forEach((s, i) =>
-    add('session:' + s.id, 'Session ' + (i + 1) + ' · ' + s.title, s.plan),
-  );
-  for (const card of c.cards) add('card:' + card.id, 'Card · ' + card.title, card.body);
-  return found;
-}
 // A starting loot table for a new wiki page.
 export const lootTemplate = [
   'Roll when the party searches a hoard, a body or a strongbox. Change the rows to suit the place.',

@@ -6,7 +6,7 @@ import type { Campaign } from '../lib/campaign';
 import { memoryOf, handoutSchema, type Handout } from '../lib/memory';
 import { composePlayerHandout } from '../lib/campaign-search';
 import { pageName } from '../lib/page-name';
-import { appFetch, isDesktop } from '../lib/transport';
+import { appFetch } from '../lib/transport';
 export default function PlayerHandouts({
   campaign,
   update,
@@ -215,13 +215,7 @@ export default function PlayerHandouts({
             <div className="recorder-actions">
               <button
                 className="button primary"
-                disabled={
-                  draft.body.length > 30000 ||
-                  !reviewed ||
-                  busy ||
-                  !draft.body.trim() ||
-                  !isDesktop()
-                }
+                disabled={draft.body.length > 30000 || !reviewed || busy || !draft.body.trim()}
                 onClick={() => display()}
               >
                 <Monitor size={15} /> Show player window
@@ -249,13 +243,11 @@ export default function PlayerHandouts({
             </p>
           </div>
         )}
-        {isDesktop() && (
-          <div className="handout-clear">
-            <button className="text-button" disabled={busy} onClick={() => display(true)}>
-              Clear player display
-            </button>
-          </div>
-        )}
+        <div className="handout-clear">
+          <button className="text-button" disabled={busy} onClick={() => display(true)}>
+            Clear player display
+          </button>
+        </div>
         {message && (
           <p role="status" className="info-box">
             {message}

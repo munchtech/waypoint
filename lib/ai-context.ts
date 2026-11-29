@@ -28,7 +28,7 @@ const budgets: Record<string, Budget> = {
 const fallback = budgets.prepare;
 
 // The latest `recent` items, then the best matches for the query among the rest, kept in their original order.
-export function pick<T>(
+function pick<T>(
   items: T[],
   text: (item: T) => string,
   query: string,
