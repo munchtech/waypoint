@@ -8508,53 +8508,106 @@ fieldset.relation-labels input {
   margin: 12px 0 0;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 10px 22px;
+  gap: 14px;
 }
 .faction {
+  --stance: light-dark(#7d8a76, #8d9a86);
   display: grid;
-  gap: 8px;
+  gap: 10px;
   align-content: start;
-  padding: 10px 0;
-  border-top: 1px solid light-dark(#e3e8dc, #2d363e);
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--stance);
+  border-radius: 10px;
+  background: light-dark(#fbfaf5, #151c23);
+}
+.faction.cold {
+  --stance: light-dark(#b0533f, #d9705a);
+}
+.faction.warm {
+  --stance: light-dark(#3f8a58, #5fb07a);
 }
 .faction-head {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   gap: 10px;
 }
 .standing-label {
   flex: none;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: color-mix(in srgb, currentColor 13%, transparent);
 }
-.standing-label.cold {
+.standing-label.cold,
+.standing-log b.cold {
   color: light-dark(#8a3b2e, #f0a597);
 }
-.standing-label.warm {
+.standing-label.warm,
+.standing-log b.warm {
   color: light-dark(#2f6b45, #9fd6ad);
 }
 .standing-label.even {
   color: light-dark(#5d6a57, #a9b6a3);
 }
+.standing-gauge {
+  display: grid;
+  gap: 4px;
+}
 .standing-scale {
   display: flex;
-  gap: 4px;
+  gap: 3px;
+  padding: 3px 0;
 }
 .standing-scale i {
   flex: 1;
-  height: 9px;
-  border-radius: 3px;
-  background: light-dark(#e6ecdc, #1e262d);
+  height: 10px;
+  border-radius: 2px;
+  background: light-dark(#e7e3d8, #26313a);
 }
-.standing-scale i.here.cold {
-  background: light-dark(#b0533f, #c66a55);
+.standing-scale i:first-child {
+  border-radius: 6px 2px 2px 6px;
 }
-.standing-scale i.here.even {
-  background: light-dark(#7d8a76, #7d8a76);
+.standing-scale i:last-child {
+  border-radius: 2px 6px 6px 2px;
 }
-.standing-scale i.here.warm {
-  background: light-dark(#3f8a58, #4f9a67);
+/* Neutral sits a shade darker, so the middle of the scale reads at a glance. */
+.standing-scale i.even {
+  background: light-dark(#d3cec1, #34414c);
+}
+.standing-scale i.lit.cold {
+  background: light-dark(#b0533f, #d9705a);
+}
+.standing-scale i.lit.warm {
+  background: light-dark(#3f8a58, #5fb07a);
+}
+.standing-scale i.lit.even {
+  background: light-dark(#7d8a76, #8d9a86);
+}
+.standing-scale i.lit.d1 {
+  opacity: 0.5;
+}
+.standing-scale i.lit.d2 {
+  opacity: 0.75;
+}
+.standing-scale i.here {
+  opacity: 1;
+  box-shadow:
+    0 0 0 2px light-dark(#fbfaf5, #151c23),
+    0 0 0 3px var(--stance);
+}
+.standing-ends {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  font-size: 10.5px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.standing-ends span:last-child {
+  text-align: right;
 }
 .faction-controls {
   display: flex;
@@ -8577,9 +8630,10 @@ fieldset.relation-labels input {
 .standing-log {
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 8px 0 0;
+  border-top: 1px dashed var(--line);
   display: grid;
-  gap: 3px;
+  gap: 4px;
   font-size: 12px;
   color: light-dark(#4d5a47, #b9c5b3);
 }

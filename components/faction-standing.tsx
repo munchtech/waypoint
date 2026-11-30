@@ -17,26 +17,40 @@ import {
 // The session being played or prepared: the first one not marked done, else the last.
 const currentSession = (c: Campaign) => c.sessions.find((s) => !s.done) || c.sessions.at(-1);
 
+const side = (v: number) => (v < 0 ? 'cold' : v > 0 ? 'warm' : 'even');
+
+// The scale fills outward from Neutral to where the faction stands, deeper the further it has gone.
 function Scale({ value }: { value: number }) {
   return (
-    <div
-      className="standing-scale"
-      role="meter"
-      aria-valuemin={standingMin}
-      aria-valuemax={standingMax}
-      aria-valuenow={value}
-      aria-valuetext={standingLabel(value)}
-    >
-      {standingLevels.map((level, i) => (
-        <i
-          key={level}
-          title={level}
-          className={
-            (i + standingMin === value ? 'here ' : '') +
-            (i + standingMin < 0 ? 'cold' : i + standingMin > 0 ? 'warm' : 'even')
-          }
-        />
-      ))}
+    <div className="standing-gauge">
+      <div
+        className="standing-scale"
+        role="meter"
+        aria-valuemin={standingMin}
+        aria-valuemax={standingMax}
+        aria-valuenow={value}
+        aria-valuetext={standingLabel(value)}
+      >
+        {standingLevels.map((level, i) => {
+          const at = i + standingMin,
+            lit =
+              value === 0 ? at === 0 : value < 0 ? at >= value && at < 0 : at <= value && at > 0;
+          return (
+            <i
+              key={level}
+              title={level}
+              className={
+                side(at) + ' d' + Math.abs(at) + (lit ? ' lit' : '') + (at === value ? ' here' : '')
+              }
+            />
+          );
+        })}
+      </div>
+      <div className="standing-ends" aria-hidden="true">
+        <span>{standingLevels[0]}</span>
+        <span>{standingLevels[-standingMin]}</span>
+        <span>{standingLevels.at(-1)}</span>
+      </div>
     </div>
   );
 }
@@ -92,14 +106,10 @@ export default function FactionStandingPanel({
           const s = standingOf(p),
             name = pageName(p);
           return (
-            <li key={p.id} className="faction">
+            <li key={p.id} className={'faction ' + side(s.value)}>
               <div className="faction-head">
                 <strong>{name}</strong>
-                <span
-                  className={
-                    'standing-label ' + (s.value < 0 ? 'cold' : s.value > 0 ? 'warm' : 'even')
-                  }
-                >
+                <span className={'standing-label ' + side(s.value)}>
                   {standingLabel(s.value)} {signed(s.value)}
                 </span>
               </div>
@@ -137,7 +147,7 @@ export default function FactionStandingPanel({
                 <ol className="standing-log">
                   {s.log.slice(0, 3).map((e, i) => (
                     <li key={i}>
-                      <b>{signed(e.delta)}</b> {standingLabel(e.value)}
+                      <b className={side(e.delta)}>{signed(e.delta)}</b> {standingLabel(e.value)}
                       {e.reason && ' · ' + e.reason}
                       {sessionName(e.sessionId) && <small> · {sessionName(e.sessionId)}</small>}
                     </li>
