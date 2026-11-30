@@ -797,8 +797,9 @@ export default function RelationshipWeb({
       r = radius(id),
       text = wrap(nameOf(id), look.max),
       hub = look.tier === 'hub',
-      size = hub ? look.size : look.size * textScale,
-      lh = hub ? look.lh : look.lh * textScale,
+      // Never below 11px, so a name stays readable however far out the camera is.
+      size = hub ? look.size : Math.max(11, look.size * textScale),
+      lh = hub ? look.lh : look.lh * (size / look.size),
       sub = hub
         ? focus.kind + ' · ' + graph.total + (graph.total === 1 ? ' connection' : ' connections')
         : '',
@@ -1058,6 +1059,7 @@ export default function RelationshipWeb({
             <rect className="ground" width={size.w} height={size.h} fill={`url(#${uid}dots)`} />
             {hubPoint && (
               <ellipse
+                aria-hidden="true"
                 cx={hubPoint.x}
                 cy={hubPoint.y}
                 rx={Math.max(160, 560 * view.k)}

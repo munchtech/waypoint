@@ -8550,7 +8550,7 @@ fieldset.relation-labels input {
   color: light-dark(#2f6b45, #9fd6ad);
 }
 .standing-label.even {
-  color: light-dark(#5d6a57, #a9b6a3);
+  color: light-dark(#4d5a47, #a9b6a3);
 }
 .standing-gauge {
   display: grid;
@@ -8601,7 +8601,7 @@ fieldset.relation-labels input {
 .standing-ends {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.3px;
   text-transform: uppercase;
   color: var(--muted);
