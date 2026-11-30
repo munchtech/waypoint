@@ -30,6 +30,7 @@ import {
 import type { WikiPage } from '../lib/memory';
 import type { SearchHit } from '../lib/campaign-search';
 import { pageName } from '../lib/page-name';
+import { tween } from '../lib/motion';
 import { plainPreview } from '../lib/plain-text';
 import { sharedIndex } from '../lib/backlinks';
 import {
@@ -337,26 +338,6 @@ function between(a: Camera, b: Camera, e: number, s: Size): Camera {
     x: s.w / 2 - (ca.x + (cb.x - ca.x) * e) * k,
     y: s.h / 2 - (ca.y + (cb.y - ca.y) * e) * k,
   };
-}
-// Runs `step` once a frame for `ms`, eased; at once where the system asks for less motion.
-function tween(handle: { frame: number }, ms: number, step: (e: number, done: boolean) => void) {
-  cancelAnimationFrame(handle.frame);
-  if (
-    ms <= 0 ||
-    (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches)
-  ) {
-    handle.frame = requestAnimationFrame(() => step(1, true));
-    return;
-  }
-  let t0 = 0;
-  const frame = (t: number) => {
-    if (!t0) t0 = t;
-    const u = Math.min(1, (t - t0) / ms),
-      e = u < 0.5 ? 4 * u * u * u : 1 - (-2 * u + 2) ** 3 / 2;
-    step(e, u >= 1);
-    if (u < 1) handle.frame = requestAnimationFrame(frame);
-  };
-  handle.frame = requestAnimationFrame(frame);
 }
 const overlaps = (a: Box, b: Box) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
 const bendOf = (key: string) => {

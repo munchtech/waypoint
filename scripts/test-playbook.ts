@@ -22,16 +22,27 @@ import {
 } from '../lib/assistant';
 import { pageName } from '../lib/page-name';
 import {
+  FOG_LIMIT,
   PIN_LIMIT,
+  distanceText,
+  fogClear,
   fitted,
+  gridTile,
+  kindOfPage,
   newMap,
   newPin,
+  niceLength,
+  pathLength,
+  pinKindOf,
   pinName,
   pinsForPage,
   playerMap,
   titleFromFile,
+  travelText,
+  withFog,
   withPin,
   withoutPin,
+  type CampaignMap,
 } from '../lib/maps';
 import { searchCampaign } from '../lib/campaign-search';
 import {
@@ -2015,10 +2026,14 @@ test('map pins stay on the image, name their pages, and only shared pins reach p
   const shown = playerMap(m, pages);
   assert.deepEqual(
     shown.pins,
-    [{ x: 0.25, y: 0.75, label: 'Pin 2' }],
+    [{ x: 0.25, y: 0.75, label: 'Pin 2', kind: 'place' }],
     'Only shared pins, without notes',
   );
   assert(!JSON.stringify(shown).includes('smugglers'));
+  assert.deepEqual(
+    [shown.width, shown.height, 'fog' in shown, 'party' in shown],
+    [1200, 800, false, false],
+  );
   const full = {
     ...m,
     pins: Array.from({ length: PIN_LIMIT }, (_, i) => newPin({ x: 0, y: 0 }, 'f' + i)),
@@ -2033,6 +2048,124 @@ test('map pins stay on the image, name their pages, and only shared pins reach p
   assert.equal(withMaps([m]), true);
   assert.equal(withMaps([{ ...m, image: 'data:image/svg+xml;base64,PHN2Zz4=' }]), false);
   assert.equal(withMaps([{ ...m, image: image + '"' }]), false);
+});
+
+test('map pins take a kind from their page, and maps measure, grid, mark the party and keep fog', () => {
+  assert.deepEqual(
+    ['NPC', 'Character', 'Faction', 'Quest', 'Item', 'Lore', 'Ruling', 'Location', undefined].map(
+      kindOfPage,
+    ),
+    ['person', 'person', 'faction', 'quest', 'treasure', 'lore', 'lore', 'place', 'place'],
+  );
+  const pages = [{ id: 'mara', title: 'Mara', kind: 'NPC' }];
+  const pin = newPin({ x: 0.5, y: 0.5 }, 'p1', pages[0]);
+  assert.equal(pinKindOf(pin, pages), 'person', 'A pin takes its kind from its page');
+  assert.equal(pinKindOf({ ...pin, kind: 'danger' }, pages), 'danger', 'Its own kind wins');
+  const image = 'data:image/png;base64,iVBORw0KGgo=';
+  let m = newMap({ title: 'Coast', image, width: 1000, height: 500 }, 'm1', 't0');
+  // Three-four-five across a 1000 by 500 map: 300 then 400 pixels.
+  const route = [
+    { x: 0, y: 0 },
+    { x: 0.3, y: 0 },
+    { x: 0.3, y: 0.8 },
+  ];
+  assert.deepEqual(pathLength(m, route), { px: 700, distance: undefined });
+  m = { ...m, scale: { across: 50, unit: 'miles' } };
+  assert.equal(pathLength(m, route).distance, 35);
+  assert.equal(pathLength(m, route.slice(0, 1)).px, 0);
+  assert.equal(distanceText(35, 'miles'), '35 miles');
+  assert.equal(distanceText(1, 'miles'), '1 mile');
+  assert.equal(distanceText(2.345, 'km'), '2.3 km');
+  assert.equal(distanceText(1, 'feet'), '1 foot');
+  assert.equal(travelText(2, 'miles'), 'under an hour on foot');
+  assert.equal(travelText(9, 'miles'), 'about 3 hours on foot');
+  assert.equal(travelText(24, 'miles'), 'about a day on foot');
+  assert.equal(travelText(60, 'miles'), 'about 2½ days on foot');
+  assert.equal(travelText(48 * 1.609, 'km'), 'about 2 days on foot');
+  assert.equal(travelText(25, 'feet'), 'one round of movement');
+  assert.equal(travelText(95, 'feet'), '4 rounds of movement');
+  assert.deepEqual([140, 99, 30, 7.5, 0.3, 0, -1].map(niceLength), [100, 50, 20, 5, 0.2, 0, 0]);
+  const square = gridTile({ type: 'square', size: 0.05 }, 1000);
+  assert.deepEqual([square.w, square.h, square.edges], [50, 50, true]);
+  assert.equal(square.d, 'M0,0H50M0,0V50');
+  const hex = gridTile({ type: 'hex', size: 0.05 }, 1000);
+  assert.equal(hex.h, 50, 'A hex is its size across the flats');
+  assert(Math.abs(hex.w - 86.6) < 0.01, 'and tiles every three radii');
+  assert(!/NaN|undefined/.test(hex.d));
+  m = withFog(
+    m,
+    [
+      { x: 0.123456, y: 1.4, r: 0.050004 },
+      { x: 0.2, y: 0.2, r: 0.1, hide: true },
+    ],
+    't1',
+  );
+  assert.deepEqual(m.fog, {
+    on: true,
+    marks: [
+      { x: 0.1235, y: 1, r: 0.05 },
+      { x: 0.2, y: 0.2, r: 0.1, hide: true },
+    ],
+  });
+  const flood = Array.from({ length: FOG_LIMIT + 5 }, (_, i) => ({
+    x: 0.5,
+    y: 0.5,
+    r: (i + 1) / 1e5,
+  }));
+  const fogged = withFog(m, flood, 't2');
+  assert.equal(fogged.fog!.marks.length, FOG_LIMIT, 'Past the limit the oldest marks go');
+  assert.equal(fogged.fog!.marks.at(-1)!.r, 0.0401, 'The newest mark stays, rounded');
+  m = { ...m, party: { x: 0.4, y: 0.6 }, grid: { type: 'hex', size: 0.04 } };
+  const shown = playerMap(m, pages);
+  assert.deepEqual(
+    [shown.party, shown.grid, shown.fog],
+    [{ x: 0.4, y: 0.6 }, { type: 'hex', size: 0.04 }, m.fog!.marks],
+  );
+  assert(
+    !('fog' in playerMap({ ...m, fog: { on: false, marks: m.fog!.marks } }, pages)),
+    'Fog only when it is on',
+  );
+  // Shared pins under the fog stay hidden until their place is revealed; the newest mark over a point decides.
+  const shared = (id: string, x: number, y: number) => ({
+    id,
+    x,
+    y,
+    label: id,
+    note: '',
+    shared: true,
+  });
+  const foggy: CampaignMap = {
+    ...m,
+    pins: [shared('Clear', 0.5, 0.5), shared('Dark', 0.9, 0.9), shared('Covered', 0.2, 0.2)],
+    fog: {
+      on: true,
+      marks: [
+        { x: 0.5, y: 0.5, r: 0.05 },
+        { x: 0.2, y: 0.2, r: 0.1 },
+        { x: 0.2, y: 0.2, r: 0.05, hide: true },
+      ],
+    },
+  };
+  assert.deepEqual(
+    playerMap(foggy, pages).pins.map((p) => p.label),
+    ['Clear'],
+  );
+  assert.deepEqual(
+    playerMap({ ...foggy, fog: { ...foggy.fog!, on: false } }, pages).pins.map((p) => p.label),
+    ['Clear', 'Dark', 'Covered'],
+  );
+  assert.deepEqual(
+    [0.53, 0.56].map((x) => fogClear(foggy, foggy.fog!.marks, { x, y: 0.5 })),
+    [true, false],
+  );
+  const withMaps = (maps: unknown[]) =>
+    validateCampaign({
+      ...installed,
+      memory: { ...memoryOf(installed), maps },
+    } as unknown as Campaign);
+  assert.equal(withMaps([m]), true);
+  assert.equal(withMaps([{ ...m, grid: { type: 'hex', size: 0.5 } }]), false);
+  assert.equal(withMaps([{ ...m, pins: [{ ...pin, kind: 'dragon' }] }]), false);
 });
 
 test('a homebrew copy of a library creature is renamed, found by its own name only, and outlives update packs', () => {

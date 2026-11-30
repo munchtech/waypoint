@@ -196,6 +196,47 @@ assert(mapMarkup.includes('<img src="' + tinyPng + '"'));
 assert(mapMarkup.includes('left:25.000%;top:50.000%'));
 assert(mapMarkup.includes('&lt;b&gt;Dock&lt;/b&gt;'));
 assert(mapMarkup.includes('<main class="wide">'));
+assert(!mapMarkup.includes('<svg'), 'No overlay without a grid or fog');
+// The grid, fog of war and party marker draw over the map, sized to the image; a pin's kind colours its marker.
+const fogMarkup = playerDocument({
+  title: 'Harbour',
+  body: '',
+  image: tinyPng,
+  width: 1000,
+  height: 500,
+  pins: [{ x: 0.5, y: 0.5, label: 'Dock', kind: 'danger' }],
+  party: { x: 0.2, y: 0.3 },
+  grid: { type: 'square', size: 0.05 },
+  fog: [
+    { x: 0.5, y: 0.5, r: 0.1 },
+    { x: 0.5, y: 0.5, r: 0.02, hide: true },
+  ],
+});
+assert(fogMarkup.includes('<svg viewBox="0 0 1000 500"'));
+assert(fogMarkup.includes('<circle cx="500.0" cy="250.0" r="100.0" fill="#000"/>'));
+assert(fogMarkup.includes('r="20.0" fill="#fff"'));
+assert(fogMarkup.includes('<pattern id="grid" width="50" height="50"'));
+assert(fogMarkup.includes('class="party" style="left:20.000%;top:30.000%"'));
+assert(fogMarkup.includes(';--k:#b23a2e'));
+assert.throws(() =>
+  playerDocument({
+    title: 'Bad',
+    body: '',
+    image: tinyPng,
+    pins: [{ x: 0, y: 0, label: 'A', kind: 'dragon' }],
+  }),
+);
+assert.throws(() =>
+  playerDocument({
+    title: 'Bad',
+    body: '',
+    image: tinyPng,
+    fog: [{ x: 0, y: 0, r: 0.1, note: 'x' }],
+  }),
+);
+assert.throws(() =>
+  playerDocument({ title: 'Bad', body: '', image: tinyPng, grid: { type: 'square', size: 1 } }),
+);
 assert(!markup.includes('<figure>'), 'No figure without an image');
 assert.throws(() =>
   playerDocument({ title: 'Bad', body: '', image: 'https://example.com/map.png' }),

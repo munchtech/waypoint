@@ -247,16 +247,62 @@ export function pinsForPage(maps: CampaignMap[] | undefined, pageId: string) {
   );
 }
 
-// The map as the players see it: the image and only the pins marked to show, with their names and no notes.
-export function playerMap(map: CampaignMap, pages: { id: string; title: string }[]) {
+// Whether a point of the map is clear of fog: the newest mark over it decides, and a point no mark reaches stays dark.
+export function fogClear(
+  map: { width: number; height: number },
+  marks: FogMark[],
+  at: { x: number; y: number },
+) {
+  for (let i = marks.length - 1; i >= 0; i--) {
+    const m = marks[i];
+    if (Math.hypot((at.x - m.x) * map.width, (at.y - m.y) * map.height) <= m.r * map.width)
+      return !m.hide;
+  }
+  return false;
+}
+
+// The map as the players see it: the image, only the pins marked to show with their names and kinds (no notes),
+// and the party marker, grid and fog of war when the map has them. A shared pin under the fog stays hidden until its
+// place is revealed, so the fog does not give away what lies beneath it.
+export function playerMap(map: CampaignMap, pages: { id: string; title: string; kind?: string }[]) {
+  const fog = map.fog?.on ? map.fog.marks : undefined;
   return {
     title: map.title,
     body: '',
     image: map.image,
+    width: map.width,
+    height: map.height,
     pins: map.pins
       .map((p, i) => ({ p, i }))
-      .filter(({ p }) => p.shared)
-      .map(({ p, i }) => ({ x: p.x, y: p.y, label: pinName(p, pages, i) })),
+      .filter(({ p }) => p.shared && (!fog || fogClear(map, fog, p)))
+      .map(({ p, i }) => ({
+        x: p.x,
+        y: p.y,
+        label: pinName(p, pages, i),
+        kind: pinKindOf(p, pages),
+      })),
+    ...(map.party ? { party: { x: map.party.x, y: map.party.y } } : {}),
+    ...(map.grid ? { grid: { type: map.grid.type, size: map.grid.size } } : {}),
+    ...(fog ? { fog } : {}),
+  };
+}
+
+const r2 = (v: number) => Math.round(v * 100) / 100;
+// One tile of the grid pattern, in image pixels. Squares draw their top and left edges, so the lines need twice the
+// width to show whole; hexes are flat-topped, size across their flats, and each tile draws one hex and a link to the next.
+export function gridTile(grid: { type: 'square' | 'hex'; size: number }, width: number) {
+  const s = grid.size * width;
+  if (grid.type === 'square')
+    return { w: r2(s), h: r2(s), d: `M0,0H${r2(s)}M0,0V${r2(s)}`, edges: true };
+  const R = s / Math.sqrt(3),
+    h = r2(s),
+    m = r2(s / 2),
+    [a, b, c, e] = [R / 2, 1.5 * R, 2 * R, 3 * R].map(r2);
+  return {
+    w: e,
+    h,
+    d: `M0,${m}L${a},0L${b},0L${c},${m}L${b},${h}L${a},${h}ZM${c},${m}L${e},${m}`,
+    edges: false,
   };
 }
 
