@@ -4,17 +4,66 @@ import { z } from 'zod';
 // Positions are fractions of the image's width and height, so a pin stays put however large the map is drawn.
 export const MAP_IMAGE_MAX = 6_000_000,
   MAP_LIMIT = 24,
-  PIN_LIMIT = 300;
+  PIN_LIMIT = 300,
+  FOG_LIMIT = 4000;
 const MAP_SIDE = 2400;
 export const mapImage = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/;
+
+// What a pin marks. A pin without a kind takes one from its wiki page.
+export const pinKinds = [
+  'place',
+  'town',
+  'person',
+  'faction',
+  'quest',
+  'danger',
+  'treasure',
+  'lore',
+] as const;
+export type PinKind = (typeof pinKinds)[number];
+export const pinKindLabels: Record<PinKind, string> = {
+  place: 'Place',
+  town: 'Settlement',
+  person: 'Person',
+  faction: 'Faction',
+  quest: 'Quest',
+  danger: 'Danger',
+  treasure: 'Treasure',
+  lore: 'Lore',
+};
+// The same in light and dark: pins sit on the map image, not on the app's paper.
+export const pinColors: Record<PinKind, string> = {
+  place: '#2c7a8c',
+  town: '#5a5fa8',
+  person: '#3f7d4e',
+  faction: '#a8711f',
+  quest: '#8a5aa8',
+  danger: '#b23a2e',
+  treasure: '#b08413',
+  lore: '#6e6458',
+};
+export const mapUnits = ['miles', 'km', 'feet', 'metres'] as const;
+export type MapUnit = (typeof mapUnits)[number];
+
+const fraction = z.number().min(0).max(1);
 const mapPin = z.object({
   id: z.string(),
-  x: z.number().min(0).max(1),
-  y: z.number().min(0).max(1),
+  x: fraction,
+  y: fraction,
   label: z.string().max(120),
   pageId: z.string().optional(),
   note: z.string().max(1000),
   shared: z.boolean(),
+  kind: z.enum(pinKinds).optional(),
+  // Another map this pin opens, such as a city on a region map.
+  mapId: z.string().optional(),
+});
+// Fog marks draw in order: each reveals a circle, or covers it again with hide. r is a share of the map's width.
+const fogMark = z.object({
+  x: fraction,
+  y: fraction,
+  r: z.number().positive().max(1),
+  hide: z.literal(true).optional(),
 });
 export const campaignMap = z.object({
   id: z.string(),
@@ -24,11 +73,21 @@ export const campaignMap = z.object({
   height: z.number().int().positive(),
   pins: z.array(mapPin).max(PIN_LIMIT),
   updated: z.string(),
+  // How far it is from the map's left edge to its right.
+  scale: z.object({ across: z.number().positive().max(1e6), unit: z.enum(mapUnits) }).optional(),
+  // size is one cell's width as a share of the map's width (flat side to flat side for hexes).
+  grid: z
+    .object({ type: z.enum(['square', 'hex']), size: z.number().min(0.004).max(0.25) })
+    .optional(),
+  party: z.object({ x: fraction, y: fraction }).optional(),
+  fog: z.object({ on: z.boolean(), marks: z.array(fogMark).max(FOG_LIMIT) }).optional(),
 });
 export type MapPin = z.infer<typeof mapPin>;
 export type CampaignMap = z.infer<typeof campaignMap>;
+export type FogMark = z.infer<typeof fogMark>;
 
 const clamp01 = (v: number) => (Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 0.5);
+const round4 = (v: number) => Math.round(v * 10000) / 10000;
 export const titleFromFile = (name: string) =>
   name
     .replace(/\.[^.]+$/, '')
@@ -90,6 +149,95 @@ export const withoutPin = (map: CampaignMap, pinId: string, now: string): Campai
 // What a pin is called: its own label, else its page's name, else its place in the list.
 export function pinName(pin: MapPin, pages: { id: string; title: string }[], i = 0) {
   return pin.label.trim() || pages.find((p) => p.id === pin.pageId)?.title || 'Pin ' + (i + 1);
+}
+
+// The pin kind a wiki page suggests.
+export function kindOfPage(kind?: string): PinKind {
+  switch (kind) {
+    case 'NPC':
+    case 'Character':
+      return 'person';
+    case 'Faction':
+      return 'faction';
+    case 'Quest':
+      return 'quest';
+    case 'Item':
+      return 'treasure';
+    case 'Lore':
+    case 'Ruling':
+      return 'lore';
+    default:
+      return 'place';
+  }
+}
+export const pinKindOf = (pin: MapPin, pages: { id: string; kind?: string }[]): PinKind =>
+  pin.kind || kindOfPage(pages.find((p) => p.id === pin.pageId)?.kind);
+
+// Adds a brush stroke's fog marks, rounded to keep the saved map small. Past FOG_LIMIT the oldest marks go first.
+export function withFog(map: CampaignMap, marks: FogMark[], now: string): CampaignMap {
+  const fog = map.fog || { on: true, marks: [] };
+  const added = marks.map((m) => {
+    const mark: FogMark = {
+      x: round4(clamp01(m.x)),
+      y: round4(clamp01(m.y)),
+      r: Math.min(1, Math.max(0.0001, round4(m.r))),
+    };
+    if (m.hide) mark.hide = true;
+    return mark;
+  });
+  return {
+    ...map,
+    fog: { ...fog, marks: [...fog.marks, ...added].slice(-FOG_LIMIT) },
+    updated: now,
+  };
+}
+
+// The length of a path across the map, in image pixels and, once the map has a scale, in its unit.
+export function pathLength(
+  map: { width: number; height: number; scale?: CampaignMap['scale'] },
+  points: { x: number; y: number }[],
+) {
+  let px = 0;
+  for (let i = 1; i < points.length; i++)
+    px += Math.hypot(
+      (points[i].x - points[i - 1].x) * map.width,
+      (points[i].y - points[i - 1].y) * map.height,
+    );
+  return { px, distance: map.scale ? (px / map.width) * map.scale.across : undefined };
+}
+
+const unitNames: Record<MapUnit, [string, string]> = {
+  miles: ['mile', 'miles'],
+  km: ['km', 'km'],
+  feet: ['foot', 'feet'],
+  metres: ['metre', 'metres'],
+};
+export function distanceText(d: number, unit: MapUnit) {
+  const n = d < 10 ? Math.round(d * 10) / 10 : Math.round(d);
+  return `${n} ${unitNames[unit][n === 1 ? 0 : 1]}`;
+}
+
+// A rough time to cover a distance: on foot at 3 miles an hour and 24 miles a day, or at 30 feet (9 metres) a round.
+export function travelText(d: number, unit: MapUnit) {
+  if (unit === 'feet' || unit === 'metres') {
+    const rounds = Math.max(1, Math.ceil(d / (unit === 'feet' ? 30 : 9)));
+    return rounds === 1 ? 'one round of movement' : `${rounds} rounds of movement`;
+  }
+  const miles = unit === 'km' ? d / 1.609 : d;
+  if (miles < 3) return 'under an hour on foot';
+  if (miles < 24) {
+    const hours = Math.round(miles / 3);
+    return `about ${hours} ${hours === 1 ? 'hour' : 'hours'} on foot`;
+  }
+  const days = Math.round((miles / 24) * 2) / 2;
+  return `about ${days === 1 ? 'a day' : Math.floor(days) + (days % 1 ? '½' : '') + ' days'} on foot`;
+}
+
+// A round length for a scale bar no longer than max: 1, 2 or 5 times a power of ten.
+export function niceLength(max: number) {
+  if (!(max > 0)) return 0;
+  const p = 10 ** Math.floor(Math.log10(max));
+  return [5 * p, 2 * p, p].find((v) => v <= max) || p;
 }
 
 // Every pin that names a page, across the campaign's maps: the wiki shows them as "On the map".
