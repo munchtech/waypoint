@@ -27,6 +27,7 @@ import {
 } from 'lucide-react';
 import { pageDraft, type WikiDraft } from '../lib/player-site';
 import type { Campaign } from '../lib/campaign';
+import { ProgressClock } from './progress-clock';
 import {
   memoryOf,
   draftPage,
@@ -409,8 +410,11 @@ export default function CampaignMemory({
                   </label>
                   <p>{plainPreview(p.body, 240)}</p>
                   {p.clock && (
-                    <div className="info-box">
-                      Clock {p.clock.progress}/6 · {p.clock.stakes}
+                    <div className="info-box clock-note">
+                      <ProgressClock value={p.clock.progress} max={6} size={24} />
+                      <span>
+                        Clock {p.clock.progress}/6 · {p.clock.stakes}
+                      </span>
                     </div>
                   )}
                 </article>
@@ -732,24 +736,37 @@ export default function CampaignMemory({
                 )}
                 {(draft.kind === 'Quest' || draft.kind === 'Faction') && (
                   <>
-                    <label>
-                      Progress clock · {draft.clock?.progress || 0} / 6
-                      <input
-                        type="range"
-                        min="0"
-                        max="6"
+                    <div className="clock-edit">
+                      <ProgressClock
                         value={draft.clock?.progress || 0}
-                        onChange={(e) =>
+                        max={6}
+                        size={52}
+                        set={(progress) =>
                           setDraft({
                             ...draft,
-                            clock: {
-                              progress: Number(e.target.value),
-                              stakes: draft.clock?.stakes || '',
-                            },
+                            clock: { progress, stakes: draft.clock?.stakes || '' },
                           })
                         }
                       />
-                    </label>
+                      <label>
+                        Progress clock · {draft.clock?.progress || 0} / 6
+                        <input
+                          type="range"
+                          min="0"
+                          max="6"
+                          value={draft.clock?.progress || 0}
+                          onChange={(e) =>
+                            setDraft({
+                              ...draft,
+                              clock: {
+                                progress: Number(e.target.value),
+                                stakes: draft.clock?.stakes || '',
+                              },
+                            })
+                          }
+                        />
+                      </label>
+                    </div>
                     <label>
                       What happens when this clock fills?
                       <textarea

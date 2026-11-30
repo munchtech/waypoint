@@ -45,6 +45,7 @@ import LastTime from './last-time';
 import ThreadsDue from './threads-due';
 import { guideSections } from '../lib/session-notes';
 import { sendToWiki } from './player-site';
+import { ProgressClock } from './progress-clock';
 import {
   clockAlerts,
   dependents,
@@ -869,6 +870,15 @@ export default function Foresight({
                           </select>
                         ) : (
                           <div className="clock-control">
+                            {!!f.max && (
+                              <ProgressClock
+                                value={Number(v)}
+                                max={f.max}
+                                size={40}
+                                marks={f.thresholds?.map((t) => t.at)}
+                                set={(n) => mutatePb((p) => setFlag(p, f.id, n, session.id))}
+                              />
+                            )}
                             <button
                               className="icon-button"
                               aria-label={'Decrease ' + f.label}
@@ -901,7 +911,6 @@ export default function Foresight({
                             >
                               <Plus size={14} />
                             </button>
-                            <meter min={0} max={f.max} value={Number(v)} aria-hidden="true" />
                             {f.thresholds?.map((t) => (
                               <small key={t.at} className={Number(v) >= t.at ? 'reached' : ''}>
                                 At {t.at}: {t.text}

@@ -2213,16 +2213,88 @@ main:focus {
 .campaign-hub > .content-grid {
   margin-bottom: 24px;
 }
-.clock-segments {
-  display: flex;
-  gap: 5px;
-  margin: 12px 0;
+/* Progress clocks: segments fill clockwise from the top, and a full clock turns red. */
+.progress-clock {
+  flex: none;
+  display: block;
+  overflow: visible;
+  color: var(--ink);
 }
-.clock-segments i {
-  height: 10px;
+.progress-clock path,
+.progress-clock circle {
+  stroke: var(--clock-gap, var(--paper));
+  stroke-width: 3.5;
+  stroke-linejoin: round;
+  transition: fill 0.2s ease;
+}
+.progress-clock .empty {
+  fill: light-dark(#e7e3d8, #303d48);
+}
+.progress-clock .filled {
+  fill: var(--accent);
+}
+.progress-clock.full .filled {
+  fill: light-dark(#a8402f, #e07a66);
+}
+.progress-clock .rim {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  opacity: 0.5;
+}
+.progress-clock .mark {
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linecap: round;
+  opacity: 0.75;
+}
+.progress-clock .mark.reached {
+  stroke: light-dark(#7a3f27, #febba0);
+  opacity: 1;
+}
+.progress-clock.settable path,
+.progress-clock.settable.arc {
+  cursor: pointer;
+}
+.progress-clock.settable path:hover,
+.progress-clock.settable.arc:hover .filled {
+  opacity: 0.8;
+}
+.pinned-body .book-text {
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+.pinned-body.shut {
+  max-height: 11em;
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, #000 65%, transparent);
+}
+.clock-thread {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.clock-thread > div {
+  min-width: 0;
+}
+.clock-note {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.clock-edit {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.clock-edit label {
   flex: 1;
-  background: light-dark(#e6ecdc, #1e262d);
-  border-radius: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .progress-clock path,
+  .progress-clock circle {
+    transition: none;
+  }
 }
 .handout-workspace h3 {
   margin: 25px 0 12px;
@@ -4457,9 +4529,6 @@ input:focus {
 .hub-stats strong {
   color: light-dark(#235c62, #9cd9df);
 }
-.clock-segments .filled {
-  background: light-dark(#37767a, #37767a);
-}
 .session-list-item.selected {
   background: light-dark(#e5efeb, #10181f);
 }
@@ -6134,11 +6203,6 @@ input:focus {
   font-size: 13px;
   min-width: 52px;
   text-align: center;
-}
-.clock-control meter {
-  flex: 1;
-  min-width: 70px;
-  height: 8px;
 }
 .clock-control small {
   flex-basis: 100%;
