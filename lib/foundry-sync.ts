@@ -102,8 +102,9 @@ export function liveBundle(
   c: Campaign,
   parts: readonly LivePart[],
   now = new Date().toISOString(),
+  opts: { enrich?: boolean } = {},
 ) {
-  const base = foundryBundle(c, parts.filter((p) => p !== 'maps') as FoundryPart[], now);
+  const base = foundryBundle(c, parts.filter((p) => p !== 'maps') as FoundryPart[], now, opts);
   const id = (key: string) => foundryId(c.id + ':' + key);
   const flags = (key: string): Flags => ({ world: { waypoint: key } });
   const m = memoryOf(c);
@@ -566,6 +567,9 @@ export type FoundryCharacter = {
   classes: string;
   ac: number | null;
   hp: number | null;
+  // A player's own character in Foundry. Sheets that aren't (a summon, a character builder) come unticked. An older
+  // module doesn't say, so its characters all count.
+  assigned: boolean;
 };
 export function foundryCharacters(list: unknown): FoundryCharacter[] {
   if (!Array.isArray(list)) return [];
@@ -580,6 +584,7 @@ export function foundryCharacters(list: unknown): FoundryCharacter[] {
       classes: str(x.classes, 120),
       ac: num(x.ac),
       hp: num(x.hp),
+      assigned: x.assigned !== false,
     }))
     .filter((x) => x.id && x.name)
     .slice(0, 40);

@@ -134,6 +134,8 @@ import { fightCommand } from '../lib/foundry-live';
 import { foundryMacro } from '../lib/foundry-macro';
 import http from 'node:http';
 import { mockWorld } from './foundry-stand-in';
+import { foundryApplyCore } from '../lib/foundry-apply';
+import { bridgeCore } from '../lib/foundry-module';
 import { FoundryBridge, crc32, type BridgeSaved } from '../desktop/foundry-bridge';
 import { foundryLink, moduleFiles } from '../desktop/foundry-link';
 import { diffBundle, keyPart, type LiveBundle } from '../lib/foundry-diff';
@@ -142,6 +144,7 @@ import {
   addFoundryEdit,
   addFoundryLog,
   addFoundryPin,
+  foundryCharacters,
   foundryDocId,
   foundryOf,
   importFoundryCharacters,
@@ -2658,6 +2661,57 @@ test('a live sync sends only what changed and retires only what Waypoint dropped
   );
 });
 
+await asyncTest(
+  'on Foundry 14 a map’s image goes on its scene’s level, and an image upload that fails keeps the one there',
+  async () => {
+    const { bundle } = liveBundle(live, ['maps'], 'T');
+    const id = foundryDocId(live, 'scene:m1');
+    const asset = bundle.scenes[0].asset;
+    const forge = 'https://assets.forge-vtt.com/u1/waypoint/' + asset.name;
+    const fail = async () => {
+      throw Error('Foundry did not take the image.');
+    };
+    const W = mockWorld('http://localhost:30000', { generation: 14 });
+    const apply = W.load(foundryApplyCore + '\nreturn waypointApply;');
+    assert.deepEqual((await apply(bundle, { gen: 14, asset: async () => forge })).failed, []);
+    const scene = W.store.Scene.get(id);
+    assert.equal('background' in scene, false);
+    assert.deepEqual([...scene.levels.keys()], ['defaultLevel0000']);
+    assert.equal(scene.initialLevel.background.src, forge);
+    await apply(bundle, { gen: 14, asset: async () => 'waypoint/new.png' });
+    assert.equal(scene.initialLevel.background.src, 'waypoint/new.png');
+    const failed = (await apply(bundle, { gen: 14, asset: fail })).failed;
+    assert.deepEqual(failed, ['Scene "Harbour" image: Foundry did not take the image.']);
+    assert.deepEqual(
+      [scene.levels.size, scene.initialLevel.background.src],
+      [1, 'waypoint/new.png'],
+    );
+
+    // Older Foundry keeps the image on the scene, and keeps it too when an upload fails.
+    const W13 = mockWorld('http://localhost:30000');
+    const apply13 = W13.load(foundryApplyCore + '\nreturn waypointApply;');
+    await apply13(bundle, { gen: 13, asset: async () => 'waypoint/a.png' });
+    await apply13(bundle, { gen: 13, asset: fail });
+    assert.equal(W13.store.Scene.get(id).background.src, 'waypoint/a.png');
+
+    // The module's upload: an image already on a level (at its Forge address) isn't sent again, and an upload that
+    // answers false (as The Forge's does) is a failure rather than a path to a missing image.
+    // The module's core: the code Waypoint serves at /v1/core.js and the module carries too.
+    const script = bridgeCore('http://127.0.0.1:30120').code;
+    scene.initialLevel.background.src = forge;
+    assert.equal(await W.load(script).upload(asset), forge);
+    assert.equal(W.uploads.length, 0);
+    const png = Buffer.from(PNG, 'base64');
+    const Wf = mockWorld('http://localhost:30000', {
+      generation: 14,
+      upload: () => false,
+      fetch: async () => new Response(png, { headers: { 'Content-Type': 'image/png' } }),
+    });
+    await assert.rejects(Wf.load(script).upload(asset), /did not take the image/);
+    assert.equal(Wf.uploads.length, 1);
+  },
+);
+
 test('Foundry journal HTML comes back as Markdown, without scripts or unsafe links', () => {
   assert.equal(
     htmlToMarkdown(
@@ -3068,16 +3122,24 @@ await asyncTest(
         if (name === 'Goblin Warrior') return goblinEntry as RuleEntry;
         throw Error('Not in the library');
       },
+      { notes: { title: 'The gate', tactics: 'Hold the arch.', xp: 450, party: 4 }, scene: 'sc1' },
     );
     const warden = foundryDocId(installed, 'actor:sb_hushman_warden');
     const lookout = foundryRulesCreature(goblinEntry, 'Goblin Lookout')._id;
     assert.deepEqual([cmd.type, cmd.start, cmd.fight], ['combat', true, 'enc-x']);
-    assert.deepEqual(cmd.creatures, [
-      { name: 'Warden', count: 1, actor: warden },
-      { name: 'Goblin Lookout', count: 2, actor: lookout },
-      { name: 'Mystery', count: 1 },
-      { name: 'Crowd', count: 3 },
-    ]);
+    // Where each actor came from (a world with its own Goblin Warrior uses that), and the encounter's notes for the
+    // copilot.
+    assert.deepEqual(
+      cmd.creatures.map(({ copilot: _, ...x }) => x),
+      [
+        { name: 'Warden', count: 1, actor: warden, source: 'statblock', base: 'Tough Boss' },
+        { name: 'Goblin Lookout', count: 2, actor: lookout, source: 'rules', base: 'Goblin Warrior' },
+        { name: 'Mystery', count: 1, source: 'name', base: 'Nothing Known' },
+        { name: 'Crowd', count: 3, source: 'name' },
+      ],
+    );
+    assert.deepEqual([cmd.notes, cmd.scene], [{ title: 'The gate', tactics: 'Hold the arch.', xp: 450, party: 4 }, 'sc1']);
+    assert.ok(cmd.creatures.every((x) => !x.copilot || Object.values(x.copilot).every((v) => (Array.isArray(v) ? v.length : v))));
     assert.deepEqual(asked, ['Goblin Warrior', 'Nothing Known']);
     assert.deepEqual(
       cmd.bundle.actors.map((a) => [a.name, (a.flags.world as any).waypointCampaign || '']),
@@ -3151,21 +3213,20 @@ await asyncTest(
       W.Hooks.call('ready');
       assert.match(W.notes.at(-1)![1], /not paired yet/);
       assert.equal(typeof W.game.modules.get('waypoint-bridge').api.pair, 'function');
-      // The DM makes a code in Waypoint and types it into Foundry.
+      // Pairing is a button for the GM, not a setting: saving the settings form can reload Foundry and lose the dialog.
+      const menu = W.game.settings.menus.get('waypoint-bridge.pair');
+      assert.deepEqual([menu.name, menu.label, menu.restricted], ['Pair with Waypoint', 'Pair', true]);
+      // The DM makes a code in Waypoint, clicks Pair in Foundry and types it in.
       W.setCode((await api('pair-code', {})).code.code);
-      await W.game.settings.set('waypoint-bridge', 'pair', true);
+      await W.openMenu('waypoint-bridge.pair');
       const st = await until('the world to come online', async () => {
         const s = await api('status');
         return s.pairings[0]?.online && s.pairings[0].hello && s;
       });
       pairing = st.pairings[0].id;
       assert.deepEqual(
-        [
-          st.pairings[0].world,
-          st.pairings[0].hello.foundry,
-          W.game.settings.get('waypoint-bridge', 'pair'),
-        ],
-        ['seventh-bell', '13.350', false],
+        [st.pairings[0].world, st.pairings[0].hello.foundry],
+        ['seventh-bell', '13.350'],
       );
       assert.match(W.game.settings.get('waypoint-bridge', 'token'), /^[a-f0-9]{16}\./);
       await until('paired and hello', () =>
@@ -3507,10 +3568,28 @@ await asyncTest(
           classes: 'Rogue 3',
           ac: 15,
           hp: 12,
+          assigned: true,
+        },
+        {
+          id: 'pcBuilder0000000',
+          name: 'Character Creator',
+          player: '',
+          level: 1,
+          classes: '',
+          ac: 10,
+          hp: 0,
+          assigned: false,
         },
       ]);
+      // Waypoint ticks only the players' own characters; an older module doesn't say, so all of its count.
+      const mine = foundryCharacters(heroes).filter((h) => h.assigned);
+      assert.deepEqual(
+        mine.map((h) => h.name),
+        ['Wren'],
+      );
+      assert.equal(foundryCharacters([{ id: 'a', name: 'Old' }])[0].assigned, true);
       const before = (memoryOf(live).roster || []).length;
-      const party = memoryOf(importFoundryCharacters(live, heroes)).roster!;
+      const party = memoryOf(importFoundryCharacters(live, mine)).roster!;
       assert.equal(party.length, before + 1);
       const wren = party.at(-1)!;
       assert.deepEqual(
@@ -3519,7 +3598,7 @@ await asyncTest(
       );
       const levelled = memoryOf(
         importFoundryCharacters({ ...live, memory: { ...memoryOf(live), roster: party } }, [
-          { ...heroes[0], level: 4 },
+          { ...mine[0], level: 4 },
         ]),
       ).roster!;
       assert.deepEqual(

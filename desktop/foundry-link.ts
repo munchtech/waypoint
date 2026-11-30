@@ -2,7 +2,7 @@
 // for a world and sending a campaign's changes. Kept free of electron so the tests and the UI harness run it as it is;
 // desktop/routes/foundry.ts gives it the app's file, version and save dialog.
 import { diffBundle, type LiveBundle } from '../lib/foundry-diff';
-import { bridgeManifest, bridgeScript } from '../lib/foundry-module';
+import { bridgeCore, bridgeManifest, bridgeScript } from '../lib/foundry-module';
 import { FoundryBridge, storeZip, type BridgeSaved, type ReportedDoc } from './foundry-bridge';
 
 type Req = { path: string; method: string; body?: string };
@@ -13,6 +13,8 @@ export type FoundryLinkDeps = {
   version: string;
   // Asks where to save the module's zip and writes it; the path, or null if the DM cancelled.
   saveZip: (zip: Buffer, name: string) => Promise<string | null>;
+  // Waypoint's sound library (desktop/data/sounds), which worlds may load sounds from.
+  soundDir?: string;
   port?: number;
   wait?: number;
   now?: () => number;
@@ -29,6 +31,10 @@ const commandTypes = [
   'list',
   'tag',
   'characters',
+  'brief',
+  'sound',
+  'session',
+  'request',
 ];
 
 export function moduleFiles(base: string) {
@@ -48,6 +54,8 @@ export function foundryLink(deps: FoundryLinkDeps) {
     save: deps.save,
     version: deps.version,
     module: moduleFiles,
+    core: bridgeCore,
+    soundDir: deps.soundDir,
     wait: deps.wait,
     now: deps.now,
   });

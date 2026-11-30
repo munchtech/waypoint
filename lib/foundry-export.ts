@@ -7,6 +7,7 @@ import { memoryOf, pageKinds, type WikiPage } from './memory';
 import { pageName } from './page-name';
 import type { StatBlock } from './playbook';
 import { campaignTables } from './campaign-tables';
+import { enrichDnd5e } from './foundry-enrich';
 import { mentionIndex, splitMentions } from './wiki-mentions';
 
 // A file Foundry VTT can import: the wiki as journal entries (players see what the party knows), handouts, session plans,
@@ -289,6 +290,7 @@ export function foundryBundle(
   c: Campaign,
   parts: FoundryPart[],
   now = new Date().toISOString(),
+  opts: { enrich?: boolean } = {},
 ): FoundryBundle {
   const m = memoryOf(c),
     want = (part: FoundryPart) => parts.includes(part),
@@ -336,8 +338,10 @@ export function foundryBundle(
           blocks.map((b) => b.name),
         )
       : null;
-  const html = (text: string, self?: string) =>
-    toHtml(text, { index, seen: new Set(self ? [self] : []), target });
+  const html = (text: string, self?: string) => {
+    const out = toHtml(text, { index, seen: new Set(self ? [self] : []), target });
+    return opts.enrich ? enrichDnd5e(out) : out;
+  };
   const page = (key: string, name: string, content: string, sort = 0): FoundryPage => ({
     _id: id(key),
     name,
@@ -361,6 +365,33 @@ export function foundryBundle(
       ownership: { default: partyKnows(p) ? OBSERVER : NONE },
       pages: [page('page:' + p.id + ':text', pageName(p), html(p.body, p.id))],
       flags: flags('page:' + p.id),
+    });
+  // The party's quest log: one entry players can read, made only from the quests the party knows about.
+  const quests = pages.filter((p) => p.kind === 'Quest' && partyKnows(p));
+  if (quests.length)
+    journal.push({
+      _id: id('questlog'),
+      name: 'Quest log',
+      folder: journalRoot,
+      sort: 0,
+      ownership: { default: OBSERVER },
+      pages: [
+        page(
+          'questlog:text',
+          'Quest log',
+          quests
+            .map(
+              (p) =>
+                '<h2>' +
+                escape(pageName(p)) +
+                (p.status === 'Confirmed' ? '' : ' <em>(' + escape(p.status) + ')</em>') +
+                '</h2>' +
+                html(p.body, p.id),
+            )
+            .join('\n'),
+        ),
+      ],
+      flags: flags('questlog'),
     });
   if (handouts.length) {
     const handoutFolder = folder('handouts', 'Handouts', 'JournalEntry', journalRoot);
@@ -449,6 +480,7 @@ export function foundrySummary(c: Campaign, parts: FoundryPart[]) {
     blocks = want('creatures') ? bestiaryOf(m)?.statblocks.length || 0 : 0,
     journal =
       (want('wiki') ? m.pages.length : 0) +
+      (want('wiki') && m.pages.some((p) => p.kind === 'Quest' && partyKnows(p)) ? 1 : 0) +
       (want('handouts') ? (m.handouts || []).length : 0) +
       (want('sessions') && c.sessions.length ? 1 : 0) +
       (blocks ? 1 : 0),

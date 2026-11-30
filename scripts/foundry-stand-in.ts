@@ -1,5 +1,7 @@
 // A stand-in for the parts of Foundry 13 the Waypoint Bridge module uses: documents with embedded pages and notes,
-// settings, hooks, chat, rolls, the combat tracker, the file picker and the pairing dialog.
+// settings, hooks, chat, rolls, the combat tracker, the file picker and the pairing dialog. With generation 14, scenes
+// keep their image on embedded levels, as Foundry 14 does. `upload` and `fetch` stand in for the file picker's answer
+// and the page's fetch.
 // The unit tests (scripts/test-playbook.ts) and the UI harness (scripts/ui-foundry-live.cjs, through its build in
 // .sites-runtime/ui-harness) run the real module script in it.
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -11,7 +13,11 @@ export class Docs<T> extends Map<string, T> {
   }
 }
 
-export function mockWorld(origin: string) {
+export function mockWorld(
+  origin: string,
+  opts: { generation?: number; upload?: (path: string) => unknown; fetch?: typeof fetch } = {},
+) {
+  const gen = opts.generation ?? 13;
   const hooks: Record<string, ((...a: any[]) => unknown)[]> = {};
   const Hooks = {
     on: (n: string, fn: (...a: any[]) => unknown) => void (hooks[n] = hooks[n] || []).push(fn),
@@ -52,6 +58,7 @@ export function mockWorld(origin: string) {
     Scene: [
       ['notes', 'Note'],
       ['tokens', 'Token'],
+      ...(gen >= 14 ? [['levels', 'Level'] as [string, string]] : []),
     ],
     Actor: [['items', 'Item']],
   };
@@ -124,6 +131,13 @@ export function mockWorld(origin: string) {
       };
     }
     if (type === 'Scene') {
+      if (gen >= 14) {
+        assert.ok(!('background' in data), 'Foundry 14 keeps the image on a level');
+        const first = data.initialLevel;
+        Object.defineProperty(doc, 'initialLevel', {
+          get: () => doc.levels.get(first) || doc.levels.contents[0],
+        });
+      }
       doc.activate = async () => void activated.push(doc.id);
       doc.view = async () => {};
       Object.defineProperty(doc, 'dimensions', {
@@ -180,6 +194,16 @@ export function mockWorld(origin: string) {
   });
   pc.hasPlayerOwner = true;
   store.Actor.set(pc.id, pc);
+  // A character sheet that is nobody's character (character builders and summons are made this way).
+  const helper = make('Actor', {
+    _id: 'pcBuilder0000000',
+    name: 'Character Creator',
+    type: 'character',
+    flags: {},
+    system: { details: { level: 0 }, attributes: { hp: { value: 0, max: 0 }, ac: { value: 10 } } },
+    items: [],
+  });
+  store.Actor.set(helper.id, helper);
   const users = new Docs<any>([
     ['gm1', { id: 'gm1', name: 'Gamemaster', isGM: true }],
     ['sam1', { id: 'sam1', name: 'Sam', isGM: false, character: pc }],
@@ -191,6 +215,12 @@ export function mockWorld(origin: string) {
     height: 1500,
     grid: { size: 100 },
     flags: {},
+    ...(gen >= 14
+      ? {
+          levels: [{ _id: 'defaultLevel0000', name: 'Tavern', background: { src: null } }],
+          initialLevel: 'defaultLevel0000',
+        }
+      : {}),
   });
   tavern.tokens.set('tokWren', { id: 'tokWren', actorId: pc.id, actor: pc, flags: {} });
   store.Scene.set(tavern.id, tavern);
@@ -294,18 +324,31 @@ export function mockWorld(origin: string) {
     }
   }
   const settings = new Map<string, { cfg: any; value: unknown }>();
+  const menus = new Map<string, any>();
+  class ApplicationV2 {
+    constructor(public options: any = {}) {}
+    async render(_o?: unknown) {
+      return this;
+    }
+  }
   const mod: any = {};
   let code = '';
   const game: any = {
     user: { id: 'gm1', name: 'Gamemaster', isGM: true },
     world: { id: 'seventh-bell', title: 'The Seventh Bell' },
     system: { id: 'dnd5e', version: '5.1.0' },
-    version: '13.350',
-    release: { generation: 13 },
+    version: gen >= 14 ? '14.370' : '13.350',
+    release: { generation: gen },
     modules: { get: (id: string) => (id === 'waypoint-bridge' ? mod : undefined) },
     settings: {
       register: (m: string, k: string, cfg: any) =>
         void settings.set(m + '.' + k, { cfg, value: undefined }),
+      // Like Foundry, a menu's type has to be an application.
+      registerMenu: (m: string, k: string, cfg: any) => {
+        assert.ok(cfg.type?.prototype instanceof ApplicationV2, 'A menu type is an ApplicationV2');
+        menus.set(m + '.' + k, cfg);
+      },
+      menus,
       get: (m: string, k: string) => {
         const s = settings.get(m + '.' + k)!;
         return s.value ?? s.cfg.default;
@@ -352,7 +395,7 @@ export function mockWorld(origin: string) {
       },
     },
     applications: {
-      api: { DialogV2: { prompt: async () => code } },
+      api: { ApplicationV2, DialogV2: { prompt: async () => code } },
       apps: {
         FilePicker: {
           implementation: {
@@ -361,8 +404,9 @@ export function mockWorld(origin: string) {
             },
             upload: async (source: string, dir: string, file: File) => {
               assert.equal(source, 'data');
-              uploads.push({ path: dir + '/' + file.name, size: file.size, type: file.type });
-              return { path: dir + '/' + file.name };
+              const path = dir + '/' + file.name;
+              uploads.push({ path, size: file.size, type: file.type });
+              return opts.upload ? opts.upload(path) : { path };
             },
           },
         },
@@ -385,7 +429,7 @@ export function mockWorld(origin: string) {
     CONFIG,
     ChatMessage,
     Roll,
-    fetch: pageFetch,
+    fetch: opts.fetch || pageFetch,
     console: { warn: (...a: unknown[]) => void notes.push(['console', a.join(' ')]) },
   };
   return {
@@ -400,6 +444,8 @@ export function mockWorld(origin: string) {
     load: (script: string) =>
       new Function(...Object.keys(globals), script)(...Object.values(globals)),
     setCode: (c: string) => void (code = c),
+    // A click on a menu's button in Configure Settings, the way Foundry opens it.
+    openMenu: (key: string) => new (menus.get(key)!.type)().render({ force: true }),
     create: (type: string, data: any) =>
       documentClass(type).createDocuments([data], { keepId: true }),
     say: (author: string, text: string, extra: any = {}) =>

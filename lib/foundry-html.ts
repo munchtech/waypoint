@@ -33,7 +33,11 @@ export function htmlToMarkdown(html: string) {
     .replace(/<(script|style|template|iframe|object)\b[\s\S]*?<\/\1\s*>/gi, '')
     .replace(/@UUID\[[^\]]*\]\{([^}]*)\}/g, '$1')
     .replace(/@\w+\[[^\]]*\]\{([^}]*)\}/g, '$1')
-    .replace(/@UUID\[[^\]]*\]/g, '');
+    .replace(/@UUID\[[^\]]*\]/g, '')
+    // dnd5e's roll buttons and rule links (lib/foundry-enrich) keep the words they show.
+    .replace(/\[\[\/[a-z]+ [^\]]*\]\]\{([^}]*)\}/gi, '$1')
+    .replace(/&(?:amp;)?Reference\[[^\]]*\]\{([^}]*)\}/g, '$1')
+    .replace(/&(?:amp;)?Reference\[([^\]]*)\]/g, '$1');
   let out = '';
   const lists: { ordered: boolean; n: number }[] = [];
   const links: string[] = [];

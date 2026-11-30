@@ -175,6 +175,12 @@ export const memorySchema = z.object({
       log: z.array(foundryLogEntry).max(400).optional(),
       edits: z.array(foundryEdit).max(40).optional(),
       pins: z.array(foundryPin).max(40).optional(),
+      // The Director (lib/foundry-director): the ambience the DM picked for a map ('' for none), the map the GM is
+      // looking at in Foundry, the session started from Foundry, and Foundry's world time in seconds.
+      ambience: z.record(z.string().max(120), z.string().max(40)).optional(),
+      viewing: z.string().max(120).optional(),
+      session: z.object({ id: z.string().max(120), started: z.string().max(40) }).optional(),
+      time: z.number().optional(),
     })
     .optional(),
   // The player site: wiki entries sent, plus what the DM writes for it without a pack (a welcome, their own pages, the party list).
