@@ -6,6 +6,7 @@ import type { BridgeEvent, BridgeStatus, PairingStatus } from '../desktop/foundr
 import type { Campaign } from './campaign';
 import type { EncounterCreature } from './combat';
 import type { DiceSpec } from './dice';
+import { copilotNotes } from './foundry-director';
 import { foundryRulesCreature, rulesActorFolder, type FoundryCreature } from './foundry-export';
 import { foundryDocId, foundryOf, liveBundle } from './foundry-sync';
 import type { RuleEntry } from './rules';
@@ -230,7 +231,9 @@ export function syncCampaign(c: Campaign, pairing: string, full = false): Promis
 async function syncOnce(c: Campaign, pairing: string, full: boolean) {
   closed(pairing);
   const parts = foundryOf(c).parts;
-  const { bundle, assets } = liveBundle(c, parts);
+  // A dnd5e world gets runnable checks, saves and damage in its pages (lib/foundry-enrich).
+  const hello = state.status?.pairings.find((p) => p.id === pairing)?.hello;
+  const { bundle, assets } = liveBundle(c, parts, undefined, { enrich: hello?.system === 'dnd5e' });
   const body = { pairing, bundle, parts, full };
   let r = await foundryCall<SyncReply>('sync', body);
   // Map images go over only when the bridge asks for them.
@@ -274,36 +277,73 @@ export async function showInFoundry(
 // The combat command for an encounter: each creature with the actor Foundry should use, and those actors, so a fight
 // has its stat blocks even when creatures aren't synced. A Waypoint stat block uses the campaign's actor; a creature
 // with only a base uses the rules library's stat block for its first base (`base` loads it), under the encounter's
-// name. Anything else goes by name, and Foundry uses an actor of that name if it has one.
+// name. Anything else goes by name, and Foundry uses an actor of that name if it has one. Each creature says where its
+// actor came from (a world that has its own actor for a rules creature uses that one), and what the copilot should
+// know of its stat block: legendary actions and resistances, recharges, lair actions. `extra` carries the encounter's
+// notes for the copilot (tactics, the way out, its XP and the party's size), the scene to place it on, and its music.
+export type FightNotes = { title?: string; tactics?: string; exit?: string; xp?: number; party?: number };
 export async function fightCommand(
   c: Campaign,
   fight: string,
   creatures: EncounterCreature[],
   base: (name: string) => Promise<RuleEntry>,
+  extra: { notes?: FightNotes; scene?: string; music?: string } = {},
 ) {
   const { bundle } = liveBundle(c, ['creatures']);
   const actors: FoundryCreature[] = [];
-  const list: { name: string; count: number; actor?: string }[] = [];
+  const list: {
+    name: string;
+    count: number;
+    actor?: string;
+    source: 'statblock' | 'rules' | 'name';
+    base?: string;
+    copilot?: Partial<ReturnType<typeof copilotNotes>>;
+  }[] = [];
   for (const x of creatures) {
     const block = x.statblock
       ? bundle.actors.find((a) => a._id === foundryDocId(c, 'actor:' + x.statblock))
       : undefined;
     const first = x.base.split('+')[0].trim();
-    let actor = block;
+    let actor = block,
+      source: 'statblock' | 'rules' | 'name' = block ? 'statblock' : 'name';
     if (!actor && first)
       try {
         actor = foundryRulesCreature(await base(first), x.name);
+        source = 'rules';
       } catch {
         actor = undefined;
       }
     if (actor && !actors.some((a) => a._id === actor._id)) actors.push(actor);
-    list.push({ name: x.name, count: x.count, ...(actor ? { actor: actor._id } : {}) });
+    // Only what the stat block says: Foundry reads the rest from the actor itself.
+    const notes = actor ? copilotNotes(actor.biography) : null;
+    const copilot = notes
+      ? Object.fromEntries(
+          Object.entries(notes).filter(([, v]) => (Array.isArray(v) ? v.length : !!v)),
+        )
+      : {};
+    list.push({
+      name: x.name,
+      count: x.count,
+      ...(actor ? { actor: actor._id } : {}),
+      source,
+      ...(first ? { base: first } : {}),
+      ...(Object.keys(copilot).length ? { copilot } : {}),
+    });
   }
   const folders = [
     ...bundle.folders.filter((f) => f.type === 'Actor' && actors.some((a) => a.folder === f._id)),
     ...(actors.some((a) => a.folder === rulesActorFolder._id) ? [rulesActorFolder] : []),
   ];
-  return { type: 'combat', start: true, fight, creatures: list, bundle: { folders, actors } };
+  return {
+    type: 'combat',
+    start: true,
+    fight,
+    creatures: list,
+    bundle: { folders, actors },
+    ...(extra.notes ? { notes: extra.notes } : {}),
+    ...(extra.scene ? { scene: extra.scene } : {}),
+    ...(extra.music ? { music: extra.music } : {}),
+  };
 }
 
 // A dice tray roll as Foundry writes it: 2d6+3, or 2d20kh+5 with advantage.

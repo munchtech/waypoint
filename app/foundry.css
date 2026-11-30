@@ -164,9 +164,13 @@
   min-width: 0;
   overflow-wrap: anywhere;
 }
-.foundry-sync {
+.foundry-sync,
+.foundry-director {
   display: grid;
   gap: 10px;
+}
+.foundry-director {
+  margin-top: 12px;
 }
 .foundry-sync fieldset {
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));

@@ -21,16 +21,27 @@ import {
   Unplug,
   X,
 } from 'lucide-react';
+import type { BridgeEvent, PairingStatus } from '../desktop/foundry-bridge';
 import type { Campaign, Session } from '../lib/campaign';
 import type { DiceSpec } from '../lib/dice';
 import type { EncounterCreature } from '../lib/combat';
 import { memoryOf, type FoundryPin } from '../lib/memory';
 import { htmlToMarkdown } from '../lib/foundry-html';
 import {
+  currentSessionOf,
+  directorBrief,
+  markFromTable,
+  revealPage,
+  sessionCapture,
+  tickClock,
+} from '../lib/foundry-director';
+import { encounterXP } from '../lib/playbook';
+import {
   addFoundryEdit,
   addFoundryLog,
   addFoundryPin,
   foundryCharacters,
+  foundryDocId,
   foundryOf,
   importFoundryCharacters,
   importFoundryEntries,
@@ -92,6 +103,7 @@ export function FoundryKeeper({
       onFoundryEvents((events) => {
         const { campaign: open, session: now } = latest.current;
         const linked = (c: Campaign, world: string) => foundryOf(c).world === world;
+        let cur = open;
         for (const e of events) {
           if (e.type === 'chat')
             setCampaigns((cs) =>
@@ -136,10 +148,111 @@ export function FoundryKeeper({
           // A world that opens again has missed what changed while it was closed.
           if (e.type === 'hello' && linked(open, e.world) && foundryOf(open).auto)
             void syncCampaign(open, e.pairing).catch(() => {});
+          if (linked(open, e.world)) cur = director(cur, e);
         }
       }),
     [setCampaigns],
   );
+  // The Waypoint Director in Foundry (lib/foundry-module-table): what it asks for, and what the GM does at the table
+  // there, for the open campaign. The brief goes again whenever what it says changes.
+  const briefs = useRef<Record<string, string>>({});
+  const change = (fn: (c: Campaign) => Campaign, id: string) =>
+    setCampaigns((cs) => cs.map((c) => (c.id === id ? fn(c) : c)));
+  const tell = (pairing: string, text: string) =>
+    foundryDo(pairing, [{ type: 'chat', text, whisper: true, alias: 'Waypoint' }]).catch(() => {});
+  function director(c: Campaign, e: BridgeEvent): Campaign {
+    const tick = { kind: e.kind, id: e.id, delta: e.delta },
+      mark = { kind: e.kind, text: e.text },
+      ended = { session: e.session, stats: e.stats, started: e.started, ended: e.ended };
+    const p = e.pairing;
+    const str = (v: unknown, max = 120) => (typeof v === 'string' ? v.slice(0, max) : '');
+    // Commands wait a moment, for the poll that brought these events to update which worlds are open.
+    const later = (fn: () => unknown) => setTimeout(() => void fn(), 50);
+    if (e.type === 'hello' || e.type === 'want-brief') later(() => sendBrief(c, p, '', true));
+    if (e.type === 'clock') {
+      const { campaign, alert } = tickClock(c, tick);
+      if (campaign === c) return c;
+      change((x) => tickClock(x, tick).campaign, c.id);
+      later(() => sendBrief(campaign, p, alert));
+      return campaign;
+    }
+    if (e.type === 'reveal') {
+      const id = str(e.pageId),
+        next = revealPage(c, id);
+      if (next !== c) change((x) => revealPage(x, id), c.id);
+      later(async () => {
+        try {
+          await syncCampaign(next, p);
+          await foundryDo(p, [{ type: 'show', id: foundryDocId(next, 'page:' + id), sound: 'reveal' }]);
+          await sendBrief(next, p);
+        } catch (err) {
+          await tell(p, 'Waypoint could not show that page: ' + errorText(err, 'it did not answer.'));
+        }
+      });
+      return next;
+    }
+    if (e.type === 'mark') {
+      const next = markFromTable(c, mark);
+      if (next !== c) change((x) => markFromTable(x, mark), c.id);
+      return next;
+    }
+    if (e.type === 'session' && e.action === 'start' && str(e.session)) {
+      const session = { id: str(e.session), started: str(e.started, 40) };
+      change((x) => setFoundry(x, { session }), c.id);
+      return setFoundry(c, { session });
+    }
+    if (e.type === 'session' && e.action === 'end') {
+      change((x) => sessionCapture(x, ended), c.id);
+      return sessionCapture(c, ended);
+    }
+    if (e.type === 'scene-view' && typeof e.map === 'string' && foundryOf(c).viewing !== e.map) {
+      const viewing = str(e.map);
+      change((x) => setFoundry(x, { viewing }), c.id);
+      return setFoundry(c, { viewing });
+    }
+    if (e.type === 'time' && typeof e.worldTime === 'number' && Number.isFinite(e.worldTime)) {
+      const time = e.worldTime;
+      change((x) => setFoundry(x, { time }), c.id);
+      return setFoundry(c, { time });
+    }
+    if (e.type === 'ambience-pick' && str(e.map)) {
+      const map = str(e.map),
+        sound = str(e.sound, 40);
+      const pick = (x: Campaign) => setFoundry(x, { ambience: { ...foundryOf(x).ambience, [map]: sound } });
+      change(pick, c.id);
+      return pick(c);
+    }
+    if (e.type === 'want-fight') {
+      const enc = memoryOf(c).playbook?.encounters.find((x) => x.id === e.encounter);
+      later(async () => {
+        try {
+          if (!enc) throw Error('that encounter is not in the playbook any more.');
+          const party = (memoryOf(c).roster || []).length;
+          const cmd = await fightCommand(c, enc.id, enc.creatures, loadBase, {
+            notes: { title: enc.title, tactics: enc.tactics, exit: enc.exit, xp: encounterXP(enc), party },
+            scene: str(e.scene),
+          });
+          await foundryDo(p, [cmd]);
+        } catch (err) {
+          await tell(p, 'Waypoint could not start that fight: ' + errorText(err, 'it did not answer.'));
+        }
+      });
+    }
+    return c;
+  }
+  // The Director's brief; the same brief isn't sent twice, unless the module asked for it.
+  async function sendBrief(c: Campaign, pairing: string, alert = '', asked = false) {
+    const brief = directorBrief(c);
+    const key = JSON.stringify({ ...brief, at: '' });
+    if (!alert && !asked && briefs.current[pairing] === key) return;
+    briefs.current[pairing] = key;
+    try {
+      await foundryDo(pairing, [{ type: 'brief', brief, ...(alert ? { alert } : {}) }]);
+    } catch {
+      // A world without the Director (Waypoint Bridge 1.0), or one that just closed: asked again when it opens.
+      delete briefs.current[pairing];
+    }
+  }
   // Keeping Foundry up to date: a quiet sync a moment after the DM stops editing what goes to Foundry.
   const synced = useRef<Campaign | null>(null);
   const id = pairing?.id,
@@ -154,6 +267,13 @@ export function FoundryKeeper({
     }, 2500);
     return () => clearTimeout(t);
   }, [campaign, id, online, auto]);
+  const briefKey = online && id ? id : '';
+  useEffect(() => {
+    if (!briefKey) return;
+    const t = setTimeout(() => void sendBrief(campaign, briefKey), 3000);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [campaign, briefKey]);
   return null;
 }
 // Whether two copies of a campaign would send the same to Foundry: everything but the live link's own records.
@@ -339,23 +459,27 @@ export function FoundryLivePanel({
                     run('zip', async () => {
                       const r = await foundryCall<{ saved: boolean; path: string }>('module', {});
                       return r.saved
-                        ? 'Saved ' + r.path + '. Unzip it into that Foundry’s Data/modules folder.'
+                        ? 'Saved ' +
+                            r.path +
+                            '. Unzip it into that Foundry’s Data/modules folder, or on The Forge bring it in with the Import Wizard.'
                         : '';
                     })
                   }
                 >
                   <FileDown size={13} /> Save the module as a zip
                 </button>{' '}
-                and add it to that server’s modules. Play in a browser on this computer, so the
-                module can reach Waypoint.
+                and add it to that server’s modules. On The Forge, the manifest URL can’t work (it
+                points at this computer): on forge-vtt.com open My Foundry → Import Wizard, turn off
+                installing found packages from the Bazaar, choose the zip, then restart the game.
+                Play in a browser on this computer, so the module can reach Waypoint.
               </small>
             </li>
             <li>Open your world, and in Manage Modules turn on “Waypoint Bridge”.</li>
             <li>
               {s.code ? (
                 <>
-                  In Foundry, as the GM: Game Settings → Configure Settings → Waypoint Bridge, tick
-                  “Pair with Waypoint”, save, and type this code:
+                  In Foundry, as the GM: Game Settings → Configure Settings → Waypoint Bridge, click
+                  “Pair” and type this code:
                   <span className="foundry-code" aria-label="Pairing code">
                     {s.code.code}
                   </span>
@@ -494,6 +618,7 @@ export function FoundryLivePanel({
           </div>
         </div>
       )}
+      {pairing && online && <FoundryDirector campaign={campaign} update={update} pairing={pairing} />}
       {pending.length > 0 && (
         <section className="foundry-edits" aria-label="Edits made in Foundry">
           <h4>Changed in Foundry</h4>
@@ -555,7 +680,7 @@ export function FoundryLivePanel({
                   const [r] = await foundryDo(pairing.id, [{ type: 'characters' }]);
                   const list = foundryCharacters(r.characters);
                   setHeroes(list);
-                  setPicked(list.map((h) => h.id));
+                  setPicked(list.filter((h) => h.assigned).map((h) => h.id));
                   return list.length ? '' : 'That world has no player characters yet.';
                 })
               }
@@ -581,6 +706,7 @@ export function FoundryLivePanel({
                     {' · '}
                     {h.classes || 'level ' + h.level}
                     {h.player ? ' · ' + h.player : ''}
+                    {h.assigned ? '' : ' · not a player’s own character'}
                     {partyNames.has(h.name.toLowerCase())
                       ? ' · in the party (updates the level)'
                       : ''}
@@ -688,6 +814,93 @@ export function FoundryLivePanel({
 }
 
 // A button that shows a handout or a map to the players in Foundry; nothing when the campaign's world is not open.
+// The Waypoint Director in the world (lib/foundry-module-table): whether the module has it, the map the GM is on in
+// Foundry, and the session, started or ended from here or from the Director.
+function FoundryDirector({
+  campaign,
+  update,
+  pairing,
+}: {
+  campaign: Campaign;
+  update: (fn: (c: Campaign) => Campaign) => void;
+  pairing: PairingStatus;
+}) {
+  const [busy, setBusy] = useState(''),
+    [note, setNote] = useState('');
+  const f = foundryOf(campaign),
+    m = memoryOf(campaign);
+  const version = pairing.hello?.module || '';
+  const has = version && Number(version.split('.')[0]) * 100 + Number(version.split('.')[1] || 0) >= 101;
+  const s = currentSessionOf(campaign);
+  const started = !!s && f.session?.id === s.id;
+  const viewing = f.viewing ? m.maps?.find((x) => x.id === f.viewing)?.title : '';
+  const go = (what: string, commands: Record<string, unknown>[], after?: () => void) => async () => {
+    setBusy(what);
+    setNote('');
+    try {
+      await foundryDo(pairing.id, commands);
+      after?.();
+    } catch (e) {
+      setNote(errorText(e, 'Foundry did not answer.'));
+    } finally {
+      setBusy('');
+    }
+  };
+  if (!has)
+    return (
+      <p className="muted tiny foundry-director">
+        Update Waypoint Bridge in Foundry (Add-on Modules, then Update) for the Waypoint Director: scene notes,
+        clocks, fights with the copilot, sound and the session, for you alone. After that it updates itself
+        whenever Waypoint does.
+      </p>
+    );
+  return (
+    <div className="foundry-director">
+      <span className="muted">
+        Waypoint Director is in {pairing.title || pairing.world}. Alt+W opens it there
+        {viewing ? '; you are on ' + viewing : ''}.
+      </span>
+      <div className="book-actions">
+        <button
+          className="button"
+          disabled={!!busy}
+          onClick={go('open', [{ type: 'session', action: 'open' }])}
+        >
+          <Eye size={15} /> Open the Director
+        </button>
+        {s && !started && (
+          <button
+            className="button primary"
+            disabled={!!busy}
+            title="Starts the session's clock, break reminders and the table's record in Foundry"
+            onClick={go('start', [{ type: 'session', action: 'start' }], () =>
+              update((c) =>
+                setFoundry(c, { session: { id: s.id, started: new Date().toISOString() } }),
+              ),
+            )}
+          >
+            <Send size={15} /> Start {s.title || 'the session'} in Foundry
+          </button>
+        )}
+        {started && (
+          <button
+            className="button"
+            disabled={!!busy}
+            title="Ends it in Foundry; what happened at the table is added to the session's notes"
+            onClick={go('end', [{ type: 'session', action: 'end' }])}
+          >
+            <Square size={15} /> End the session
+          </button>
+        )}
+        {started && f.session?.started && (
+          <span className="muted">Started at {clock(Date.parse(f.session.started))}</span>
+        )}
+      </div>
+      {note && <p className="muted tiny">{note}</p>}
+    </div>
+  );
+}
+
 export function FoundryShowButton({
   campaign,
   handout,

@@ -144,7 +144,7 @@ run(async (args) => {
     W.Hooks.call('init');
     W.Hooks.call('ready');
     W.setCode(code);
-    await W.game.settings.set('waypoint-bridge', 'pair', true);
+    await W.openMenu('waypoint-bridge.pair');
     await waitFor(
       'the world to connect',
       async () => (await pill()) === 'Connected to The Seventh Bell',
@@ -419,6 +419,8 @@ run(async (args) => {
     await click('Bring the party from Foundry', '.modal');
     const party = '.modal [aria-label="Party from Foundry"]';
     await waitFor('the characters', async () => /Wren/.test(await text(party)));
+    // A sheet that is nobody's character is listed but not ticked.
+    assert.match(await text(party), /Character Creator · level 1 · not a player’s own character/);
     await click('Add 1 to the party', party);
     await waitFor('Wren in the roster', () =>
       (camp().memory.roster || []).some((r) => r.name === 'Wren' && r.level === 3),

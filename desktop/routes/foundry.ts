@@ -17,6 +17,7 @@ const link = foundryLink({
   },
   save: (saved) => atomicWrite(file, saved),
   version: app.getVersion(),
+  soundDir: path.join(__dirname, 'data', 'sounds'),
   saveZip: async (zip, name) => {
     const options = {
       title: 'Save the Waypoint Bridge module',

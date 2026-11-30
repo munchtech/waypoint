@@ -5,7 +5,9 @@
 // at the table. It also serves the module itself, so Foundry can install it from http://127.0.0.1:<port>/module.json.
 // Only node built-ins, so the tests and the UI harness run the real thing.
 import crypto from 'node:crypto';
+import fs from 'node:fs';
 import http from 'node:http';
+import path from 'node:path';
 
 export const BRIDGE_PORT = 30120;
 const PORT_TRIES = 10,
@@ -75,6 +77,10 @@ export type BridgeOptions = {
   save?: (saved: BridgeSaved) => void;
   // The module's files for a base address: module.json's object and the files that go in the zip.
   module: (base: string) => { manifest: unknown; files: Record<string, string> };
+  // The module's working code, which the small module in Foundry loads from here at startup (so a Waypoint update
+  // updates it without a reinstall), and the folder of Waypoint's sound library (catalog.json and its mp3 files).
+  core?: (base: string) => { version: string; code: string };
+  soundDir?: string;
   version: string;
   wait?: number;
   now?: () => number;
@@ -444,6 +450,24 @@ export class FoundryBridge {
           this.push(p, e as Record<string, unknown>);
       return this.reply(req, res, 200, { ok: true });
     }
+    if (get && at === '/v1/core.js') {
+      const core = this.opts.core?.(this.base);
+      if (!core) return this.reply(req, res, 404, { error: 'This Waypoint has no module core.' });
+      // JSON, as the loader reads it: the code is a function body it runs with Foundry's globals, not a script.
+      return this.reply(req, res, 200, { version: core.version, code: core.code });
+    }
+    if (get && at === '/v1/sounds') {
+      const list = this.sounds();
+      return this.reply(req, res, list ? 200 : 404, list ? { sounds: list } : { error: 'No sounds.' });
+    }
+    const sound = /^\/v1\/sound\/([a-z0-9-]{1,40})$/.exec(at);
+    if (get && sound) {
+      const known = (this.sounds() || []).some((x) => x.id === sound[1]);
+      const file = known && this.opts.soundDir ? path.join(this.opts.soundDir, sound[1] + '.mp3') : '';
+      if (!file || !fs.existsSync(file))
+        return this.reply(req, res, 404, { error: 'Waypoint has no sound called that.' });
+      return this.reply(req, res, 200, fs.readFileSync(file), 'audio/mpeg');
+    }
     const asset = /^\/v1\/asset\/([\w-]{1,40})$/.exec(at);
     if (get && asset) {
       const a = this.assets.get(asset[1]);
@@ -451,6 +475,20 @@ export class FoundryBridge {
       return this.reply(req, res, 200, a.data, a.type);
     }
     return this.reply(req, res, 404, { error: 'Unknown.' });
+  }
+
+  // The sound library's catalog (desktop/data/sounds/catalog.json), read once.
+  private soundList: { id: string }[] | null | undefined;
+  private sounds() {
+    if (this.soundList !== undefined) return this.soundList;
+    try {
+      const file = this.opts.soundDir ? path.join(this.opts.soundDir, 'catalog.json') : '';
+      const list = file ? JSON.parse(fs.readFileSync(file, 'utf8')).sounds : null;
+      this.soundList = Array.isArray(list) ? list.filter((x) => x && typeof x.id === 'string') : null;
+    } catch {
+      this.soundList = null;
+    }
+    return this.soundList;
   }
 
   private push(p: Pairing, e: Record<string, unknown>) {

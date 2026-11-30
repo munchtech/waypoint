@@ -157,16 +157,32 @@ export const foundryApplyCore = String.raw`async function waypointApply(data, op
 
   // Maps become scenes, hidden from the scene bar. The image comes from Waypoint (opts.asset uploads it into Foundry's
   // data folder); pins become notes, each linked to a journal entry, so a note shows only to those who can see its entry.
+  // Foundry 14 keeps a scene's image on its level; older versions keep it on the scene. A scene that is already there
+  // keeps its image when no new one came.
+  const onLevel = gen >= 14;
+  const meta = CONFIG.Scene && CONFIG.Scene.documentClass && CONFIG.Scene.documentClass.metadata;
+  const levelId = (meta && meta.defaultLevelId) || 'defaultLevel0000';
+  const images = {};
   const scenes = [];
   for (const s of data.scenes || []) {
     const scene = Object.assign({}, s);
     delete scene.asset;
+    let src = null;
     if (s.asset && opts.asset)
       try {
-        scene.background = Object.assign({}, s.background, { src: await opts.asset(s.asset) });
+        src = await opts.asset(s.asset);
       } catch (e) {
         failed.push('Scene "' + s.name + '" image: ' + why(e));
       }
+    const background = Object.assign({}, s.background, { src });
+    const known = game.scenes.has(s._id);
+    if (src) images[s._id] = background;
+    if (onLevel || (known && !src)) delete scene.background;
+    else scene.background = background;
+    if (onLevel && !known) {
+      scene.levels = [{ _id: levelId, name: s.name, background }];
+      scene.initialLevel = levelId;
+    }
     scenes.push(scene);
   }
   if (scenes.length) {
@@ -174,7 +190,17 @@ export const foundryApplyCore = String.raw`async function waypointApply(data, op
     const knownScenes = await save('Scene', scenes, without('notes', 'navigation', 'ownership', 'grid', 'padding', 'tokenVision'));
     for (const s of knownScenes) {
       const scene = game.scenes.get(s._id);
-      if (scene) await embed(scene, 'Note', 'notes', s.notes, 'Scene "' + s.name + '" pins', true);
+      if (!scene) continue;
+      if (onLevel && images[s._id])
+        try {
+          const level = scene.initialLevel || scene.firstLevel || (scene.levels && scene.levels.contents[0]);
+          if (level) await scene.updateEmbeddedDocuments('Level', [{ _id: level.id, background: images[s._id] }], withExtra({}));
+          else
+            await scene.createEmbeddedDocuments('Level', [{ _id: levelId, name: s.name, background: images[s._id] }], withExtra({ keepId: true }));
+        } catch (e) {
+          failed.push('Scene "' + s.name + '" image: ' + why(e));
+        }
+      await embed(scene, 'Note', 'notes', s.notes, 'Scene "' + s.name + '" pins', true);
     }
   }
 

@@ -1,0 +1,780 @@
+{
+  "note": "Waypoint's own sound library, made with ElevenLabs (scripts/make-sounds.py). Tags pick a place's ambience by the words in its name and page.",
+  "sounds": [
+    {
+      "id": "tavern",
+      "kind": "ambience",
+      "title": "Tavern",
+      "tags": [
+        "tavern",
+        "inn",
+        "pub",
+        "alehouse",
+        "feast",
+        "taproom"
+      ],
+      "seconds": 22,
+      "prompt": "Cozy medieval tavern interior ambience, warm crowd murmur, clinking mugs, crackling hearth fire, occasional distant laughter, no music, no clear words",
+      "volume": 0.62
+    },
+    {
+      "id": "village",
+      "kind": "ambience",
+      "title": "Village",
+      "tags": [
+        "village",
+        "town",
+        "hamlet",
+        "farm",
+        "square",
+        "glen",
+        "mill"
+      ],
+      "seconds": 22,
+      "prompt": "Quiet medieval village by day, distant chickens, cart wheels on dirt road, light breeze, faint blacksmith hammer far away",
+      "volume": 1
+    },
+    {
+      "id": "city",
+      "kind": "ambience",
+      "title": "City market",
+      "tags": [
+        "city",
+        "market",
+        "street",
+        "bazaar",
+        "capital",
+        "plaza",
+        "guild"
+      ],
+      "seconds": 22,
+      "prompt": "Busy medieval city market, crowd chatter walla with no clear words, horse hooves on cobblestone, cart wheels, distant church bells",
+      "volume": 0.7
+    },
+    {
+      "id": "forest-day",
+      "kind": "ambience",
+      "title": "Forest by day",
+      "tags": [
+        "forest",
+        "wood",
+        "woods",
+        "grove",
+        "glade",
+        "meadow",
+        "road",
+        "trail",
+        "orchard"
+      ],
+      "seconds": 22,
+      "prompt": "Peaceful forest by day, birdsong, rustling leaves, gentle breeze, distant woodpecker",
+      "volume": 1
+    },
+    {
+      "id": "forest-night",
+      "kind": "ambience",
+      "title": "Forest at night",
+      "tags": [
+        "night",
+        "dark forest",
+        "moor",
+        "wilds",
+        "hunt"
+      ],
+      "seconds": 22,
+      "prompt": "Dark forest at night, crickets, distant owl hoots, soft wind through trees, an occasional twig snap",
+      "volume": 1
+    },
+    {
+      "id": "campfire",
+      "kind": "ambience",
+      "title": "Campfire",
+      "tags": [
+        "camp",
+        "campfire",
+        "rest",
+        "fireside",
+        "bivouac"
+      ],
+      "seconds": 22,
+      "prompt": "Crackling campfire at night outdoors, soft crickets, gentle wind",
+      "volume": 1
+    },
+    {
+      "id": "dungeon",
+      "kind": "ambience",
+      "title": "Dungeon",
+      "tags": [
+        "dungeon",
+        "prison",
+        "cell",
+        "vault",
+        "sewer",
+        "cellar",
+        "undercroft",
+        "oubliette"
+      ],
+      "seconds": 22,
+      "prompt": "Ancient stone dungeon ambience, slow water drips echoing, distant rattling chains, low ominous drone",
+      "volume": 1
+    },
+    {
+      "id": "cave",
+      "kind": "ambience",
+      "title": "Cave",
+      "tags": [
+        "cave",
+        "cavern",
+        "mine",
+        "underdark",
+        "tunnel",
+        "grotto",
+        "deep",
+        "beneath"
+      ],
+      "seconds": 22,
+      "prompt": "Deep natural cavern ambience, echoing water drips, distant low rumble, hollow wind",
+      "volume": 0.4
+    },
+    {
+      "id": "crypt",
+      "kind": "ambience",
+      "title": "Crypt",
+      "tags": [
+        "crypt",
+        "tomb",
+        "graveyard",
+        "cemetery",
+        "catacomb",
+        "haunted",
+        "barrow",
+        "ossuary",
+        "mausoleum",
+        "grave"
+      ],
+      "seconds": 22,
+      "prompt": "Eerie crypt ambience, cold hollow wind, faint ghostly whispers with no clear words, distant creaking, unsettling low drone",
+      "volume": 0.59
+    },
+    {
+      "id": "storm",
+      "kind": "ambience",
+      "title": "Storm",
+      "tags": [
+        "storm",
+        "thunder",
+        "tempest",
+        "gale"
+      ],
+      "seconds": 22,
+      "prompt": "Heavy rainstorm outdoors with rolling thunder and strong gusting wind",
+      "volume": 0.29
+    },
+    {
+      "id": "rain",
+      "kind": "ambience",
+      "title": "Rain",
+      "tags": [
+        "rain",
+        "drizzle",
+        "wet",
+        "rainy"
+      ],
+      "seconds": 22,
+      "prompt": "Steady gentle rain on a wooden roof and windows, soft and calm",
+      "volume": 1
+    },
+    {
+      "id": "coast",
+      "kind": "ambience",
+      "title": "Coast",
+      "tags": [
+        "coast",
+        "beach",
+        "shore",
+        "sea",
+        "harbor",
+        "harbour",
+        "docks",
+        "port",
+        "cliff",
+        "lighthouse",
+        "pier"
+      ],
+      "seconds": 22,
+      "prompt": "Ocean waves breaking on a rocky shore, seagulls, steady sea wind",
+      "volume": 0.59
+    },
+    {
+      "id": "ship",
+      "kind": "ambience",
+      "title": "Ship at sea",
+      "tags": [
+        "ship",
+        "boat",
+        "deck",
+        "sail",
+        "voyage",
+        "galleon",
+        "barge"
+      ],
+      "seconds": 22,
+      "prompt": "Wooden sailing ship at sea, creaking hull and rigging, waves against the hull, wind in the sails",
+      "volume": 0.77
+    },
+    {
+      "id": "swamp",
+      "kind": "ambience",
+      "title": "Swamp",
+      "tags": [
+        "swamp",
+        "marsh",
+        "bog",
+        "fen",
+        "mere",
+        "mire",
+        "bayou"
+      ],
+      "seconds": 22,
+      "prompt": "Murky swamp ambience, frogs croaking, insects buzzing, bubbling mud, distant strange bird calls",
+      "volume": 1
+    },
+    {
+      "id": "mountain",
+      "kind": "ambience",
+      "title": "Mountain wind",
+      "tags": [
+        "mountain",
+        "peak",
+        "pass",
+        "snow",
+        "ice",
+        "tundra",
+        "glacier",
+        "summit",
+        "frost"
+      ],
+      "seconds": 22,
+      "prompt": "Cold high mountain pass, howling wind, blowing snow, distant eagle cry",
+      "volume": 0.83
+    },
+    {
+      "id": "temple",
+      "kind": "ambience",
+      "title": "Temple",
+      "tags": [
+        "temple",
+        "church",
+        "shrine",
+        "cathedral",
+        "monastery",
+        "chapel",
+        "abbey",
+        "sanctuary"
+      ],
+      "seconds": 22,
+      "prompt": "Sacred stone temple interior, soft distant choir hum, gentle reverb, quiet room tone",
+      "volume": 1
+    },
+    {
+      "id": "castle",
+      "kind": "ambience",
+      "title": "Castle hall",
+      "tags": [
+        "castle",
+        "keep",
+        "palace",
+        "throne",
+        "manor",
+        "fortress",
+        "citadel",
+        "estate",
+        "court"
+      ],
+      "seconds": 22,
+      "prompt": "Grand stone castle hall, distant footsteps echoing, crackling torches, faint wind through high windows",
+      "volume": 1
+    },
+    {
+      "id": "arcane",
+      "kind": "ambience",
+      "title": "Arcane sanctum",
+      "tags": [
+        "wizard",
+        "tower",
+        "library",
+        "laboratory",
+        "arcane",
+        "magic",
+        "sanctum",
+        "observatory",
+        "academy"
+      ],
+      "seconds": 22,
+      "prompt": "Magical arcane laboratory ambience, humming energy, soft crystalline chimes, bubbling potions",
+      "volume": 0.62
+    },
+    {
+      "id": "desert",
+      "kind": "ambience",
+      "title": "Desert",
+      "tags": [
+        "desert",
+        "dunes",
+        "sand",
+        "wasteland",
+        "badlands",
+        "oasis"
+      ],
+      "seconds": 22,
+      "prompt": "Hot empty desert, steady dry wind, blowing sand, very sparse and distant",
+      "volume": 1
+    },
+    {
+      "id": "war-camp",
+      "kind": "ambience",
+      "title": "War camp",
+      "tags": [
+        "army",
+        "war",
+        "barracks",
+        "fort",
+        "garrison",
+        "siege",
+        "battlefield",
+        "outpost"
+      ],
+      "seconds": 22,
+      "prompt": "Military war camp, distant marching boots, canvas tents flapping, armor clinks, crackling campfires",
+      "volume": 1
+    },
+    {
+      "id": "combat-start",
+      "kind": "stinger",
+      "title": "Battle!",
+      "tags": [
+        "combat",
+        "fight",
+        "initiative"
+      ],
+      "seconds": 3,
+      "prompt": "Dramatic fantasy battle start sting, two huge war drum hits and a short brass blast",
+      "volume": 0.58
+    },
+    {
+      "id": "victory",
+      "kind": "stinger",
+      "title": "Victory",
+      "tags": [
+        "victory",
+        "win"
+      ],
+      "seconds": 5,
+      "prompt": "Short triumphant fantasy fanfare, brass and strings, victorious ending chord",
+      "volume": 0.72
+    },
+    {
+      "id": "defeat",
+      "kind": "stinger",
+      "title": "Dread",
+      "tags": [
+        "defeat",
+        "dread",
+        "loss"
+      ],
+      "seconds": 5,
+      "prompt": "Low ominous dread sting, deep brass swell fading out, somber",
+      "volume": 0.91
+    },
+    {
+      "id": "reveal",
+      "kind": "stinger",
+      "title": "Secret revealed",
+      "tags": [
+        "reveal",
+        "secret",
+        "discovery"
+      ],
+      "seconds": 3,
+      "prompt": "Mysterious magical reveal shimmer, rising chimes and a soft whoosh, a secret discovered",
+      "volume": 1
+    },
+    {
+      "id": "clock-tick",
+      "kind": "stinger",
+      "title": "Clock tick",
+      "tags": [
+        "clock",
+        "tick"
+      ],
+      "seconds": 2,
+      "prompt": "Single heavy old clock tick and tock, tense, echoing room",
+      "volume": 1
+    },
+    {
+      "id": "bell-toll",
+      "kind": "stinger",
+      "title": "Bell toll",
+      "tags": [
+        "bell",
+        "toll",
+        "doom"
+      ],
+      "seconds": 6,
+      "prompt": "Deep ominous church bell, a single strike with a long echoing tail",
+      "volume": 1
+    },
+    {
+      "id": "trap",
+      "kind": "stinger",
+      "title": "Trap!",
+      "tags": [
+        "trap"
+      ],
+      "seconds": 2,
+      "prompt": "Mechanical trap trigger, sharp metal click then a fast whoosh of a swinging blade",
+      "volume": 1
+    },
+    {
+      "id": "crit",
+      "kind": "stinger",
+      "title": "Critical hit",
+      "tags": [
+        "crit",
+        "critical"
+      ],
+      "seconds": 2,
+      "prompt": "Powerful critical hit impact, heavy thud with a bright metallic ring",
+      "volume": 1
+    },
+    {
+      "id": "level-up",
+      "kind": "stinger",
+      "title": "Level up",
+      "tags": [
+        "level",
+        "milestone"
+      ],
+      "seconds": 3,
+      "prompt": "Magical ascending chime sparkle, uplifting achievement sound",
+      "volume": 1
+    },
+    {
+      "id": "loot",
+      "kind": "stinger",
+      "title": "Coins",
+      "tags": [
+        "loot",
+        "gold",
+        "treasure"
+      ],
+      "seconds": 2,
+      "prompt": "Handful of gold coins jingling into a leather pouch",
+      "volume": 1
+    },
+    {
+      "id": "session-start",
+      "kind": "stinger",
+      "title": "Session start",
+      "tags": [
+        "start",
+        "opening"
+      ],
+      "seconds": 6,
+      "prompt": "Epic opening swell, deep drum roll building into a bright cymbal crash and a brass hit",
+      "volume": 1
+    },
+    {
+      "id": "break-chime",
+      "kind": "stinger",
+      "title": "Break chime",
+      "tags": [
+        "break",
+        "pause"
+      ],
+      "seconds": 2,
+      "prompt": "Gentle soft chime notification, three warm bell notes, calm",
+      "volume": 1
+    },
+    {
+      "id": "door-creak",
+      "kind": "stinger",
+      "title": "Door creaks open",
+      "tags": [
+        "door",
+        "open"
+      ],
+      "seconds": 3,
+      "prompt": "Old heavy wooden door slowly creaking open",
+      "volume": 0.9
+    },
+    {
+      "id": "door-slam",
+      "kind": "stinger",
+      "title": "Door slams",
+      "tags": [
+        "door",
+        "slam"
+      ],
+      "seconds": 2,
+      "prompt": "Heavy wooden door slamming shut with a stone room echo",
+      "volume": 1
+    },
+    {
+      "id": "roar",
+      "kind": "stinger",
+      "title": "Monster roar",
+      "tags": [
+        "roar",
+        "monster",
+        "beast"
+      ],
+      "seconds": 3,
+      "prompt": "Large menacing monster roar, guttural beast",
+      "volume": 0.29
+    },
+    {
+      "id": "dragon",
+      "kind": "stinger",
+      "title": "Dragon",
+      "tags": [
+        "dragon",
+        "wyrm"
+      ],
+      "seconds": 4,
+      "prompt": "Massive dragon roar with a deep rumble and a heavy wing flap",
+      "volume": 0.47
+    },
+    {
+      "id": "spell",
+      "kind": "stinger",
+      "title": "Spell cast",
+      "tags": [
+        "spell",
+        "magic",
+        "cast"
+      ],
+      "seconds": 2,
+      "prompt": "Fantasy spell cast, magical energy charging and releasing",
+      "volume": 0.91
+    },
+    {
+      "id": "heal",
+      "kind": "stinger",
+      "title": "Healing",
+      "tags": [
+        "heal",
+        "cure"
+      ],
+      "seconds": 2,
+      "prompt": "Soft healing magic, warm shimmering chime",
+      "volume": 1
+    },
+    {
+      "id": "thunder",
+      "kind": "stinger",
+      "title": "Thunderclap",
+      "tags": [
+        "thunder",
+        "lightning"
+      ],
+      "seconds": 3,
+      "prompt": "Single close thunderclap crack with rolling rumble",
+      "volume": 1
+    },
+    {
+      "id": "arrows",
+      "kind": "stinger",
+      "title": "Arrow volley",
+      "tags": [
+        "arrows",
+        "archers"
+      ],
+      "seconds": 3,
+      "prompt": "Volley of arrows whooshing past and thudding into wood",
+      "volume": 1
+    },
+    {
+      "id": "swords",
+      "kind": "stinger",
+      "title": "Swords clash",
+      "tags": [
+        "swords",
+        "duel"
+      ],
+      "seconds": 2,
+      "prompt": "Two steel swords clashing, three quick strikes",
+      "volume": 0.98
+    },
+    {
+      "id": "portal",
+      "kind": "stinger",
+      "title": "Portal opens",
+      "tags": [
+        "portal",
+        "rift",
+        "teleport"
+      ],
+      "seconds": 4,
+      "prompt": "Magic portal opening, swirling vortex hum rising",
+      "volume": 1
+    },
+    {
+      "id": "scream",
+      "kind": "stinger",
+      "title": "Distant scream",
+      "tags": [
+        "scream",
+        "horror"
+      ],
+      "seconds": 3,
+      "prompt": "Distant terrified scream echoing in a dark place",
+      "volume": 0.54
+    },
+    {
+      "id": "footsteps",
+      "kind": "stinger",
+      "title": "Footsteps approach",
+      "tags": [
+        "footsteps",
+        "approach"
+      ],
+      "seconds": 4,
+      "prompt": "Slow heavy footsteps approaching on stone floor, echoing",
+      "volume": 0.58
+    },
+    {
+      "id": "explosion",
+      "kind": "stinger",
+      "title": "Fireball",
+      "tags": [
+        "explosion",
+        "fireball",
+        "fire"
+      ],
+      "seconds": 3,
+      "prompt": "Fiery magical explosion, fireball blast with crackling flames",
+      "volume": 0.53
+    },
+    {
+      "id": "heartbeat",
+      "kind": "stinger",
+      "title": "Heartbeat",
+      "tags": [
+        "heartbeat",
+        "tension"
+      ],
+      "seconds": 6,
+      "prompt": "Slow tense heartbeat, low muffled thumps",
+      "volume": 0.62
+    },
+    {
+      "id": "whispers",
+      "kind": "stinger",
+      "title": "Ghostly whispers",
+      "tags": [
+        "ghost",
+        "whispers",
+        "spirit"
+      ],
+      "seconds": 5,
+      "prompt": "Creepy ghostly whispers swirling around, no clear words",
+      "volume": 1
+    },
+    {
+      "id": "earthquake",
+      "kind": "stinger",
+      "title": "Earthquake",
+      "tags": [
+        "earthquake",
+        "collapse",
+        "rumble"
+      ],
+      "seconds": 4,
+      "prompt": "Rumbling earthquake, stones cracking and rubble falling",
+      "volume": 1
+    },
+    {
+      "id": "turn",
+      "kind": "stinger",
+      "title": "Turn tick",
+      "tags": [
+        "turn"
+      ],
+      "seconds": 0.6,
+      "prompt": "Subtle soft wooden tick, very short interface cue",
+      "volume": 1
+    },
+    {
+      "id": "music-combat",
+      "kind": "music",
+      "title": "Battle",
+      "tags": [
+        "combat"
+      ],
+      "seconds": 90.04,
+      "prompt": "Fast intense orchestral fantasy battle music, driving percussion, staccato strings, heroic brass, steady energy throughout, instrumental, no vocals",
+      "volume": 0.79
+    },
+    {
+      "id": "music-boss",
+      "kind": "music",
+      "title": "Boss battle",
+      "tags": [
+        "boss"
+      ],
+      "seconds": 90.04,
+      "prompt": "Epic dark orchestral boss battle music, wordless choir pads, pounding taiko drums, menacing low brass, instrumental, no lyrics",
+      "volume": 0.84
+    },
+    {
+      "id": "music-explore",
+      "kind": "music",
+      "title": "Exploration",
+      "tags": [
+        "explore",
+        "travel"
+      ],
+      "seconds": 90.04,
+      "prompt": "Adventurous fantasy exploration music, light orchestral, flute and strings, a sense of wonder and journey, instrumental, no vocals",
+      "volume": 0.94
+    },
+    {
+      "id": "music-tavern",
+      "kind": "music",
+      "title": "Tavern band",
+      "tags": [
+        "tavern"
+      ],
+      "seconds": 90.04,
+      "prompt": "Lively medieval tavern folk music, lute, fiddle and hand drum, cheerful dance, instrumental, no vocals",
+      "volume": 0.81
+    },
+    {
+      "id": "music-tension",
+      "kind": "music",
+      "title": "Tension",
+      "tags": [
+        "tension",
+        "stealth",
+        "mystery"
+      ],
+      "seconds": 90.04,
+      "prompt": "Tense suspenseful dark fantasy underscore, low sustained strings, sparse percussion, stealth and mystery, instrumental, no vocals",
+      "volume": 1
+    },
+    {
+      "id": "music-sorrow",
+      "kind": "music",
+      "title": "Lament",
+      "tags": [
+        "sorrow",
+        "heavy",
+        "loss"
+      ],
+      "seconds": 90.04,
+      "prompt": "Sad gentle fantasy lament, solo cello and soft piano, mourning and reflective, instrumental, no vocals",
+      "volume": 1
+    }
+  ]
+}

@@ -1,5 +1,8 @@
-// A stand-in for the parts of Foundry 13 the Waypoint Bridge module uses: documents with embedded pages and notes,
-// settings, hooks, chat, rolls, the combat tracker, the file picker and the pairing dialog.
+// A stand-in for the parts of Foundry 13 the Waypoint Bridge module uses: documents with embedded pages, notes,
+// tokens and regions, settings, keybindings, hooks, chat, rolls, the combat tracker, playlists and one-off sounds, world
+// time, the file picker and the pairing and confirm dialogs. With generation 14, scenes keep their image on embedded
+// levels and tokens have a level, as in Foundry 14. `upload` and `fetch` stand in for the file picker's answer and the
+// page's fetch. The canvas is a global in Foundry, so `setCanvas` sets globalThis.canvas (and null removes it).
 // The unit tests (scripts/test-playbook.ts) and the UI harness (scripts/ui-foundry-live.cjs, through its build in
 // .sites-runtime/ui-harness) run the real module script in it.
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -11,7 +14,11 @@ export class Docs<T> extends Map<string, T> {
   }
 }
 
-export function mockWorld(origin: string) {
+export function mockWorld(
+  origin: string,
+  opts: { generation?: number; upload?: (path: string) => unknown; fetch?: typeof fetch } = {},
+) {
+  const gen = opts.generation ?? 13;
   const hooks: Record<string, ((...a: any[]) => unknown)[]> = {};
   const Hooks = {
     on: (n: string, fn: (...a: any[]) => unknown) => void (hooks[n] = hooks[n] || []).push(fn),
@@ -22,15 +29,22 @@ export function mockWorld(origin: string) {
       };
       Hooks.on(n, once);
     },
+    // Like Foundry, a handler that returns false stops the rest, and the call returns false.
     call: (n: string, ...a: any[]) => {
-      for (const fn of [...(hooks[n] || [])]) fn(...a);
+      for (const fn of [...(hooks[n] || [])]) if (fn(...a) === false) return false;
+      return true;
     },
   };
   const notes: [string, string][] = [],
     shown: string[] = [],
     activated: string[] = [],
     uploads: { path: string; size: number; type: string }[] = [],
-    messages: { msg: any; options: any }[] = [];
+    messages: { msg: any; options: any }[] = [],
+    played: { src: string; volume: number; loop: boolean; everyone: boolean }[] = [],
+    preloads: { id: string; everyone: boolean }[] = [],
+    confirms: { title: string; content: string }[] = [];
+  const keybindings = new Map<string, any>();
+  let answer = true;
   const merge = (to: any, from: any) => {
     for (const [k, v] of Object.entries(from)) {
       if (
@@ -52,6 +66,8 @@ export function mockWorld(origin: string) {
     Scene: [
       ['notes', 'Note'],
       ['tokens', 'Token'],
+      ['regions', 'Region'],
+      ...(gen >= 14 ? [['levels', 'Level'] as [string, string]] : []),
     ],
     Actor: [['items', 'Item']],
   };
@@ -124,6 +140,13 @@ export function mockWorld(origin: string) {
       };
     }
     if (type === 'Scene') {
+      if (gen >= 14) {
+        assert.ok(!('background' in data), 'Foundry 14 keeps the image on a level');
+        const first = data.initialLevel;
+        Object.defineProperty(doc, 'initialLevel', {
+          get: () => doc.levels.get(first) || doc.levels.contents[0],
+        });
+      }
       doc.activate = async () => void activated.push(doc.id);
       doc.view = async () => {};
       Object.defineProperty(doc, 'dimensions', {
@@ -180,9 +203,19 @@ export function mockWorld(origin: string) {
   });
   pc.hasPlayerOwner = true;
   store.Actor.set(pc.id, pc);
+  // A character sheet that is nobody's character (character builders and summons are made this way).
+  const helper = make('Actor', {
+    _id: 'pcBuilder0000000',
+    name: 'Character Creator',
+    type: 'character',
+    flags: {},
+    system: { details: { level: 0 }, attributes: { hp: { value: 0, max: 0 }, ac: { value: 10 } } },
+    items: [],
+  });
+  store.Actor.set(helper.id, helper);
   const users = new Docs<any>([
-    ['gm1', { id: 'gm1', name: 'Gamemaster', isGM: true }],
-    ['sam1', { id: 'sam1', name: 'Sam', isGM: false, character: pc }],
+    ['gm1', { id: 'gm1', name: 'Gamemaster', isGM: true, active: true }],
+    ['sam1', { id: 'sam1', name: 'Sam', isGM: false, active: true, character: pc }],
   ]);
   const tavern = make('Scene', {
     _id: 'tavern0000000000',
@@ -191,8 +224,16 @@ export function mockWorld(origin: string) {
     height: 1500,
     grid: { size: 100 },
     flags: {},
+    tokens: [{ _id: 'tokWren', actorId: pc.id, name: 'Wren', x: 0, y: 0, flags: {} }],
+    ...(gen >= 14
+      ? {
+          levels: [{ _id: 'defaultLevel0000', name: 'Tavern', background: { src: null } }],
+          initialLevel: 'defaultLevel0000',
+        }
+      : {}),
   });
-  tavern.tokens.set('tokWren', { id: 'tokWren', actorId: pc.id, actor: pc, flags: {} });
+  // A player character's token is linked: its actor is the character itself.
+  tavern.tokens.get('tokWren').actor = pc;
   store.Scene.set(tavern.id, tavern);
   let combat: any = null,
     fights = 0;
@@ -226,9 +267,22 @@ export function mockWorld(origin: string) {
             tokenId: d.tokenId,
             hidden: !!d.hidden,
             initiative: null as number | null,
+            defeated: false,
+            get isDefeated() {
+              return this.defeated || !!this.actor?.statuses?.has('dead');
+            },
           };
           combatants.set(cb.id, cb);
           Hooks.call('createCombatant', cb);
+        }
+      },
+      updateEmbeddedDocuments: async (t: string, list: any[]) => {
+        assert.equal(t, 'Combatant');
+        for (const d of list) {
+          const cb = combatants.get(d._id);
+          if (!cb) throw Error('No ' + d._id);
+          merge(cb, d);
+          Hooks.call('updateCombatant', cb, d);
         }
       },
       rollNPC: async () => {
@@ -294,18 +348,74 @@ export function mockWorld(origin: string) {
     }
   }
   const settings = new Map<string, { cfg: any; value: unknown }>();
+  const menus = new Map<string, any>();
+  // No DOM here, so rendering only marks the window open; the tests read the Director's HTML from director.html.
+  class ApplicationV2 {
+    rendered = false;
+    constructor(public options: any = {}) {}
+    async render(_o?: unknown) {
+      this.rendered = true;
+      return this;
+    }
+    async close() {
+      this.rendered = false;
+      (this as any)._onClose?.();
+      return this;
+    }
+  }
+  // Playlists: each sound plays for everyone, and the stand-in keeps which are playing.
+  const playlists = new Docs<any>();
+  let lists = 0,
+    tracks = 0;
+  const makePlaylist = (data: any) => {
+    const sounds = new Docs<any>();
+    const pl: any = {
+      ...structuredClone(data),
+      id: data._id || 'playlist' + ++lists,
+      sounds,
+      get playing() {
+        return sounds.contents.some((x) => x.playing);
+      },
+      createEmbeddedDocuments: async (t: string, add: any[]) => {
+        assert.equal(t, 'PlaylistSound');
+        return add.map((e) => {
+          const snd = { ...structuredClone(e), id: 'sound' + ++tracks, parent: pl, playing: false };
+          sounds.set(snd.id, snd);
+          return snd;
+        });
+      },
+      playSound: async (snd: any) => {
+        assert.equal(sounds.get(snd.id), snd, 'A sound of this playlist');
+        snd.playing = true;
+        played.push({ src: snd.path, volume: snd.volume, loop: !!snd.repeat, everyone: true });
+      },
+      stopSound: async (snd: any) => void (snd.playing = false),
+      stopAll: async () => {
+        for (const x of sounds.values()) x.playing = false;
+      },
+    };
+    return pl;
+  };
   const mod: any = {};
   let code = '';
   const game: any = {
     user: { id: 'gm1', name: 'Gamemaster', isGM: true },
     world: { id: 'seventh-bell', title: 'The Seventh Bell' },
     system: { id: 'dnd5e', version: '5.1.0' },
-    version: '13.350',
-    release: { generation: 13 },
+    version: gen >= 14 ? '14.370' : '13.350',
+    release: { generation: gen },
     modules: { get: (id: string) => (id === 'waypoint-bridge' ? mod : undefined) },
     settings: {
       register: (m: string, k: string, cfg: any) =>
         void settings.set(m + '.' + k, { cfg, value: undefined }),
+      // Not Foundry's: where a setting is kept (client, user or world), for the tests.
+      scopeOf: (m: string, k: string) => settings.get(m + '.' + k)?.cfg.scope,
+      // Like Foundry, a menu's type has to be an application.
+      registerMenu: (m: string, k: string, cfg: any) => {
+        assert.ok(cfg.type?.prototype instanceof ApplicationV2, 'A menu type is an ApplicationV2');
+        menus.set(m + '.' + k, cfg);
+      },
+      menus,
       get: (m: string, k: string) => {
         const s = settings.get(m + '.' + k)!;
         return s.value ?? s.cfg.default;
@@ -323,7 +433,22 @@ export function mockWorld(origin: string) {
     journal: store.JournalEntry,
     tables: store.RollTable,
     actors: store.Actor,
-    scenes: Object.assign(store.Scene, { viewed: tavern }),
+    playlists,
+    scenes: Object.assign(store.Scene, {
+      viewed: tavern,
+      preload: async (id: string, everyone?: boolean) => void preloads.push({ id, everyone: !!everyone }),
+    }),
+    time: {
+      worldTime: 0,
+      advance: async (s: number) => {
+        game.time.worldTime += s;
+        Hooks.call('updateWorldTime', game.time.worldTime, s, {}, 'gm1');
+        return game.time.worldTime;
+      },
+    },
+    keybindings: {
+      register: (m: string, k: string, cfg: any) => void keybindings.set(m + '.' + k, cfg),
+    },
     get combat() {
       return combat;
     },
@@ -340,7 +465,26 @@ export function mockWorld(origin: string) {
       },
     },
   };
+  CONFIG.Playlist = {
+    documentClass: {
+      create: async (data: any) => {
+        const pl = makePlaylist(data);
+        playlists.set(pl.id, pl);
+        return pl;
+      },
+    },
+  };
+  // Foundry 14 tokens stand on a level.
+  CONFIG.Token = { documentClass: { schema: { fields: gen >= 14 ? { level: {} } : {} } } };
   const foundry = {
+    audio: {
+      AudioHelper: {
+        play: async (data: any, everyone: boolean) => {
+          played.push({ src: data.src, volume: data.volume, loop: !!data.loop, everyone: !!everyone });
+          return {};
+        },
+      },
+    },
     documents: {
       collections: {
         Journal: {
@@ -352,7 +496,16 @@ export function mockWorld(origin: string) {
       },
     },
     applications: {
-      api: { DialogV2: { prompt: async () => code } },
+      api: {
+        ApplicationV2,
+        DialogV2: {
+          prompt: async () => code,
+          confirm: async (o: any) => {
+            confirms.push({ title: o?.window?.title || '', content: o?.content || '' });
+            return answer;
+          },
+        },
+      },
       apps: {
         FilePicker: {
           implementation: {
@@ -361,8 +514,9 @@ export function mockWorld(origin: string) {
             },
             upload: async (source: string, dir: string, file: File) => {
               assert.equal(source, 'data');
-              uploads.push({ path: dir + '/' + file.name, size: file.size, type: file.type });
-              return { path: dir + '/' + file.name };
+              const path = dir + '/' + file.name;
+              uploads.push({ path, size: file.size, type: file.type });
+              return opts.upload ? opts.upload(path) : { path };
             },
           },
         },
@@ -385,8 +539,11 @@ export function mockWorld(origin: string) {
     CONFIG,
     ChatMessage,
     Roll,
-    fetch: pageFetch,
-    console: { warn: (...a: unknown[]) => void notes.push(['console', a.join(' ')]) },
+    fetch: opts.fetch || pageFetch,
+    console: {
+      warn: (...a: unknown[]) => void notes.push(['console', a.join(' ')]),
+      info: (...a: unknown[]) => void notes.push(['console', a.join(' ')]),
+    },
   };
   return {
     store,
@@ -395,11 +552,23 @@ export function mockWorld(origin: string) {
     activated,
     uploads,
     messages,
+    played,
+    preloads,
+    confirms,
+    keybindings,
     game,
     Hooks,
     load: (script: string) =>
       new Function(...Object.keys(globals), script)(...Object.values(globals)),
     setCode: (c: string) => void (code = c),
+    // What the GM answers in the next confirm dialogs.
+    setAnswer: (yes: boolean) => void (answer = yes),
+    setCanvas: (c: { scene?: any; level?: any } | null) => {
+      if (c) (globalThis as any).canvas = c;
+      else delete (globalThis as any).canvas;
+    },
+    // A click on a menu's button in Configure Settings, the way Foundry opens it.
+    openMenu: (key: string) => new (menus.get(key)!.type)().render({ force: true }),
     create: (type: string, data: any) =>
       documentClass(type).createDocuments([data], { keepId: true }),
     say: (author: string, text: string, extra: any = {}) =>
