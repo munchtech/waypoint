@@ -4,19 +4,27 @@ import { Dices } from 'lucide-react';
 import type { Campaign } from '../lib/campaign';
 import { campaignTables } from '../lib/campaign-tables';
 import type { FoundTable } from '../lib/roll-tables';
-import { RollButton, useRoll } from './roll-table';
+import { RollButton, RollStrip, useRoll } from './roll-table';
 
 function TableRow({ found }: { found: FoundTable }) {
-  const { result, roll } = useRoll(found.table);
+  const { result, earlier, roll } = useRoll(found.table);
+  const rows = found.table.entries.length;
   return (
     <li className="random-table">
-      <div>
-        <strong>{found.title}</strong>
-        <small>
-          d{found.table.sides} · {found.table.entries.length} rows · {found.source}
-        </small>
+      <div className="random-table-head">
+        <span className="die-badge" aria-hidden="true">
+          d{found.table.sides}
+        </span>
+        <div>
+          <strong>{found.title}</strong>
+          <small>
+            {rows} {rows === 1 ? 'row' : 'rows'}
+            {found.source !== found.title && ' · ' + found.source}
+          </small>
+        </div>
       </div>
-      <RollButton table={found.table} result={result} roll={roll} />
+      <RollStrip table={found.table} row={result ? result.index : null} />
+      <RollButton table={found.table} result={result} earlier={earlier} roll={roll} />
     </li>
   );
 }

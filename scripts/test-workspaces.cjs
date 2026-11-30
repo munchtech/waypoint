@@ -342,7 +342,7 @@ run(async (args) => {
     assert.equal(await p.clickText('Combat'), 'ok');
     await p.settle(700);
     const combat = await p.run("document.querySelector('.session-combat').innerText");
-    assert.match(combat, /4 × Hushman/);
+    assert.match(combat, /4\s*×\s*Hushman/);
     assert.match(combat, /Silence-Glove Strike/);
     assert.match(combat, /Pack Tactics/);
     assert.match(combat, /Heavy Crossbow/);
@@ -365,7 +365,7 @@ run(async (args) => {
     );
     await p.settle(900);
     const baseStats = await p.run("document.querySelector('.session-combat').innerText");
-    assert.match(baseStats, /3 × Coster guard/);
+    assert.match(baseStats, /3\s*×\s*Coster guard/);
     assert.match(baseStats, /Armor class/i);
     assert.match(baseStats, /Hit points/i);
     assert.match(baseStats, /Actions/i);

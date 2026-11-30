@@ -8,6 +8,7 @@ import { safeWebLink } from '../lib/safe-web-link';
 import { goPlaces, isGoPlace, type GoPlace } from '../lib/go-links';
 import { markRollTables, type RollMeta } from '../lib/roll-tables';
 import RollableTable, { RollRow } from './roll-table';
+import AbilityScores, { ability, isAbilityHead, type Ability } from './ability-scores';
 
 // Parse Markdown, but construct React elements ourselves. Raw HTML and arbitrary
 // token attributes never enter the DOM, and images never load remote resources.
@@ -288,6 +289,11 @@ function render(
           );
           continue;
         }
+        const abilities = (token.meta as { abilities?: Ability[] } | null)?.abilities;
+        if (token.tag === 'table' && abilities) {
+          nodes.push(<AbilityScores key={key} scores={abilities} />);
+          continue;
+        }
         let element: ReactNode = createElement(token.tag, props, children);
         if (token.tag === 'table')
           element = (
@@ -344,10 +350,22 @@ export default function BookText({
       }
     // Table columns: a "Stat block" column's cells link their creatures, and the headings in `headNotes` get a "?".
     let columns: string[] = [],
-      column = 0;
+      column = 0,
+      table = -1,
+      cells: string[] = [];
     for (let i = 0; i < tokens.length; i++) {
       const token = tokens[i],
         inline = tokens[i + 1];
+      if (token.type === 'table_open') {
+        table = i;
+        cells = [];
+      }
+      // A STR…CHA table with one row of scores is drawn as ability boxes (components/ability-scores).
+      if (token.type === 'table_close' && isAbilityHead(columns) && cells.length === 6)
+        tokens[table].meta = {
+          ...(tokens[table].meta || {}),
+          abilities: cells.map((c, n) => ability(columns[n].toUpperCase(), c)),
+        };
       if (token.type === 'thead_open') columns = [];
       if (token.type === 'tr_open') column = 0;
       if (token.type === 'th_open' && inline?.type === 'inline') {
@@ -358,6 +376,7 @@ export default function BookText({
         if (headNotes[head]) inline.meta = { note: headNotes[head] };
       }
       if (token.type === 'td_open') {
+        if (inline?.type === 'inline') cells.push(plain(inline.children || []));
         if (columns[column] === 'stat block' && inline?.type === 'inline')
           inline.meta = { creature: true };
         column++;

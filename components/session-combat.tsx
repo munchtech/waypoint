@@ -4,7 +4,7 @@ import { BookOpen, Swords } from 'lucide-react';
 import type { Campaign, Session } from '../lib/campaign';
 import { memoryOf } from '../lib/memory';
 import { bestiaryOf, isHomebrew } from '../lib/homebrew';
-import { partyLevels } from '../lib/playbook';
+import { difficulty, encounterXP, partyLevels } from '../lib/playbook';
 import { sessionEncounters } from '../lib/combat';
 import { fightPlan } from '../lib/session-notes';
 import BookText from './book-text';
@@ -98,20 +98,31 @@ export default function SessionCombat({
           {encounters.length > 0 && (
             <>
               <div className="encounter-picker" aria-label="Session encounters">
-                {encounters.map((item) => (
-                  <button
-                    key={item.id}
-                    className={item === encounter ? 'selected' : ''}
-                    aria-pressed={item === encounter}
-                    onClick={() => setSelected(item.id)}
-                  >
-                    <strong>{item.title}</strong>
-                    <small>
-                      {item.creatures.reduce((sum, creature) => sum + creature.count, 0)}{' '}
-                      participants · {item.creatures.length} profiles
-                    </small>
-                  </button>
-                ))}
+                {encounters.map((item) => {
+                  const band = difficulty(encounterXP(item), levels).band;
+                  return (
+                    <button
+                      key={item.id}
+                      className={item === encounter ? 'selected' : ''}
+                      aria-pressed={item === encounter}
+                      onClick={() => setSelected(item.id)}
+                    >
+                      <strong>{item.title}</strong>
+                      <small>
+                        <Swords size={12} aria-hidden="true" />
+                        {item.creatures.reduce((sum, creature) => sum + creature.count, 0)}{' '}
+                        participants · {item.creatures.length} profiles
+                      </small>
+                      {band !== 'Unknown' && (
+                        <span
+                          className={'difficulty band-' + band.toLowerCase().replace(/ /g, '-')}
+                        >
+                          {band}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
               </div>
               {encounter && pb && (
                 <EncounterCard

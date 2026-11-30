@@ -1642,6 +1642,11 @@ test('die tables and die lists roll, with the dice in a row rolled too', () => {
   assert.equal(lootTable?.table.sides, 20);
   // Its opening line does not end in a colon and there is no heading, so it takes the page's name.
   assert.equal(lootTable?.title, 'Loot');
+  // With no label or heading, a results column headed like a name titles the table.
+  assert.equal(
+    tablesInText('| d6 | What the docks whisper |\n| --- | --- |\n| 1–6 | Bells |')[0]?.title,
+    'What the docks whisper',
+  );
   assert.equal(lootTable?.table.entries.length, 6);
 });
 test('the dice tray rolls fair dice, typed rolls and advantage on a single d20', () => {

@@ -1,3 +1,4 @@
+import AbilityScores, { abilitiesIn } from './ability-scores';
 const headings = new Set([
   'Casting time',
   'Range',
@@ -57,11 +58,12 @@ export default function RuleBody({ body }: { body: string }) {
     <div className="rule-body rule-sections">
       {body.split(/\n\s*\n/).map((text, i) => {
         const cut = text.indexOf('\n'),
-          heading = cut >= 0 ? text.slice(0, cut) : '';
+          heading = cut >= 0 ? text.slice(0, cut) : '',
+          scores = heading === 'Ability scores' ? abilitiesIn(text.slice(cut + 1)) : null;
         return headings.has(heading) ? (
           <section key={i}>
             <h4>{heading}</h4>
-            <p>{text.slice(cut + 1)}</p>
+            {scores ? <AbilityScores scores={scores} /> : <p>{text.slice(cut + 1)}</p>}
           </section>
         ) : (
           <p key={i}>{text}</p>

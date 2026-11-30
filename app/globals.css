@@ -7667,7 +7667,7 @@ input:focus {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 12px;
+  gap: 8px 12px;
   margin: 6px 0;
 }
 .roll-bar .roll-button {
@@ -7677,37 +7677,108 @@ input:focus {
   padding: 5px 11px;
   font-size: 12px;
 }
+/* The result: the die face, then the row it landed on, in a slip edged in green. */
 .roll-out {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 260px;
+  min-width: 0;
   margin: 0;
+  padding: 6px 12px 6px 6px;
+  border: 1px solid light-dark(#cfdcc6, #33453a);
+  border-left: 3px solid var(--green);
+  border-radius: 8px;
+  background: light-dark(#f3f7ee, #18231d);
   font-size: 13px;
+  line-height: 1.5;
   overflow-wrap: anywhere;
 }
 .roll-out:empty {
   display: none;
 }
-.roll-out > strong {
+.roll-out .roll-die {
+  flex: none;
   display: inline-grid;
   place-items: center;
-  min-width: 26px;
-  height: 26px;
-  margin-right: 4px;
-  border-radius: 6px;
-  background: light-dark(#315a42, #315a42);
+  min-width: 32px;
+  height: 32px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: #315a42;
   color: #fff;
   font-family: 'Lora', Georgia, serif;
+  font-size: 17px;
+  box-shadow:
+    inset 0 -3px 0 rgb(0 0 0 / 0.22),
+    0 1px 2px rgb(0 0 0 / 0.2);
+  animation: roll-tumble 0.4s ease-out;
+}
+@keyframes roll-tumble {
+  0% {
+    transform: rotate(-200deg) scale(0.6);
+    opacity: 0.4;
+  }
+  70% {
+    transform: rotate(12deg) scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .roll-die {
+    animation: none;
+  }
+}
+.roll-text {
+  min-width: 0;
 }
 .dice-total {
   padding: 0 4px;
   border-radius: 4px;
-  background: light-dark(#e6efdc, #24332a);
+  background: light-dark(#dfead4, #2a3d30);
 }
+.roll-earlier {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.roll-earlier b {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 3px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 12px;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+/* The rolled row: a warm wash and a green edge, so it reads at a glance across the table. */
 .roll-table tr.rolled > td,
 .roll-table li.rolled {
   background: light-dark(#fbf1cf, #3a3420);
 }
+.roll-table tr.rolled > td:first-child {
+  box-shadow: inset 3px 0 var(--green);
+  font-weight: 700;
+}
 .roll-table li.rolled {
   border-radius: 4px;
   outline: 4px solid light-dark(#fbf1cf, #3a3420);
+  box-shadow: -7px 0 0 -4px var(--green);
+}
+.roll-table li.rolled::marker {
+  font-weight: 700;
+  color: var(--green);
 }
 .random-tables-panel h3 {
   display: flex;
@@ -7720,32 +7791,83 @@ input:focus {
 .random-table-list {
   list-style: none;
   padding: 0;
-  margin: 12px 0 0;
+  margin: 14px 0 0;
   display: grid;
-  gap: 4px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 12px;
 }
 .random-table {
   display: grid;
-  grid-template-columns: minmax(180px, 1fr) minmax(0, 2fr);
+  align-content: start;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: light-dark(#fffdf8, #192128);
+}
+.random-table-head {
+  display: flex;
   align-items: center;
   gap: 12px;
-  padding: 8px 0;
-  border-top: 1px solid light-dark(#e3e8dc, #2d363e);
+  min-width: 0;
 }
-.random-table > div:first-child {
+.random-table-head > div {
   display: grid;
   gap: 2px;
+  min-width: 0;
+}
+.random-table-head strong {
+  overflow-wrap: anywhere;
 }
 .random-table small {
-  color: light-dark(#6b7a62, #9fb092);
+  color: light-dark(#5f6e57, #9fb092);
+  overflow-wrap: anywhere;
 }
-@media (max-width: 700px) {
-  .random-table {
-    grid-template-columns: 1fr;
-  }
+/* A die drawn as a faceted gem: the sides it rolls written on its face. */
+.die-badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  background: linear-gradient(160deg, #3f7352, #23432f);
+  color: #fff;
+  font-family: 'Lora', Georgia, serif;
+  font-size: 14px;
+  font-weight: 700;
+}
+.random-table .roll-bar {
+  margin: 0;
+}
+/* Every row of the table as a strip, sized by its share of the die; the rolled one lights. */
+.roll-strip {
+  display: flex;
+  gap: 2px;
+  height: 20px;
+}
+.roll-strip i {
+  flex-basis: 0;
+  min-width: 3px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 3px;
+  background: light-dark(#e6ebe0, #26312b);
+  color: light-dark(#4f5d48, #a9b8a0);
+  font-size: 11px;
+  font-style: normal;
+  white-space: nowrap;
+}
+.roll-strip i.hit {
+  background: var(--green);
+  color: light-dark(#fff, #10171e);
+  font-weight: 700;
 }
 @media print {
-  .roll-bar {
+  .roll-bar,
+  .roll-strip {
     display: none !important;
   }
 }
@@ -11070,5 +11192,221 @@ fieldset.relation-labels input {
 @media (max-width: 700px) {
   .history-session-head {
     flex-wrap: wrap;
+  }
+}
+/* Combat, polished: each encounter's difficulty on its picker, a count token and quick AC and HP on every
+   combatant, the fight's XP on a track of the party budget, and ability scores as boxes. */
+.encounter-picker > button {
+  position: relative;
+  transition: border-color 0.15s;
+}
+.encounter-picker > button:hover {
+  border-color: light-dark(#245c60, #9cd5d9);
+}
+.encounter-picker > button > strong {
+  padding-right: 92px;
+}
+.encounter-picker > button > .difficulty {
+  position: absolute;
+  top: 11px;
+  right: 12px;
+  padding: 3px 8px;
+}
+.encounter-picker small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.encounter-notes dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.combatant-toggle {
+  flex-wrap: wrap;
+}
+.combatant-toggle > span.combatant-id {
+  flex: 1 1 240px;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+.combatant-id > span:last-child {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.count-token {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: light-dark(#245c60, #2b5258);
+  color: #fff;
+  font-family: 'Lora', Georgia, serif;
+  font-size: 16px;
+  font-weight: 700;
+  box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.2);
+}
+.combatant-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.stat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border: 1px solid light-dark(#b9c9c2, #45515b);
+  border-radius: 999px;
+  background: light-dark(#fffdf8, #192128);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.stat-chip.cr {
+  border-color: transparent;
+  background: light-dark(#f4efdf, #3a3220);
+  color: light-dark(#6a4f22, #e6c694);
+}
+.combatant-label svg {
+  transition: transform 0.15s;
+}
+.combatant-toggle[aria-expanded='true'] .combatant-label svg {
+  transform: rotate(180deg);
+}
+@media (max-width: 1100px) {
+  .combatant-toggle {
+    gap: 10px;
+  }
+  .combatant-toggle > span.combatant-id {
+    flex: none;
+    width: 100%;
+  }
+  .combatant-label {
+    padding: 0;
+  }
+}
+.xp-meter {
+  margin: 14px 0 6px;
+}
+.xp-track {
+  position: relative;
+  height: 14px;
+  border-radius: 7px;
+  background: linear-gradient(
+    90deg,
+    light-dark(#dcebdf, #1f3326) 0 var(--m),
+    light-dark(#f1e5c4, #3d3420) var(--m) var(--h),
+    light-dark(#f3d3c1, #46291f) var(--h) var(--b),
+    light-dark(#e6b5a1, #5c2a1e) var(--b) 100%
+  );
+}
+.xp-fill {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  height: 6px;
+  border-radius: 3px;
+  background: light-dark(#3f7d4e, #7cc48d);
+}
+.xp-fill::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -7px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: inherit;
+  border: 2px solid light-dark(#fffdf8, #192128);
+  transform: translateY(-50%);
+}
+.xp-fill.band-trivial {
+  background: light-dark(#7d8a74, #a9b3a2);
+}
+.xp-fill.band-moderate {
+  background: light-dark(#a87b1f, #e0b860);
+}
+.xp-fill.band-high {
+  background: light-dark(#b9552c, #f0906a);
+}
+.xp-fill.band-beyond-high {
+  background: light-dark(#8f2f1c, #ff8a6b);
+}
+.xp-track > i {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: light-dark(#6f7c74, #8d9a94);
+}
+.xp-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.xp-legend > span:first-child {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: light-dark(#285861, #a3d8e3);
+}
+.xp-legend b {
+  color: var(--ink);
+}
+.ability-scores {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  max-width: 540px;
+  margin: 10px 0 14px;
+}
+.ability-scores > div {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  min-width: 0;
+  padding: 7px 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: light-dark(#f4f1e8, #141b21);
+}
+.ability-scores dt {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: light-dark(#285861, #a3d8e3);
+}
+.ability-scores dd {
+  display: grid;
+  justify-items: center;
+  margin: 0;
+  line-height: 1.15;
+}
+.ability-scores dd b {
+  font-family: 'Lora', Georgia, serif;
+  font-size: 19px;
+  color: var(--ink);
+}
+.ability-scores dd small {
+  font-size: 11px;
+  color: var(--muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  .combatant-label svg,
+  .encounter-picker > button {
+    transition: none;
   }
 }

@@ -129,7 +129,9 @@ export function markRollTables(tokens: Token[]): { title: string; table: RollTab
       if (table) {
         token.meta = { ...(token.meta || {}), roll: table };
         rows.forEach((r, n) => (r.open.meta = { ...(r.open.meta || {}), row: n }));
-        found.push({ title: titled(), table });
+        // Failing those, a results column headed like a name ("What the docks whisper", not "Find").
+        const named = heads.length === 2 && /\S\s+\S/.test(heads[1]) ? heads[1] : '';
+        found.push({ title: titled() || named, table });
       }
       i = end;
       continue;
