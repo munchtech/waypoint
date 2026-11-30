@@ -3721,6 +3721,56 @@ await asyncTest(
   },
 );
 
+await asyncTest('the pairing is kept with the GM’s Foundry user, and one an earlier version kept in the browser moves there', async () => {
+  const g = globalThis as any;
+  const had = { CONST: Object.getOwnPropertyDescriptor(g, 'CONST'), localStorage: Object.getOwnPropertyDescriptor(g, 'localStorage') };
+  const kept = new Map<string, string>([['waypoint-bridge.token', JSON.stringify('old-token')]]);
+  Object.defineProperty(g, 'localStorage', {
+    configurable: true,
+    value: { getItem: (k: string) => kept.get(k) ?? null, removeItem: (k: string) => void kept.delete(k) },
+  });
+  // Nothing listens here, so the world runs the core it came with and stays offline.
+  const script = moduleFiles('http://127.0.0.1:9').files['scripts/waypoint-bridge.js'];
+  const world = async (scopes: boolean) => {
+    if (scopes) g.CONST = { SETTING_SCOPES: { CLIENT: 'client', USER: 'user', WORLD: 'world' } };
+    else delete g.CONST;
+    const W = mockWorld('http://localhost:30000');
+    W.load(script);
+    W.Hooks.call('init');
+    W.Hooks.call('ready');
+    const api = await (async () => {
+      for (let i = 0; i < 100; i++) {
+        const a = W.game.modules.get('waypoint-bridge').api;
+        if (a) return a;
+        await pause(10);
+      }
+      throw Error('The module did not start');
+    })();
+    return { W, api };
+  };
+  try {
+    // Foundry 13 and newer: on the user, and the browser's copy moves over once.
+    const a = await world(true);
+    assert.equal(a.W.game.settings.scopeOf('waypoint-bridge', 'token'), 'user');
+    assert.equal(a.W.game.settings.get('waypoint-bridge', 'token'), 'old-token');
+    assert.equal(a.api.status().paired, true);
+    assert.equal(kept.has('waypoint-bridge.token'), false);
+    await a.W.game.settings.set('waypoint-bridge', 'token', '');
+    a.api.reconnect();
+    // Foundry 12: in the browser, as before.
+    kept.set('waypoint-bridge.token', JSON.stringify('old-token'));
+    const b = await world(false);
+    assert.equal(b.W.game.settings.scopeOf('waypoint-bridge', 'token'), 'client');
+    assert.equal(kept.has('waypoint-bridge.token'), true);
+    b.api.reconnect();
+  } finally {
+    for (const [k, v] of Object.entries(had)) {
+      delete g[k];
+      if (v) Object.defineProperty(g, k, v);
+    }
+  }
+});
+
 // The Waypoint Director (lib/foundry-director): what Waypoint sends the table, and what the table's clicks change.
 test('the Director brief has the session, scenes, pages and clocks, and the table’s clicks change the campaign once', () => {
   const s = currentSessionOf(live)!;

@@ -408,6 +408,8 @@ export function mockWorld(
     settings: {
       register: (m: string, k: string, cfg: any) =>
         void settings.set(m + '.' + k, { cfg, value: undefined }),
+      // Not Foundry's: where a setting is kept (client, user or world), for the tests.
+      scopeOf: (m: string, k: string) => settings.get(m + '.' + k)?.cfg.scope,
       // Like Foundry, a menu's type has to be an application.
       registerMenu: (m: string, k: string, cfg: any) => {
         assert.ok(cfg.type?.prototype instanceof ApplicationV2, 'A menu type is an ApplicationV2');

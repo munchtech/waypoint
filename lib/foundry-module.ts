@@ -12,7 +12,7 @@ import { tableCore } from './foundry-module-table';
 // updates the module too without reinstalling it in Foundry; without Waypoint it runs the core it was built with. Both
 // are JavaScript for Foundry 12 and newer, not Waypoint code.
 export const bridgeModuleId = 'waypoint-bridge';
-export const bridgeModuleVersion = '1.1.0';
+export const bridgeModuleVersion = '1.1.1';
 
 export function bridgeManifest(base: string) {
   return {
@@ -77,6 +77,29 @@ const gen = () => Number((game.release && game.release.generation) || String(gam
 // The page's own fetch, called as a plain function (a browser refuses it called as another object's method).
 const globals = () => [game, ui, Hooks, foundry, CONFIG, ChatMessage, Roll, (...a) => fetch(...a), console];
 const bundled = () => bundledCore(...globals());
+const userScope = () => {
+  const s = globalThis.CONST && CONST.SETTING_SCOPES;
+  return (s && s.USER) || '';
+};
+// A pairing an earlier version kept in this browser moves to the GM's user once. Nothing to move: null, so the
+// link starts at once.
+function movePairing() {
+  if (!userScope() || game.settings.get(ID, 'token')) return null;
+  let old = '';
+  try {
+    old = JSON.parse(globalThis.localStorage.getItem(ID + '.token') || '""');
+  } catch (e) {
+    old = '';
+  }
+  if (typeof old !== 'string' || !old) return null;
+  return game.settings.set(ID, 'token', old).then(() => {
+    try {
+      globalThis.localStorage.removeItem(ID + '.token');
+    } catch (e) {
+      // The browser's storage is not available; the pairing is moved all the same.
+    }
+  });
+}
 
 function useCore(c, from) {
   core.now = c;
@@ -119,7 +142,10 @@ Hooks.once('init', () => {
     default: '__WAYPOINT_URL__',
     onChange: () => game.user && game.user.isGM && core.now && core.now.reconnect(),
   });
-  game.settings.register(ID, 'token', { scope: 'client', config: false, type: String, default: '' });
+  // The pairing: on Foundry 13 and newer it is kept with the GM's Foundry user on the server, so it survives another
+  // browser, a cleared cache and a module update; older Foundry keeps it in this browser. Only the GM uses it, and it
+  // works only from this computer, because Waypoint answers only on 127.0.0.1.
+  game.settings.register(ID, 'token', { scope: userScope() || 'client', config: false, type: String, default: '' });
   // The GM's choices, the session, and the GM's own notes (fight notes, region tags and their text): kept in this
   // browser, because world settings and document flags reach every player's browser.
   for (const name of ['options', 'session', 'notes']) game.settings.register(ID, name, { scope: 'client', config: false, type: Object, default: {} });
@@ -147,7 +173,7 @@ Hooks.once('init', () => {
     game.settings.registerMenu(ID, 'pair', {
       name: 'Pair with Waypoint',
       label: 'Pair',
-      hint: 'Type the code Waypoint shows. Only this browser is paired.',
+      hint: 'Type the code Waypoint shows. You pair once: the pairing stays with your Foundry user (on Foundry 12, with this browser).',
       icon: 'fa-solid fa-link',
       type: PairMenu,
       restricted: true,
@@ -172,9 +198,7 @@ Hooks.once('init', () => {
       },
     });
 });
-Hooks.once('ready', () => {
-  if (!game.user || !game.user.isGM) return;
-  if (gen() < 12) return ui.notifications.error('Waypoint Bridge needs Foundry VTT 12 or newer.');
+function begin() {
   const url = String(game.settings.get(ID, 'url') || '').replace(/\/+$/, '');
   const token = game.settings.get(ID, 'token') || '';
   // Only a paired browser, and only from this computer, runs a core Waypoint sends.
@@ -185,5 +209,14 @@ Hooks.once('ready', () => {
       console.info('Waypoint Bridge: running the core it was installed with (' + e.message + ').');
       useCore(bundled(), 'module');
     });
+}
+Hooks.once('ready', () => {
+  if (!game.user || !game.user.isGM) return;
+  if (gen() < 12) return ui.notifications.error('Waypoint Bridge needs Foundry VTT 12 or newer.');
+  const moving = movePairing();
+  if (!moving) return begin();
+  moving
+    .catch((e) => console.info('Waypoint Bridge: the pairing stays in this browser (' + e.message + ').'))
+    .then(begin);
 });
 `;
