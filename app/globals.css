@@ -10893,3 +10893,128 @@ fieldset.relation-labels input {
 .wiki-cards > .empty {
   grid-column: 1 / -1;
 }
+/* Campaign history: one group per session, each event marked with its approach's colour and icon. */
+.chronicle .history-sessions {
+  display: grid;
+  gap: 18px;
+  margin-top: 22px;
+}
+.history-session {
+  --group: light-dark(#fbfaf5, #151c23);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--group);
+  padding: 14px 20px 4px;
+}
+.history-session-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 12px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--line);
+}
+.session-badge {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  background: var(--nav);
+  color: light-dark(#f1eee7, #d9e2eb);
+  border: 1px solid light-dark(transparent, #3b454e);
+}
+.history-session-title {
+  flex: 1;
+  min-width: 0;
+}
+.history-session-title h3 {
+  margin: 0;
+  font-size: 16px;
+  color: var(--ink);
+}
+.history-session-title small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.history-session-head .history-open-session {
+  flex-shrink: 0;
+}
+.chronicle .timeline-item {
+  --tone: var(--muted);
+  margin: 0 0 0 16px;
+  padding: 14px 0 14px 28px;
+  border-left: 2px solid var(--line);
+}
+.chronicle .timeline-item:last-child {
+  border-left-color: transparent;
+  background: linear-gradient(var(--line), var(--line)) 0 0 / 2px 28px no-repeat border-box;
+}
+.chronicle .approach-Roleplay {
+  --tone: light-dark(#7a5aa6, #c4a8ec);
+}
+.chronicle .approach-Exploration {
+  --tone: light-dark(#2d7a72, #86d3c7);
+}
+.chronicle .approach-Combat {
+  --tone: light-dark(#a8472f, #f0a08a);
+}
+.chronicle .approach-Mischief {
+  --tone: light-dark(#94701a, #e8c56f);
+}
+.chronicle .timeline-dot {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  left: -14px;
+  top: 14px;
+  border: 3px solid var(--group);
+  background: var(--tone);
+  color: light-dark(#fff, #10161c);
+}
+.chronicle .timeline-item .prose {
+  margin: 2px 0 10px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--ink);
+}
+.chronicle .event-footer {
+  gap: 10px 14px;
+}
+.chronicle .approach-pill {
+  color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 12%, transparent);
+}
+.event-mood {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+}
+.mood-loved-it {
+  color: light-dark(#a33d5c, #f3a3bd);
+}
+.mood-less-of-this {
+  color: light-dark(#8a5a3c, #e0b08f);
+}
+.mood-neutral {
+  color: var(--muted);
+}
+.chronicle .event-footer .text-button {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 12px;
+}
+.chronicle .event-footer .text-button:hover {
+  color: var(--green);
+}
+@media (max-width: 700px) {
+  .history-session-head {
+    flex-wrap: wrap;
+  }
+}

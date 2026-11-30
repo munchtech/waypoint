@@ -1,5 +1,27 @@
-import { ArrowRight, Search, ScrollText, Undo2 } from 'lucide-react';
+import {
+  ArrowRight,
+  Compass,
+  Dices,
+  Heart,
+  MessageCircle,
+  Minus,
+  Search,
+  ScrollText,
+  Swords,
+  ThumbsDown,
+  Undo2,
+} from 'lucide-react';
 import { styles, type Campaign, type Event } from '../lib/campaign';
+
+const approachIcons = {
+  Roleplay: MessageCircle,
+  Exploration: Compass,
+  Combat: Swords,
+  Mischief: Dices,
+} as const;
+const moods = { 'Loved it': Heart, Neutral: Minus, 'Less of this': ThumbsDown } as const;
+const moodClass = (m: string) => m.toLowerCase().replace(/[^a-z]+/g, '-');
+const day = (date: string) => new Date(date).toLocaleDateString();
 
 export type HistoryFilters = { query: string; session: string; enjoyment: string; style: string };
 export const emptyHistory: HistoryFilters = { query: '', session: '', enjoyment: '', style: '' };
@@ -36,6 +58,14 @@ export default function CampaignHistory({
         (!query ||
           [e.text, sessions.get(e.sessionId)?.title].join(' ').toLocaleLowerCase().includes(query)),
     );
+  // One group per session, newest first: a session's events stay together under one heading.
+  const order = new Map(campaign.sessions.map((s, i) => [s.id, i]));
+  const groups: { id: string; events: Event[] }[] = [];
+  for (const e of events) {
+    const g = groups.find((x) => x.id === e.sessionId);
+    if (g) g.events.push(e);
+    else groups.push({ id: e.sessionId, events: [e] });
+  }
   const filtered = Object.values(filters).some(Boolean);
   const field = (key: keyof HistoryFilters, value: string) =>
     onFilters({ ...filters, [key]: value });
@@ -133,42 +163,68 @@ export default function CampaignHistory({
           </button>
         </div>
       ) : (
-        events.map((e) => (
-          <article className="timeline-item" key={e.id}>
-            <span className="timeline-dot" />
-            <div className="section-title">
-              <span className="eyebrow">
-                {sessions.get(e.sessionId)?.title || 'Campaign event'}
-              </span>
-              <small>{new Date(e.date).toLocaleDateString()}</small>
-            </div>
-            <p className="prose">{e.text}</p>
-            <div className="event-footer">
-              <span className="pill neutral">{e.style}</span>
-              <span className="tiny">{e.enjoyment}</span>
-              <button className="text-button" onClick={() => onEdit(e)}>
-                Edit
-              </button>
-              <button className="text-button" onClick={() => onRemove(e)}>
-                <Undo2 size={13} /> Remove
-              </button>
-              {sessions.has(e.sessionId) && (
-                <button
-                  className="text-button history-open-session"
-                  disabled={sessionLocked}
-                  title={
-                    sessionLocked
-                      ? 'Stop recording or wait for generation before changing sessions'
-                      : undefined
-                  }
-                  onClick={() => onSession(e.sessionId)}
-                >
-                  Open session <ArrowRight size={14} />
-                </button>
-              )}
-            </div>
-          </article>
-        ))
+        <div className="history-sessions">
+          {groups.map((g) => {
+            const session = sessions.get(g.id),
+              at = order.get(g.id),
+              days = [...new Set(g.events.map((e) => day(e.date)))];
+            return (
+              <section className="history-session" key={g.id}>
+                <header className="history-session-head">
+                  <span className="session-badge" aria-hidden="true">
+                    {at === undefined ? '·' : at + 1}
+                  </span>
+                  <div className="history-session-title">
+                    <h3>{session?.title || 'Campaign events'}</h3>
+                    <small>
+                      {days.length > 1 ? `${days.at(-1)} – ${days[0]}` : days[0]} ·{' '}
+                      {count(g.events.length, 'event')}
+                    </small>
+                  </div>
+                  {session && (
+                    <button
+                      className="text-button history-open-session"
+                      disabled={sessionLocked}
+                      title={
+                        sessionLocked
+                          ? 'Stop recording or wait for generation before changing sessions'
+                          : undefined
+                      }
+                      onClick={() => onSession(g.id)}
+                    >
+                      Open session <ArrowRight size={14} />
+                    </button>
+                  )}
+                </header>
+                {g.events.map((e) => {
+                  const Icon = approachIcons[e.style] || Compass,
+                    Mood = moods[e.enjoyment];
+                  return (
+                    <article className={'timeline-item approach-' + e.style} key={e.id}>
+                      <span className="timeline-dot" aria-hidden="true">
+                        <Icon size={12} />
+                      </span>
+                      <p className="prose">{e.text}</p>
+                      <div className="event-footer">
+                        <span className="pill neutral approach-pill">{e.style}</span>
+                        <span className={'event-mood mood-' + moodClass(e.enjoyment)}>
+                          {Mood && <Mood size={13} aria-hidden="true" />}
+                          {e.enjoyment}
+                        </span>
+                        <button className="text-button" onClick={() => onEdit(e)}>
+                          Edit
+                        </button>
+                        <button className="text-button" onClick={() => onRemove(e)}>
+                          <Undo2 size={13} /> Remove
+                        </button>
+                      </div>
+                    </article>
+                  );
+                })}
+              </section>
+            );
+          })}
+        </div>
       )}
     </section>
   );
