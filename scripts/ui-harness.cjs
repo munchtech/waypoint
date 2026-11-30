@@ -412,6 +412,7 @@ const views = [
   'Campaign hub',
   'Campaign',
   'World wiki',
+  'Relationship web',
   'Party & preferences',
   'Session journal',
   'Chronicle',

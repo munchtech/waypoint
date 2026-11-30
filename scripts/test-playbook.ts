@@ -11,7 +11,7 @@ import { memoryOf, wikiPage } from '../lib/memory';
 import { shiftStanding, standingLabel, standingOf, standingText } from '../lib/standing';
 import { addBeat, removeBeat, setGoal, threadOf, threadStatus, threadsDue } from '../lib/threads';
 import { rosterSchema } from '../lib/playbook-schema';
-import { neighborhood, webEdges } from '../lib/relationship-web';
+import { bounds, neighborhood, settle, toneOf, webEdges, type Body } from '../lib/relationship-web';
 import {
   ASSIST_BODY_LIMIT,
   applyProposal,
@@ -1813,6 +1813,55 @@ test('the relationship web joins related pages and pages named in the text', () 
   assert.equal(neighborhood(edges, 'lone').ring1.length, 0);
   // How two pages connect saves with the page.
   assert.ok(wikiPage.safeParse(pages[0]).success);
+});
+
+test('the relationship web reads how pages stand and lays them out without overlaps', () => {
+  assert.equal(toneOf('her sworn enemy'), 'foe');
+  // Hostile words win: a brother turned enemy is a rival.
+  assert.equal(toneOf('his brother, now his enemy'), 'foe');
+  assert.equal(toneOf('younger sister'), 'kin');
+  assert.equal(toneOf('loyal to the crown'), 'ally');
+  assert.equal(toneOf('owes money to'), 'tie');
+  assert.equal(toneOf(''), 'tie');
+  const make = (): Body[] =>
+    Array.from({ length: 30 }, (_, i) => ({
+      id: 'p' + i,
+      x: (i % 5) * 4,
+      y: Math.floor(i / 5) * 4,
+      w: 80,
+      h: 40,
+      dy: 10,
+    }));
+  const springs = Array.from({ length: 29 }, (_, i) => ({
+    a: i,
+    b: i + 1,
+    length: 90,
+    strength: 0.4,
+  }));
+  const one = make(),
+    two = make();
+  settle(one, springs);
+  settle(two, springs);
+  // The same pages always land in the same places, so the web doesn't jump about between visits.
+  assert.deepEqual(
+    one.map((b) => [b.x, b.y]),
+    two.map((b) => [b.x, b.y]),
+  );
+  // No two pages (names included) sit on top of each other.
+  for (let i = 0; i < one.length; i++)
+    for (let j = i + 1; j < one.length; j++) {
+      const p = one[i],
+        q = one[j],
+        ox = (p.w + q.w) / 2 - Math.abs(p.x - q.x),
+        oy = (p.h + q.h) / 2 - Math.abs(p.y + p.dy - (q.y + q.dy));
+      assert.ok(ox <= 0.5 || oy <= 0.5, p.id + ' overlaps ' + q.id);
+    }
+  // A fixed page (the one in the middle) stays where it is.
+  const pinned = make();
+  pinned[0].fixed = true;
+  settle(pinned, springs);
+  assert.deepEqual([pinned[0].x, pinned[0].y], [0, 0]);
+  assert.deepEqual(bounds([]), { x0: -100, y0: -100, x1: 100, y1: 100 });
 });
 
 test('make changes proposes, applies and undoes wiki changes one at a time', () => {

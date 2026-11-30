@@ -11,6 +11,7 @@ import { ViewLoading, type View } from '../desk-shared';
 import { useDeskContext } from '../use-desk';
 const RulesLibrary = lazy(() => import('../../components/rules-library'));
 const CampaignHub = lazy(() => import('../../components/campaign-hub'));
+const RelationshipWeb = lazy(() => import('../../components/relationship-web'));
 const PlayerHandouts = lazy(() => import('../../components/player-handouts'));
 const CampaignMaps = lazy(() => import('../../components/campaign-maps'));
 const PlayerSite = lazy(() => import('../../components/player-site'));
@@ -256,10 +257,12 @@ export function ForesightView() {
 
 // The campaign reader and search.
 export function HubView() {
-  const { targetHit, setView, setSessionId, campaign, update, openWorkspace } = useDeskContext();
+  const { targetHit, setView, setSessionId, campaign, update, openWorkspace, navigate } =
+    useDeskContext();
   return (
     <Suspense fallback={<ViewLoading />}>
       <CampaignHub
+        onShowWeb={(hit) => navigate('Relationship web', hit)}
         key={campaign.id + (targetHit?.kind || '') + (targetHit?.id || '')}
         initialHit={targetHit}
         onOpenHit={openWorkspace}
@@ -269,6 +272,23 @@ export function HubView() {
           setView(next as View);
           if (id) setSessionId(id);
         }}
+      />
+    </Suspense>
+  );
+}
+
+// How the wiki pages connect, around one page or across the whole campaign.
+export function WebView() {
+  const { targetHit, campaign, openWorkspace } = useDeskContext();
+  const initialId = targetHit?.kind === 'Wiki' ? targetHit.id : undefined;
+  return (
+    <Suspense fallback={<ViewLoading />}>
+      <RelationshipWeb
+        key={campaign.id + (initialId || '')}
+        campaignId={campaign.id}
+        pages={memoryOf(campaign).pages}
+        initialId={initialId}
+        onOpenPage={openWorkspace}
       />
     </Suspense>
   );

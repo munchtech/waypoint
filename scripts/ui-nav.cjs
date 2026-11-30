@@ -6,6 +6,7 @@ const destinations = {
   'Next session': ['Session', 'Next'],
   'Campaign hub': ['Campaign', 'Read & explore'],
   'World wiki': ['Campaign', 'Wiki editor'],
+  'Relationship web': ['Campaign', 'Connections'],
   Maps: ['Campaign', 'Maps'],
   Campaign: ['Campaign', 'Outline & sessions'],
   'Party & preferences': ['Campaign', 'Party & preferences'],

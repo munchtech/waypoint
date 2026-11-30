@@ -36,6 +36,7 @@ import {
   MemoryView,
   ForesightView,
   HubView,
+  WebView,
   PlayerSiteView,
   HandoutsView,
   MapsView,
@@ -183,6 +184,7 @@ function HomeScreen() {
                         Maps: 'Map images with pins for places and people',
                         'Session journal': 'Record, transcribe, and review',
                         'Campaign hub': 'Search the campaign and follow connections',
+                        'Relationship web': 'See how people, places and factions connect',
                         'Next session': 'Prepare the next chapter',
                         'Rules library': 'Search offline spells, creatures and rules',
                       } as Record<string, string>
@@ -537,6 +539,7 @@ function HomeScreen() {
               )}
               {view === 'Foresight' && <ForesightView />}
               {view === 'Campaign hub' && <HubView />}
+              {view === 'Relationship web' && <WebView />}
               {view === 'Player site' && <PlayerSiteView />}
               {view === 'Player handouts' && <HandoutsView />}
               {view === 'Maps' && <MapsView />}

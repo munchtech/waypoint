@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import MentionTextarea from './mention-textarea';
-import { BookOpen, Search, ChevronLeft, ChevronRight, Pin } from 'lucide-react';
+import { BookOpen, Search, ChevronLeft, ChevronRight, Pin, Network } from 'lucide-react';
 import type { Campaign } from '../lib/campaign';
 import { memoryOf, pageKinds, type WikiPage } from '../lib/memory';
 import { searchCampaign, type SearchHit } from '../lib/campaign-search';
@@ -57,8 +57,10 @@ export default function CampaignReader({
   update,
   initialHit,
   onOpenHit,
+  onShowWeb,
 }: {
   initialHit?: SearchHit | null;
+  onShowWeb?: (hit: SearchHit) => void;
   onOpenHit?: (hit: SearchHit) => void;
   campaign: Campaign;
   update: (fn: (c: Campaign) => Campaign) => void;
@@ -365,6 +367,11 @@ export default function CampaignReader({
                 {onOpenHit && (
                   <button className="button primary" onClick={() => onOpenHit(opened)}>
                     {openLabel[opened.kind] || 'Open on the session desk'}
+                  </button>
+                )}
+                {opened.kind === 'Wiki' && onShowWeb && (
+                  <button className="button" onClick={() => onShowWeb(opened)}>
+                    <Network size={15} /> See connections
                   </button>
                 )}
                 {trail.length > 0 && (

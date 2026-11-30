@@ -42,6 +42,7 @@ import {
   MapPin,
   CheckCircle2,
   Telescope,
+  Network,
   LibraryBig,
 } from 'lucide-react';
 import { Campaign, Session, Branch, Card, Event, Style, uid } from '../lib/campaign';
@@ -797,6 +798,7 @@ export function useDesk() {
     ['Saved material', Sparkles],
     ['Rules library', BookOpen],
     ['Campaign hub', Compass],
+    ['Relationship web', Network],
     ['Campaign', Map],
     ['World wiki', BookOpen],
     ['Maps', MapPin],
@@ -824,6 +826,7 @@ export function useDesk() {
         views: [
           { view: 'Campaign hub', label: 'Read & explore' },
           { view: 'World wiki', label: 'Wiki editor' },
+          { view: 'Relationship web', label: 'Connections' },
           { view: 'Maps', label: 'Maps' },
           { view: 'Campaign', label: 'Outline & sessions' },
           { view: 'Party & preferences', label: 'Party & preferences' },

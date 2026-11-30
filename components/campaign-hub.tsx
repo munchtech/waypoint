@@ -7,7 +7,6 @@ import RollTablesPanel from './roll-tables-panel';
 import FactionStandingPanel from './faction-standing';
 import { useState } from 'react';
 import { Pin, ArrowRight, Clock, FileText, FileDown, Share2 } from 'lucide-react';
-import RelationshipWeb from './relationship-web';
 import type { Campaign } from '../lib/campaign';
 import { memoryOf } from '../lib/memory';
 import { pageName } from '../lib/page-name';
@@ -20,7 +19,9 @@ export default function CampaignHub({
   onNavigate,
   initialHit,
   onOpenHit,
+  onShowWeb,
 }: {
+  onShowWeb?: (hit: import('../lib/campaign-search').SearchHit) => void;
   initialHit?: import('../lib/campaign-search').SearchHit | null;
   onOpenHit?: (hit: import('../lib/campaign-search').SearchHit) => void;
   campaign: Campaign;
@@ -92,6 +93,7 @@ export default function CampaignHub({
       <CampaignReader
         initialHit={initialHit}
         onOpenHit={onOpenHit}
+        onShowWeb={onShowWeb}
         key={campaign.id}
         update={update}
         campaign={campaign}
@@ -182,7 +184,6 @@ export default function CampaignHub({
           )}
         </section>
       </div>
-      <RelationshipWeb pages={pages} onOpenPage={onOpenHit} />
       <FactionStandingPanel campaign={campaign} update={update} />
       <RollTablesPanel campaign={campaign} />
       <section className="paper share-export">

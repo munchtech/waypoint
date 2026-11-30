@@ -16,6 +16,7 @@ export type View =
   | 'World wiki'
   | 'Next session'
   | 'Campaign hub'
+  | 'Relationship web'
   | 'Player handouts'
   | 'Maps';
 export type Visit = {

@@ -272,6 +272,7 @@ run(async (args) => {
     for (const view of [
       'Session desk',
       'Campaign hub',
+      'Relationship web',
       'Session journal',
       'Discoveries',
       'Rules library',
