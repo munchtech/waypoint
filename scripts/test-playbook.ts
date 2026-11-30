@@ -146,7 +146,7 @@ import { foundryMacro } from '../lib/foundry-macro';
 import http from 'node:http';
 import { mockWorld } from './foundry-stand-in';
 import { foundryApplyCore } from '../lib/foundry-apply';
-import { bridgeCore } from '../lib/foundry-module';
+import { bridgeCore, bridgeModuleVersion } from '../lib/foundry-module';
 import { FoundryBridge, crc32, type BridgeSaved } from '../desktop/foundry-bridge';
 import { foundryLink, moduleFiles } from '../desktop/foundry-link';
 import { diffBundle, keyPart, type LiveBundle } from '../lib/foundry-diff';
@@ -4042,7 +4042,7 @@ await asyncTest(
       const prep = D.html('prep');
       for (const part of ['<h3>This scene</h3>', '<h3>Regions</h3>', '<h3>Options (this browser)</h3>'])
         assert.ok(prep.includes(part), part);
-      assert.match(prep, /Waypoint Bridge 1\.1\.0, kept up to date by Waypoint\.<\/p><\/section>$/);
+      assert.ok(prep.endsWith('Waypoint Bridge ' + bridgeModuleVersion + ', kept up to date by Waypoint.</p></section>'), prep);
       // Alt+W and the settings button open it.
       const key = W.keybindings.get('waypoint-bridge.director');
       assert.deepEqual(key.editable, [{ key: 'KeyW', modifiers: ['Alt'] }]);
