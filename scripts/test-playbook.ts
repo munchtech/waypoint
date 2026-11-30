@@ -7,7 +7,7 @@ import { PackFolders } from '../desktop/packs';
 import { validateCampaign, demo, type Campaign } from '../lib/campaign';
 import { exampleCampaign } from '../lib/example-campaign';
 import { cellCreatures, creatureByName, pageCreatures, statLine } from '../lib/combat';
-import { memoryOf, wikiPage } from '../lib/memory';
+import { markerKinds, memoryOf, wikiPage } from '../lib/memory';
 import { shiftStanding, standingLabel, standingOf, standingText } from '../lib/standing';
 import { addBeat, removeBeat, setGoal, threadOf, threadStatus, threadsDue } from '../lib/threads';
 import { rosterSchema } from '../lib/playbook-schema';
@@ -131,6 +131,17 @@ import {
 } from '../lib/foundry-export';
 import { creatureSheet, dnd5eActor } from '../lib/foundry-actor';
 import { fightCommand } from '../lib/foundry-live';
+import {
+  ambienceWords,
+  copilotNotes,
+  currentSessionOf,
+  directorBrief,
+  markFromTable,
+  revealPage,
+  sessionCapture,
+  suggestAmbience,
+  tickClock,
+} from '../lib/foundry-director';
 import { foundryMacro } from '../lib/foundry-macro';
 import http from 'node:http';
 import { mockWorld } from './foundry-stand-in';
@@ -155,6 +166,7 @@ import {
   moveFoundryPin,
   resolveFoundryEdit,
   resolveFoundryPin,
+  setFoundry,
 } from '../lib/foundry-sync';
 
 const pack = updatePackSchema.parse(packJson);
@@ -3703,6 +3715,516 @@ await asyncTest(
       assert.equal(W.game.settings.get('waypoint-bridge', 'token'), '');
       assert.equal((await api('status')).pairings.length, 0);
       assert.equal((await api('bridge', { on: false })).on, false);
+    } finally {
+      await link.stop();
+    }
+  },
+);
+
+// The Waypoint Director (lib/foundry-director): what Waypoint sends the table, and what the table's clicks change.
+test('the Director brief has the session, scenes, pages and clocks, and the table’s clicks change the campaign once', () => {
+  const s = currentSessionOf(live)!;
+  assert.ok(s, 'the campaign has a session');
+  const m0 = memoryOf(live);
+  const other = m0.pages.find((p) => p.id !== liveSecret.id && p.id !== liveKnown.id)!;
+  // A page with a clock, and a planned page the party hasn't met yet.
+  const c0: Campaign = {
+    ...live,
+    memory: {
+      ...m0,
+      pages: m0.pages.map((p) =>
+        p.id === liveKnown.id
+          ? { ...p, clock: { progress: 5, stakes: 'The bell falls.' } }
+          : p.id === other.id
+            ? { ...p, status: 'Planned' as const, visibility: 'DM only' as const }
+            : p,
+      ),
+    },
+  };
+  const b = directorBrief(c0, 'T');
+  assert.deepEqual(
+    [b.v, b.at, b.campaign.id, b.session!.id, b.session!.n, b.session!.started],
+    [1, 'T', live.id, s.id, live.sessions.indexOf(s) + 1, ''],
+  );
+  assert.ok(b.plays.length <= 8);
+  // The harbour sounds like the coast; the DM's own pick (or none) wins.
+  assert.equal(b.scenes.m1.ambience, 'coast');
+  assert.equal(directorBrief(setFoundry(c0, { ambience: { m1: 'tavern' } })).scenes.m1.ambience, 'tavern');
+  assert.equal(directorBrief(setFoundry(c0, { ambience: { m1: '' } })).scenes.m1.ambience, '');
+  assert.equal(
+    directorBrief(setFoundry(c0, { session: { id: s.id, started: 'S' } })).session!.started,
+    'S',
+  );
+  assert.deepEqual(
+    b.scenes.m1.pins.map((p) => [p.label, p.pageId ?? '', p.note, p.shared]),
+    [
+      ['Dock', liveKnown.id, '', true],
+      ['Smugglers’ cave', '', 'The cult hides here.', false],
+      ['Lighthouse', '', 'Tall.', true],
+      ['Old gate', liveSecret.id, '', true],
+    ],
+  );
+  // Pinned pages come first; the DM-only ones say so.
+  assert.deepEqual(Object.keys(b.pages).slice(0, 2).sort(), [liveKnown.id, liveSecret.id].sort());
+  assert.deepEqual([b.pages[liveSecret.id].dmOnly, b.pages[liveKnown.id].dmOnly], [true, false]);
+  assert.deepEqual([b.words, b.markers], [ambienceWords, [...markerKinds]]);
+  assert.deepEqual(
+    [suggestAmbience('The Drowned Crypt'), suggestAmbience('Storm over the harbour lighthouse'), suggestAmbience('A room')],
+    ['crypt', 'coast', ''],
+  );
+  const church = b.clocks.find((x) => x.id === 'clock_church')!;
+  assert.deepEqual(
+    [church.kind, church.label, church.group, church.value, church.max, church.next?.at],
+    ['flag', 'Ninefold Church', 'Clocks', 0, 6, 6],
+  );
+  const pageClock = b.clocks.find((x) => x.kind === 'page')!;
+  assert.deepEqual(
+    [pageClock.id, pageClock.value, pageClock.max, (pageClock as any).stakes],
+    [liveKnown.id, 5, 6, 'The bell falls.'],
+  );
+
+  // A clock ticked at the table: the alert comes once, as it gets close and when it is reached.
+  const church2 = (c: Campaign) => directorBrief(c).clocks.find((x) => x.id === 'clock_church')!.value;
+  const t1 = tickClock(c0, { kind: 'flag', id: 'clock_church', delta: 5 });
+  assert.deepEqual(
+    [church2(t1.campaign), t1.alert],
+    [5, 'Ninefold Church is one tick from 6: ' + church.next!.text],
+  );
+  const t2 = tickClock(t1.campaign, { kind: 'flag', id: 'clock_church', delta: 1 });
+  assert.deepEqual([church2(t2.campaign), t2.alert], [6, 'Ninefold Church reached 6: ' + church.next!.text]);
+  const t3 = tickClock(t2.campaign, { kind: 'flag', id: 'clock_church', delta: 1 });
+  assert.deepEqual([church2(t3.campaign), t3.alert], [6, '']);
+  assert.equal(church2(tickClock(c0, { kind: 'flag', id: 'clock_church', delta: 40 }).campaign), 6);
+  const back = tickClock(t2.campaign, { kind: 'flag', id: 'clock_church', delta: -2 });
+  assert.deepEqual([church2(back.campaign), back.alert], [4, '']);
+  for (const e of [
+    { kind: 'flag', id: 'clock_church', delta: 0 },
+    { kind: 'flag', id: 'no_such_clock', delta: 1 },
+    { kind: 'page', id: other.id, delta: 1 },
+    { kind: 'flag', delta: 1 },
+  ])
+    assert.deepEqual(tickClock(c0, e), { campaign: c0, alert: '' });
+  const done = tickClock(c0, { kind: 'page', id: liveKnown.id, delta: 3 });
+  assert.equal(done.alert, pageName(liveKnown) + ' is complete: The bell falls.');
+  assert.equal(memoryOf(done.campaign).pages.find((p) => p.id === liveKnown.id)!.clock!.progress, 6);
+  assert.equal(tickClock(done.campaign, { kind: 'page', id: liveKnown.id, delta: 1 }).campaign, done.campaign);
+
+  // A page revealed at the table: the party knows it, and a planned one has happened.
+  const shown = revealPage(c0, other.id);
+  const o = memoryOf(shown).pages.find((p) => p.id === other.id)!;
+  assert.deepEqual([o.visibility, o.status], ['Party knows', 'Confirmed']);
+  const secretShown = memoryOf(revealPage(c0, liveSecret.id)).pages.find((p) => p.id === liveSecret.id)!;
+  assert.deepEqual([secretShown.visibility, secretShown.status], ['Party knows', 'Confirmed']);
+  assert.equal(revealPage(c0, liveKnown.id), c0);
+  assert.equal(revealPage(c0, 'no-such-page'), c0);
+
+  // A marker typed in Foundry's chat goes on the current session.
+  const marked = markFromTable(c0, { kind: 'Ruling', text: '  Dash is a bonus action.  ' });
+  const mark = memoryOf(marked).markers!.at(-1)!;
+  assert.deepEqual([mark.sessionId, mark.kind, mark.text], [s.id, 'Ruling', 'Dash is a bonus action.']);
+  assert.equal(markFromTable(c0, { kind: 'Nonsense', text: 'x' }), c0);
+
+  // The session ended in Foundry: its record goes in the session's notes once, and the running session is cleared.
+  const ended = '2026-11-29T20:05:00.000Z';
+  const e = {
+    session: s.id,
+    started: '2026-11-29T18:00:00.000Z',
+    ended,
+    stats: { messages: 12, rolls: 30, fights: 1, spotlight: [{ name: 'Sam', messages: 12, rolls: 30 }] },
+  };
+  const captured = sessionCapture(setFoundry(c0, { session: { id: s.id, started: e.started } }), e);
+  const note = memoryOf(captured).notes.at(-1)!;
+  assert.deepEqual(
+    [note.sessionId, note.title, note.text],
+    [
+      s.id,
+      'From Foundry · ' + new Date(ended).toLocaleDateString(),
+      'Played for 2 h 5 min in Foundry.\n1 fight, 30 rolls, 12 chat messages.\nSpotlight: Sam: 12 messages, 30 rolls.',
+    ],
+  );
+  assert.equal(foundryOf(captured).session, undefined);
+  assert.equal(sessionCapture(captured, e), captured);
+
+  // What the copilot reads from a stat block.
+  assert.deepEqual(
+    copilotNotes(
+      '<p>The drake can take 3 legendary actions.</p><p><strong>Fire Breath (Recharge 5–6).</strong> A cone of ash.</p>' +
+        '<p><strong>Legendary Resistance (3/Day).</strong></p><h3>Lair Actions</h3>',
+    ),
+    { legendary: 3, recharge: [{ name: 'Fire Breath', min: 5 }], lair: true, resistances: 3 },
+  );
+  assert.deepEqual(copilotNotes('<p>Bite. Melee attack.</p>'), {
+    legendary: 0,
+    recharge: [],
+    lair: false,
+    resistances: 0,
+  });
+});
+
+await asyncTest(
+  'on Waypoint’s own core, the Director, chat commands, tagged regions, the copilot and the session work in a stand-in Foundry',
+  async () => {
+    const soundDir = path.resolve('desktop/data/sounds');
+    const link = foundryLink({ version: '9.9', port: 0, wait: 150, soundDir, saveZip: async (_zip, name) => name });
+    const api = async (at: string, body?: unknown) =>
+      (await link.route({
+        path: '/api/foundry/' + at,
+        method: body === undefined ? 'GET' : 'POST',
+        body: body === undefined ? undefined : JSON.stringify(body),
+      }))!.body as any;
+    const got: any[] = [];
+    const until = async <T>(
+      what: string,
+      fn: () => T | Promise<T>,
+      ms = 5000,
+    ): Promise<NonNullable<T>> => {
+      const end = Date.now() + ms;
+      for (;;) {
+        got.push(...(await api('poll')).events);
+        const v = await fn();
+        if (v) return v as NonNullable<T>;
+        if (Date.now() > end) throw Error('Timed out waiting for ' + what);
+        await pause(20);
+      }
+    };
+    const result = (seq: number) =>
+      until('the answer to ' + seq, () => got.find((e) => e.type === 'result' && e.for === seq));
+    const send = async (commands: unknown[]) =>
+      (await api('send', { pairing, commands })).seqs as number[];
+    const events = (type: string) => got.filter((e) => e.type === type);
+    let pairing = '';
+    try {
+      const on = await api('bridge', { on: true });
+      const script = moduleFiles(on.url).files['scripts/waypoint-bridge.js'];
+      // Paired the usual way; a world opened before pairing runs the core the module was built with.
+      const W1 = mockWorld('http://localhost:30000');
+      W1.load(script);
+      W1.Hooks.call('init');
+      W1.Hooks.call('ready');
+      W1.setCode((await api('pair-code', {})).code.code);
+      await W1.openMenu('waypoint-bridge.pair');
+      const st = await until('the world to come online', async () => {
+        const s = await api('status');
+        return s.pairings[0]?.online && s;
+      });
+      pairing = st.pairings[0].id;
+      assert.equal(W1.game.modules.get('waypoint-bridge').api.status().from, 'module');
+      const token = W1.game.settings.get('waypoint-bridge', 'token');
+
+      // What Waypoint serves a paired browser: its current core and its sound library.
+      const at = (p: string, auth = true) =>
+        fetch(on.url + p, {
+          headers: {
+            Origin: 'http://localhost:30000',
+            ...(auth ? { Authorization: 'Bearer ' + token } : {}),
+          },
+        });
+      const coreRes = await at('/v1/core.js');
+      assert.equal(coreRes.status, 200);
+      assert.deepEqual(await coreRes.json(), bridgeCore(on.url));
+      assert.equal((await at('/v1/core.js', false)).status, 401);
+      const sounds = (await (await at('/v1/sounds')).json()).sounds;
+      assert.deepEqual(
+        sounds.map((x: any) => x.id),
+        JSON.parse(fs.readFileSync(path.join(soundDir, 'catalog.json'), 'utf8')).sounds.map(
+          (x: any) => x.id,
+        ),
+      );
+      for (const id of ['tavern', 'coast', 'combat-start', 'music-boss', 'trap', 'clock-tick', 'session-start'])
+        assert.ok(sounds.some((x: any) => x.id === id), id);
+      const trap = await at('/v1/sound/trap');
+      assert.deepEqual([trap.status, trap.headers.get('content-type')], [200, 'audio/mpeg']);
+      assert.equal(
+        Buffer.from(await trap.arrayBuffer()).length,
+        fs.statSync(path.join(soundDir, 'trap.mp3')).size,
+      );
+      assert.equal((await at('/v1/sound/no-such-sound')).status, 404);
+      assert.equal((await at('/v1/sounds', false)).status, 401);
+
+      // The world opens again, paired: the loader runs the core Waypoint sends, so a Waypoint update needs no reinstall.
+      // The first world stops: no token, and it reconnects (the GM's Pair button does the same).
+      await W1.game.settings.set('waypoint-bridge', 'token', '');
+      W1.game.modules.get('waypoint-bridge').api.reconnect();
+      assert.equal(W1.game.modules.get('waypoint-bridge').api.status().paired, false);
+      const W = mockWorld('http://localhost:30000');
+      W.load(script);
+      W.Hooks.call('init');
+      await W.game.settings.set('waypoint-bridge', 'token', token);
+      W.Hooks.call('ready');
+      const bridgeApi = () => W.game.modules.get('waypoint-bridge').api;
+      await until('Waypoint’s core to run', () => {
+        const s = bridgeApi()?.status();
+        return s?.online && s.from === 'waypoint';
+      });
+      const D = bridgeApi().director;
+      assert.match(D.html('now'), /Waypoint has not sent the campaign yet/);
+      await until('the brief to be asked for', () => events('want-brief').length);
+
+      // Waypoint sends the Director's brief, with a clock's alert for the GM.
+      const brief = directorBrief(live);
+      const whispers = () =>
+        W.messages
+          .filter(({ msg }) => msg.whisper?.length)
+          .map(({ msg }) => [msg.speaker.alias, msg.content]);
+      const [b1] = await send([{ type: 'brief', brief, alert: 'Ninefold Church is one tick from 6.' }]);
+      assert.equal((await result(b1)).kept, true);
+      assert.deepEqual(whispers().at(-1), [
+        'Waypoint Director',
+        '<p><strong>Clock:</strong> Ninefold Church is one tick from 6.</p>',
+      ]);
+      // Each tab of the Director.
+      const now = D.html('now');
+      assert.ok(now.startsWith('<nav>') && now.includes('<section class="wp-now">'));
+      assert.match(now, new RegExp('<h3>Session ' + brief.session!.n));
+      assert.ok(D.html('no-such-tab').includes('<section class="wp-now">'));
+      const clocks = D.html('clocks');
+      assert.match(clocks, /<h3>World time<\/h3>/);
+      assert.match(clocks, /Ninefold Church/);
+      assert.match(clocks, /data-wp="clock"/);
+      assert.match(D.html('fight'), /<h3>Encounters<\/h3>/);
+      await bridgeApi().audio.list();
+      const sound = D.html('sound');
+      for (const group of ['Ambience (loops)', 'Music (loops)', 'Stingers (once, for everyone)'])
+        assert.ok(sound.includes(group), group);
+      const sess = D.html('session');
+      assert.match(sess, /Start the session/);
+      assert.match(sess, /Ask everyone for a roll/);
+      const prep = D.html('prep');
+      for (const part of ['<h3>This scene</h3>', '<h3>Regions</h3>', '<h3>Options (this browser)</h3>'])
+        assert.ok(prep.includes(part), part);
+      assert.match(prep, /Waypoint Bridge 1\.1\.0, kept up to date by Waypoint\.<\/p><\/section>$/);
+      // Alt+W and the settings button open it.
+      const key = W.keybindings.get('waypoint-bridge.director');
+      assert.deepEqual(key.editable, [{ key: 'KeyW', modifiers: ['Alt'] }]);
+      key.onDown();
+      assert.equal(D.app.rendered, true);
+      await D.app.close();
+      await W.openMenu('waypoint-bridge.director');
+      assert.equal(D.app.rendered, true);
+
+      // Chat commands: Foundry doesn't post them, and the answers are for the GM alone.
+      const chat = (text: string) => W.Hooks.call('chatMessage', {}, text, {});
+      const answer = async (what: string, from = W.messages.length) => {
+        await until(what, () => W.messages.length > from);
+        return W.messages.at(-1)!.msg;
+      };
+      let from = W.messages.length;
+      assert.equal(chat('/wp help'), false);
+      const help = await answer('the help', from);
+      assert.match(help.content, /^<p><strong>Waypoint commands<\/strong>/);
+      assert.deepEqual(help.whisper, ['gm1']);
+      assert.notEqual(chat('Just talking.'), false);
+      from = W.messages.length;
+      assert.equal(chat('/ruling Dash is a bonus action'), false);
+      assert.equal(
+        (await answer('the marker', from)).content,
+        '<p>Marked for Waypoint: <strong>Ruling</strong>: Dash is a bonus action</p>',
+      );
+      const mark = await until('the marker to reach Waypoint', () => events('mark')[0]);
+      assert.deepEqual([mark.kind, mark.text], ['Ruling', 'Dash is a bonus action']);
+      from = W.messages.length;
+      chat('/wp npc ' + brief.pages[liveSecret.id].title);
+      assert.ok((await answer('the NPC', from)).content.includes(', DM only)</p><p>'));
+      from = W.messages.length;
+      chat('/wp time +1h');
+      assert.equal((await answer('the time', from)).content, '<p>Time moves on: Day 1, 01:00.</p>');
+      assert.equal(W.game.time.worldTime, 3600);
+      assert.equal((await until('the time to reach Waypoint', () => events('time')[0])).worldTime, 3600);
+      chat('/wp clock Ninefold Church +1');
+      const tick = await until('the clock', () => events('clock')[0]);
+      assert.deepEqual([tick.kind, tick.id, tick.delta], ['flag', 'clock_church', 1]);
+      await until('the clock’s tick', () => W.played.some((p: any) => p.src.endsWith('/clock-tick.mp3')));
+      from = W.messages.length;
+      chat('/wp ask stealth 14');
+      const asked = await answer('the roll request', from);
+      assert.deepEqual([asked.content, asked.whisper], ['<p><strong>Everyone: Stealth check.</strong> [[/skill ste]]</p>', []]);
+      await D.act('ask-close', {});
+      chat('/wp nope');
+      await until('the error', () =>
+        W.notes.some(
+          ([l, t]) => l === 'error' && t === 'Waypoint: Waypoint does not know "/wp nope". Try /wp help.',
+        ),
+      );
+
+      // Tagged regions: the tags are the GM's own, kept in this browser and never on the region, which every player's
+      // browser has.
+      const tavern = W.store.Scene.get('tavern0000000000');
+      await tavern.createEmbeddedDocuments(
+        'Region',
+        [
+          {
+            _id: 'regAltar00000000',
+            name: 'Altar',
+            shapes: [{ type: 'rectangle', x: 400, y: 400, width: 200, height: 200 }],
+            flags: {},
+          },
+          {
+            _id: 'regStep000000000',
+            name: 'Loose step',
+            shapes: [{ type: 'circle', x: 1050, y: 1050, radius: 100 }],
+            flags: {},
+          },
+        ],
+        { keepId: true },
+      );
+      const form = (values: Record<string, string>) => ({
+        querySelector: (sel: string) => {
+          const name = /name="([^"]+)"/.exec(sel)![1];
+          return name in values ? { value: values[name] } : null;
+        },
+      });
+      await D.act(
+        'region',
+        { id: 'regAltar00000000' },
+        form({
+          'tag-regAltar00000000': 'secret',
+          'text-regAltar00000000': 'The altar is hollow.',
+          'dc-regAltar00000000': '15',
+        }),
+      );
+      await D.act(
+        'region',
+        { id: 'regStep000000000' },
+        form({ 'tag-regStep000000000': 'trap', 'save-regStep000000000': 'dex', 'dc-regStep000000000': '13' }),
+      );
+      for (const r of tavern.regions.contents) assert.deepEqual(r.flags, {});
+      assert.deepEqual(W.game.settings.get('waypoint-bridge', 'notes').regions.regAltar00000000, {
+        tag: 'secret',
+        encounter: '',
+        save: '',
+        sound: '',
+        text: 'The altar is hollow.',
+        dc: '15',
+        fired: false,
+      });
+      assert.match(D.html('prep'), /Altar/);
+      // Wren walks onto the altar: the secret is told once.
+      const wren = tavern.tokens.get('tokWren');
+      from = W.messages.length;
+      await wren.update({ x: 450, y: 450 });
+      assert.equal(
+        (await answer('the secret', from)).content,
+        '<p><strong>Secret:</strong> Wren walked into <strong>Altar</strong>. The altar is hollow. (DC 15)</p>',
+      );
+      await wren.update({ x: 0, y: 0 });
+      await wren.update({ x: 450, y: 450 });
+      await pause(100);
+      assert.equal(W.messages.length, from + 1);
+      // The loose step asks the GM first, then springs.
+      W.setAnswer(true);
+      await wren.update({ x: 1000, y: 1000 });
+      await until('the trap', () => W.messages.length >= from + 3);
+      assert.equal(W.confirms.at(-1)!.title, 'Trap');
+      assert.deepEqual(
+        W.messages.slice(from + 1).map(({ msg }) => [msg.content, msg.whisper]),
+        [
+          ['<p><strong>A trap!</strong> Wren, roll a saving throw. [[/save dex]]</p>', []],
+          ['<p>Trap at Loose step: DC 13.</p>', ['gm1']],
+        ],
+      );
+      await until('the trap’s sound', () => W.played.some((p: any) => p.src.endsWith('/trap.mp3')));
+
+      // The copilot: a legendary creature with a lair and a recharge ability.
+      await W.create('Actor', {
+        _id: 'ashDrake00000000',
+        name: 'Ash Drake',
+        type: 'npc',
+        img: 'drake.webp',
+        flags: {},
+        prototypeToken: { name: 'Ash Drake', width: 2, height: 2, disposition: -1 },
+        system: {
+          resources: { legact: { value: 3, max: 3 }, legres: { value: 3, max: 3 }, lair: { value: true } },
+          details: { xp: { value: 1800 } },
+          attributes: { hp: { value: 120, max: 120 } },
+        },
+        items: [{ _id: 'fireBreath000000', name: 'Fire Breath', type: 'feat', system: { recharge: { value: 5 } } }],
+      });
+      const copilot = () =>
+        W.messages.filter(({ msg }) => msg.speaker?.alias === 'Waypoint copilot').map(({ msg }) => msg.content);
+      const [fight] = await send([
+        {
+          type: 'combat',
+          fight: 'drake',
+          creatures: [{ name: 'Ash Drake', actor: 'ashDrake00000000', count: 1 }],
+          notes: { title: 'The drake wakes', tactics: 'It stays in the air.', exit: 'It flees when bloodied.' },
+          start: true,
+        },
+      ]);
+      const fr = await result(fight);
+      assert.deepEqual([fr.ok, fr.combatants, fr.placed], [true, 2, 1], JSON.stringify(fr));
+      const used = '<button type="button" data-wp-act="spent" data-combatant="cb1" data-name="Fire Breath">Used Fire Breath</button>';
+      assert.equal(
+        await until('the first turn', () => copilot()[0]),
+        '<strong>The drake wakes</strong><p><em>Tactics:</em> It stays in the air.</p><p><em>Way out:</em> It flees when bloodied.</p>' +
+          '<p><strong>Round 1:</strong> lair action on initiative 20 (losing ties).</p>' +
+          '<p><strong>Ash Drake</strong></p><p>Legendary actions back to 3.<br>Legendary Resistance left: 3.<br>Fire Breath: ready.</p>' +
+          used,
+      );
+      // Boss music for a legendary creature, after the fight's stinger.
+      await until('the fight music', () =>
+        W.played.some((p: any) => p.src.endsWith('/music-boss.mp3') && p.loop && p.everyone),
+      );
+      assert.ok(W.played.some((p: any) => p.src.endsWith('/combat-start.mp3') && !p.loop));
+      const music = W.game.playlists.contents.find((p: any) => p.name === 'Waypoint Music');
+      assert.equal(music.playing, true);
+      // The drake breathes; between turns it can still act; on its next turn the breath rolls to recharge.
+      W.Hooks.call('dnd5e.useItem', { name: 'Fire Breath', actor: { id: 'ashDrake00000000' } });
+      const [n1] = await send([{ type: 'turn', action: 'next' }]);
+      await result(n1);
+      assert.equal(
+        await until('Wren’s turn', () => copilot()[1]),
+        '<p>Ash Drake has 3 legendary actions <button type="button" data-wp-act="legact" data-combatant="cb1">Spend 1</button></p>',
+      );
+      const [n2] = await send([{ type: 'turn', action: 'next' }]);
+      await result(n2);
+      assert.equal(
+        await until('round 2', () => copilot()[2]),
+        '<p><strong>Round 2:</strong> lair action on initiative 20 (losing ties).</p>' +
+          '<p><strong>Ash Drake</strong></p><p>Legendary actions back to 3.<br>Legendary Resistance left: 3.<br>' +
+          'Fire Breath: recharge 5–6, rolled 3, not yet.</p>' +
+          used,
+      );
+      // It falls; the fight ends with the XP and the music stops.
+      tavern.tokens.contents.find((t: any) => t.flags?.world?.waypointFight === 'drake').actor.system.attributes.hp.value = 0;
+      const [end] = await send([{ type: 'turn', action: 'end' }]);
+      await result(end);
+      assert.equal(
+        await until('the fight to end', () => copilot()[3]),
+        '<p><strong>Fight over.</strong> 1 of 1 foes beaten.</p><p>1800 XP, 1800 each for 1. [[/award 1800xp]]</p>' +
+          '<p>Loot? <code>/wp loot</code></p>',
+      );
+      await until('the music to stop', () => !music.playing);
+
+      // The session, started and ended in the Director: what the table said and rolled goes back to Waypoint.
+      await W.say('Sam', 'Before we start.');
+      await D.act('session-start', {});
+      const started = await until('the session to start', () =>
+        events('session').find((x) => x.action === 'start'),
+      );
+      assert.equal(started.session, brief.session!.id);
+      await until('the start sound', () => W.played.some((p: any) => p.src.endsWith('/session-start.mp3')));
+      assert.match(D.html('session'), /Playing for/);
+      await W.say('Sam', 'I search the altar.');
+      await W.say('Sam', '', { rolls: [{ formula: '1d20', total: 12 }] });
+      W.setAnswer(false);
+      await D.act('session-end', {});
+      assert.equal(W.confirms.at(-1)!.title, 'End the session');
+      W.setAnswer(true);
+      await D.act('session-end', {});
+      const ended = await until('the session to end', () => events('session').find((x) => x.action === 'end'));
+      assert.equal(events('session').length, 2);
+      assert.deepEqual(
+        [ended.session, ended.started, ended.stats],
+        [
+          brief.session!.id,
+          started.started,
+          { messages: 1, rolls: 1, fights: 0, spotlight: [{ name: 'Sam', messages: 1, rolls: 1 }] },
+        ],
+      );
+      assert.match(
+        memoryOf(sessionCapture(live, ended)).notes.at(-1)!.text,
+        /^0 fights, 1 rolls, 1 chat messages\.\nSpotlight: Sam: 1 messages, 1 rolls\.$/,
+      );
     } finally {
       await link.stop();
     }

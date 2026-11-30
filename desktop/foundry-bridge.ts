@@ -453,9 +453,8 @@ export class FoundryBridge {
     if (get && at === '/v1/core.js') {
       const core = this.opts.core?.(this.base);
       if (!core) return this.reply(req, res, 404, { error: 'This Waypoint has no module core.' });
-      res.setHeader('X-Waypoint-Core', core.version);
-      res.setHeader('Access-Control-Expose-Headers', 'X-Waypoint-Core');
-      return this.reply(req, res, 200, Buffer.from(core.code), 'text/javascript; charset=utf-8');
+      // JSON, as the loader reads it: the code is a function body it runs with Foundry's globals, not a script.
+      return this.reply(req, res, 200, { version: core.version, code: core.code });
     }
     if (get && at === '/v1/sounds') {
       const list = this.sounds();
