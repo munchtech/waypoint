@@ -55,6 +55,7 @@ const layout: Record<string, { list: string } | 'split'> = {
   'campaigns.memory.notes': { list: 'note' },
   'campaigns.memory.maps': { list: 'map' },
   'campaigns.memory.homebrew': { list: 'creature' },
+  'campaigns.memory.tokens': { list: 'token' },
   'campaigns.memory.playbook': 'split',
 };
 const REF = '$row';

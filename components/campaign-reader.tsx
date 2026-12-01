@@ -383,6 +383,7 @@ export default function CampaignReader({
                   <FoundryShowButton
                     campaign={campaign}
                     page={opened.id}
+                    name={opened.title}
                     disabled={
                       partyKnowsId(opened.id)
                         ? ''

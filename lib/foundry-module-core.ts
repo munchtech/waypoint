@@ -273,21 +273,35 @@ async function store(dir, file, what) {
   if (!r || !r.path) throw new Error('Foundry did not take the ' + what + (r && r.message ? ': ' + r.message : '.'));
   return r.path;
 }
-async function upload(asset) {
-  const dir = 'waypoint';
+// A picture from Waypoint (a map's, or a token's into waypoint/tokens). Its name changes with the picture, so one
+// already in Foundry under that name is used as it is.
+const uploaded = {};
+async function upload(asset, folder) {
+  const dir = folder || 'waypoint';
   const path = dir + '/' + asset.name;
+  if (uploaded[path]) return uploaded[path];
   // Already in Foundry? On The Forge an upload lands in the Assets Library, at an address that ends with the same path.
   const same = (src) => typeof src === 'string' && (src === path || src.endsWith('/' + path));
   const imagesOf = (s) =>
     gen() >= 14
       ? (s.levels ? s.levels.contents : []).map((l) => l.background && l.background.src)
       : [s.background && s.background.src];
-  const have = game.scenes.contents.flatMap(imagesOf).find(same);
-  if (have) return have;
+  const tokenOf = (a) => [a.img, a.prototypeToken && a.prototypeToken.texture && a.prototypeToken.texture.src];
+  const have = game.scenes.contents.flatMap(imagesOf).concat(game.actors.contents.flatMap(tokenOf)).find(same);
+  if (have) return (uploaded[path] = have);
   const res = await lfetch(state.url + '/v1/asset/' + asset.id, authed());
   if (!res.ok) throw new Error('Waypoint did not send the image.');
   const blob = await res.blob();
-  return store(dir, new File([blob], asset.name, { type: blob.type }), 'image');
+  return (uploaded[path] = await store(dir, new File([blob], asset.name, { type: blob.type }), 'image'));
+}
+// The creature's own picture from Waypoint for its token, when it has one (Quill's, though his stat block is a Hushman's).
+async function tokenPicture(cr, t) {
+  if (!cr || !cr.art) return;
+  try {
+    t.texture = { src: await upload(cr.art, 'waypoint/tokens') };
+  } catch (e) {
+    console.warn('Waypoint could not bring ' + cr.name + "'s token picture: " + e.message);
+  }
 }
 
 const fromWaypoint = { [ID]: { fromWaypoint: true } };
@@ -339,12 +353,41 @@ async function readyActors(c) {
   const newActors = (b.actors || []).filter((a) => !game.actors.has(a._id) && !swap[a._id]);
   if (newActors.length) {
     const folders = (b.folders || []).filter((f) => !game.folders.has(f._id));
-    const r = await waypointApply({ folders, actors: newActors }, { gen: gen(), options: { waypoint: true } });
+    const r = await waypointApply({ folders, actors: newActors }, { gen: gen(), options: { waypoint: true }, asset: upload });
     if (r.failed.length) console.warn('Waypoint fight problems:\n' + r.failed.join('\n'));
   }
   const byName = (cr) => game.actors.contents.find((a) => a.name.toLowerCase() === String(cr.name).toLowerCase());
   const actorFor = (cr) => swap[cr.actor] || (cr.actor && game.actors.get(cr.actor)) || byName(cr);
   return { actorFor, made: newActors.length, reused: Object.keys(swap).length };
+}
+
+// What Waypoint got ready for a drag, by the id the drag carries, waiting up to a quarter second a try for it.
+async function dropped(d, name, tries) {
+  for (let i = 0; i < tries; i++) {
+    try {
+      const c = (await call('GET', '/v1/drop/' + encodeURIComponent(String(d.id || '').slice(0, 40)))).drop;
+      if (c && c.error) throw new Error(String(c.error).slice(0, 300));
+      if (c) return c;
+    } catch (e) {
+      if (e.status !== 404) throw e;
+    }
+    await new Promise((r) => setTimeout(r, 250));
+  }
+  throw new Error('Waypoint did not get ' + name + ' ready. Drag it again.');
+}
+
+// A map, handout or party-known page dragged from Waypoint onto the map: the map becomes the scene every player sees,
+// and the rest opens for each of them, as Waypoint's Show in Foundry button does. Waypoint syncs it first, which can
+// take a few seconds for a new map.
+async function dropShow(d) {
+  if (!state.token) throw new Error('Pair this world with Waypoint first (Game Settings, Waypoint Bridge).');
+  const name = String(d.name || 'it').slice(0, 120);
+  const c = await dropped(d, name, 160);
+  const s = c.show || {};
+  if (s.type !== 'scene' && s.type !== 'show') throw new Error('Waypoint sent something it cannot show.');
+  const r = await handlers[s.type]({ id: s.id, activate: true });
+  if (s.type === 'show') ui.notifications.info(r.shown + ' is open for every player.');
+  return r;
 }
 
 // A creature dragged from Waypoint onto the map: a token where it landed, with its stat block, ready to roll. As with
@@ -355,18 +398,8 @@ async function dropCreature(d, event) {
   if (!scene) throw new Error('Open a scene, then drop ' + (d.name || 'the creature') + ' on it.');
   if (!state.token) throw new Error('Pair this world with Waypoint first (Game Settings, Waypoint Bridge).');
   const name = String(d.name || 'that creature').slice(0, 120);
-  let c = null;
   // Waypoint starts getting the actor ready as the drag begins; a very quick drop waits a moment for it.
-  for (let i = 0; i < 24 && !c; i++) {
-    try {
-      c = (await call('GET', '/v1/drop/' + encodeURIComponent(String(d.id || '').slice(0, 40)))).drop;
-    } catch (e) {
-      if (e.status !== 404) throw e;
-      await new Promise((r) => setTimeout(r, 250));
-    }
-  }
-  if (!c) throw new Error('Waypoint did not get ' + name + ' ready. Drag it again.');
-  if (c.error) throw new Error(String(c.error).slice(0, 300));
+  const c = await dropped(d, name, 24);
   const { actorFor } = await readyActors(c);
   const cr = (c.creatures || [])[0] || { name };
   const actor = actorFor(cr) || (await ownActor(cr.base || cr.name));
@@ -394,6 +427,7 @@ async function dropCreature(d, event) {
   const t = { x: at.x, y: at.y, hidden, name: same ? base + ' ' + (same + 1) : base };
   const level = table.levelFor(scene);
   if (level) t.level = level;
+  await tokenPicture(cr, t);
   const doc = actor.getTokenDocument ? await actor.getTokenDocument(t) : null;
   const data = doc ? doc.toObject() : Object.assign({ actorId: actor.id, texture: { src: actor.img } }, t);
   const [token] = await scene.createEmbeddedDocuments('Token', [data], { waypoint: true });
@@ -477,7 +511,7 @@ const handlers = {
         const name = count > 1 ? cr.name + ' ' + (i + 1) : cr.name;
         units.push(
           actor && scene
-            ? { actor, name, slot: String(cr.name) + '#' + i }
+            ? { actor, name, slot: String(cr.name) + '#' + i, cr }
             : { data: { actorId: actor ? actor.id : null, name, img: actor ? actor.img : undefined, hidden } },
         );
       }
@@ -518,6 +552,7 @@ const handlers = {
           const at = { x: x0 + (i % cols) * cell, y: y0 + Math.floor(i / cols) * cell };
           const t = { name: w.name, x: at.x, y: at.y, hidden, flags: { world: { waypointFight: fight, waypointSlot: w.slot } } };
           if (level) t.level = level;
+          await tokenPicture(w.cr, t);
           const doc = w.actor.getTokenDocument ? await w.actor.getTokenDocument(t) : null;
           data.push(doc ? doc.toObject() : Object.assign({ actorId: w.actor.id, texture: { src: w.actor.img } }, t));
         }
@@ -686,10 +721,12 @@ function sceneView() {
   queue({ type: 'scene-view', scene: scene.id, name: scene.name, map: k && k.indexOf('scene:') === 0 ? k.slice(6) : '' });
 }
 function listen() {
-  // A creature dragged from Waypoint: handled here, so Foundry doesn't look for an actor of its own.
+  // A creature, map, handout or page dragged from Waypoint: handled here, so Foundry doesn't look for one of its own.
   Hooks.on('dropCanvasData', (cv, data, event) => {
-    if (!data || data.type !== 'WaypointCreature') return;
-    dropCreature(data, event).catch((e) => ui.notifications.warn('Waypoint: ' + (e && e.message ? e.message : String(e))));
+    if (!data || (data.type !== 'WaypointCreature' && data.type !== 'WaypointShow')) return;
+    (data.type === 'WaypointShow' ? dropShow(data) : dropCreature(data, event)).catch((e) =>
+      ui.notifications.warn('Waypoint: ' + (e && e.message ? e.message : String(e))),
+    );
     return false;
   });
   Hooks.on('createChatMessage', (msg, options) => {

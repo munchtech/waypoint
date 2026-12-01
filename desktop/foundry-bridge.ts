@@ -99,6 +99,8 @@ const withoutDocs = (h: WorldHello): Omit<WorldHello, 'docs'> => {
 };
 const text = (v: unknown, max: number) => (typeof v === 'string' ? v.slice(0, max) : '');
 
+const ASSET_BYTES = 300 * 1024 * 1024;
+
 export class FoundryBridge {
   private server: http.Server | null = null;
   private saved: BridgeSaved;
@@ -263,7 +265,14 @@ export class FoundryBridge {
     if (!/^[\w-]{1,40}$/.test(id) || !m) return false;
     if (!this.assets.has(id))
       this.assets.set(id, { type: m[1], data: Buffer.from(m[2], 'base64') });
-    if (this.assets.size > 40) this.assets.delete(this.assets.keys().next().value as string);
+    // A whole folder of maps can go over in one sync, so the newest up to 300 MB stay (and always this one).
+    let bytes = 0;
+    for (const a of this.assets.values()) bytes += a.data.length;
+    for (const old of this.assets.keys()) {
+      if (bytes <= ASSET_BYTES || old === id) break;
+      bytes -= this.assets.get(old)!.data.length;
+      this.assets.delete(old);
+    }
     return true;
   }
 

@@ -231,6 +231,7 @@ export default function PlayerHandouts({
               <FoundryShowButton
                 campaign={campaign}
                 handout={draft.id}
+                name={draft.title}
                 disabled={
                   !reviewed
                     ? 'Review the text first.'

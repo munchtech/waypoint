@@ -9761,6 +9761,31 @@ fieldset.relation-labels input {
   opacity: 0.4;
   cursor: default;
 }
+.scene-now {
+  flex-wrap: wrap;
+}
+.scene-foundry {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-left: 6px;
+  min-width: 0;
+  font-size: 13px;
+}
+.scene-now .scene-foundry select {
+  flex: 0 1 220px;
+}
+.scene-foundry label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  white-space: nowrap;
+}
+.scene-foundry small {
+  font-size: 12px;
+}
 
 /* Updates in AI & backups, and the sidebar's restart button once an update is downloaded */
 .update-settings {

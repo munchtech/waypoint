@@ -3,6 +3,7 @@ import CampaignReader from './campaign-reader';
 import CampaignBookPanel from './campaign-book';
 import FoundryExportPanel from './foundry-export';
 import { FoundryLivePanel } from './foundry-live';
+import { TokenArtPanel } from './token-art';
 import RollTablesPanel from './roll-tables-panel';
 import FactionStandingPanel from './faction-standing';
 import { ProgressClock } from './progress-clock';
@@ -223,6 +224,7 @@ export default function CampaignHub({
         {share === 'Foundry VTT' && (
           <>
             <FoundryLivePanel campaign={campaign} update={update} />
+            <TokenArtPanel campaign={campaign} update={update} />
             <FoundryExportPanel campaign={campaign} />
           </>
         )}

@@ -7,6 +7,7 @@ import { isPossible, rankPlays, searchPlays, type Play } from '../lib/playbook';
 import PlayCard from './play-card';
 import { jumped } from '../lib/scroll-place';
 import { byPlan as planOrder, useNowScene } from '../lib/scene-now';
+import { FoundrySceneMap } from './foundry-live';
 
 type Props = {
   campaign: Campaign;
@@ -16,6 +17,8 @@ type Props = {
   onPlayed: (play: Play, sessionId?: string) => void;
   onQuick: (play: Play, sessionId?: string) => void;
   onAdapt: (prompt: string) => void;
+  // Changes the campaign; with it, the Now bar offers Foundry following the scene.
+  update?: (fn: (c: Campaign) => Campaign) => void;
   targetId?: string;
   // In Live mode the live lookup above is the one search box, so this list drops its own.
   hideSearch?: boolean;
@@ -63,6 +66,7 @@ export default function SessionPaths({
   onAdapt,
   targetId,
   hideSearch = false,
+  update,
 }: Props) {
   const pb = memoryOf(campaign).playbook;
   const [query, setQuery] = useState(''),
@@ -204,6 +208,9 @@ Treat this as hypothetical until I record an outcome.`,
           >
             <ChevronRight size={16} />
           </button>
+          {update && (
+            <FoundrySceneMap campaign={campaign} session={session} scene={nowScene} update={update} />
+          )}
         </div>
       )}
       <p className="tiny muted" role="status">

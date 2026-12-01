@@ -51,9 +51,11 @@ import {
   pinKindOf,
   pinKinds,
   fogClear,
+  pairMapFiles,
   pinName,
   playerMap,
-  titleFromFile,
+  readVtt,
+  withVtt,
   travelText,
   withFog,
   withPin,
@@ -224,6 +226,8 @@ function visibleLabels(
   }
   return shown;
 }
+
+const count = (n: number, one: string) => n + ' ' + one + (n === 1 ? '' : 's');
 
 // Shrink the image to fit MAP_SIDE and store it as WebP (JPEG where WebP cannot be written), lowering quality until it fits.
 async function readMapImage(file: File) {
@@ -571,31 +575,67 @@ export default function CampaignMaps({
     setCursor(null);
   }
 
-  async function addMap(f: File | undefined) {
-    if (!f) return;
+  // Pictures, each with the Foundry scene file of the same name if it has one (Dungeon Alchemist's Foundry export:
+  // the .jpg and its .json), so its walls, doors and lights go to Foundry with it. A map whose name is already here is
+  // updated, keeping its pins.
+  async function addMaps(files: File[]) {
+    if (!files.length) return;
     setError('');
     setMessage('');
-    if (maps.length >= MAP_LIMIT) {
-      setError(`A campaign can hold ${MAP_LIMIT} maps. Remove one to add another.`);
+    const { pairs, alone } = pairMapFiles(files);
+    if (!pairs.length) {
+      setError('Choose a map picture (PNG, JPEG or WebP), with its Foundry .json beside it if it has one.');
+      return;
+    }
+    const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
+    const fresh = pairs.filter((p) => !maps.some((m) => same(m.title, p.title))).length;
+    if (maps.length + fresh > MAP_LIMIT) {
+      setError(
+        `A campaign can hold ${MAP_LIMIT} maps, and this would make ${maps.length + fresh}. Remove some first.`,
+      );
       return;
     }
     setBusy(true);
-    try {
-      const read = await readMapImage(f);
-      const made = newMap(
-        { title: titleFromFile(f.name), ...read },
-        uid(),
-        new Date().toISOString(),
-      );
-      saveMaps((list) => [...list, made]);
-      showMap(made.id);
-      setTrail([]);
-      setMessage('Map added. Choose Add pin, then click the map to mark a place.');
-    } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
-    } finally {
-      setBusy(false);
+    const done: CampaignMap[] = [],
+      problems: string[] = alone.map((n) => n + ': no picture of the same name was chosen with it.');
+    let walls = 0;
+    for (const [i, p] of pairs.entries()) {
+      setMessage(`Adding ${p.title} (${i + 1} of ${pairs.length})…`);
+      try {
+        const read = await readMapImage(p.image);
+        const vtt = p.scene ? readVtt(JSON.parse(await p.scene.text())) : null;
+        if (vtt) walls++;
+        const now = new Date().toISOString();
+        const had = maps.find((m) => same(m.title, p.title));
+        const base = had ? { ...had, ...read, updated: now } : newMap({ title: p.title, ...read }, uid(), now);
+        done.push(vtt ? withVtt(base, vtt) : base);
+      } catch (e) {
+        problems.push(p.image.name + ': ' + (e instanceof Error ? e.message : String(e)));
+      }
     }
+    if (done.length)
+      saveMaps((list) => [
+        ...list.map((m) => done.find((d) => d.id === m.id) || m),
+        ...done.filter((d) => !list.some((m) => m.id === d.id)),
+      ]);
+    if (done.length) {
+      showMap(done[0].id);
+      setTrail([]);
+    }
+    const updated = done.filter((d) => maps.some((m) => m.id === d.id)).length;
+    const parts = [
+      done.length - updated ? count(done.length - updated, 'map') + ' added' : '',
+      updated ? count(updated, 'map') + ' updated' : '',
+    ].filter(Boolean);
+    setMessage(
+      done.length
+        ? parts.join(', ') +
+            (walls ? `; ${walls === done.length ? 'all' : walls} with walls, doors and lights for Foundry` : '') +
+            '. Choose Add pin, then click the map to mark a place.'
+        : '',
+    );
+    setError(problems.length ? 'Not added: ' + problems.join(' · ') : '');
+    setBusy(false);
   }
 
   function placePin(at: Point) {
@@ -862,18 +902,20 @@ export default function CampaignMaps({
         ref={file}
         type="file"
         hidden
-        accept="image/png,image/jpeg,image/webp"
+        multiple
+        accept="image/png,image/jpeg,image/webp,.json,application/json"
         onChange={(e) => {
-          void addMap(e.target.files?.[0]);
+          void addMaps([...(e.target.files || [])]);
           e.target.value = '';
         }}
       />
       <button
         className={'button' + (maps.length ? '' : ' primary')}
         disabled={busy}
+        title="Choose one or more map pictures. With Dungeon Alchemist's Foundry export, choose each .jpg with its .json, and Foundry gets the walls, doors and lights too."
         onClick={() => file.current?.click()}
       >
-        <ImagePlus size={15} /> {busy ? 'Adding…' : 'Add a map'}
+        <ImagePlus size={15} /> {busy ? 'Adding…' : 'Add maps'}
       </button>
     </>
   );
@@ -885,7 +927,9 @@ export default function CampaignMaps({
         <h2>Add your first map</h2>
         <p className="muted">
           Add a map image (PNG, JPEG or WebP), then pin places, people and secrets on it. A pin can
-          open its wiki page, and you choose which pins the players see.
+          open its wiki page, and you choose which pins the players see. From Dungeon Alchemist,
+          choose its Foundry export: each .jpg with its .json, and Foundry gets the walls, doors and
+          lights too.
         </p>
         {picker}
         {error && (
@@ -967,7 +1011,7 @@ export default function CampaignMaps({
         <button className="button" disabled={busy} onClick={() => void showPlayers()}>
           <Monitor size={15} /> Show to players
         </button>
-        <FoundryShowButton campaign={campaign} map={map.id} />
+        <FoundryShowButton campaign={campaign} map={map.id} name={map.title} />
         {picker}
       </div>
       {(message || error) && (

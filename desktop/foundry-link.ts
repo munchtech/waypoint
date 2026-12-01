@@ -48,6 +48,18 @@ export function moduleFiles(base: string) {
   };
 }
 
+// Pictures a command brings for Foundry (a fight's token art) go to the bridge, which hands each over once when the
+// module asks; the command goes on without them.
+function takeAssets<T extends object>(bridge: FoundryBridge, c: T): T {
+  const a = (c as { assets?: unknown }).assets;
+  if (!a || typeof a !== 'object') return c;
+  for (const [id, data] of Object.entries(a as Record<string, unknown>))
+    if (typeof data === 'string') bridge.putAsset(id, data);
+  const rest = { ...c } as T & { assets?: unknown };
+  delete rest.assets;
+  return rest;
+}
+
 export function foundryLink(deps: FoundryLinkDeps) {
   const bridge = new FoundryBridge({
     load: deps.load,
@@ -119,10 +131,12 @@ export function foundryLink(deps: FoundryLinkDeps) {
     }
     if (at === 'send') {
       const list = Array.isArray(b.commands) ? b.commands.slice(0, 20) : [];
-      const commands = list.filter(
-        (c): c is { type: string } =>
-          !!c && typeof c === 'object' && commandTypes.includes((c as { type: string }).type),
-      );
+      const commands = list
+        .filter(
+          (c): c is { type: string } =>
+            !!c && typeof c === 'object' && commandTypes.includes((c as { type: string }).type),
+        )
+        .map((c) => takeAssets(bridge, c));
       if (!commands.length) return bad('Nothing to send.');
       try {
         return ok({ seqs: bridge.send(pairing, commands) });
@@ -134,7 +148,8 @@ export function foundryLink(deps: FoundryLinkDeps) {
       const drop = b.drop;
       if (typeof b.id !== 'string' || !drop || typeof drop !== 'object' || Array.isArray(drop))
         return bad('That is not a creature to drag.');
-      if (!bridge.putDrop(b.id, drop as Record<string, unknown>)) return bad('That drag has no id.');
+      if (!bridge.putDrop(b.id, takeAssets(bridge, drop as Record<string, unknown>)))
+        return bad('That drag has no id.');
       return ok({ kept: true });
     }
     if (at === 'sync') {
@@ -152,8 +167,12 @@ export function foundryLink(deps: FoundryLinkDeps) {
         unknown
       >;
       const need: string[] = [];
-      for (const s of diff.bundle.scenes) {
-        const id = s.asset?.id;
+      // Map pictures, and the token pictures of the actors going over.
+      const wanted = [
+        ...diff.bundle.scenes.map((s) => s.asset?.id),
+        ...diff.bundle.actors.map((a) => (a as { art?: { id?: string } }).art?.id),
+      ];
+      for (const id of new Set(wanted)) {
         if (!id || bridge.hasAsset(id)) continue;
         if (typeof assets[id] === 'string' && bridge.putAsset(id, assets[id] as string)) continue;
         need.push(id);

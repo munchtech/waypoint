@@ -10,6 +10,7 @@ import {
 import { standingText } from './standing';
 import { campaignMap, MAP_LIMIT } from './maps';
 import { homebrewBlock, HOMEBREW_LIMIT } from './homebrew';
+import { tokenArt, TOKEN_LIMIT } from './token-art';
 
 export const pageKinds = [
   'NPC',
@@ -181,6 +182,10 @@ export const memorySchema = z.object({
       viewing: z.string().max(120).optional(),
       session: z.object({ id: z.string().max(120), started: z.string().max(40) }).optional(),
       time: z.number().optional(),
+      // Foundry switching maps as the scene changes in Waypoint (lib/scene-maps): whether it does, and the map the DM
+      // picked for each session's scene ('' for none).
+      follow: z.boolean().optional(),
+      sceneMaps: z.record(z.string().max(300), z.string().max(120)).optional(),
     })
     .optional(),
   // The player site: wiki entries sent, plus what the DM writes for it without a pack (a welcome, their own pages, the party list).
@@ -203,6 +208,8 @@ export const memorySchema = z.object({
   maps: z.array(campaignMap).max(MAP_LIMIT).optional(),
   // Homebrew creatures copied from the rules library (lib/homebrew), kept apart from the playbook's stat blocks.
   homebrew: z.array(homebrewBlock).max(HOMEBREW_LIMIT).optional(),
+  // Token pictures for Foundry, by creature name (lib/token-art). Each is a row of its own in the desktop store.
+  tokens: z.array(tokenArt).max(TOKEN_LIMIT).optional(),
   pages: z.array(wikiPage),
   notes: z.array(note),
   planner: z.object({

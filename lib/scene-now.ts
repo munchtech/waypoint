@@ -5,7 +5,8 @@ import { guideSections } from './session-notes';
 // The scene the table is in, kept per session on this computer. The Paths tab's "Now" and Create an idea share it, so
 // choosing the scene in one changes the other.
 const key = (sessionId: string) => 'waypoint-scene:' + sessionId;
-const changed = 'waypoint-scene-change';
+export const sceneChanged = 'waypoint-scene-change';
+const changed = sceneChanged;
 export function savedScene(sessionId: string) {
   try {
     return localStorage.getItem(key(sessionId)) || '';

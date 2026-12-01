@@ -18,6 +18,7 @@ import {
 import type { LiveBundle } from './foundry-diff';
 import { htmlToMarkdown } from './foundry-html';
 import { newPin, pinName, withPin, type MapPin } from './maps';
+import { artFor, words } from './token-art';
 import {
   memoryOf,
   type FoundryEdit,
@@ -46,6 +47,7 @@ type Flags = {
     waypointHash?: string;
     waypointCampaign?: string;
     waypointRetired?: boolean;
+    waypointVtt?: string;
   };
 };
 export type FoundryNote = {
@@ -70,11 +72,35 @@ export type FoundryScene = {
   width: number;
   height: number;
   padding: 0;
-  grid: { type: 0 };
-  tokenVision: false;
+  grid: { type: 0 } | { type: 1; size: number; distance: number; units: string };
+  tokenVision: boolean;
   background: { src: string | null };
   asset: { id: string; name: string };
   notes: FoundryNote[];
+  // From a Dungeon Alchemist export: its walls, doors and lights, and how dark the scene is (lib/foundry-apply puts
+  // the lighting where each Foundry version keeps it). flags.world.waypointVtt says which walls these are.
+  walls?: FoundryWall[];
+  lights?: FoundryLight[];
+  darkness?: number;
+  globalLight?: boolean;
+  flags: Flags;
+};
+export type FoundryWall = {
+  c: number[];
+  move: number;
+  light: number;
+  sight: number;
+  sound: number;
+  door: number;
+  ds: number;
+  flags: Flags;
+};
+export type FoundryLight = {
+  x: number;
+  y: number;
+  walls: true;
+  vision: false;
+  config: { dim: number; bright: number; color?: string; alpha?: number };
   flags: Flags;
 };
 type AnyDoc = { _id: string; name: string; flags: Flags };
@@ -95,6 +121,17 @@ const extOf = (dataUrl: string) =>
   ({ 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/gif': 'gif' })[
     /^data:(image\/[a-z]+);/.exec(dataUrl)?.[1] || ''
   ] || 'png';
+
+// A creature's token picture (lib/token-art) as Foundry gets it: the file it goes in, named for what it holds so a new
+// picture is a new file, and the picture for the bridge to hand over.
+export function tokenArtFor(c: Campaign, ...names: (string | undefined)[]) {
+  const art = artFor(memoryOf(c).tokens || [], ...names);
+  if (!art) return null;
+  const id = foundryId(art.image);
+  const slug = words(art.name).replace(/ /g, '-').slice(0, 60) || 'token';
+  const ext = art.image.startsWith('data:image/webp') ? 'webp' : 'png';
+  return { ref: { id, name: slug + '-' + id.slice(0, 6).toLowerCase() + '.' + ext }, image: art.image };
+}
 
 // Every pin's name and DM note go to a GM-only entry. Shared pins also become notes on the scene, each linked to the wiki
 // page players know or to an entry that holds only the pin's name, so players see what Waypoint's player map shows.
@@ -223,21 +260,61 @@ export function liveBundle(
         });
       const asset = foundryId(map.image);
       assets[asset] = map.image;
+      // A map from Dungeon Alchemist is a scene at the export's size, its grid, walls and lights, seen through the
+      // tokens' eyes; the picture stretches to fit it. Other maps are gridless pictures.
+      const v = map.vtt;
+      const vttKey = { world: { waypoint: 'vtt' } };
       scenes.push({
         _id: id('scene:' + map.id),
         name: map.title,
         folder: sceneFolder,
         navigation: false,
         ownership: { default: NONE },
-        width: map.width,
-        height: map.height,
+        width: v ? v.width : map.width,
+        height: v ? v.height : map.height,
         padding: 0,
-        grid: { type: 0 },
-        tokenVision: false,
+        grid: v ? { type: 1, size: v.grid, distance: v.distance, units: v.units } : { type: 0 },
+        tokenVision: !!v,
         background: { src: null },
         asset: { id: asset, name: asset + '.' + extOf(map.image) },
-        notes,
-        flags: flags('scene:' + map.id),
+        notes: v
+          ? notes.map((n) => ({
+              ...n,
+              x: Math.round((n.x / map.width) * v.width),
+              y: Math.round((n.y / map.height) * v.height),
+            }))
+          : notes,
+        ...(v
+          ? {
+              walls: v.walls.map(([x1, y1, x2, y2, move, light, sight, sound, door, ds]) => ({
+                c: [x1, y1, x2, y2],
+                move,
+                light,
+                sight,
+                sound,
+                door,
+                ds,
+                flags: vttKey,
+              })),
+              lights: v.lights.map((l) => ({
+                x: l.x,
+                y: l.y,
+                walls: true as const,
+                vision: false as const,
+                config: {
+                  dim: l.dim,
+                  bright: l.bright,
+                  ...(l.color ? { color: l.color, alpha: l.alpha ?? 0.5 } : {}),
+                },
+                flags: vttKey,
+              })),
+              darkness: v.darkness,
+              globalLight: v.globalLight,
+            }
+          : {}),
+        flags: v
+          ? { world: { waypoint: 'scene:' + map.id, waypointVtt: foundryId(JSON.stringify(v)) } }
+          : flags('scene:' + map.id),
       });
     }
   }
@@ -268,7 +345,14 @@ export function liveBundle(
     folders: folders.map(mark),
     journal: journal.map(mark),
     tables: base.tables.map(mark),
-    actors: base.actors.map(mark),
+    actors: base.actors
+      .map((a): FoundryCreature => {
+        const art = tokenArtFor(c, a.name);
+        if (!art) return a;
+        assets[art.ref.id] = art.image;
+        return { ...a, art: art.ref };
+      })
+      .map(mark),
     scenes: scenes.map(mark),
     retiredFolders: retiredFolders.map(mark),
   };

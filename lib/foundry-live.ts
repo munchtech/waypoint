@@ -8,7 +8,7 @@ import type { EncounterCreature } from './combat';
 import type { DiceSpec } from './dice';
 import { copilotNotes } from './foundry-director';
 import { foundryRulesCreature, rulesActorFolder, type FoundryCreature } from './foundry-export';
-import { foundryDocId, foundryOf, liveBundle } from './foundry-sync';
+import { foundryDocId, foundryOf, liveBundle, tokenArtFor } from './foundry-sync';
 import type { RuleEntry } from './rules';
 import { appFetch } from './transport';
 
@@ -43,9 +43,11 @@ export type LiveState = {
   error: string;
   combat: Record<string, FoundryCombat>;
   sync: Record<string, SyncState>;
+  // What Foundry did when the scene changed in Waypoint (lib/scene-maps).
+  follow: string;
 };
 
-let state: LiveState = { status: null, error: '', combat: {}, sync: {} };
+let state: LiveState = { status: null, error: '', combat: {}, sync: {}, follow: '' };
 const listeners = new Set<() => void>();
 const eventListeners = new Set<(events: BridgeEvent[]) => void>();
 const answers = new Map<string, FoundryAnswer>();
@@ -259,19 +261,35 @@ async function syncOnce(c: Campaign, pairing: string, full: boolean) {
   return r;
 }
 
-// Shows a handout or party-known page to every player, or a map; syncs first, so it is there and current.
-export async function showInFoundry(
-  c: Campaign,
-  pairing: string,
-  what: { handout?: string; page?: string; map?: string },
-) {
-  await syncCampaign(c, pairing);
-  if (what.map)
-    return foundryDo(pairing, [
-      { type: 'scene', id: foundryDocId(c, 'scene:' + what.map), activate: true },
-    ]);
+// What showing it asks of Foundry: a map becomes the scene every player sees; a handout or page opens for each of them.
+type ShowWhat = { handout?: string; page?: string; map?: string };
+function showCommand(c: Campaign, what: ShowWhat) {
+  if (what.map) return { type: 'scene', id: foundryDocId(c, 'scene:' + what.map), activate: true };
   const key = what.handout ? 'handout:' + what.handout : 'page:' + what.page;
-  return foundryDo(pairing, [{ type: 'show', id: foundryDocId(c, key) }]);
+  return { type: 'show', id: foundryDocId(c, key) };
+}
+// Shows a handout or party-known page to every player, or a map; syncs first, so it is there and current.
+export async function showInFoundry(c: Campaign, pairing: string, what: ShowWhat) {
+  await syncCampaign(c, pairing);
+  return foundryDo(pairing, [showCommand(c, what)]);
+}
+// Foundry switching to the map of the scene the table moved to in Waypoint.
+export function followScene(c: Campaign, pairing: string, map: { id: string; title: string }) {
+  set({ follow: 'Switching Foundry to ' + map.title + '…' });
+  return showInFoundry(c, pairing, { map: map.id }).then(
+    () => set({ follow: 'Players see ' + map.title + '.' }),
+    (e: unknown) => set({ follow: 'Foundry did not switch maps: ' + message(e, 'it did not answer.') }),
+  );
+}
+// The same, dragged onto Foundry: the drag carries only an id, and this syncs and then leaves what to show for the
+// module to fetch on the drop.
+export function readyShowDrop(c: Campaign, pairing: string, id: string, what: ShowWhat) {
+  return syncCampaign(c, pairing)
+    .then(
+      () => ({ show: showCommand(c, what) }),
+      (e: unknown) => ({ error: message(e, 'Waypoint could not send it to Foundry.') }),
+    )
+    .then((drop) => foundryCall('drop', { id, drop }));
 }
 
 // The combat command for an encounter: each creature with the actor Foundry should use, and those actors, so a fight
@@ -289,8 +307,10 @@ export async function fightCommand(
   base: (name: string) => Promise<RuleEntry>,
   extra: { notes?: FightNotes; scene?: string; music?: string } = {},
 ) {
-  const { bundle } = liveBundle(c, ['creatures']);
+  const { bundle, assets: sheetArt } = liveBundle(c, ['creatures']);
   const actors: FoundryCreature[] = [];
+  // Token pictures for these creatures, for the bridge to hand to Foundry (desktop/foundry-link takes them off).
+  const assets: Record<string, string> = {};
   const list: {
     name: string;
     count: number;
@@ -298,6 +318,7 @@ export async function fightCommand(
     source: 'statblock' | 'rules' | 'name';
     base?: string;
     copilot?: Partial<ReturnType<typeof copilotNotes>>;
+    art?: { id: string; name: string };
   }[] = [];
   for (const x of creatures) {
     const block = x.statblock
@@ -313,7 +334,18 @@ export async function fightCommand(
       } catch {
         actor = undefined;
       }
+    if (actor && source === 'rules') {
+      const art = tokenArtFor(c, actor.name, first);
+      if (art) {
+        assets[art.ref.id] = art.image;
+        actor = { ...actor, art: art.ref };
+      }
+    }
+    if (actor?.art && sheetArt[actor.art.id]) assets[actor.art.id] = sheetArt[actor.art.id];
     if (actor && !actors.some((a) => a._id === actor._id)) actors.push(actor);
+    // Its own picture, when it has one: Tobias Quill on his Hushman stat block.
+    const own = tokenArtFor(c, x.name, actor?.name, first);
+    if (own) assets[own.ref.id] = own.image;
     // Only what the stat block says: Foundry reads the rest from the actor itself.
     const notes = actor ? copilotNotes(actor.biography) : null;
     const copilot = notes
@@ -328,6 +360,7 @@ export async function fightCommand(
       source,
       ...(first ? { base: first } : {}),
       ...(Object.keys(copilot).length ? { copilot } : {}),
+      ...(own ? { art: own.ref } : {}),
     });
   }
   const folders = [
@@ -340,6 +373,7 @@ export async function fightCommand(
     fight,
     creatures: list,
     bundle: { folders, actors },
+    ...(Object.keys(assets).length ? { assets } : {}),
     ...(extra.notes ? { notes: extra.notes } : {}),
     ...(extra.scene ? { scene: extra.scene } : {}),
     ...(extra.music ? { music: extra.music } : {}),

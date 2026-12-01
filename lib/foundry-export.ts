@@ -89,6 +89,8 @@ export type FoundryCreature = {
   biography: string;
   // The full dnd5e NPC (lib/foundry-actor.ts): system data, items and token. Older files have only the numbers above.
   dnd5e?: Dnd5eActor;
+  // Its token picture (lib/token-art), which Foundry gets from Waypoint once.
+  art?: { id: string; name: string };
   flags: Flags;
 };
 export type FoundryBundle = {

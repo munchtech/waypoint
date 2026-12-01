@@ -3,9 +3,11 @@ import { z } from 'zod';
 // Campaign maps: an image the DM adds, with pins placed on it. A pin can name a wiki page, and can be shown to players.
 // Positions are fractions of the image's width and height, so a pin stays put however large the map is drawn.
 export const MAP_IMAGE_MAX = 6_000_000,
-  MAP_LIMIT = 24,
+  MAP_LIMIT = 48,
   PIN_LIMIT = 300,
-  FOG_LIMIT = 4000;
+  FOG_LIMIT = 4000,
+  WALL_LIMIT = 8000,
+  LIGHT_LIMIT = 800;
 const MAP_SIDE = 2400;
 export const mapImage = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/;
 
@@ -65,6 +67,35 @@ const fogMark = z.object({
   r: z.number().positive().max(1),
   hide: z.literal(true).optional(),
 });
+// Walls, doors and lights for Foundry, from a Dungeon Alchemist Foundry export (or any Foundry scene file) added with
+// the map. They stay in the export's own pixels and the Foundry scene takes that size, so they line up however small
+// Waypoint keeps the picture. A wall is [x1, y1, x2, y2, move, light, sight, sound, door, door state] in Foundry 10's
+// numbers: 0 none, 10 limited, 20 normal; a door is 0 none, 1 door, 2 secret, and its state 0 shut, 1 open, 2 locked.
+const light = z.object({
+  x: z.number().finite(),
+  y: z.number().finite(),
+  dim: z.number().min(0).max(1000),
+  bright: z.number().min(0).max(1000),
+  color: z
+    .string()
+    .regex(/^#[0-9a-fA-F]{6}$/)
+    .optional(),
+  alpha: z.number().min(0).max(1).optional(),
+});
+export const mapVtt = z.object({
+  width: z.number().int().min(50).max(30000),
+  height: z.number().int().min(50).max(30000),
+  // One square's side, in pixels, and what it measures.
+  grid: z.number().int().min(20).max(1000),
+  distance: z.number().positive().max(10000),
+  units: z.string().max(20),
+  darkness: z.number().min(0).max(1),
+  globalLight: z.boolean(),
+  walls: z.array(z.array(z.number().finite()).length(10)).max(WALL_LIMIT),
+  lights: z.array(light).max(LIGHT_LIMIT),
+});
+export type MapVtt = z.infer<typeof mapVtt>;
+
 export const campaignMap = z.object({
   id: z.string(),
   title: z.string().min(1).max(200),
@@ -81,6 +112,7 @@ export const campaignMap = z.object({
     .optional(),
   party: z.object({ x: fraction, y: fraction }).optional(),
   fog: z.object({ on: z.boolean(), marks: z.array(fogMark).max(FOG_LIMIT) }).optional(),
+  vtt: mapVtt.optional(),
 });
 export type MapPin = z.infer<typeof mapPin>;
 export type CampaignMap = z.infer<typeof campaignMap>;
@@ -94,6 +126,95 @@ export const titleFromFile = (name: string) =>
     .replace(/[_-]+/g, ' ')
     .trim()
     .slice(0, 200) || 'Map';
+
+// A Foundry scene file's walls, doors, lights and grid: Dungeon Alchemist's export (Foundry 9's shape: sense, and
+// tintColor on lights) or a scene exported from Foundry 10 or newer (light and sight, and a light's config).
+type Loose = Record<string, unknown>;
+const num = (v: unknown, or: number) => (typeof v === 'number' && Number.isFinite(v) ? v : or);
+const obj = (v: unknown): Loose => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Loose) : {});
+export function readVtt(raw: unknown): MapVtt {
+  const r = obj(raw);
+  const g = typeof r.grid === 'object' ? obj(r.grid) : { size: r.grid };
+  const width = Math.round(num(r.width, 0)),
+    height = Math.round(num(r.height, 0));
+  if (width < 50 || height < 50 || !(Array.isArray(r.walls) || Array.isArray(r.lights)))
+    throw new Error('That is not a Foundry scene file, such as Dungeon Alchemist’s Foundry export.');
+  const walls = (Array.isArray(r.walls) ? r.walls : []).map(obj);
+  // Foundry 9 has one sense and counts 1 normal, 2 limited; Foundry 10 splits light and sight, 20 normal, 10 limited.
+  const old = walls.some((w) => 'sense' in w);
+  const sense = (v: unknown) => {
+    const n = Math.round(num(v, old ? 1 : 20));
+    return old ? (n === 2 ? 10 : n ? 20 : 0) : Math.min(50, Math.max(0, n));
+  };
+  const env = obj(r.environment);
+  const out: MapVtt = {
+    width,
+    height,
+    grid: Math.min(1000, Math.max(20, Math.round(num(g.size, 100)))),
+    distance: Math.min(10000, Math.max(0.01, num(g.distance ?? r.gridDistance, 5))),
+    units: String(g.units ?? r.gridUnits ?? 'ft').slice(0, 20),
+    darkness: Math.min(1, Math.max(0, num(r.darkness ?? env.darknessLevel, 0))),
+    globalLight: !!(r.globalLight ?? obj(env.globalLight).enabled),
+    walls: walls
+      .filter((w) => Array.isArray(w.c) && w.c.length === 4 && w.c.every((v) => Number.isFinite(v)))
+      .slice(0, WALL_LIMIT)
+      .map((w) => [
+        ...(w.c as number[]).map(Math.round),
+        sense(w.move),
+        sense(old ? w.sense : w.light),
+        sense(old ? w.sense : w.sight),
+        sense(w.sound),
+        Math.min(2, Math.max(0, Math.round(num(w.door, 0)))),
+        Math.min(2, Math.max(0, Math.round(num(w.ds, 0)))),
+      ]),
+    lights: (Array.isArray(r.lights) ? r.lights : [])
+      .map(obj)
+      .filter((l) => Number.isFinite(l.x) && Number.isFinite(l.y))
+      .slice(0, LIGHT_LIMIT)
+      .map((l) => {
+        const c = l.config ? obj(l.config) : { ...l, color: l.tintColor, alpha: l.tintAlpha };
+        const color = typeof c.color === 'string' && /^#[0-9a-fA-F]{6}$/.test(c.color) ? c.color : undefined;
+        return {
+          x: Math.round(l.x as number),
+          y: Math.round(l.y as number),
+          dim: Math.min(1000, Math.max(0, num(c.dim, 0))),
+          bright: Math.min(1000, Math.max(0, num(c.bright, 0))),
+          ...(color ? { color, alpha: Math.min(1, Math.max(0, num(c.alpha, 0.5))) } : {}),
+        };
+      }),
+  };
+  return mapVtt.parse(out);
+}
+
+// A map with a scene file's walls and lights: its grid and scale come from the file, unless the DM set their own.
+export function withVtt(map: CampaignMap, vtt: MapVtt): CampaignMap {
+  const next = { ...map, vtt };
+  const cell = vtt.grid / vtt.width;
+  if (!map.grid && cell >= 0.004 && cell <= 0.25) next.grid = { type: 'square', size: round4(cell) };
+  const unit = ({ ft: 'feet', feet: 'feet', m: 'metres', metres: 'metres', meters: 'metres', mi: 'miles', miles: 'miles', km: 'km' } as Record<string, MapUnit>)[vtt.units.toLowerCase()];
+  if (!map.scale && unit) next.scale = { across: Math.round((vtt.width / vtt.grid) * vtt.distance * 100) / 100, unit };
+  return next;
+}
+
+// Files picked together: each picture with the scene file of the same name beside it. A Dungeon Alchemist level
+// (Belfry_00, Belfry_01) is named for its level.
+export function pairMapFiles<F extends { name: string }>(files: F[]) {
+  const base = (n: string) => n.replace(/\.[^.]+$/, '').toLowerCase();
+  const scenes = new Map(files.filter((f) => /\.json$/i.test(f.name)).map((f) => [base(f.name), f]));
+  const pictures = files.filter((f) => /\.(png|jpe?g|webp)$/i.test(f.name));
+  const used = new Set<string>();
+  const pairs = pictures.map((image) => {
+    const scene = scenes.get(base(image.name));
+    if (scene) used.add(base(image.name));
+    const level = scene ? /_(\d{1,2})\.[^.]+$/.exec(image.name) : null;
+    const title = level
+      ? titleFromFile(image.name.replace(/_\d{1,2}(\.[^.]+)$/, '$1')) + ' (level ' + (Number(level[1]) + 1) + ')'
+      : titleFromFile(image.name);
+    return { image, scene, title };
+  });
+  const alone = [...scenes.keys()].filter((k) => !used.has(k)).map((k) => scenes.get(k)!.name);
+  return { pairs, alone };
+}
 
 export function newMap(
   seed: { title: string; image: string; width: number; height: number },

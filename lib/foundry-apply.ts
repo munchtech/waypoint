@@ -123,6 +123,29 @@ export const foundryApplyCore = String.raw`async function waypointApply(data, op
   const actors = data.actors || [];
   if (actors.length && dnd5e) {
     const v4 = Number(String((game.system && game.system.version) || '0').split('.')[0]) >= 4;
+    // Token pictures from Waypoint go on new actors and their tokens. An actor already there gets one only when
+    // Waypoint's picture is new, so a picture the DM chose in Foundry stays until then.
+    const art = {};
+    const artOf = (doc) => (doc && doc.flags && doc.flags.world && doc.flags.world.waypointArt) || '';
+    for (const a of actors) {
+      if (!a.art || !opts.asset || artOf(game.actors.get(a._id)) === a.art.id) continue;
+      try {
+        art[a._id] = await opts.asset(a.art, 'waypoint/tokens');
+      } catch (e) {
+        failed.push('Actor "' + a.name + '" token picture: ' + why(e));
+      }
+    }
+    const pictured = (a, d) => {
+      const src = art[a._id];
+      if (!src) return d;
+      const token = d.prototypeToken || { name: a.name };
+      const world = Object.assign({}, d.flags && d.flags.world, { waypointArt: a.art.id });
+      return Object.assign(d, {
+        img: src,
+        prototypeToken: Object.assign({}, token, { texture: Object.assign({}, token.texture, { src }) }),
+        flags: Object.assign({}, d.flags, { world }),
+      });
+    };
     const actor = (a) => {
       const bio = { biography: { value: a.biography } };
       if (a.dnd5e) {
@@ -147,11 +170,17 @@ export const foundryApplyCore = String.raw`async function waypointApply(data, op
       for (const k of Object.keys(a.abilities)) system.abilities[k] = { value: a.abilities[k] };
       return { _id: a._id, name: a.name, type: 'npc', folder: a.folder, system, flags: a.flags };
     };
-    const list = actors.map(actor);
+    const list = actors.map((a) => pictured(a, actor(a)));
     const knownActors = await save('Actor', list, without('type', 'items', 'prototypeToken'));
     for (const a of knownActors) {
       const doc = game.actors.get(a._id);
       if (doc && a.items) await embed(doc, 'Item', 'items', a.items, 'Actor "' + a.name + '" items', true);
+      if (doc && art[a._id])
+        try {
+          await doc.update({ prototypeToken: { texture: { src: art[a._id] } } });
+        } catch (e) {
+          failed.push('Actor "' + a.name + '" token picture: ' + why(e));
+        }
     }
   } else skipped = actors.length;
 
@@ -186,11 +215,38 @@ export const foundryApplyCore = String.raw`async function waypointApply(data, op
     scenes.push(scene);
   }
   if (scenes.length) {
-    // A scene that is already there keeps the DM's grid, lighting, ownership and scene-bar choices.
-    const knownScenes = await save('Scene', scenes, without('notes', 'navigation', 'ownership', 'grid', 'padding', 'tokenVision'));
+    // Walls, doors and lights from a Dungeon Alchemist export (key "vtt"), and the lighting where this Foundry keeps it.
+    const vttOf = (s) => (s && s.flags && s.flags.world && s.flags.world.waypointVtt) || '';
+    const lighting = (s) =>
+      gen >= 12
+        ? { environment: { darknessLevel: s.darkness || 0, globalLight: { enabled: !!s.globalLight } } }
+        : { darkness: s.darkness || 0, globalLight: !!s.globalLight };
+    const hadVtt = {};
+    for (const s of scenes) {
+      if (game.scenes.has(s._id)) hadVtt[s._id] = vttOf(game.scenes.get(s._id));
+      if (vttOf(s) && !game.scenes.has(s._id)) Object.assign(s, lighting(s));
+      delete s.darkness;
+      delete s.globalLight;
+    }
+    // A scene that is already there keeps the DM's grid, lighting, walls, ownership and scene-bar choices, until a new
+    // export of its map comes from Waypoint.
+    const knownScenes = await save('Scene', scenes, without('notes', 'walls', 'lights', 'navigation', 'ownership', 'grid', 'padding', 'tokenVision'));
     for (const s of knownScenes) {
       const scene = game.scenes.get(s._id);
       if (!scene) continue;
+      if (vttOf(s) !== (hadVtt[s._id] || ''))
+        try {
+          const ours = (coll) => coll.contents.filter((d) => key(d) === 'vtt').map((d) => d.id);
+          const oldWalls = ours(scene.walls),
+            oldLights = ours(scene.lights);
+          if (oldWalls.length) await scene.deleteEmbeddedDocuments('Wall', oldWalls, withExtra({}));
+          if (oldLights.length) await scene.deleteEmbeddedDocuments('AmbientLight', oldLights, withExtra({}));
+          if (s.walls && s.walls.length) await scene.createEmbeddedDocuments('Wall', s.walls, withExtra({}));
+          if (s.lights && s.lights.length) await scene.createEmbeddedDocuments('AmbientLight', s.lights, withExtra({}));
+          if (vttOf(s)) await scene.update(Object.assign({ grid: s.grid, tokenVision: s.tokenVision }, lighting(s)), withExtra({}));
+        } catch (e) {
+          failed.push('Scene "' + s.name + '" walls and lights: ' + why(e));
+        }
       if (onLevel && images[s._id])
         try {
           const level = scene.initialLevel || scene.firstLevel || (scene.levels && scene.levels.contents[0]);

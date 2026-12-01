@@ -65,11 +65,15 @@ import {
   onFoundryEvents,
   pairingFor,
   refreshFoundry,
+  followScene,
+  readyShowDrop,
   showInFoundry,
   syncCampaign,
   useFoundryLive,
 } from '../lib/foundry-live';
 import { loadBase } from './creature-stats';
+import { savedScene, sceneChanged } from '../lib/scene-now';
+import { guessMap, linkedMap, linkSceneMap, sceneMapFor } from '../lib/scene-maps';
 
 const errorText = (e: unknown, fallback: string) => (e instanceof Error ? e.message : fallback);
 const clock = (at: number) =>
@@ -267,6 +271,20 @@ export function FoundryKeeper({
     }, 2500);
     return () => clearTimeout(t);
   }, [campaign, id, online, auto]);
+  // Foundry following the scene: when the table moves to another scene here, Foundry shows that scene's map.
+  useEffect(() => {
+    if (!id || !online) return;
+    const go = (e: Event) => {
+      const { campaign: c, session: s } = latest.current;
+      if ((e as CustomEvent<string>).detail !== s.id) return;
+      const f = foundryOf(c);
+      if (!f.follow || !f.parts.includes('maps')) return;
+      const map = sceneMapFor(c, s.id, savedScene(s.id));
+      if (map) void followScene(c, id, map);
+    };
+    window.addEventListener(sceneChanged, go);
+    return () => window.removeEventListener(sceneChanged, go);
+  }, [id, online]);
   const briefKey = online && id ? id : '';
   useEffect(() => {
     if (!briefKey) return;
@@ -901,12 +919,71 @@ function FoundryDirector({
   );
 }
 
+// In the Now bar: the map that goes with the scene the table is in, and whether Foundry switches to it when the scene
+// changes. Until the DM picks one, the map whose name fits the scene's is used.
+export function FoundrySceneMap({
+  campaign,
+  session,
+  scene,
+  update,
+}: {
+  campaign: Campaign;
+  session: Session;
+  scene: string;
+  update: (fn: (c: Campaign) => Campaign) => void;
+}) {
+  const { live, pairing, online } = useFoundryWorld(campaign);
+  const maps = memoryOf(campaign).maps || [];
+  const f = foundryOf(campaign);
+  if (!pairing || !online || !f.parts.includes('maps') || !maps.length) return null;
+  const picked = scene ? linkedMap(campaign, session.id, scene) : undefined;
+  const guess = scene ? guessMap(maps, scene) : undefined;
+  return (
+    <span className="scene-foundry">
+      {scene && (
+        <select
+          aria-label="Foundry map for this scene"
+          title="The map Foundry shows for this scene"
+          value={picked === undefined ? '*' : picked}
+          onChange={(e) =>
+            update((c) =>
+              linkSceneMap(c, session.id, scene, e.target.value === '*' ? null : e.target.value),
+            )
+          }
+        >
+          <option value="*">{guess ? 'Map: ' + guess.title : 'Map: none by its name'}</option>
+          <option value="">No map</option>
+          {maps.map((m) => (
+            <option key={m.id} value={m.id}>
+              {m.title}
+            </option>
+          ))}
+        </select>
+      )}
+      <label title="When the scene changes here, Foundry shows its map to every player">
+        <input
+          type="checkbox"
+          checked={!!f.follow}
+          onChange={(e) => update((c) => setFoundry(c, { follow: e.target.checked }))}
+        />{' '}
+        Foundry follows
+      </label>
+      {f.follow && live.follow && (
+        <small className="muted" role="status">
+          {live.follow}
+        </small>
+      )}
+    </span>
+  );
+}
+
 export function FoundryShowButton({
   campaign,
   handout,
   page,
   map,
   label = 'Show in Foundry',
+  name = '',
   disabled = '',
 }: {
   campaign: Campaign;
@@ -915,6 +992,8 @@ export function FoundryShowButton({
   page?: string;
   map?: string;
   label?: string;
+  // What it is called, for Foundry's word if a drag of it fails.
+  name?: string;
   // Why it cannot be shown yet, if it cannot.
   disabled?: string;
 }) {
@@ -930,8 +1009,20 @@ export function FoundryShowButton({
         disabled={state.busy || !!disabled}
         title={
           disabled ||
-          (map ? 'Makes this map the scene every player sees' : 'Opens this for every player')
+          (map ? 'Makes this map the scene every player sees' : 'Opens this for every player') +
+            '. Or drag it onto Foundry’s map.'
         }
+        // Dropped on Foundry's map, the Waypoint Bridge module shows it as this button would.
+        draggable={!disabled}
+        onDragStart={(e) => {
+          const id = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+          e.dataTransfer.effectAllowed = 'copy';
+          e.dataTransfer.setData(
+            'text/plain',
+            JSON.stringify({ type: 'WaypointShow', id, name: name || (map ? 'the map' : 'it') }),
+          );
+          void readyShowDrop(campaign, pairing.id, id, { handout, page, map }).catch(() => {});
+        }}
         onClick={() => {
           setState({ busy: true, said: '' });
           showInFoundry(campaign, pairing.id, { handout, page, map }).then(

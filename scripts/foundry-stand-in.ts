@@ -67,6 +67,8 @@ export function mockWorld(
       ['notes', 'Note'],
       ['tokens', 'Token'],
       ['regions', 'Region'],
+      ['walls', 'Wall'],
+      ['lights', 'AmbientLight'],
       ...(gen >= 14 ? [['levels', 'Level'] as [string, string]] : []),
     ],
     Actor: [['items', 'Item']],
@@ -113,7 +115,8 @@ export function mockWorld(
       };
       doc.createEmbeddedDocuments = async (t: string, add: any[], o: any) => {
         const list = listOf(t);
-        if (t !== 'Token') assert.ok(o?.keepId, 'embedded ids kept');
+        // Foundry makes the ids of tokens, walls and lights; Waypoint's other embedded documents keep their own.
+        if (!['Token', 'Wall', 'AmbientLight'].includes(t)) assert.ok(o?.keepId, 'embedded ids kept');
         const out = [];
         for (const e of add) {
           const id = e._id || 'tok' + String(++made).padStart(13, '0');
@@ -139,6 +142,11 @@ export function mockWorld(
         for (const id of ids) list.delete(id);
       };
     }
+    doc.update = async (change: any) => {
+      if ((n || []).some(([field]) => field in change)) throw Error('Embedded documents in an update');
+      merge(doc, change);
+      return doc;
+    };
     if (type === 'Scene') {
       if (gen >= 14) {
         assert.ok(!('background' in data), 'Foundry 14 keeps the image on a level');

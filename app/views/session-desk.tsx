@@ -450,6 +450,7 @@ export function SessionDeskView() {
                 onAdapt={coachPrompt}
                 targetId={targetHit?.kind === 'Play' ? targetHit.id : undefined}
                 hideSearch={live && !!memory.playbook}
+                update={update}
               />
               <button className="unexpected" onClick={() => record()}>
                 <span className="unexpected-icon">
