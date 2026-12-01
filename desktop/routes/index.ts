@@ -19,13 +19,16 @@ const routes = [
   foundryRoute,
   updateRoute,
 ];
+// The campaign save carries every map picture, so the cap leaves room for a campaign's full set of maps (48 at up to
+// 6 MB each) and the rest of its data. A string much larger than this nears what V8 can hold at all.
+const BODY_LIMIT = 400_000_000;
 
 export async function route(req: LocalRequest): Promise<LocalResponse> {
   if (
     !req ||
     typeof req.path !== 'string' ||
     !['GET', 'POST'].includes(req.method) ||
-    (req.body && req.body.length > 64000000)
+    (req.body && req.body.length > BODY_LIMIT)
   )
     return { status: 400, body: { error: 'Invalid local request.' } };
   for (const answer of routes) {
