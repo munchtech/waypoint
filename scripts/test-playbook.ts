@@ -2992,13 +2992,13 @@ await asyncTest(
     const asset = async () => 'waypoint/belfry.webp';
     assert.deepEqual((await apply(bundle, { gen: 13, asset })).failed, []);
     const scene = W.store.Scene.get(id);
-    const walls = () => scene.walls.contents.map((w: any) => (w.flags?.world?.waypoint === 'vtt' ? [w.c, w.door, w.sight] : 'mine'));
+    const walls = () => scene.walls.contents.map((w: { c: number[]; door: number; sight: number; flags?: { world?: { waypoint?: string } } }) => (w.flags?.world?.waypoint === 'vtt' ? [w.c, w.door, w.sight] : 'mine'));
     assert.deepEqual(walls(), [
       [[0, 0, 140, 0], 0, 20],
       [[140, 0, 280, 0], 1, 10],
     ]);
     assert.deepEqual(
-      scene.lights.contents.map((l: any) => [l.x, l.y, l.config.dim, l.config.bright, l.config.color]),
+      scene.lights.contents.map((l: { x: number; y: number; config: { dim: number; bright: number; color: string } }) => [l.x, l.y, l.config.dim, l.config.bright, l.config.color]),
       [[700, 700, 30, 15, '#ff9900']],
     );
     assert.deepEqual(
@@ -3006,7 +3006,7 @@ await asyncTest(
       [0.4, false, 140, true],
     );
     // Pins sit where they do on the picture, at the export's size.
-    assert.equal(scene.notes.contents.find((n: any) => n.text === 'Dock').x, 280);
+    assert.equal(scene.notes.contents.find((n: { text: string }) => n.text === 'Dock').x, 280);
     // Synced again: the DM's own wall and grid stay. A new export replaces Waypoint's walls and lights, not the DM's.
     await scene.createEmbeddedDocuments('Wall', [{ c: [5, 5, 6, 6], flags: {} }], {});
     scene.grid.size = 150;
