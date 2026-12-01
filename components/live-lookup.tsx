@@ -13,12 +13,15 @@ export default function LiveLookup({
   pb,
   onPlayed,
   onQuick,
+  onIdea,
 }: {
   campaign: Campaign;
   session: Session;
   pb: Playbook;
   onPlayed: (play: Play, sessionId?: string) => void;
   onQuick?: (play: Play, sessionId?: string) => void;
+  // Starts a response in Create an idea from what the players did, when no play covers it.
+  onIdea?: (what: string) => void;
 }) {
   const [query, setQuery] = useState(''),
     [open, setOpen] = useState(''),
@@ -116,7 +119,12 @@ export default function LiveLookup({
         ) : (
           <p className="tiny muted" role="status">
             No prepared play matches. Use the four responses: can it happen, what does it cost, how
-            does the world react, what door does it open?
+            does the world react, what door does it open?{' '}
+            {onIdea && (
+              <button className="text-button" onClick={() => onIdea(query.trim())}>
+                Make a response for this
+              </button>
+            )}
           </p>
         ))}
       {coming.length > 0 && (

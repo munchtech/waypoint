@@ -249,6 +249,7 @@ export default function Foresight({
     [reviewing, setReviewing] = useState(false);
   // The play opened on this page, and the rule from tonight's list being read here.
   const [openPlay, setOpenPlay] = useState<string | null>(null),
+    [showBlocked, setShowBlocked] = useState(false),
     [rulePeek, setRulePeek] = useState<{ name: string; entry?: RuleEntry; error?: string } | null>(
       null,
     );
@@ -485,7 +486,7 @@ export default function Foresight({
   // A play from "Prep in an hour" opens on this page: in the list below when it is there, under the list when not.
   const beyond =
     openPlay && !likely.some((r) => r.play.id === openPlay)
-      ? ranked.find((r) => r.play.id === openPlay)
+      ? tiers.flatMap((t) => t.plays).find((r) => r.play.id === openPlay)
       : undefined;
   function showPlay(id: string) {
     setOpenPlay(id);
@@ -757,11 +758,32 @@ export default function Foresight({
               <p className="tiny muted">
                 {count(blockedCount, 'play')} for this session {blockedCount === 1 ? 'is' : 'are'}{' '}
                 not possible with the current world state.{' '}
-                <button className="text-button" onClick={() => onPaths()}>
-                  Show {blockedCount === 1 ? 'it' : 'them'}
+                <button
+                  className="text-button"
+                  aria-expanded={showBlocked}
+                  onClick={() => setShowBlocked(!showBlocked)}
+                >
+                  {showBlocked ? 'Hide' : 'Show'} {blockedCount === 1 ? 'it' : 'them'}
                 </button>
               </p>
             )}
+            {showBlocked &&
+              ranked
+                .filter((r) => !r.possible)
+                .map((r) => (
+                  <div key={r.play.id} data-prep-play={r.play.id}>
+                    <PlayCard
+                      play={r.play}
+                      pb={pb}
+                      label={r.reasons.join(' · ') || undefined}
+                      open={openPlay === r.play.id}
+                      recorded={recorded.has(r.play.id)}
+                      onToggle={() => setOpenPlay(openPlay === r.play.id ? null : r.play.id)}
+                      onPlayed={onPlayed}
+                      onQuick={onQuick}
+                    />
+                  </div>
+                ))}
           </section>
           {encounters.length > 0 && (
             <section className="paper">

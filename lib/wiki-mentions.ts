@@ -24,6 +24,9 @@ const genericAliases = new Set([
   'merchant',
   'merchants',
 ]);
+// A single lower-case word in a page's aliases ("road", "sell", "pacing") is a search word: it finds the page but would turn
+// everyday prose into links, so only names with a capital, a hyphen or more than one word ("ferry-folk", "empty chair") link.
+const searchWord = (alias: string) => /^[\p{Ll}\p{N}'’]+$/u.test(alias);
 // Three-letter names (Ila, Tam, Eld) link only when written exactly as on the page, capital first, so "ila" or "TAM" stay plain text.
 const shortName = (name: string) => /^\p{Lu}\p{Ll}{2}$/u.test(name);
 // Titles and ranks people are called by but that aren't their names: "Hushman Tobias Quill" is also just "Tobias Quill".
@@ -101,7 +104,10 @@ export function mentionIndex(pages: WikiPage[], excludeId?: string, creatures: s
     const aliases = page.aliases
       .split(/[,;\n]/)
       .map((name) => name.trim())
-      .filter((name) => !genericAliases.has(name.toLocaleLowerCase()) && !/^\d+$/.test(name));
+      .filter(
+        (name) =>
+          !genericAliases.has(name.toLocaleLowerCase()) && !/^\d+$/.test(name) && !searchWord(name),
+      );
     const derived = titleNames(page);
     for (const name of [page.title, ...derived.names, ...aliases]
       .map((name) => name.trim())

@@ -127,10 +127,12 @@ export default function PlayCard({
               Not possible now: {blocked.join('; ')}.
             </p>
           )}
-          <p className="why">{play.why}</p>
+          <p className="why">
+            <InlineMarks text={play.why} />
+          </p>
           {play.tells && (
             <p className="play-tells">
-              <strong>You’ll see it coming</strong> {play.tells}
+              <strong>You’ll see it coming</strong> <InlineMarks text={play.tells} />
             </p>
           )}
           {play.readAloud && (
@@ -146,11 +148,15 @@ export default function PlayCard({
           <div className="response-grid">
             <div>
               <h4>Your next move</h4>
-              <p>{play.response}</p>
+              <p>
+                <InlineMarks text={play.response} />
+              </p>
             </div>
             <div>
               <h4>What changes</h4>
-              <p>{play.consequence}</p>
+              <p>
+                <InlineMarks text={play.consequence} />
+              </p>
             </div>
           </div>
           {play.rules && (
@@ -165,7 +171,7 @@ export default function PlayCard({
             <p className="play-later">
               <GitBranch size={14} />
               <span>
-                <strong>Down the line</strong> {play.later}
+                <strong>Down the line</strong> <InlineMarks text={play.later} />
               </span>
             </p>
           )}
@@ -175,7 +181,7 @@ export default function PlayCard({
             <div className="fallback">
               <GitBranch size={15} />
               <p>
-                <strong>If things go sideways</strong> {play.fallback}
+                <strong>If things go sideways</strong> <InlineMarks text={play.fallback} />
               </p>
             </div>
           )}

@@ -311,7 +311,19 @@ run(async (args) => {
   check(
     'Possibilities are grouped by the guide scenes',
     (await s.run('document.querySelectorAll(".scene-group").length')) >= 5 &&
-      /Scene 1: The old dock/.test(await text('.scene-group')),
+      /Scene 1: The old dock/.test(
+        await s.run(
+          '[...document.querySelectorAll(".scene-group summary")].map((e) => e.innerText).join(" ")',
+        ),
+      ),
+  );
+  check(
+    'the scene jumped to in the notes is the Now scene, first and open',
+    /^Scene 4/.test(
+      await s.run('document.querySelector("[aria-label=\\"Current scene\\"]")?.value'),
+    ) &&
+      (await s.run('document.querySelector(".scene-group")?.open')) === true &&
+      /^Scene 4/.test(await text('.scene-group summary')),
   );
   await shot('09g-possibilities-scenes');
   await s.clickText('Live mode');

@@ -4,7 +4,7 @@ import { useMentionRenderer } from './campaign-links';
 export default function InlineMarks({ text }: { text: string }) {
   const mention = useMentionRenderer(undefined, true),
     seen = new Set<string>();
-  const parts = text.split(/(\*\*[^*\n]+\*\*|\*[^*\n]+\*)/g);
+  const parts = (text || '').split(/(\*\*[^*\n]+\*\*|\*[^*\n]+\*)/g);
   return (
     <>
       {parts.map((part, i) =>

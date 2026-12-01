@@ -187,8 +187,9 @@ export default function SessionWrapUp({
         <div className="recap-draft wrap-preview">
           <h3>Next session opens with</h3>
           <p className="tiny muted">
-            Drafted from your outcomes, markers, ledger and bargains. Fix anything wrong here before
-            you finish; it shows in next session’s prep brief.
+            Drafted from your outcomes, markers, ledger and bargains, and shown in next session’s
+            prep brief. If a line is wrong, fix its outcome above (or its marker in the Table log)
+            before you finish.
           </p>
           {preview.map(([title, list]) => (
             <div key={title}>

@@ -116,6 +116,21 @@ assert(
   ).some((part) => part.pageId),
   'Generic words and years must not become alias links',
 );
+{
+  const roads = mentionIndex([{ ...page, aliases: 'road, travel, ferry-folk, coast road' }]);
+  assert.deepEqual(
+    splitMentions(
+      'They travel the road with the ferry-folk to the coast road.',
+      roads,
+      new Set(),
+      true,
+    )
+      .filter((part) => part.pageId)
+      .map((part) => part.text),
+    ['ferry-folk', 'coast road'],
+    'Lower-case one-word aliases stay search words; hyphenated and multi-word ones link',
+  );
+}
 // "The Landing" and "Landing House" are two pages; "the Landing House" is the second one, whole.
 const houses = splitMentions(
   'At the Landing House, then the Landing.',

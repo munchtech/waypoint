@@ -14,7 +14,7 @@ import LastTime from '../../components/last-time';
 import Welcome from '../../components/welcome';
 import SetupChecklist from '../../components/setup-checklist';
 import IdeaStarters, { sceneName } from '../../components/idea-starters';
-import { useNowScene } from '../../lib/scene-now';
+import { sessionScenes, useNowScene } from '../../lib/scene-now';
 import { draftPage, memoryOf } from '../../lib/memory';
 import { pageName } from '../../lib/page-name';
 import { trackerStatus } from '../../lib/trackers';
@@ -121,6 +121,10 @@ export function SessionDeskView() {
   const jump = (title: string) => {
     setJumped({ session: session.id, title });
     jumpToHeading(title);
+    // Jumping to a scene in the notes makes it the scene you're in, for Paths and Create an idea too.
+    // ("Scene 3: The port (optional)" is the heading of the plays' "Scene 3: The port".)
+    const scene = sessionScenes(session).find((s) => title === s || title.startsWith(s + ' ('));
+    if (scene) setNowScene(scene);
   };
   const planGuide = useMemo(() => {
     const names = [
@@ -329,6 +333,11 @@ export function SessionDeskView() {
               pb={memory.playbook}
               onPlayed={played}
               onQuick={(p, sid) => quickRecord(p as Branch, sid)}
+              onIdea={(what) =>
+                coachPrompt(
+                  `The players just did this, and no prepared play covers it: ${what}\nGive me a concise, playable DM response for this scene.`,
+                )
+              }
             />
           )}
           {live && (

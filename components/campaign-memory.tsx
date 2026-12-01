@@ -635,6 +635,8 @@ export default function CampaignMemory({
                   Aliases
                   <input
                     value={draft.aliases}
+                    placeholder="Other names, separated by commas"
+                    title="Names with a capital (or more than one word) link in your notes. A single lower-case word only helps search find the page."
                     onChange={(e) => setDraft({ ...draft, aliases: e.target.value })}
                   />
                 </label>
