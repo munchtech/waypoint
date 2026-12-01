@@ -36,6 +36,8 @@ import { tween } from '../lib/motion';
 import { FoundryShowButton } from './foundry-live';
 import {
   MAP_IMAGE_MAX,
+  MAP_SIDE,
+  VTT_SIDE,
   MAP_LIMIT,
   PIN_LIMIT,
   distanceText,
@@ -229,8 +231,9 @@ function visibleLabels(
 
 const count = (n: number, one: string) => n + ' ' + one + (n === 1 ? '' : 's');
 
-// Shrink the image to fit MAP_SIDE and store it as WebP (JPEG where WebP cannot be written), lowering quality until it fits.
-async function readMapImage(file: File) {
+// Shrink the image to fit `side` and store it as WebP (JPEG where WebP cannot be written), lowering quality until it fits.
+// A full-size picture too detailed to keep is kept at the usual size instead.
+async function readMapImage(file: File, side = MAP_SIDE) {
   if (!/^image\/(png|jpeg|webp)$/.test(file.type))
     throw new Error('Choose a PNG, JPEG or WebP image.');
   if (file.size > 80_000_000) throw new Error('That image is too large. Choose one under 80 MB.');
@@ -240,18 +243,27 @@ async function readMapImage(file: File) {
   } catch {
     throw new Error('That image could not be read.');
   }
-  const { width, height } = fitted(bitmap.width, bitmap.height);
+  try {
+    const kept = keepMap(bitmap, side) || (side > MAP_SIDE ? keepMap(bitmap, MAP_SIDE) : null);
+    if (!kept) throw new Error('That map has too much detail to keep. Try a smaller image.');
+    return kept;
+  } finally {
+    bitmap.close();
+  }
+}
+
+function keepMap(bitmap: ImageBitmap, side: number) {
+  const { width, height } = fitted(bitmap.width, bitmap.height, side);
   const canvas = document.createElement('canvas');
   canvas.width = width;
   canvas.height = height;
   canvas.getContext('2d')!.drawImage(bitmap, 0, 0, width, height);
-  bitmap.close();
   for (const quality of [0.85, 0.72, 0.6, 0.45]) {
     let image = canvas.toDataURL('image/webp', quality);
     if (!image.startsWith('data:image/webp')) image = canvas.toDataURL('image/jpeg', quality);
     if (image.length <= MAP_IMAGE_MAX) return { image, width, height };
   }
-  throw new Error('That map has too much detail to keep. Try a smaller image.');
+  return null;
 }
 
 // The map's name saves when the field is left with something in it; an empty name goes back to the saved one.
@@ -602,8 +614,8 @@ export default function CampaignMaps({
     for (const [i, p] of pairs.entries()) {
       setMessage(`Adding ${p.title} (${i + 1} of ${pairs.length})…`);
       try {
-        const read = await readMapImage(p.image);
         const vtt = p.scene ? readVtt(JSON.parse(await p.scene.text())) : null;
+        const read = await readMapImage(p.image, vtt ? VTT_SIDE : MAP_SIDE);
         if (vtt) walls++;
         const now = new Date().toISOString();
         const had = maps.find((m) => same(m.title, p.title));

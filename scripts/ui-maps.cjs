@@ -355,11 +355,11 @@ run(async (args) => {
     // Each becomes a map with its walls and grid; picked again, they update the same maps.
     const addDa = (dark) =>
       s.run(`(async()=>{const dt=new DataTransfer();
-      const scene={name:'Belfry',width:1400,height:1050,grid:140,gridDistance:5,gridUnits:'ft',darkness:${dark},globalLight:false,
+      const scene={name:'Belfry',width:2800,height:2100,grid:140,gridDistance:5,gridUnits:'ft',darkness:${dark},globalLight:false,
         walls:[{c:[0,0,140,0],move:1,sense:1,sound:1,door:0,ds:0},{c:[140,0,280,0],move:1,sense:2,sound:1,door:1,ds:0}],
         lights:[{x:700,y:700,dim:30,bright:15,tintColor:'#ff9900',tintAlpha:0.4}]};
-      for (const n of ['Belfry_00','Belfry_01']){const c=document.createElement('canvas');c.width=1400;c.height=1050;
-        const g=c.getContext('2d');g.fillStyle=n.endsWith('0')?'#7a6a55':'#556a7a';g.fillRect(0,0,1400,1050);
+      for (const n of ['Belfry_00','Belfry_01']){const c=document.createElement('canvas');c.width=2800;c.height=2100;
+        const g=c.getContext('2d');g.fillStyle=n.endsWith('0')?'#7a6a55':'#556a7a';g.fillRect(0,0,2800,2100);
         const b=await new Promise(r=>c.toBlob(r,'image/jpeg',0.8));dt.items.add(new File([b],n+'.jpg',{type:'image/jpeg'}));
         dt.items.add(new File([JSON.stringify(scene)],n+'.json',{type:'application/json'}))}
       dt.items.add(new File(['{}'],'Lost.json',{type:'application/json'}));
@@ -368,8 +368,9 @@ run(async (args) => {
     await wait('/2 maps added, all with walls, doors and lights/.test(document.querySelector(".maps-view [role=status]")?.textContent||"")', 'the DA message');
     await s.settle(300);
     assert.deepEqual(
-      maps().map((x) => [x.title, x.vtt.walls.length, x.vtt.lights.length, x.vtt.darkness, x.grid.type]),
-      [['Belfry (level 1)', 2, 1, 0.4, 'square'], ['Belfry (level 2)', 2, 1, 0.4, 'square']],
+      maps().map((x) => [x.title, x.vtt.walls.length, x.vtt.lights.length, x.vtt.darkness, x.grid.type, x.width]),
+      // Kept at full size, past the 2400 an ordinary map is shrunk to, so Foundry shows it sharp.
+      [['Belfry (level 1)', 2, 1, 0.4, 'square', 2800], ['Belfry (level 2)', 2, 1, 0.4, 'square', 2800]],
     );
     assert.match(await s.run('document.querySelector(".maps-view [role=alert]")?.textContent||""'), /Lost\.json: no picture of the same name/);
     const ids = maps().map((x) => x.id);

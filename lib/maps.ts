@@ -8,7 +8,10 @@ export const MAP_IMAGE_MAX = 6_000_000,
   FOG_LIMIT = 4000,
   WALL_LIMIT = 8000,
   LIGHT_LIMIT = 800;
-const MAP_SIDE = 2400;
+export const MAP_SIDE = 2400,
+  // A map with walls from Dungeon Alchemist keeps its picture's full size (up to what Foundry can draw), so Foundry
+  // doesn't stretch a smaller copy across the scene.
+  VTT_SIDE = 8192;
 export const mapImage = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/;
 
 // What a pin marks. A pin without a kind takes one from its wiki page.
