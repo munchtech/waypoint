@@ -190,7 +190,8 @@ export const foundryApplyCore = String.raw`async function waypointApply(data, op
   } else skipped = actors.length;
 
   // Maps become scenes, hidden from the scene bar. The image comes from Waypoint (opts.asset uploads it into Foundry's
-  // data folder); pins become notes, each linked to a journal entry, so a note shows only to those who can see its entry.
+  // data folder); shared pins become notes, each linked to a journal entry players can see, and the DM's own pins become
+// hidden text drawings, which only the GM sees.
   // Foundry 14 keeps a scene's image on its level; older versions keep it on the scene. A scene that is already there
   // keeps its image when no new one came.
   const onLevel = gen >= 14;
@@ -237,7 +238,7 @@ export const foundryApplyCore = String.raw`async function waypointApply(data, op
     }
     // A scene that is already there keeps the DM's grid, lighting, walls, ownership and scene-bar choices, until a new
     // export of its map comes from Waypoint.
-    const knownScenes = await save('Scene', scenes, without('notes', 'walls', 'lights', 'navigation', 'ownership', 'grid', 'padding', 'tokenVision'));
+    const knownScenes = await save('Scene', scenes, without('notes', 'drawings', 'walls', 'lights', 'navigation', 'ownership', 'grid', 'padding', 'tokenVision'));
     for (const s of knownScenes) {
       const scene = game.scenes.get(s._id);
       if (!scene) continue;
@@ -264,6 +265,8 @@ export const foundryApplyCore = String.raw`async function waypointApply(data, op
           failed.push('Scene "' + s.name + '" image: ' + why(e));
         }
       await embed(scene, 'Note', 'notes', s.notes, 'Scene "' + s.name + '" pins', true);
+      // The DM's own pins, as hidden labels. A Waypoint before them sent none, and leaves the DM's own drawings alone.
+      await embed(scene, 'Drawing', 'drawings', s.drawings || [], 'Scene "' + s.name + '" DM labels', true);
     }
   }
 

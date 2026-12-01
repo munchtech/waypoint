@@ -65,6 +65,7 @@ export function mockWorld(
     RollTable: [['results', 'TableResult']],
     Scene: [
       ['notes', 'Note'],
+      ['drawings', 'Drawing'],
       ['tokens', 'Token'],
       ['regions', 'Region'],
       ['walls', 'Wall'],
@@ -119,7 +120,8 @@ export function mockWorld(
       doc.createEmbeddedDocuments = async (t: string, add: any[], o: any) => {
         const list = listOf(t);
         // Foundry makes the ids of tokens, walls and lights; Waypoint's other embedded documents keep their own.
-        if (!['Token', 'Wall', 'AmbientLight'].includes(t)) assert.ok(o?.keepId, 'embedded ids kept');
+        if (!['Token', 'Wall', 'AmbientLight'].includes(t))
+          assert.ok(o?.keepId, 'embedded ids kept');
         const out = [];
         for (const e of add) {
           const id = e._id || 'tok' + String(++made).padStart(13, '0');
@@ -146,7 +148,8 @@ export function mockWorld(
       };
     }
     doc.update = async (change: any) => {
-      if ((n || []).some(([field]) => field in change)) throw Error('Embedded documents in an update');
+      if ((n || []).some(([field]) => field in change))
+        throw Error('Embedded documents in an update');
       merge(doc, change);
       return doc;
     };
@@ -447,7 +450,8 @@ export function mockWorld(
     playlists,
     scenes: Object.assign(store.Scene, {
       viewed: tavern,
-      preload: async (id: string, everyone?: boolean) => void preloads.push({ id, everyone: !!everyone }),
+      preload: async (id: string, everyone?: boolean) =>
+        void preloads.push({ id, everyone: !!everyone }),
     }),
     time: {
       worldTime: 0,
@@ -491,7 +495,12 @@ export function mockWorld(
     audio: {
       AudioHelper: {
         play: async (data: any, everyone: boolean) => {
-          played.push({ src: data.src, volume: data.volume, loop: !!data.loop, everyone: !!everyone });
+          played.push({
+            src: data.src,
+            volume: data.volume,
+            loop: !!data.loop,
+            everyone: !!everyone,
+          });
           return {};
         },
       },

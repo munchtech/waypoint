@@ -199,6 +199,11 @@ run(async (args) => {
       ['Old dock'],
       'Only the shared pin is on the scene',
     );
+    assert.deepEqual(
+      [...scene.drawings.values()].map((d) => [d.text, d.hidden, key(d)]),
+      [['Smugglers’ cave', true, 'pin:m-quays:p2']],
+      'The DM pin is a label only the GM sees',
+    );
     await shot('panel-connected', '.foundry-live .foundry-sync');
 
     // Token pictures go in as a batch, named for their creatures; the next sync puts each on its stat block's actor, once.
@@ -220,15 +225,23 @@ run(async (args) => {
       ),
     );
     const art = (camp().memory.tokens || []).find((t) => t.name === actor.name);
-    assert(art && /^data:image\/(webp|png);base64,/.test(art.image), 'The picture is kept, small and square');
+    assert(
+      art && /^data:image\/(webp|png);base64,/.test(art.image),
+      'The picture is kept, small and square',
+    );
     assert.equal(await s.run("document.querySelectorAll('.token-art-list li').length"), 2);
     await shot('token-art', '.token-art');
     await click('Sync now', '.foundry-live');
-    await waitFor('the actor’s token picture', () =>
-      /^waypoint\/tokens\//.test(W.store.Actor.get(actor.id)?.prototypeToken?.texture?.src || ''),
+    await waitFor(
+      'the actor’s token picture',
+      () =>
+        /^waypoint\/tokens\//.test(W.store.Actor.get(actor.id)?.prototypeToken?.texture?.src || ''),
       60000,
     );
-    assert.equal(W.store.Actor.get(actor.id).img, W.store.Actor.get(actor.id).prototypeToken.texture.src);
+    assert.equal(
+      W.store.Actor.get(actor.id).img,
+      W.store.Actor.get(actor.id).prototypeToken.texture.src,
+    );
     assert.equal(W.uploads.length, 2, 'The token picture uploads once');
 
     // Foundry's chat comes into this session's table log; the DM can say a line back.
@@ -447,6 +460,13 @@ run(async (args) => {
     await waitFor('the pin to move', () => {
       const p = camp().memory.maps[0].pins.find((x) => x.id === 'p1');
       return p.x === 0.3 && p.y === 0.5;
+    });
+    // So does the DM pin's hidden label, by its middle.
+    const cave = [...scene.drawings.values()][0];
+    await cave.update({ x: 700 - cave.shape.width / 2, y: 200 - cave.shape.height / 2 }, {});
+    await waitFor('the DM pin to move', () => {
+      const p = camp().memory.maps[0].pins.find((x) => x.id === 'p2');
+      return p.x === 0.7 && p.y === 0.25;
     });
     await scene.createEmbeddedDocuments(
       'Note',

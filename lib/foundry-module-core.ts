@@ -780,6 +780,15 @@ function listen() {
     if (!k || k.indexOf('pin:') !== 0 || !note.parent) return;
     queue(Object.assign({ type: 'pin', key: k, campaign: campaignOf(note.parent) }, where(note)));
   });
+  // A DM-only pin is a hidden text drawing with the pin's key; where it is goes as its middle.
+  Hooks.on('updateDrawing', (drawing, changed, options) => {
+    if ((options && options.waypoint) || !changed || (changed.x === undefined && changed.y === undefined)) return;
+    const k = key(drawing);
+    if (!k || k.indexOf('pin:') !== 0 || !drawing.parent) return;
+    const shape = drawing.shape || {};
+    const middle = { parent: drawing.parent, x: drawing.x + (shape.width || 0) / 2, y: drawing.y + (shape.height || 0) / 2 };
+    queue(Object.assign({ type: 'pin', key: k, campaign: campaignOf(drawing.parent) }, where(middle)));
+  });
   Hooks.on('createNote', (note, options) => {
     if ((options && options.waypoint) || key(note)) return;
     const scene = note.parent;

@@ -2792,6 +2792,19 @@ test('a live sync keeps DM-only pages and pins GM-only, and puts only shared pin
       ['Old gate', 900, 720],
     ],
   );
+  // The DM's own pin is a label only the GM sees, centred on the pin, with the pin's key so dragging it moves the pin.
+  assert.deepEqual(
+    scene.drawings.map((d) => [d.text, d.hidden, d.flags.world.waypoint]),
+    [['Smugglers’ cave', true, 'pin:m1:' + memoryOf(live).maps![0].pins[1].id]],
+  );
+  const label = scene.drawings[0];
+  assert.deepEqual(
+    [label.x + label.shape.width / 2, label.y + label.shape.height / 2].map(Math.round),
+    [
+      Math.round(memoryOf(live).maps![0].pins[1].x * scene.width),
+      Math.round(memoryOf(live).maps![0].pins[1].y * scene.height),
+    ],
+  );
   // Every note opens an entry players may read, so no note shows what they shouldn't see.
   for (const n of scene.notes) assert.equal(entries.get(n.entryId)!.ownership.default, OBSERVER);
   assert.equal(scene.notes[0].entryId, byKey(bundle, 'page:' + liveKnown.id)._id);
@@ -2932,7 +2945,10 @@ const daScene = {
     { c: [140, 0, 280, 0], move: 1, sense: 2, sound: 1, door: 1, ds: 0 },
     { c: [1, 2, 3] },
   ],
-  lights: [{ x: 700, y: 700, dim: 30, bright: 15, tintColor: '#ff9900', tintAlpha: 0.4 }, { x: 'a' }],
+  lights: [
+    { x: 700, y: 700, dim: 30, bright: 15, tintColor: '#ff9900', tintAlpha: 0.4 },
+    { x: 'a' },
+  ],
 };
 test('a Dungeon Alchemist export reads as walls, doors and lights, and its files pair by name', () => {
   const vtt = readVtt(daScene);
@@ -2940,8 +2956,13 @@ test('a Dungeon Alchemist export reads as walls, doors and lights, and its files
     [0, 0, 140, 0, 20, 20, 20, 20, 0, 0],
     [140, 0, 280, 0, 20, 10, 10, 20, 1, 0],
   ]);
-  assert.deepEqual(vtt.lights, [{ x: 700, y: 700, dim: 30, bright: 15, color: '#ff9900', alpha: 0.4 }]);
-  assert.deepEqual([vtt.width, vtt.height, vtt.grid, vtt.distance, vtt.units, vtt.darkness], [2800, 2100, 140, 5, 'ft', 0.4]);
+  assert.deepEqual(vtt.lights, [
+    { x: 700, y: 700, dim: 30, bright: 15, color: '#ff9900', alpha: 0.4 },
+  ]);
+  assert.deepEqual(
+    [vtt.width, vtt.height, vtt.grid, vtt.distance, vtt.units, vtt.darkness],
+    [2800, 2100, 140, 5, 'ft', 0.4],
+  );
   // A Foundry 10 or newer scene file reads the same.
   const v10 = readVtt({
     width: 2800,
@@ -2957,11 +2978,27 @@ test('a Dungeon Alchemist export reads as walls, doors and lights, and its files
   // The map takes the export's grid and size, unless the DM set their own.
   const harbour = memoryOf(live).maps![0];
   const map = withVtt(harbour, vtt);
-  assert.deepEqual([map.grid, map.scale], [{ type: 'square', size: 0.05 }, { across: 100, unit: 'feet' }]);
+  assert.deepEqual(
+    [map.grid, map.scale],
+    [
+      { type: 'square', size: 0.05 },
+      { across: 100, unit: 'feet' },
+    ],
+  );
   const own = withVtt({ ...harbour, scale: { across: 300, unit: 'feet' } }, vtt);
   assert.deepEqual(own.scale, { across: 300, unit: 'feet' });
   // Picked together: each picture with its scene file; a level of a map is named for its level.
-  const files = ['Belfry_00.jpg', 'Belfry_00.json', 'Belfry_01.jpg', 'BELFRY_01.JSON', 'Crypt.png', 'Crypt.json', 'Port.webp', 'Lost.json', 'notes.txt'];
+  const files = [
+    'Belfry_00.jpg',
+    'Belfry_00.json',
+    'Belfry_01.jpg',
+    'BELFRY_01.JSON',
+    'Crypt.png',
+    'Crypt.json',
+    'Port.webp',
+    'Lost.json',
+    'notes.txt',
+  ];
   const p = pairMapFiles(files.map((name) => ({ name })));
   assert.deepEqual(
     p.pairs.map((x) => [x.image.name, x.scene?.name ?? null, x.title]),
@@ -2979,7 +3016,10 @@ await asyncTest(
   'a Dungeon Alchemist map brings its walls, doors, lights and grid to its scene, and a new export replaces only those',
   async () => {
     const harbour = memoryOf(live).maps![0];
-    const withMap = (m: CampaignMap): Campaign => ({ ...live, memory: { ...memoryOf(live), maps: [m] } });
+    const withMap = (m: CampaignMap): Campaign => ({
+      ...live,
+      memory: { ...memoryOf(live), maps: [m] },
+    });
     const { bundle } = liveBundle(withMap(withVtt(harbour, readVtt(daScene))), ['maps'], 'T');
     const id = foundryDocId(live, 'scene:m1');
     const s0 = bundle.scenes.find((s) => s._id === id)!;
@@ -2992,17 +3032,38 @@ await asyncTest(
     const asset = async () => 'waypoint/belfry.webp';
     assert.deepEqual((await apply(bundle, { gen: 13, asset })).failed, []);
     const scene = W.store.Scene.get(id);
-    const walls = () => scene.walls.contents.map((w: { c: number[]; door: number; sight: number; flags?: { world?: { waypoint?: string } } }) => (w.flags?.world?.waypoint === 'vtt' ? [w.c, w.door, w.sight] : 'mine'));
+    const walls = () =>
+      scene.walls.contents.map(
+        (w: {
+          c: number[];
+          door: number;
+          sight: number;
+          flags?: { world?: { waypoint?: string } };
+        }) => (w.flags?.world?.waypoint === 'vtt' ? [w.c, w.door, w.sight] : 'mine'),
+      );
     assert.deepEqual(walls(), [
       [[0, 0, 140, 0], 0, 20],
       [[140, 0, 280, 0], 1, 10],
     ]);
     assert.deepEqual(
-      scene.lights.contents.map((l: { x: number; y: number; config: { dim: number; bright: number; color: string } }) => [l.x, l.y, l.config.dim, l.config.bright, l.config.color]),
+      scene.lights.contents.map(
+        (l: { x: number; y: number; config: { dim: number; bright: number; color: string } }) => [
+          l.x,
+          l.y,
+          l.config.dim,
+          l.config.bright,
+          l.config.color,
+        ],
+      ),
       [[700, 700, 30, 15, '#ff9900']],
     );
     assert.deepEqual(
-      [scene.environment.darknessLevel, scene.environment.globalLight.enabled, scene.grid.size, scene.tokenVision],
+      [
+        scene.environment.darknessLevel,
+        scene.environment.globalLight.enabled,
+        scene.grid.size,
+        scene.tokenVision,
+      ],
       [0.4, false, 140, true],
     );
     // Pins sit where they do on the picture, at the export's size.
@@ -3012,11 +3073,21 @@ await asyncTest(
     scene.grid.size = 150;
     scene.environment.darknessLevel = 0.9;
     assert.deepEqual((await apply(bundle, { gen: 13, asset })).failed, []);
-    assert.deepEqual([walls().length, scene.grid.size, scene.environment.darknessLevel], [3, 150, 0.9]);
-    const next = liveBundle(withMap(withVtt(harbour, readVtt({ ...daScene, walls: [daScene.walls[0]], lights: [] }))), ['maps'], 'T').bundle;
+    assert.deepEqual(
+      [walls().length, scene.grid.size, scene.environment.darknessLevel],
+      [3, 150, 0.9],
+    );
+    const next = liveBundle(
+      withMap(withVtt(harbour, readVtt({ ...daScene, walls: [daScene.walls[0]], lights: [] }))),
+      ['maps'],
+      'T',
+    ).bundle;
     assert.deepEqual((await apply(next, { gen: 13, asset })).failed, []);
     assert.deepEqual(walls(), ['mine', [[0, 0, 140, 0], 0, 20]]);
-    assert.deepEqual([scene.lights.size, scene.grid.size, scene.environment.darknessLevel], [0, 140, 0.4]);
+    assert.deepEqual(
+      [scene.lights.size, scene.grid.size, scene.environment.darknessLevel],
+      [0, 140, 0.4],
+    );
     // Foundry 11 keeps the lighting on the scene itself.
     const W11 = mockWorld('http://localhost:30000');
     await W11.load(foundryApplyCore + '\nreturn waypointApply;')(bundle, { gen: 11, asset });
@@ -3027,7 +3098,12 @@ await asyncTest(
 
 // Token pictures: named for their creatures, one for a kind covers them all.
 test('a token picture goes with its creature by name, and a new one of the same name replaces it', () => {
-  const art = (name: string): TokenArt => ({ id: name, name, image: 'data:image/png;base64,' + PNG, updated: 'T' });
+  const art = (name: string): TokenArt => ({
+    id: name,
+    name,
+    image: 'data:image/png;base64,' + PNG,
+    updated: 'T',
+  });
   const arts = ['Hushman', 'Tobias Quill', 'Memory-eel', 'Bell'].map(art);
   const name = (...n: (string | undefined)[]) => artFor(arts, ...n)?.name;
   assert.equal(name('Tobias Quill'), 'Tobias Quill');
@@ -3037,62 +3113,89 @@ test('a token picture goes with its creature by name, and a new one of the same 
   assert.equal(name('memory eel'), 'Memory-eel');
   assert.equal(name('Bellows'), undefined);
   assert.equal(name('Goblin'), undefined);
-  assert.deepEqual(['Tobias Quill.png', 'Gate_Hushman.webp', ' x .png'].map(tokenName), ['Tobias Quill', 'Gate Hushman', 'x']);
+  assert.deepEqual(['Tobias Quill.png', 'Gate_Hushman.webp', ' x .png'].map(tokenName), [
+    'Tobias Quill',
+    'Gate Hushman',
+    'x',
+  ]);
   const next = withArt(arts, [{ ...art('HUSHMAN'), id: 'new' }, art('Ghoul')]);
   assert.deepEqual(
     next.map((a) => [a.id, a.name]),
-    [['Hushman', 'HUSHMAN'], ['Tobias Quill', 'Tobias Quill'], ['Memory-eel', 'Memory-eel'], ['Bell', 'Bell'], ['Ghoul', 'Ghoul']],
+    [
+      ['Hushman', 'HUSHMAN'],
+      ['Tobias Quill', 'Tobias Quill'],
+      ['Memory-eel', 'Memory-eel'],
+      ['Bell', 'Bell'],
+      ['Ghoul', 'Ghoul'],
+    ],
   );
 });
 
-await asyncTest('a token picture goes on its stat block’s actor, and only a new one replaces the DM’s choice', async () => {
-  const first = liveBundle(live, ['creatures'], 'T').bundle.actors[0];
-  assert.ok(first, 'the campaign has a stat block');
-  const tokens = (image: string): Campaign => ({
-    ...live,
-    memory: { ...memoryOf(live), tokens: [{ id: 'a1', name: first.name, image, updated: 'T' }] },
-  });
-  const { bundle, assets } = liveBundle(tokens('data:image/png;base64,' + PNG), ['creatures'], 'T');
-  const a = bundle.actors.find((x) => x._id === first._id)!;
-  assert.ok(a.art && assets[a.art.id]);
-  assert.match(a.art.name, /^[a-z0-9-]+-[a-z0-9]{6}\.png$/);
-  const W = mockWorld('http://localhost:30000');
-  const apply = W.load(foundryApplyCore + '\nreturn waypointApply;');
-  const asked: string[] = [];
-  const asset = async (x: { name: string }, dir: string) => {
-    asked.push(dir + '/' + x.name);
-    return dir + '/' + x.name;
-  };
-  assert.deepEqual((await apply(bundle, { gen: 13, asset })).failed, []);
-  const doc = W.store.Actor.get(a._id);
-  const src = 'waypoint/tokens/' + a.art.name;
-  assert.deepEqual([doc.img, doc.prototypeToken.texture.src], [src, src]);
-  // The same picture again isn't sent again, and a token picture the DM chose in Foundry stays.
-  doc.prototypeToken.texture.src = 'mine.png';
-  assert.deepEqual((await apply(bundle, { gen: 13, asset })).failed, []);
-  assert.deepEqual([asked.length, doc.prototypeToken.texture.src], [1, 'mine.png']);
-  // A new picture from Waypoint replaces it.
-  const next = liveBundle(tokens('data:image/webp;base64,UklGRg=='), ['creatures'], 'T').bundle;
-  assert.deepEqual((await apply(next, { gen: 13, asset })).failed, []);
-  const art2 = next.actors.find((x) => x._id === a._id)!.art!;
-  assert.match(art2.name, /\.webp$/);
-  assert.deepEqual([doc.img, doc.prototypeToken.texture.src], ['waypoint/tokens/' + art2.name, 'waypoint/tokens/' + art2.name]);
-  // An upload that fails is said, and the actor is still made.
-  const W2 = mockWorld('http://localhost:30000');
-  const r = await W2.load(foundryApplyCore + '\nreturn waypointApply;')(bundle, {
-    gen: 13,
-    asset: async () => {
-      throw Error('Foundry did not take the image.');
-    },
-  });
-  assert.deepEqual(r.failed, ['Actor "' + a.name + '" token picture: Foundry did not take the image.']);
-  assert.ok(W2.store.Actor.get(a._id));
-});
+await asyncTest(
+  'a token picture goes on its stat block’s actor, and only a new one replaces the DM’s choice',
+  async () => {
+    const first = liveBundle(live, ['creatures'], 'T').bundle.actors[0];
+    assert.ok(first, 'the campaign has a stat block');
+    const tokens = (image: string): Campaign => ({
+      ...live,
+      memory: { ...memoryOf(live), tokens: [{ id: 'a1', name: first.name, image, updated: 'T' }] },
+    });
+    const { bundle, assets } = liveBundle(
+      tokens('data:image/png;base64,' + PNG),
+      ['creatures'],
+      'T',
+    );
+    const a = bundle.actors.find((x) => x._id === first._id)!;
+    assert.ok(a.art && assets[a.art.id]);
+    assert.match(a.art.name, /^[a-z0-9-]+-[a-z0-9]{6}\.png$/);
+    const W = mockWorld('http://localhost:30000');
+    const apply = W.load(foundryApplyCore + '\nreturn waypointApply;');
+    const asked: string[] = [];
+    const asset = async (x: { name: string }, dir: string) => {
+      asked.push(dir + '/' + x.name);
+      return dir + '/' + x.name;
+    };
+    assert.deepEqual((await apply(bundle, { gen: 13, asset })).failed, []);
+    const doc = W.store.Actor.get(a._id);
+    const src = 'waypoint/tokens/' + a.art.name;
+    assert.deepEqual([doc.img, doc.prototypeToken.texture.src], [src, src]);
+    // The same picture again isn't sent again, and a token picture the DM chose in Foundry stays.
+    doc.prototypeToken.texture.src = 'mine.png';
+    assert.deepEqual((await apply(bundle, { gen: 13, asset })).failed, []);
+    assert.deepEqual([asked.length, doc.prototypeToken.texture.src], [1, 'mine.png']);
+    // A new picture from Waypoint replaces it.
+    const next = liveBundle(tokens('data:image/webp;base64,UklGRg=='), ['creatures'], 'T').bundle;
+    assert.deepEqual((await apply(next, { gen: 13, asset })).failed, []);
+    const art2 = next.actors.find((x) => x._id === a._id)!.art!;
+    assert.match(art2.name, /\.webp$/);
+    assert.deepEqual(
+      [doc.img, doc.prototypeToken.texture.src],
+      ['waypoint/tokens/' + art2.name, 'waypoint/tokens/' + art2.name],
+    );
+    // An upload that fails is said, and the actor is still made.
+    const W2 = mockWorld('http://localhost:30000');
+    const r = await W2.load(foundryApplyCore + '\nreturn waypointApply;')(bundle, {
+      gen: 13,
+      asset: async () => {
+        throw Error('Foundry did not take the image.');
+      },
+    });
+    assert.deepEqual(r.failed, [
+      'Actor "' + a.name + '" token picture: Foundry did not take the image.',
+    ]);
+    assert.ok(W2.store.Actor.get(a._id));
+  },
+);
 
 // Foundry following the scene: each session's scene has a map, the DM's pick or the one whose name fits.
 test('a scene’s map is the DM’s pick, or else the map whose name fits the scene’s', () => {
   const m = (id: string, title: string) => ({ ...memoryOf(live).maps![0], id, title });
-  const maps = [m('a', 'Seventh Bell (level 1)'), m('b', 'Seventh Bell (level 2)'), m('c', 'The Hollow Docks'), m('d', 'Old Mill Road')];
+  const maps = [
+    m('a', 'Seventh Bell (level 1)'),
+    m('b', 'Seventh Bell (level 2)'),
+    m('c', 'The Hollow Docks'),
+    m('d', 'Old Mill Road'),
+  ];
   const fit = (scene: string) => guessMap(maps, scene)?.id;
   assert.equal(fit('Scene 3: Under the Seventh Bell'), 'a');
   assert.equal(fit('Scene 1: Hollow docks at dusk'), 'c');
@@ -3108,7 +3211,10 @@ test('a scene’s map is the DM’s pick, or else the map whose name fits the sc
   const back = linkSceneMap(none, 's1', 'Scene 1: Hollow docks at dusk', null);
   assert.equal(sceneMapFor(back, 's1', 'Scene 1: Hollow docks at dusk')?.id, 'c');
   // A pick of a map since removed goes back to the fit by name.
-  const gone = { ...picked, memory: { ...memoryOf(picked), maps: maps.filter((x) => x.id !== 'd') } };
+  const gone = {
+    ...picked,
+    memory: { ...memoryOf(picked), maps: maps.filter((x) => x.id !== 'd') },
+  };
   assert.equal(sceneMapFor(gone, 's1', 'Scene 1: Hollow docks at dusk')?.id, 'c');
   assert.equal(sceneMapFor(c, 's1', ''), undefined);
 });
@@ -3534,13 +3640,27 @@ await asyncTest(
       cmd.creatures.map(({ copilot: _, ...x }) => x),
       [
         { name: 'Warden', count: 1, actor: warden, source: 'statblock', base: 'Tough Boss' },
-        { name: 'Goblin Lookout', count: 2, actor: lookout, source: 'rules', base: 'Goblin Warrior' },
+        {
+          name: 'Goblin Lookout',
+          count: 2,
+          actor: lookout,
+          source: 'rules',
+          base: 'Goblin Warrior',
+        },
         { name: 'Mystery', count: 1, source: 'name', base: 'Nothing Known' },
         { name: 'Crowd', count: 3, source: 'name' },
       ],
     );
-    assert.deepEqual([cmd.notes, cmd.scene], [{ title: 'The gate', tactics: 'Hold the arch.', xp: 450, party: 4 }, 'sc1']);
-    assert.ok(cmd.creatures.every((x) => !x.copilot || Object.values(x.copilot).every((v) => (Array.isArray(v) ? v.length : v))));
+    assert.deepEqual(
+      [cmd.notes, cmd.scene],
+      [{ title: 'The gate', tactics: 'Hold the arch.', xp: 450, party: 4 }, 'sc1'],
+    );
+    assert.ok(
+      cmd.creatures.every(
+        (x) =>
+          !x.copilot || Object.values(x.copilot).every((v) => (Array.isArray(v) ? v.length : v)),
+      ),
+    );
     assert.deepEqual(asked, ['Goblin Warrior', 'Nothing Known']);
     assert.deepEqual(
       cmd.bundle.actors.map((a) => [a.name, (a.flags.world as any).waypointCampaign || '']),
@@ -3616,7 +3736,10 @@ await asyncTest(
       assert.equal(typeof W.game.modules.get('waypoint-bridge').api.pair, 'function');
       // Pairing is a button for the GM, not a setting: saving the settings form can reload Foundry and lose the dialog.
       const menu = W.game.settings.menus.get('waypoint-bridge.pair');
-      assert.deepEqual([menu.name, menu.label, menu.restricted], ['Pair with Waypoint', 'Pair', true]);
+      assert.deepEqual(
+        [menu.name, menu.label, menu.restricted],
+        ['Pair with Waypoint', 'Pair', true],
+      );
       // The DM makes a code in Waypoint, clicks Pair in Foundry and types it in.
       W.setCode((await api('pair-code', {})).code.code);
       await W.openMenu('waypoint-bridge.pair');
@@ -3912,7 +4035,10 @@ await asyncTest(
         async () => goblinEntry as RuleEntry,
       );
       assert.deepEqual(
-        await api('drop', { id: 'drag1', drop: { creatures: archer.creatures, bundle: archer.bundle } }),
+        await api('drop', {
+          id: 'drag1',
+          drop: { creatures: archer.creatures, bundle: archer.bundle },
+        }),
         { kept: true },
       );
       assert.match((await api('drop', { id: 'bad id!', drop: {} })).error, /no id/);
@@ -3929,7 +4055,13 @@ await asyncTest(
       await until('the dropped token', () => archers().length === 1);
       const archerActor = W.store.Actor.get(archer.bundle.actors[0]._id);
       assert.deepEqual(
-        [archers()[0].x, archers()[0].y, archers()[0].hidden, archers()[0].actorId, archers()[0].disposition],
+        [
+          archers()[0].x,
+          archers()[0].y,
+          archers()[0].hidden,
+          archers()[0].actorId,
+          archers()[0].disposition,
+        ],
         [1200, 500, false, archerActor.id, -1],
       );
       assert.equal(archerActor.folder, rulesActorFolder._id);
@@ -3944,14 +4076,23 @@ await asyncTest(
       );
       assert.equal(W.store.Actor.contents.filter((a: any) => a.name === 'Goblin Archer').length, 1);
       // Waypoint's reason, when it could not get the creature ready.
-      await api('drop', { id: 'drag2', drop: { error: 'No exact stat block for “Ghoul” is installed.' } });
+      await api('drop', {
+        id: 'drag2',
+        drop: { error: 'No exact stat block for “Ghoul” is installed.' },
+      });
       dropped('drag2', 'Ghoul', 0, 0);
       await until('the warning', () =>
-        W.notes.some(([l, t]) => l === 'warn' && /Waypoint: No exact stat block for “Ghoul”/.test(t)),
+        W.notes.some(
+          ([l, t]) => l === 'warn' && /Waypoint: No exact stat block for “Ghoul”/.test(t),
+        ),
       );
       // A dropped creature joins the fight on this scene.
       const [third] = await send([
-        { type: 'combat', fight: 'enc-3', creatures: [{ name: beast.name, actor: beast._id, count: 1 }] },
+        {
+          type: 'combat',
+          fight: 'enc-3',
+          creatures: [{ name: beast.name, actor: beast._id, count: 1 }],
+        },
       ]);
       await result(third);
       dropped('drag1', 'Goblin Archer', 600, 600);
@@ -3968,7 +4109,9 @@ await asyncTest(
         ...live,
         memory: {
           ...memoryOf(live),
-          tokens: [{ id: 'art1', name: 'Goblin', image: 'data:image/png;base64,' + PNG, updated: 'T' }],
+          tokens: [
+            { id: 'art1', name: 'Goblin', image: 'data:image/png;base64,' + PNG, updated: 'T' },
+          ],
         },
       };
       const archer2 = await fightCommand(
@@ -3981,25 +4124,61 @@ await asyncTest(
       assert.deepEqual(Object.keys(archer2.assets || {}), [art.id]);
       const uploads = W.uploads.length;
       for (const id of ['drag3', 'drag4']) {
-        await api('drop', { id, drop: { creatures: archer2.creatures, bundle: archer2.bundle, assets: archer2.assets } });
+        await api('drop', {
+          id,
+          drop: { creatures: archer2.creatures, bundle: archer2.bundle, assets: archer2.assets },
+        });
         dropped(id, 'Goblin Archer', 900, 900);
       }
-      await until('the pictured archers', () =>
-        archers().filter((t: any) => t.texture?.src === 'waypoint/tokens/' + art.name).length === 2,
+      await until(
+        'the pictured archers',
+        () =>
+          archers().filter((t: any) => t.texture?.src === 'waypoint/tokens/' + art.name).length ===
+          2,
       );
-      assert.deepEqual(W.uploads.slice(uploads).map((u: any) => u.path), ['waypoint/tokens/' + art.name]);
+      assert.deepEqual(
+        W.uploads.slice(uploads).map((u: any) => u.path),
+        ['waypoint/tokens/' + art.name],
+      );
       // A map, handout or page dragged from Waypoint's Show in Foundry button: the map becomes the players' scene,
       // the handout opens for each of them.
       const activated = W.activated.length;
-      await api('drop', { id: 'show1', drop: { show: { type: 'scene', id: scene.id, activate: true } } });
-      W.Hooks.call('dropCanvasData', {}, { type: 'WaypointShow', id: 'show1', name: 'Harbour' }, {});
-      await until('the map shown', () => W.activated.length > activated && W.activated.at(-1) === scene.id);
+      await api('drop', {
+        id: 'show1',
+        drop: { show: { type: 'scene', id: scene.id, activate: true } },
+      });
+      W.Hooks.call(
+        'dropCanvasData',
+        {},
+        { type: 'WaypointShow', id: 'show1', name: 'Harbour' },
+        {},
+      );
+      await until(
+        'the map shown',
+        () => W.activated.length > activated && W.activated.at(-1) === scene.id,
+      );
       const letter = entry('handout:h1');
       await api('drop', { id: 'show2', drop: { show: { type: 'show', id: letter.id } } });
-      assert.equal(W.Hooks.call('dropCanvasData', {}, { type: 'WaypointShow', id: 'show2', name: 'A letter' }, {}), false);
+      assert.equal(
+        W.Hooks.call(
+          'dropCanvasData',
+          {},
+          { type: 'WaypointShow', id: 'show2', name: 'A letter' },
+          {},
+        ),
+        false,
+      );
       await until('the letter shown', () => W.shown.at(-1) === letter.id);
-      await api('drop', { id: 'show3', drop: { error: 'That world is not open in Foundry right now.' } });
-      W.Hooks.call('dropCanvasData', {}, { type: 'WaypointShow', id: 'show3', name: 'A letter' }, {});
+      await api('drop', {
+        id: 'show3',
+        drop: { error: 'That world is not open in Foundry right now.' },
+      });
+      W.Hooks.call(
+        'dropCanvasData',
+        {},
+        { type: 'WaypointShow', id: 'show3', name: 'A letter' },
+        {},
+      );
       await until('the show warning', () =>
         W.notes.some(([l, t]) => l === 'warn' && /Waypoint: That world is not open/.test(t)),
       );
@@ -4007,7 +4186,9 @@ await asyncTest(
       const wolves = [{ name: beast.name, actor: beast._id, count: 2 }];
       const staged = () =>
         tavern.tokens.contents.filter((t: any) => t.flags?.world?.waypointFight === 'enc-5');
-      const [put] = await send([{ type: 'combat', fight: 'enc-5', place: true, creatures: wolves }]);
+      const [put] = await send([
+        { type: 'combat', fight: 'enc-5', place: true, creatures: wolves },
+      ]);
       const putR = await result(put);
       assert.deepEqual([putR.placed, putR.already, putR.scene], [2, 0, tavern.name]);
       assert.equal(W.game.combat, null);
@@ -4242,55 +4423,64 @@ await asyncTest(
   },
 );
 
-await asyncTest('the pairing is kept with the GM’s Foundry user, and one an earlier version kept in the browser moves there', async () => {
-  const g = globalThis as any;
-  const had = { CONST: Object.getOwnPropertyDescriptor(g, 'CONST'), localStorage: Object.getOwnPropertyDescriptor(g, 'localStorage') };
-  const kept = new Map<string, string>([['waypoint-bridge.token', JSON.stringify('old-token')]]);
-  Object.defineProperty(g, 'localStorage', {
-    configurable: true,
-    value: { getItem: (k: string) => kept.get(k) ?? null, removeItem: (k: string) => void kept.delete(k) },
-  });
-  // Nothing listens here, so the world runs the core it came with and stays offline.
-  const script = moduleFiles('http://127.0.0.1:9').files['scripts/waypoint-bridge.js'];
-  const world = async (scopes: boolean) => {
-    if (scopes) g.CONST = { SETTING_SCOPES: { CLIENT: 'client', USER: 'user', WORLD: 'world' } };
-    else delete g.CONST;
-    const W = mockWorld('http://localhost:30000');
-    W.load(script);
-    W.Hooks.call('init');
-    W.Hooks.call('ready');
-    const api = await (async () => {
-      for (let i = 0; i < 100; i++) {
-        const a = W.game.modules.get('waypoint-bridge').api;
-        if (a) return a;
-        await pause(10);
+await asyncTest(
+  'the pairing is kept with the GM’s Foundry user, and one an earlier version kept in the browser moves there',
+  async () => {
+    const g = globalThis as any;
+    const had = {
+      CONST: Object.getOwnPropertyDescriptor(g, 'CONST'),
+      localStorage: Object.getOwnPropertyDescriptor(g, 'localStorage'),
+    };
+    const kept = new Map<string, string>([['waypoint-bridge.token', JSON.stringify('old-token')]]);
+    Object.defineProperty(g, 'localStorage', {
+      configurable: true,
+      value: {
+        getItem: (k: string) => kept.get(k) ?? null,
+        removeItem: (k: string) => void kept.delete(k),
+      },
+    });
+    // Nothing listens here, so the world runs the core it came with and stays offline.
+    const script = moduleFiles('http://127.0.0.1:9').files['scripts/waypoint-bridge.js'];
+    const world = async (scopes: boolean) => {
+      if (scopes) g.CONST = { SETTING_SCOPES: { CLIENT: 'client', USER: 'user', WORLD: 'world' } };
+      else delete g.CONST;
+      const W = mockWorld('http://localhost:30000');
+      W.load(script);
+      W.Hooks.call('init');
+      W.Hooks.call('ready');
+      const api = await (async () => {
+        for (let i = 0; i < 100; i++) {
+          const a = W.game.modules.get('waypoint-bridge').api;
+          if (a) return a;
+          await pause(10);
+        }
+        throw Error('The module did not start');
+      })();
+      return { W, api };
+    };
+    try {
+      // Foundry 13 and newer: on the user, and the browser's copy moves over once.
+      const a = await world(true);
+      assert.equal(a.W.game.settings.scopeOf('waypoint-bridge', 'token'), 'user');
+      assert.equal(a.W.game.settings.get('waypoint-bridge', 'token'), 'old-token');
+      assert.equal(a.api.status().paired, true);
+      assert.equal(kept.has('waypoint-bridge.token'), false);
+      await a.W.game.settings.set('waypoint-bridge', 'token', '');
+      a.api.reconnect();
+      // Foundry 12: in the browser, as before.
+      kept.set('waypoint-bridge.token', JSON.stringify('old-token'));
+      const b = await world(false);
+      assert.equal(b.W.game.settings.scopeOf('waypoint-bridge', 'token'), 'client');
+      assert.equal(kept.has('waypoint-bridge.token'), true);
+      b.api.reconnect();
+    } finally {
+      for (const [k, v] of Object.entries(had)) {
+        delete g[k];
+        if (v) Object.defineProperty(g, k, v);
       }
-      throw Error('The module did not start');
-    })();
-    return { W, api };
-  };
-  try {
-    // Foundry 13 and newer: on the user, and the browser's copy moves over once.
-    const a = await world(true);
-    assert.equal(a.W.game.settings.scopeOf('waypoint-bridge', 'token'), 'user');
-    assert.equal(a.W.game.settings.get('waypoint-bridge', 'token'), 'old-token');
-    assert.equal(a.api.status().paired, true);
-    assert.equal(kept.has('waypoint-bridge.token'), false);
-    await a.W.game.settings.set('waypoint-bridge', 'token', '');
-    a.api.reconnect();
-    // Foundry 12: in the browser, as before.
-    kept.set('waypoint-bridge.token', JSON.stringify('old-token'));
-    const b = await world(false);
-    assert.equal(b.W.game.settings.scopeOf('waypoint-bridge', 'token'), 'client');
-    assert.equal(kept.has('waypoint-bridge.token'), true);
-    b.api.reconnect();
-  } finally {
-    for (const [k, v] of Object.entries(had)) {
-      delete g[k];
-      if (v) Object.defineProperty(g, k, v);
     }
-  }
-});
+  },
+);
 
 // The Waypoint Director (lib/foundry-director): what Waypoint sends the table, and what the table's clicks change.
 test('the Director brief has the session, scenes, pages and clocks, and the table’s clicks change the campaign once', () => {
@@ -4320,7 +4510,10 @@ test('the Director brief has the session, scenes, pages and clocks, and the tabl
   assert.ok(b.plays.length <= 8);
   // The harbour sounds like the coast; the DM's own pick (or none) wins.
   assert.equal(b.scenes.m1.ambience, 'coast');
-  assert.equal(directorBrief(setFoundry(c0, { ambience: { m1: 'tavern' } })).scenes.m1.ambience, 'tavern');
+  assert.equal(
+    directorBrief(setFoundry(c0, { ambience: { m1: 'tavern' } })).scenes.m1.ambience,
+    'tavern',
+  );
   assert.equal(directorBrief(setFoundry(c0, { ambience: { m1: '' } })).scenes.m1.ambience, '');
   assert.equal(
     directorBrief(setFoundry(c0, { session: { id: s.id, started: 'S' } })).session!.started,
@@ -4340,7 +4533,11 @@ test('the Director brief has the session, scenes, pages and clocks, and the tabl
   assert.deepEqual([b.pages[liveSecret.id].dmOnly, b.pages[liveKnown.id].dmOnly], [true, false]);
   assert.deepEqual([b.words, b.markers], [ambienceWords, [...markerKinds]]);
   assert.deepEqual(
-    [suggestAmbience('The Drowned Crypt'), suggestAmbience('Storm over the harbour lighthouse'), suggestAmbience('A room')],
+    [
+      suggestAmbience('The Drowned Crypt'),
+      suggestAmbience('Storm over the harbour lighthouse'),
+      suggestAmbience('A room'),
+    ],
     ['crypt', 'coast', ''],
   );
   const church = b.clocks.find((x) => x.id === 'clock_church')!;
@@ -4355,14 +4552,18 @@ test('the Director brief has the session, scenes, pages and clocks, and the tabl
   );
 
   // A clock ticked at the table: the alert comes once, as it gets close and when it is reached.
-  const church2 = (c: Campaign) => directorBrief(c).clocks.find((x) => x.id === 'clock_church')!.value;
+  const church2 = (c: Campaign) =>
+    directorBrief(c).clocks.find((x) => x.id === 'clock_church')!.value;
   const t1 = tickClock(c0, { kind: 'flag', id: 'clock_church', delta: 5 });
   assert.deepEqual(
     [church2(t1.campaign), t1.alert],
     [5, 'Ninefold Church is one tick from 6: ' + church.next!.text],
   );
   const t2 = tickClock(t1.campaign, { kind: 'flag', id: 'clock_church', delta: 1 });
-  assert.deepEqual([church2(t2.campaign), t2.alert], [6, 'Ninefold Church reached 6: ' + church.next!.text]);
+  assert.deepEqual(
+    [church2(t2.campaign), t2.alert],
+    [6, 'Ninefold Church reached 6: ' + church.next!.text],
+  );
   const t3 = tickClock(t2.campaign, { kind: 'flag', id: 'clock_church', delta: 1 });
   assert.deepEqual([church2(t3.campaign), t3.alert], [6, '']);
   assert.equal(church2(tickClock(c0, { kind: 'flag', id: 'clock_church', delta: 40 }).campaign), 6);
@@ -4377,14 +4578,22 @@ test('the Director brief has the session, scenes, pages and clocks, and the tabl
     assert.deepEqual(tickClock(c0, e), { campaign: c0, alert: '' });
   const done = tickClock(c0, { kind: 'page', id: liveKnown.id, delta: 3 });
   assert.equal(done.alert, pageName(liveKnown) + ' is complete: The bell falls.');
-  assert.equal(memoryOf(done.campaign).pages.find((p) => p.id === liveKnown.id)!.clock!.progress, 6);
-  assert.equal(tickClock(done.campaign, { kind: 'page', id: liveKnown.id, delta: 1 }).campaign, done.campaign);
+  assert.equal(
+    memoryOf(done.campaign).pages.find((p) => p.id === liveKnown.id)!.clock!.progress,
+    6,
+  );
+  assert.equal(
+    tickClock(done.campaign, { kind: 'page', id: liveKnown.id, delta: 1 }).campaign,
+    done.campaign,
+  );
 
   // A page revealed at the table: the party knows it, and a planned one has happened.
   const shown = revealPage(c0, other.id);
   const o = memoryOf(shown).pages.find((p) => p.id === other.id)!;
   assert.deepEqual([o.visibility, o.status], ['Party knows', 'Confirmed']);
-  const secretShown = memoryOf(revealPage(c0, liveSecret.id)).pages.find((p) => p.id === liveSecret.id)!;
+  const secretShown = memoryOf(revealPage(c0, liveSecret.id)).pages.find(
+    (p) => p.id === liveSecret.id,
+  )!;
   assert.deepEqual([secretShown.visibility, secretShown.status], ['Party knows', 'Confirmed']);
   assert.equal(revealPage(c0, liveKnown.id), c0);
   assert.equal(revealPage(c0, 'no-such-page'), c0);
@@ -4392,7 +4601,10 @@ test('the Director brief has the session, scenes, pages and clocks, and the tabl
   // A marker typed in Foundry's chat goes on the current session.
   const marked = markFromTable(c0, { kind: 'Ruling', text: '  Dash is a bonus action.  ' });
   const mark = memoryOf(marked).markers!.at(-1)!;
-  assert.deepEqual([mark.sessionId, mark.kind, mark.text], [s.id, 'Ruling', 'Dash is a bonus action.']);
+  assert.deepEqual(
+    [mark.sessionId, mark.kind, mark.text],
+    [s.id, 'Ruling', 'Dash is a bonus action.'],
+  );
   assert.equal(markFromTable(c0, { kind: 'Nonsense', text: 'x' }), c0);
 
   // The session ended in Foundry: its record goes in the session's notes once, and the running session is cleared.
@@ -4401,7 +4613,12 @@ test('the Director brief has the session, scenes, pages and clocks, and the tabl
     session: s.id,
     started: '2026-11-29T18:00:00.000Z',
     ended,
-    stats: { messages: 12, rolls: 30, fights: 1, spotlight: [{ name: 'Sam', messages: 12, rolls: 30 }] },
+    stats: {
+      messages: 12,
+      rolls: 30,
+      fights: 1,
+      spotlight: [{ name: 'Sam', messages: 12, rolls: 30 }],
+    },
   };
   const captured = sessionCapture(setFoundry(c0, { session: { id: s.id, started: e.started } }), e);
   const note = memoryOf(captured).notes.at(-1)!;
@@ -4436,7 +4653,13 @@ await asyncTest(
   'on Waypoint’s own core, the Director, chat commands, tagged regions, the copilot and the session work in a stand-in Foundry',
   async () => {
     const soundDir = path.resolve('desktop/data/sounds');
-    const link = foundryLink({ version: '9.9', port: 0, wait: 150, soundDir, saveZip: async (_zip, name) => name });
+    const link = foundryLink({
+      version: '9.9',
+      port: 0,
+      wait: 150,
+      soundDir,
+      saveZip: async (_zip, name) => name,
+    });
     const api = async (at: string, body?: unknown) =>
       (await link.route({
         path: '/api/foundry/' + at,
@@ -4501,8 +4724,19 @@ await asyncTest(
           (x: any) => x.id,
         ),
       );
-      for (const id of ['tavern', 'coast', 'combat-start', 'music-boss', 'trap', 'clock-tick', 'session-start'])
-        assert.ok(sounds.some((x: any) => x.id === id), id);
+      for (const id of [
+        'tavern',
+        'coast',
+        'combat-start',
+        'music-boss',
+        'trap',
+        'clock-tick',
+        'session-start',
+      ])
+        assert.ok(
+          sounds.some((x: any) => x.id === id),
+          id,
+        );
       const trap = await at('/v1/sound/trap');
       assert.deepEqual([trap.status, trap.headers.get('content-type')], [200, 'audio/mpeg']);
       assert.equal(
@@ -4537,7 +4771,9 @@ await asyncTest(
         W.messages
           .filter(({ msg }) => msg.whisper?.length)
           .map(({ msg }) => [msg.speaker.alias, msg.content]);
-      const [b1] = await send([{ type: 'brief', brief, alert: 'Ninefold Church is one tick from 6.' }]);
+      const [b1] = await send([
+        { type: 'brief', brief, alert: 'Ninefold Church is one tick from 6.' },
+      ]);
       assert.equal((await result(b1)).kept, true);
       assert.deepEqual(whispers().at(-1), [
         'Waypoint Director',
@@ -4561,9 +4797,18 @@ await asyncTest(
       assert.match(sess, /Start the session/);
       assert.match(sess, /Ask everyone for a roll/);
       const prep = D.html('prep');
-      for (const part of ['<h3>This scene</h3>', '<h3>Regions</h3>', '<h3>Options (this browser)</h3>'])
+      for (const part of [
+        '<h3>This scene</h3>',
+        '<h3>Regions</h3>',
+        '<h3>Options (this browser)</h3>',
+      ])
         assert.ok(prep.includes(part), part);
-      assert.ok(prep.endsWith('Waypoint Bridge ' + bridgeModuleVersion + ', kept up to date by Waypoint.</p></section>'), prep);
+      assert.ok(
+        prep.endsWith(
+          'Waypoint Bridge ' + bridgeModuleVersion + ', kept up to date by Waypoint.</p></section>',
+        ),
+        prep,
+      );
       // Alt+W and the settings button open it.
       const key = W.keybindings.get('waypoint-bridge.director');
       assert.deepEqual(key.editable, [{ key: 'KeyW', modifiers: ['Alt'] }]);
@@ -4600,20 +4845,29 @@ await asyncTest(
       chat('/wp time +1h');
       assert.equal((await answer('the time', from)).content, '<p>Time moves on: Day 1, 01:00.</p>');
       assert.equal(W.game.time.worldTime, 3600);
-      assert.equal((await until('the time to reach Waypoint', () => events('time')[0])).worldTime, 3600);
+      assert.equal(
+        (await until('the time to reach Waypoint', () => events('time')[0])).worldTime,
+        3600,
+      );
       chat('/wp clock Ninefold Church +1');
       const tick = await until('the clock', () => events('clock')[0]);
       assert.deepEqual([tick.kind, tick.id, tick.delta], ['flag', 'clock_church', 1]);
-      await until('the clock’s tick', () => W.played.some((p: any) => p.src.endsWith('/clock-tick.mp3')));
+      await until('the clock’s tick', () =>
+        W.played.some((p: any) => p.src.endsWith('/clock-tick.mp3')),
+      );
       from = W.messages.length;
       chat('/wp ask stealth 14');
       const asked = await answer('the roll request', from);
-      assert.deepEqual([asked.content, asked.whisper], ['<p><strong>Everyone: Stealth check.</strong> [[/skill ste]]</p>', []]);
+      assert.deepEqual(
+        [asked.content, asked.whisper],
+        ['<p><strong>Everyone: Stealth check.</strong> [[/skill ste]]</p>', []],
+      );
       await D.act('ask-close', {});
       chat('/wp nope');
       await until('the error', () =>
         W.notes.some(
-          ([l, t]) => l === 'error' && t === 'Waypoint: Waypoint does not know "/wp nope". Try /wp help.',
+          ([l, t]) =>
+            l === 'error' && t === 'Waypoint: Waypoint does not know "/wp nope". Try /wp help.',
         ),
       );
 
@@ -4656,7 +4910,11 @@ await asyncTest(
       await D.act(
         'region',
         { id: 'regStep000000000' },
-        form({ 'tag-regStep000000000': 'trap', 'save-regStep000000000': 'dex', 'dc-regStep000000000': '13' }),
+        form({
+          'tag-regStep000000000': 'trap',
+          'save-regStep000000000': 'dex',
+          'dc-regStep000000000': '13',
+        }),
       );
       for (const r of tavern.regions.contents) assert.deepEqual(r.flags, {});
       assert.deepEqual(W.game.settings.get('waypoint-bridge', 'notes').regions.regAltar00000000, {
@@ -4704,26 +4962,44 @@ await asyncTest(
         flags: {},
         prototypeToken: { name: 'Ash Drake', width: 2, height: 2, disposition: -1 },
         system: {
-          resources: { legact: { value: 3, max: 3 }, legres: { value: 3, max: 3 }, lair: { value: true } },
+          resources: {
+            legact: { value: 3, max: 3 },
+            legres: { value: 3, max: 3 },
+            lair: { value: true },
+          },
           details: { xp: { value: 1800 } },
           attributes: { hp: { value: 120, max: 120 } },
         },
-        items: [{ _id: 'fireBreath000000', name: 'Fire Breath', type: 'feat', system: { recharge: { value: 5 } } }],
+        items: [
+          {
+            _id: 'fireBreath000000',
+            name: 'Fire Breath',
+            type: 'feat',
+            system: { recharge: { value: 5 } },
+          },
+        ],
       });
       const copilot = () =>
-        W.messages.filter(({ msg }) => msg.speaker?.alias === 'Waypoint copilot').map(({ msg }) => msg.content);
+        W.messages
+          .filter(({ msg }) => msg.speaker?.alias === 'Waypoint copilot')
+          .map(({ msg }) => msg.content);
       const [fight] = await send([
         {
           type: 'combat',
           fight: 'drake',
           creatures: [{ name: 'Ash Drake', actor: 'ashDrake00000000', count: 1 }],
-          notes: { title: 'The drake wakes', tactics: 'It stays in the air.', exit: 'It flees when bloodied.' },
+          notes: {
+            title: 'The drake wakes',
+            tactics: 'It stays in the air.',
+            exit: 'It flees when bloodied.',
+          },
           start: true,
         },
       ]);
       const fr = await result(fight);
       assert.deepEqual([fr.ok, fr.combatants, fr.placed], [true, 2, 1], JSON.stringify(fr));
-      const used = '<button type="button" data-wp-act="spent" data-combatant="cb1" data-name="Fire Breath">Used Fire Breath</button>';
+      const used =
+        '<button type="button" data-wp-act="spent" data-combatant="cb1" data-name="Fire Breath">Used Fire Breath</button>';
       assert.equal(
         await until('the first turn', () => copilot()[0]),
         '<strong>The drake wakes</strong><p><em>Tactics:</em> It stays in the air.</p><p><em>Way out:</em> It flees when bloodied.</p>' +
@@ -4756,7 +5032,9 @@ await asyncTest(
           used,
       );
       // It falls; the fight ends with the XP and the music stops.
-      tavern.tokens.contents.find((t: any) => t.flags?.world?.waypointFight === 'drake').actor.system.attributes.hp.value = 0;
+      tavern.tokens.contents.find(
+        (t: any) => t.flags?.world?.waypointFight === 'drake',
+      ).actor.system.attributes.hp.value = 0;
       const [end] = await send([{ type: 'turn', action: 'end' }]);
       await result(end);
       assert.equal(
@@ -4773,7 +5051,9 @@ await asyncTest(
         events('session').find((x) => x.action === 'start'),
       );
       assert.equal(started.session, brief.session!.id);
-      await until('the start sound', () => W.played.some((p: any) => p.src.endsWith('/session-start.mp3')));
+      await until('the start sound', () =>
+        W.played.some((p: any) => p.src.endsWith('/session-start.mp3')),
+      );
       assert.match(D.html('session'), /Playing for/);
       await W.say('Sam', 'I search the altar.');
       await W.say('Sam', '', { rolls: [{ formula: '1d20', total: 12 }] });
@@ -4782,7 +5062,9 @@ await asyncTest(
       assert.equal(W.confirms.at(-1)!.title, 'End the session');
       W.setAnswer(true);
       await D.act('session-end', {});
-      const ended = await until('the session to end', () => events('session').find((x) => x.action === 'end'));
+      const ended = await until('the session to end', () =>
+        events('session').find((x) => x.action === 'end'),
+      );
       assert.equal(events('session').length, 2);
       assert.deepEqual(
         [ended.session, ended.started, ended.stats],

@@ -596,7 +596,9 @@ export default function CampaignMaps({
     setMessage('');
     const { pairs, alone } = pairMapFiles(files);
     if (!pairs.length) {
-      setError('Choose a map picture (PNG, JPEG or WebP), with its Foundry .json beside it if it has one.');
+      setError(
+        'Choose a map picture (PNG, JPEG or WebP), with its Foundry .json beside it if it has one.',
+      );
       return;
     }
     const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
@@ -609,7 +611,9 @@ export default function CampaignMaps({
     }
     setBusy(true);
     const done: CampaignMap[] = [],
-      problems: string[] = alone.map((n) => n + ': no picture of the same name was chosen with it.');
+      problems: string[] = alone.map(
+        (n) => n + ': no picture of the same name was chosen with it.',
+      );
     let walls = 0;
     for (const [i, p] of pairs.entries()) {
       setMessage(`Adding ${p.title} (${i + 1} of ${pairs.length})…`);
@@ -619,7 +623,9 @@ export default function CampaignMaps({
         if (vtt) walls++;
         const now = new Date().toISOString();
         const had = maps.find((m) => same(m.title, p.title));
-        const base = had ? { ...had, ...read, updated: now } : newMap({ title: p.title, ...read }, uid(), now);
+        const base = had
+          ? { ...had, ...read, updated: now }
+          : newMap({ title: p.title, ...read }, uid(), now);
         done.push(vtt ? withVtt(base, vtt) : base);
       } catch (e) {
         problems.push(p.image.name + ': ' + (e instanceof Error ? e.message : String(e)));
@@ -1470,7 +1476,10 @@ export default function CampaignMaps({
                   onChange={(e) => savePin({ ...pin, note: e.target.value })}
                 />
               </label>
-              <label className="check-label">
+              <label
+                className="check-label"
+                title="Off: only you see it, here and as a hidden label on its Foundry scene."
+              >
                 <input
                   type="checkbox"
                   checked={pin.shared}

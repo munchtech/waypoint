@@ -63,6 +63,21 @@ export type FoundryNote = {
   global: boolean;
   flags: Flags;
 };
+export type FoundryDrawing = {
+  _id: string;
+  x: number;
+  y: number;
+  shape: { type: 'r'; width: number; height: number };
+  text: string;
+  fontSize: number;
+  textColor: string;
+  fillType: 1;
+  fillColor: string;
+  fillAlpha: number;
+  strokeWidth: 0;
+  hidden: true;
+  flags: Flags;
+};
 export type FoundryScene = {
   _id: string;
   name: string;
@@ -77,6 +92,8 @@ export type FoundryScene = {
   background: { src: string | null };
   asset: { id: string; name: string };
   notes: FoundryNote[];
+  // The DM's own pins, as hidden text drawings: a label only the GM sees.
+  drawings: FoundryDrawing[];
   // From a Dungeon Alchemist export: its walls, doors and lights, and how dark the scene is (lib/foundry-apply puts
   // the lighting where each Foundry version keeps it). flags.world.waypointVtt says which walls these are.
   walls?: FoundryWall[];
@@ -130,11 +147,15 @@ export function tokenArtFor(c: Campaign, ...names: (string | undefined)[]) {
   const id = foundryId(art.image);
   const slug = words(art.name).replace(/ /g, '-').slice(0, 60) || 'token';
   const ext = art.image.startsWith('data:image/webp') ? 'webp' : 'png';
-  return { ref: { id, name: slug + '-' + id.slice(0, 6).toLowerCase() + '.' + ext }, image: art.image };
+  return {
+    ref: { id, name: slug + '-' + id.slice(0, 6).toLowerCase() + '.' + ext },
+    image: art.image,
+  };
 }
 
 // Every pin's name and DM note go to a GM-only entry. Shared pins also become notes on the scene, each linked to the wiki
 // page players know or to an entry that holds only the pin's name, so players see what Waypoint's player map shows.
+// The DM's own pins become hidden text drawings on the scene: labels only the GM sees.
 export function liveBundle(
   c: Campaign,
   parts: readonly LivePart[],
@@ -194,7 +215,13 @@ export function liveBundle(
     for (const map of maps) {
       const dmPages: FoundryPage[] = [],
         sharedPages: FoundryPage[] = [],
-        notes: FoundryNote[] = [];
+        notes: FoundryNote[] = [],
+        drawings: FoundryDrawing[] = [];
+      // A map from Dungeon Alchemist is a scene at the export's size; pins sit at the same share of it.
+      const v = map.vtt,
+        sceneW = v ? v.width : map.width,
+        sceneH = v ? v.height : map.height,
+        labelSize = Math.max(24, Math.min(56, Math.round(sceneW / 80)));
       const dmEntry = id('mapdm:' + map.id),
         sharedEntry = id('mappins:' + map.id);
       map.pins.forEach((pin, i) => {
@@ -211,9 +238,30 @@ export function liveBundle(
             (i + 1) * 1000,
           ),
         );
-        // Only shared pins go on the scene. A DM pin stays in the GM-only entry: a note whose entry a player's
-        // Foundry doesn't have would show to that player.
-        if (!pin.shared) return;
+        // A DM pin is a hidden label, not a note: a note whose entry a player's Foundry doesn't have can show to that
+        // player, while a hidden drawing shows only to the GM in every Foundry version. Its key is the pin's, so the GM
+        // dragging it moves the pin in Waypoint too.
+        if (!pin.shared) {
+          // Even sizes, so the label's middle is the pin's own point.
+          const w = 2 * Math.round((name.length * labelSize * 0.62 + labelSize) / 2),
+            h = 2 * Math.round(labelSize * 0.8);
+          drawings.push({
+            _id: id('dmpin:' + map.id + ':' + pin.id),
+            x: Math.round(pin.x * sceneW - w / 2),
+            y: Math.round(pin.y * sceneH - h / 2),
+            shape: { type: 'r', width: w, height: h },
+            text: name,
+            fontSize: labelSize,
+            textColor: '#ffffff',
+            fillType: 1,
+            fillColor: '#000000',
+            fillAlpha: 0.55,
+            strokeWidth: 0,
+            hidden: true,
+            flags: flags('pin:' + map.id + ':' + pin.id),
+          });
+          return;
+        }
         let entryId = sharedEntry,
           pageId = '';
         if (pin.pageId && visiblePage.has(pin.pageId)) {
@@ -228,8 +276,8 @@ export function liveBundle(
           _id: id('pin:' + map.id + ':' + pin.id),
           entryId,
           pageId,
-          x: Math.round(pin.x * map.width),
-          y: Math.round(pin.y * map.height),
+          x: Math.round(pin.x * sceneW),
+          y: Math.round(pin.y * sceneH),
           iconSize: 48,
           fontSize: 28,
           text: name,
@@ -262,7 +310,6 @@ export function liveBundle(
       assets[asset] = map.image;
       // A map from Dungeon Alchemist is a scene at the export's size, its grid, walls and lights, seen through the
       // tokens' eyes; the picture stretches to fit it. Other maps are gridless pictures.
-      const v = map.vtt;
       const vttKey = { world: { waypoint: 'vtt' } };
       scenes.push({
         _id: id('scene:' + map.id),
@@ -270,20 +317,15 @@ export function liveBundle(
         folder: sceneFolder,
         navigation: false,
         ownership: { default: NONE },
-        width: v ? v.width : map.width,
-        height: v ? v.height : map.height,
+        width: sceneW,
+        height: sceneH,
         padding: 0,
         grid: v ? { type: 1, size: v.grid, distance: v.distance, units: v.units } : { type: 0 },
         tokenVision: !!v,
         background: { src: null },
         asset: { id: asset, name: asset + '.' + extOf(map.image) },
-        notes: v
-          ? notes.map((n) => ({
-              ...n,
-              x: Math.round((n.x / map.width) * v.width),
-              y: Math.round((n.y / map.height) * v.height),
-            }))
-          : notes,
+        notes,
+        drawings,
         ...(v
           ? {
               walls: v.walls.map(([x1, y1, x2, y2, move, light, sight, sound, door, ds]) => ({
