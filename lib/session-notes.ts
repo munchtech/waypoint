@@ -174,6 +174,38 @@ export function fightPlan(plan: string): string {
   const m = plan.match(/^### Running the fights[^\n]*\n([\s\S]*?)(?=^#{2,3} |(?![\s\S]))/m);
   return m ? m[1].trim() : '';
 }
+// The guide's fight notes split by fight: each starts on a line that opens with its name in bold ("**Quill's patrol** (…)").
+// The lines before the first fight (who the fights are written for) go with every one.
+export function fightSections(fights: string) {
+  const starts = [...fights.matchAll(/^\*\*([^*\n]+?)\*\*/gm)];
+  if (!starts.length) return { intro: fights, fights: [] };
+  return {
+    intro: fights.slice(0, starts[0].index).trim(),
+    fights: starts.map((m, i) => ({
+      name: m[1].replace(/[.:]$/, '').trim(),
+      text: fights.slice(m.index, starts[i + 1]?.index ?? fights.length).trim(),
+    })),
+  };
+}
+// The guide's notes for one encounter, matched by name ("The night raid" for "The night raid on the Harrow house").
+// Empty when the guide has fights but none of them is this one; the whole notes when the guide doesn't split by fight.
+export function fightNotes(fights: string, title: string) {
+  const { intro, fights: each } = fightSections(fights);
+  if (!each.length) return fights;
+  const plain = (s: string) =>
+    s
+      .toLowerCase()
+      .replace(/[’']/g, "'")
+      .replace(/^the /, '')
+      .replace(/[^\p{L}\p{N}' ]/gu, '')
+      .trim();
+  const want = plain(title);
+  const hit = each.find((f) => {
+    const name = plain(f.name);
+    return name && (want.startsWith(name) || name.startsWith(want));
+  });
+  return hit ? [intro, hit.text].filter(Boolean).join('\n\n') : '';
+}
 // Under the guide's "Running the fights" heading, the night's stat blocks by name, so each one opens from there.
 export function withFightRoster(guide: string, names: string[]): string {
   if (!names.length) return guide;

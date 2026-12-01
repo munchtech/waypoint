@@ -6,7 +6,7 @@ import { memoryOf } from '../lib/memory';
 import { bestiaryOf, isHomebrew } from '../lib/homebrew';
 import { difficulty, encounterXP, partyLevels } from '../lib/playbook';
 import { sessionEncounters } from '../lib/combat';
-import { fightPlan } from '../lib/session-notes';
+import { fightNotes, fightPlan, fightSections } from '../lib/session-notes';
 import BookText from './book-text';
 import type { SearchHit } from '../lib/campaign-search';
 import EncounterCard from './encounter-card';
@@ -42,7 +42,13 @@ export default function SessionCombat({
       : undefined;
   const brief = pb?.briefs.find((brief) => brief.sessionId === session.id),
     levels = partyLevels(memory.roster, brief);
-  const fights = fightPlan(session.plan);
+  // The guide's round-by-round notes for the fight chosen above. When the guide's fights can't be told apart by name,
+  // all of them show, as before.
+  const fights = fightPlan(session.plan),
+    split =
+      fightSections(fights).fights.length > 0 &&
+      encounters.some((e) => fightNotes(fights, e.title)),
+    shown = !fights ? '' : split && encounter ? fightNotes(fights, encounter.title) : fights;
   const pinned = (session.ruleReferences || []).filter(
     (reference) => reference.kind === 'Creature',
   );
@@ -63,14 +69,23 @@ export default function SessionCombat({
       </div>
       <div className="combat-columns">
         {fights && (
-          <details className="paper fight-plan" open>
+          <details className="paper fight-plan" open key={split ? encounter?.id : 'all'}>
             <summary>
-              Round by round, from the session guide
+              {split && encounter
+                ? encounter.title + ', round by round'
+                : 'Round by round, from the session guide'}
               <small>
                 Setup, what they do each round, when they run. Click a creature for its stat block.
               </small>
             </summary>
-            <BookText text={fights} linkEvery />
+            {shown ? (
+              <BookText text={shown} linkEvery />
+            ) : (
+              <p className="muted">
+                The session guide has no round-by-round notes for this fight. Its stat blocks and
+                difficulty are beside this.
+              </p>
+            )}
           </details>
         )}
         <div className="combat-main">

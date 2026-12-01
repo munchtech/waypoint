@@ -74,6 +74,71 @@ function assistMemory(campaign: Campaign, query: string, pages: number) {
   };
 }
 
+// The desktop app turns away a request over 180,000 characters, not counting an attachment (desktop/routes/ai.ts). A
+// long campaign with full session guides can pass that, so the context gives way, least needed first, until the
+// request fits. The prompt counts too: prepare sends the whole session plan as its prompt.
+export const REQUEST_LIMIT = 175000;
+// While it is fitted the context is handled as plain JSON data; what goes out keeps the shape fullContext gives it.
+type Loose = Record<string, unknown>;
+type Context = Loose & { currentSession: Loose; wiki?: Loose[] };
+const clip = (text: unknown, max: number) =>
+  typeof text === 'string' && text.length > max ? text.slice(0, max) + ' […]' : text;
+// Every long text field of a record cut to `max` characters.
+const clipFields = (item: unknown, max: number) =>
+  Object.fromEntries(Object.entries(item as Loose).map(([k, v]) => [k, clip(v, max)]));
+const list = (value: unknown) => (Array.isArray(value) ? value : []);
+const shortWiki = (c: Context, pages: number, body: number): Context =>
+  c.wiki
+    ? {
+        ...c,
+        wiki: c.wiki
+          .slice(0, pages)
+          .map((p) =>
+            String(p.body).length > body ? { ...p, body: clip(p.body, body), truncated: true } : p,
+          ),
+      }
+    : c;
+const shortSession = (c: Context, plan: number, branch: number): Context => ({
+  ...c,
+  currentSession: {
+    ...c.currentSession,
+    plan: clip(c.currentSession.plan, plan),
+    ...(c.currentSession.branches
+      ? { branches: list(c.currentSession.branches).map((b) => clipFields(b, branch)) }
+      : {}),
+  },
+});
+const steps: ((c: Context, prompt: string) => Context)[] = [
+  // The plan is already the prompt (prepare, path).
+  (c, prompt) =>
+    c.currentSession.plan === prompt
+      ? { ...c, currentSession: { ...c.currentSession, plan: '(The session plan is the prompt.)' } }
+      : c,
+  (c) => shortWiki(c, 40, 1000),
+  (c) => ({
+    ...c,
+    savedDraftMaterial: list(c.savedDraftMaterial)
+      .slice(0, 3)
+      .map((card) => clipFields(card, 800)),
+    priorSessions: list(c.priorSessions).map((s) => clipFields(s, 600)),
+  }),
+  (c) => shortSession(c, 40000, 600),
+  (c) => shortWiki(c, 20, 700),
+  (c) => shortSession(c, 24000, 300),
+  (c) => ({ ...c, confirmedEvents: list(c.confirmedEvents).slice(-20) }),
+  (c) => shortWiki(c, 10, 500),
+  (c) => shortSession(c, 12000, 200),
+];
+function fit<T extends object>(context: T, prompt: string): T {
+  const room = REQUEST_LIMIT - JSON.stringify(prompt).length;
+  let fitted = context as unknown as Context;
+  for (const step of steps) {
+    if (JSON.stringify(fitted).length <= room) break;
+    fitted = step(fitted, prompt);
+  }
+  return fitted as unknown as T;
+}
+
 // The context for every mode except campaign, which sends only the new campaign's own fields.
 export function generationContext(
   campaign: Campaign,
@@ -82,6 +147,16 @@ export function generationContext(
   prompt: string,
   extra: Record<string, unknown> = {},
   more = '', // other text whose words pick what is relevant, such as attached notes
+) {
+  return fit(fullContext(campaign, session, mode, prompt, extra, more), prompt);
+}
+function fullContext(
+  campaign: Campaign,
+  session: Session,
+  mode: string,
+  prompt: string,
+  extra: Record<string, unknown>,
+  more: string,
 ) {
   const budget = budgets[mode] || fallback,
     memory = memoryOf(campaign);

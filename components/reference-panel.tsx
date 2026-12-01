@@ -41,12 +41,20 @@ export default function ReferencePanel({ campaign, pageId, onClose, onOpen, onPi
       opener?.focus?.();
     };
   }, []);
+  // A link followed from the bottom of one page opens the next at its top.
+  useEffect(() => {
+    const d = dialog.current;
+    d?.scrollTo?.({ top: 0 });
+    d?.querySelector('.reference-surface')?.scrollTo?.({ top: 0 });
+  }, [current]);
   const bestiary = bestiaryOf(memory),
     creatures = page ? pageCreatures(page, bestiary) : [],
     fights = creatureName ? creatureEncounters(creatureName, bestiary) : [];
+  // The body, the stat block and this list each change with the page and sit side by side, so each needs a key of its
+  // own: when two shared one, the old page's body stayed on screen under the new title.
   const mentions = (
     <MentionedIn
-      key={current}
+      key={'mentions-' + current}
       target={current}
       pages={memory.pages}
       notes={memory.notes}
@@ -113,7 +121,7 @@ export default function ReferencePanel({ campaign, pageId, onClose, onOpen, onPi
                 <span className="eyebrow">Stat block</span>
                 <h2>{creatureName}</h2>
               </div>
-              <section className="reference-combat" key={current}>
+              <section className="reference-combat" key={'stats-' + current}>
                 <CreatureStats
                   creature={creatureByName(creatureName, bestiary)}
                   pb={bestiary}
@@ -159,7 +167,7 @@ export default function ReferencePanel({ campaign, pageId, onClose, onOpen, onPi
                   </button>
                 </div>
               </div>
-              <article className="reference-body" key={page.id}>
+              <article className="reference-body" key={'body-' + page.id}>
                 <BookText text={page.body} excludePageId={page.id} />
               </article>
               {creatures.length > 0 && (

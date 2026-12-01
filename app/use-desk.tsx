@@ -19,6 +19,7 @@ import {
 import { type WikiDraft } from '../lib/player-site';
 import { applyChanges, resolveEffects } from '../lib/playbook';
 import { tableCard } from '../lib/session-notes';
+import { sceneNotes } from '../lib/scene-now';
 import { type RuleReference } from '../lib/rules';
 import PlayCard from '../components/play-card';
 import {
@@ -368,11 +369,14 @@ export function useDesk() {
       setNotice('Possibilities are ready. Nothing is canon until you record it.');
     }
   }
-  async function improvise() {
+  // `scene` is the scene the DM chose to write for; its notes from the plan go with the request.
+  async function improvise(scene = '') {
     if (!quick.trim()) return;
+    const notes = scene ? sceneNotes(session.plan, scene) : '';
     const p = await generate('improvise', quick, {
       requestedKind: kind,
       twistIntensity: campaign.twist,
+      ...(scene ? { currentScene: { title: scene, notes } } : {}),
     });
     if (p) {
       const card = { ...p.cards[0], id: uid(), source: 'AI generated' };

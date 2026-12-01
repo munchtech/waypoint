@@ -1,5 +1,5 @@
 'use client';
-import { Fragment, useEffect, useMemo, useState } from 'react';
+import { Fragment, useContext, useEffect, useMemo, useState } from 'react';
 import {
   Compass,
   Printer,
@@ -22,6 +22,7 @@ import {
   Send,
   Feather,
   ArrowRight,
+  ArrowUpRight,
 } from 'lucide-react';
 import PlayCard from './play-card';
 import BookText from './book-text';
@@ -45,6 +46,8 @@ import LastTime from './last-time';
 import ThreadsDue from './threads-due';
 import { guideSections } from '../lib/session-notes';
 import { sendToWiki } from './player-site';
+import RuleBody from './rule-body';
+import { CampaignLinks, useGo, useMentionRenderer } from './campaign-links';
 import { ProgressClock } from './progress-clock';
 import {
   clockAlerts,
@@ -82,6 +85,8 @@ type Props = {
   // Opens the session plan editor; the Prep page without a playbook works from the plan.
   onEditPlan?: () => void;
   tabRequest?: { tab: string; n: number } | null;
+  // Opens the session notes on the Run tab, at one of the guide's headings if given.
+  onNotes?: (heading?: string) => void;
 };
 const general = [
   'Re-read this chapter and its most likely plays',
@@ -230,6 +235,7 @@ export default function Foresight({
   onPaths,
   onEditPlan,
   tabRequest,
+  onNotes,
 }: Props) {
   // A `go:world-state` link in session notes opens Foresight on that tab (the app remounts Foresight for each request).
   const requested = (t?: string): t is Tab =>
@@ -241,6 +247,14 @@ export default function Foresight({
   const [pack, setPack] = useState<UpdatePack | null>(null),
     [available, setAvailable] = useState<UpdatePack | null>(null),
     [reviewing, setReviewing] = useState(false);
+  // The play opened on this page, and the rule from tonight's list being read here.
+  const [openPlay, setOpenPlay] = useState<string | null>(null),
+    [rulePeek, setRulePeek] = useState<{ name: string; entry?: RuleEntry; error?: string } | null>(
+      null,
+    );
+  const links = useContext(CampaignLinks),
+    go = useGo(),
+    mention = useMentionRenderer();
   const mutate = (fn: (m: Memory) => Memory) => update((c) => ({ ...c, memory: fn(memoryOf(c)) }));
   const mutatePb = (fn: (p: Playbook) => Playbook) =>
     mutate((mem) => (mem.playbook ? { ...mem, playbook: fn(mem.playbook) } : mem));
@@ -468,6 +482,45 @@ export default function Foresight({
       );
       return { name, page };
     });
+  // A play from "Prep in an hour" opens on this page: in the list below when it is there, under the list when not.
+  const beyond =
+    openPlay && !likely.some((r) => r.play.id === openPlay)
+      ? ranked.find((r) => r.play.id === openPlay)
+      : undefined;
+  function showPlay(id: string) {
+    setOpenPlay(id);
+    requestAnimationFrame(() =>
+      document
+        .querySelector(`[data-prep-play="${CSS.escape(id)}"]`)
+        ?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }),
+    );
+  }
+  async function peekRule(name: string) {
+    if (rulePeek?.name === name) return setRulePeek(null);
+    setRulePeek({ name });
+    try {
+      const entry = await findRule(name);
+      setRulePeek((now) => (now?.name === name ? { name, entry } : now));
+    } catch (e) {
+      const error = e instanceof Error ? e.message : 'The rules library could not be reached.';
+      setRulePeek((now) => (now?.name === name ? { name, error } : now));
+    }
+  }
+  // Each general check takes the DM to where it is done.
+  const rumours = guideSections(session.plan).find((t) => /^rumou?rs?\b/i.test(t));
+  const checkGo: Record<number, { label: string; run: () => void } | undefined> = {
+    0: onNotes && { label: 'Read the notes', run: () => onNotes() },
+    1: { label: 'World state', run: () => setTab('World state') },
+    2: onNotes && { label: rumours ? 'Rumours' : 'Read the notes', run: () => onNotes(rumours) },
+    3: {
+      label: 'People in play',
+      run: () =>
+        document
+          .getElementById('prep-people')
+          ?.scrollIntoView({ block: 'center', behavior: 'smooth' }),
+    },
+    4: go && { label: 'Memory ledger', run: () => go('memory-ledger') },
+  };
   async function pinRules() {
     let pinned = 0;
     for (const name of (brief?.rules || []).slice(0, 6)) {
@@ -652,8 +705,9 @@ export default function Foresight({
                           <button
                             type="button"
                             className="wiki-mention"
-                            title="Open this play"
-                            onClick={() => onPaths(r.play.id)}
+                            title="Open this play here"
+                            aria-expanded={openPlay === r.play.id}
+                            onClick={() => showPlay(r.play.id)}
                           >
                             {r.play.title}
                           </button>
@@ -662,20 +716,35 @@ export default function Foresight({
                     </li>
                   ))}
                 </ul>
+                {beyond && (
+                  <div className="prep-open-play" data-prep-play={beyond.play.id}>
+                    <PlayCard
+                      play={beyond.play}
+                      pb={pb}
+                      label={beyond.reasons.join(' · ') || undefined}
+                      open
+                      recorded={recorded.has(beyond.play.id)}
+                      onToggle={() => setOpenPlay(null)}
+                      onPlayed={onPlayed}
+                      onQuick={onQuick}
+                    />
+                  </div>
+                )}
               </div>
             )}
             {likely.map((r) => (
-              <PlayCard
-                key={r.play.id}
-                play={r.play}
-                pb={pb}
-                label={r.reasons.join(' · ') || undefined}
-                open={false}
-                recorded={recorded.has(r.play.id)}
-                onToggle={() => onPaths(r.play.id)}
-                onPlayed={onPlayed}
-                onQuick={onQuick}
-              />
+              <div key={r.play.id} data-prep-play={r.play.id}>
+                <PlayCard
+                  play={r.play}
+                  pb={pb}
+                  label={r.reasons.join(' · ') || undefined}
+                  open={openPlay === r.play.id}
+                  recorded={recorded.has(r.play.id)}
+                  onToggle={() => setOpenPlay(openPlay === r.play.id ? null : r.play.id)}
+                  onPlayed={onPlayed}
+                  onQuick={onQuick}
+                />
+              </div>
             ))}
             {!likely.length && (
               <div className="empty">
@@ -763,12 +832,23 @@ export default function Foresight({
           )}
           {brief && (
             <div className="content-grid brief-grid">
-              <section className="paper">
+              <section className="paper" id="prep-people">
                 <h3>People in play</h3>
                 <ul className="npc-list">
                   {npcs.map((n) => (
                     <li key={n.name}>
-                      <strong>{n.name}</strong>
+                      {n.page && links ? (
+                        <button
+                          type="button"
+                          className="wiki-mention npc-name"
+                          title="Open their wiki page"
+                          onClick={() => links.onOpen(n.page!.id)}
+                        >
+                          <strong>{n.name}</strong>
+                        </button>
+                      ) : (
+                        <strong>{n.name}</strong>
+                      )}
                       {n.page ? (
                         <span>{plainPreview(n.page.body, 170)}</span>
                       ) : (
@@ -788,29 +868,72 @@ export default function Foresight({
                   {[
                     ...general.map((t, i) => ({ t, i })),
                     ...brief.checklist.map((t, i) => ({ t, i: 100 + i })),
-                  ].map(({ t, i }) => (
-                    <li key={i}>
-                      <label className="check-label">
-                        <input
-                          type="checkbox"
-                          checked={checks.includes(i)}
-                          onChange={() => toggleCheck(i)}
-                        />
-                        {t}
-                      </label>
-                    </li>
-                  ))}
+                  ].map(({ t, i }) => {
+                    const action = checkGo[i];
+                    return (
+                      <li key={i}>
+                        {i < 100 ? (
+                          <label className="check-label">
+                            <input
+                              type="checkbox"
+                              checked={checks.includes(i)}
+                              onChange={() => toggleCheck(i)}
+                            />
+                            {t}
+                          </label>
+                        ) : (
+                          // The session's own checks name people and places, which open from here.
+                          <div className="check-label">
+                            <input
+                              type="checkbox"
+                              aria-label={t}
+                              checked={checks.includes(i)}
+                              onChange={() => toggleCheck(i)}
+                            />
+                            <span>{mention(t, new Set())}</span>
+                          </div>
+                        )}
+                        {action && (
+                          <button
+                            type="button"
+                            className="text-button check-go no-print"
+                            onClick={action.run}
+                          >
+                            {action.label}
+                            <ArrowUpRight size={12} />
+                          </button>
+                        )}
+                      </li>
+                    );
+                  })}
                 </ul>
                 {brief.rules.length > 0 && (
                   <>
                     <h4>Rules at hand (2024)</h4>
                     <p className="rule-chips">
                       {brief.rules.map((r) => (
-                        <span key={r} className="pill neutral">
+                        <button
+                          type="button"
+                          key={r}
+                          className={'pill neutral' + (rulePeek?.name === r ? ' chosen' : '')}
+                          aria-expanded={rulePeek?.name === r}
+                          title="Read this rule here"
+                          onClick={() => void peekRule(r)}
+                        >
                           {r}
-                        </span>
+                        </button>
                       ))}
                     </p>
+                    {rulePeek && (
+                      <div className="rule-peek">
+                        <strong>{rulePeek.entry?.name || rulePeek.name}</strong>
+                        {rulePeek.entry ? (
+                          <RuleBody body={rulePeek.entry.body} />
+                        ) : (
+                          <p className="muted">{rulePeek.error || 'Looking it up…'}</p>
+                        )}
+                      </div>
+                    )}
                     <button className="button small no-print" onClick={() => void pinRules()}>
                       <Pin size={13} />
                       Pin these to the session

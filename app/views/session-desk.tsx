@@ -13,6 +13,8 @@ import PlanOutline from '../../components/plan-outline';
 import LastTime from '../../components/last-time';
 import Welcome from '../../components/welcome';
 import SetupChecklist from '../../components/setup-checklist';
+import IdeaStarters, { sceneName } from '../../components/idea-starters';
+import { useNowScene } from '../../lib/scene-now';
 import { draftPage, memoryOf } from '../../lib/memory';
 import { pageName } from '../../lib/page-name';
 import { trackerStatus } from '../../lib/trackers';
@@ -106,6 +108,12 @@ export function SessionDeskView() {
   const { guide: guideText, book: planBook } = planParts(session.plan);
   const pb = memory.playbook;
   const pinnedPages = memory.pages.filter((page) => memory.pins?.includes(page.id)).slice(0, 5);
+  // The scene Create an idea writes for: the same "Now" the Paths tab keeps.
+  const [nowScene, setNowScene] = useNowScene(session.id);
+  const openPlay =
+    deskTab === 'Paths'
+      ? [...session.branches, ...(pb?.anytime || [])].find((p) => p.id === expanded)
+      : undefined;
   const tabs = useRef<HTMLDivElement>(null);
   useDeskPlace(campaign.id, session.id, deskTab, targetHit, tabs);
   // The scene last jumped to, from the notes bar or the outline beside the notes.
@@ -143,6 +151,7 @@ export function SessionDeskView() {
         <Welcome onStart={() => setModal('new')} />
       )}
       <SetupChecklist
+        compact={!!session.plan.trim()}
         campaign={campaign}
         update={update}
         notify={setNotice}
@@ -658,6 +667,15 @@ export function SessionDeskView() {
                   ),
                 )}
               </div>
+              <IdeaStarters
+                campaign={campaign}
+                session={session}
+                kind={kind}
+                scene={nowScene}
+                onScene={setNowScene}
+                play={openPlay}
+                onPick={setQuick}
+              />
               <label className="sr-only" htmlFor="quick-prompt">
                 What do you need right now?
               </label>
@@ -669,7 +687,7 @@ export function SessionDeskView() {
                 placeholder={
                   kind === 'NPC'
                     ? 'A nervous apothecary who knows more than they let on…'
-                    : `What kind of ${kind.toLowerCase()} do you need?`
+                    : `What kind of ${kind.toLowerCase()} do you need${nowScene ? ' for ' + sceneName(nowScene) : ''}?`
                 }
                 rows={4}
               />
@@ -692,7 +710,7 @@ export function SessionDeskView() {
               <button
                 className="button primary full"
                 disabled={!!busy || !quick.trim() || !ai}
-                onClick={improvise}
+                onClick={() => improvise(nowScene)}
               >
                 <Sparkles size={15} />
                 {busy === 'improvise'

@@ -101,7 +101,13 @@ export const aiRoute = routeTable({
     if (attached > ATTACHMENT_MAX)
       return { status: 413, body: { error: 'That attachment is too large. Attach up to 8 MB.' } };
     if ((req.body?.length || 0) - attached > 180000)
-      return { status: 413, body: { error: 'Shorten older campaign notes before generating.' } };
+      return {
+        status: 413,
+        body: {
+          error:
+            'This request is too long to send. Shorten what you typed or the notes it reads, then try again.',
+        },
+      };
     const key = readKey();
     if (!key)
       return {

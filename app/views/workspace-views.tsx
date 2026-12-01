@@ -8,6 +8,7 @@ import CampaignMemory from '../../components/campaign-memory';
 import { memoryOf } from '../../lib/memory';
 import { Branch } from '../../lib/campaign';
 import { ViewLoading, type View } from '../desk-shared';
+import { jumpToHeading } from '../../lib/plan-jump';
 import { useDeskContext } from '../use-desk';
 const RulesLibrary = lazy(() => import('../../components/rules-library'));
 const CampaignHub = lazy(() => import('../../components/campaign-hub'));
@@ -227,6 +228,11 @@ export function ForesightView() {
           setModal('plan');
         }}
         tabRequest={foresightTab}
+        onNotes={(heading) => {
+          setView('Session desk');
+          setTab('Notes');
+          if (heading) jumpToHeading(heading);
+        }}
         onPaths={(id) => {
           const hit = id
             ? searchCampaign(campaign, '', 'Play').find((h) => h.id === id)

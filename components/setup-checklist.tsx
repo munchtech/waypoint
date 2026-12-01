@@ -14,7 +14,7 @@ function hiddenFor(id: string) {
   }
 }
 // Getting a new campaign ready, on the Session desk until every step is done or the DM hides it. The example campaign
-// never shows it.
+// never shows it. Once the session has notes to run from, it folds to one line so the notes come first.
 export default function SetupChecklist({
   campaign,
   update,
@@ -23,6 +23,7 @@ export default function SetupChecklist({
   onAsk,
   onImport,
   notify,
+  compact = false,
 }: {
   campaign: Campaign;
   update: (fn: (c: Campaign) => Campaign) => void;
@@ -31,6 +32,7 @@ export default function SetupChecklist({
   onAsk: () => void;
   onImport: () => void;
   notify: (text: string) => void;
+  compact?: boolean;
 }) {
   const [hidden, setHidden] = useState(() => hiddenFor(campaign.id)),
     [hiddenFor_, setHiddenFor] = useState(campaign.id),
@@ -56,19 +58,9 @@ export default function SetupChecklist({
     else if (id === 'plan') onPlan();
     else onGo(id);
   };
-  return (
-    <section className="paper setup-checklist" aria-labelledby="setup-title">
-      <div className="setup-head">
-        <div>
-          <span className="eyebrow">GETTING {campaign.name.toUpperCase()} READY</span>
-          <h2 id="setup-title">
-            {done ? `${done} of ${steps.length} done` : 'Five steps before the first game'}
-          </h2>
-        </div>
-        <button className="text-button" onClick={hide}>
-          Hide this
-        </button>
-      </div>
+  const title = done ? `${done} of ${steps.length} done` : 'Five steps before the first game';
+  const body = (
+    <>
       <ol className="setup-steps">
         {steps.map((s) => (
           <li key={s.id} className={s.done ? 'done' : ''}>
@@ -151,6 +143,34 @@ export default function SetupChecklist({
           </>
         )}
       </div>
+    </>
+  );
+  if (compact)
+    return (
+      <details className="paper setup-checklist setup-compact">
+        <summary>
+          <span className="eyebrow">GETTING {campaign.name.toUpperCase()} READY</span>
+          <strong>Setup: {title}</strong>
+          <span className="tiny muted">Open for the steps</span>
+        </summary>
+        {body}
+        <button className="text-button" onClick={hide}>
+          Hide this
+        </button>
+      </details>
+    );
+  return (
+    <section className="paper setup-checklist" aria-labelledby="setup-title">
+      <div className="setup-head">
+        <div>
+          <span className="eyebrow">GETTING {campaign.name.toUpperCase()} READY</span>
+          <h2 id="setup-title">{title}</h2>
+        </div>
+        <button className="text-button" onClick={hide}>
+          Hide this
+        </button>
+      </div>
+      {body}
     </section>
   );
 }

@@ -5,6 +5,8 @@ import type { Campaign, Session } from '../lib/campaign';
 import { memoryOf } from '../lib/memory';
 import { isPossible, rankPlays, searchPlays, type Play } from '../lib/playbook';
 import PlayCard from './play-card';
+import { jumped } from '../lib/scroll-place';
+import { byPlan as planOrder, useNowScene } from '../lib/scene-now';
 
 type Props = {
   campaign: Campaign;
@@ -51,15 +53,6 @@ function Group({
     </details>
   );
 }
-// The scene the table is in, kept per session on this computer.
-const sceneKey = (sessionId: string) => 'waypoint-scene:' + sessionId;
-function savedScene(sessionId: string) {
-  try {
-    return localStorage.getItem(sceneKey(sessionId)) || '';
-  } catch {
-    return '';
-  }
-}
 export default function SessionPaths({
   campaign,
   session,
@@ -77,16 +70,8 @@ export default function SessionPaths({
       targetId && (pb?.anytime || []).some((p) => p.id === targetId) ? 'Anytime' : 'This session',
     ),
     [showBlocked, setShowBlocked] = useState(true),
-    [now, setNow] = useState(() => ({ sessionId: session.id, scene: savedScene(session.id) }));
+    [current, chooseScene] = useNowScene(session.id);
   const list = useRef<HTMLDivElement>(null);
-  const current = now.sessionId === session.id ? now.scene : savedScene(session.id);
-  const chooseScene = (scene: string) => {
-    setNow({ sessionId: session.id, scene });
-    try {
-      if (scene) localStorage.setItem(sceneKey(session.id), scene);
-      else localStorage.removeItem(sceneKey(session.id));
-    } catch {}
-  };
   const scoped =
     scope === 'Anytime'
       ? pb?.anytime || []
@@ -100,13 +85,7 @@ export default function SessionPaths({
       : scoped;
   const plays = ordered.filter((p) => showBlocked || !pb || isPossible(pb, p));
   // Scenes in the order the session plan runs them; plays without a scene come last.
-  const byPlan = (a: string, b: string) => {
-    const at = (scene: string) =>
-      scene && session.plan.includes('### ' + scene)
-        ? session.plan.indexOf('### ' + scene)
-        : Infinity;
-    return at(a) - at(b);
-  };
+  const byPlan = planOrder(session.plan);
   const sessionScenes = [...new Set(session.branches.map((p) => p.scene || ''))]
     .filter(Boolean)
     .sort(byPlan);
@@ -156,6 +135,8 @@ Treat this as hypothetical until I record an outcome.`,
       (el) => el.dataset.playId === targetId,
     );
     requestAnimationFrame(() => {
+      // Claims the scroll, so the change of screen that brought the DM here doesn't put the page back at the top.
+      if (card) jumped();
       card?.scrollIntoView({ block: 'center' });
       card?.querySelector<HTMLButtonElement>('.branch-head')?.focus({ preventScroll: true });
     });
