@@ -143,7 +143,7 @@ function HomeScreen() {
     <DeskContext.Provider value={desk}>
       <FoundryKeeper campaign={campaign} session={session} setCampaigns={setCampaigns} />
       <CampaignLinks.Provider
-        value={{ pages: memory.pages, onOpen: showReference, onGo: goTo, creatures: creatureNames }}
+        value={{ campaign, pages: memory.pages, onOpen: showReference, onGo: goTo, creatures: creatureNames }}
       >
         <div className={'app ' + (live ? 'live' : '')}>
           <a

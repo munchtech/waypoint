@@ -10,6 +10,7 @@ import BookText from './book-text';
 import CreatureStats from './creature-stats';
 import { creatureByName, pageCreatures } from '../lib/combat';
 import { CampaignLinks } from './campaign-links';
+import { dragHint, dropHint, useThingDrag } from './foundry-drag';
 import MentionedIn from './mentioned-in';
 import { creatureEncounters } from '../lib/backlinks';
 
@@ -50,6 +51,10 @@ export default function ReferencePanel({ campaign, pageId, onClose, onOpen, onPi
   const bestiary = bestiaryOf(memory),
     creatures = page ? pageCreatures(page, bestiary) : [],
     fights = creatureName ? creatureEncounters(creatureName, bestiary) : [];
+  // Each name here drags onto Foundry's map, as it does in prose.
+  const drag = useThingDrag(campaign),
+    creatureDrag = (cr: { name: string; statblock?: string; base: string; cr: string }) =>
+      drag?.({ creature: { name: cr.name, statblock: cr.statblock, base: cr.base, cr: cr.cr } });
   // The body, the stat block and this list each change with the page and sit side by side, so each needs a key of its
   // own: when two shared one, the old page's body stayed on screen under the new title.
   const mentions = (
@@ -87,6 +92,7 @@ export default function ReferencePanel({ campaign, pageId, onClose, onOpen, onPi
   return (
     <CampaignLinks.Provider
       value={{
+        campaign,
         pages: memory.pages,
         onOpen: (id) => setTrail((ids) => [...ids, id]),
         creatures: creatureNames,
@@ -119,7 +125,12 @@ export default function ReferencePanel({ campaign, pageId, onClose, onOpen, onPi
             <>
               <div className="reference-heading">
                 <span className="eyebrow">Stat block</span>
-                <h2>{creatureName}</h2>
+                <h2
+                  {...creatureDrag(creatureByName(creatureName, bestiary))}
+                  title={drag ? dragHint : undefined}
+                >
+                  {creatureName}
+                </h2>
               </div>
               <section className="reference-combat" key={'stats-' + current}>
                 <CreatureStats
@@ -151,7 +162,12 @@ export default function ReferencePanel({ campaign, pageId, onClose, onOpen, onPi
                 <span className="eyebrow">
                   {page.kind} · {page.status} · {page.visibility}
                 </span>
-                <h2>{pageName(page)}</h2>
+                <h2
+                  {...drag?.({ page })}
+                  title={drag ? dropHint(campaign, { page }) || undefined : undefined}
+                >
+                  {pageName(page)}
+                </h2>
                 <div className="flow-actions">
                   <button
                     className="button"
@@ -175,7 +191,7 @@ export default function ReferencePanel({ campaign, pageId, onClose, onOpen, onPi
                   <h3>Combat profile</h3>
                   {creatures.map((creature) => (
                     <details key={creature.statblock || creature.base} open>
-                      <summary>
+                      <summary {...creatureDrag(creature)} title={drag ? dragHint : undefined}>
                         {creature.name} · CR {creature.cr}
                       </summary>
                       <CreatureStats creature={creature} pb={bestiary} onBrowse={browse} />
@@ -191,6 +207,7 @@ export default function ReferencePanel({ campaign, pageId, onClose, onOpen, onPi
                       key={p.id}
                       className="text-button"
                       onClick={() => setTrail((ids) => [...ids, p.id])}
+                      {...drag?.({ page: p })}
                     >
                       {pageName(p)}
                       <ArrowUpRight size={13} />

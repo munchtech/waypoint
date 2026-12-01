@@ -12,6 +12,7 @@ import { pinName, pinsForPage } from '../lib/maps';
 import { bestiaryOf } from '../lib/homebrew';
 import { partyKnows } from '../lib/campaign-book';
 import { FoundryShowButton } from './foundry-live';
+import { dropHint, hitThing, useThingDrag } from './foundry-drag';
 // What the reader can show, as [value, label]. A wiki kind is added for each kind the campaign uses ("Wiki:NPC").
 const categories: [string, string][] = [
   ['All', 'Everything'],
@@ -155,6 +156,13 @@ export default function CampaignReader({
   const usedKinds = pageKinds.filter((k) => m.pages.some((p) => p.kind === k)),
     inWiki = kind.startsWith('Wiki');
   const partyKnowsId = (id: string) => m.pages.some((p) => p.id === id && partyKnows(p));
+  // Pages, handouts, maps, creatures and party members drag onto Foundry's map by their names.
+  const drag = useThingDrag(campaign),
+    hitDrag = (h: SearchHit) => {
+      const thing = drag && hitThing(campaign, h);
+      const props = thing && drag(thing);
+      return props ? { ...props, title: dropHint(campaign, thing) } : {};
+    };
   const found = useMemo(() => {
     const [base, only] = kind.split(':');
     const results = searchCampaign(campaign, query, base).filter(
@@ -334,6 +342,7 @@ export default function CampaignReader({
               key={h.kind + ':' + h.id}
               aria-current={opened === h ? 'page' : undefined}
               onClick={() => open(h)}
+              {...hitDrag(h)}
             >
               <span>{h.title}</span>
               {(kind === 'All' || (kind === 'Wiki' && h.pageKind !== 'Lore')) && (
@@ -361,7 +370,7 @@ export default function CampaignReader({
                   {large ? 'Standard text' : 'Larger text'}
                 </button>
               </div>
-              <h2>{opened.title}</h2>
+              <h2 {...hitDrag(opened)}>{opened.title}</h2>
               <p className="reader-status">{opened.status}</p>
               <div className="reader-actions">
                 {onOpenHit && (
@@ -430,7 +439,12 @@ export default function CampaignReader({
                 <div className="reader-related">
                   <h3>Related pages</h3>
                   {related.map((p) => (
-                    <button className="text-button" key={p.id} onClick={() => jump('Wiki', p.id)}>
+                    <button
+                      className="text-button"
+                      key={p.id}
+                      onClick={() => jump('Wiki', p.id)}
+                      {...drag?.({ page: p })}
+                    >
                       {pageName(p)}
                     </button>
                   ))}

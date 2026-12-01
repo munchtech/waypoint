@@ -1,15 +1,19 @@
 'use client';
 import { createContext, useContext, useMemo } from 'react';
 import type { ReactNode } from 'react';
-import type { WikiPage } from '../lib/memory';
+import { memoryOf, type WikiPage } from '../lib/memory';
+import type { Campaign } from '../lib/campaign';
 import type { GoPlace } from '../lib/go-links';
+import { bestiaryOf } from '../lib/homebrew';
 import { mentionIndex, splitMentions } from '../lib/wiki-mentions';
 import { plainPreview } from '../lib/plain-text';
 import { pageName } from '../lib/page-name';
+import { dragHint, dropHint, useThingDrag } from './foundry-drag';
 
 // `onOpen` takes a page id, or `creature:<name>` for a stat block (see lib/wiki-mentions). `creatures` names the campaign's
-// own stat blocks so prose can link them.
+// own stat blocks so prose can link them. With `campaign`, a linked name drags onto Foundry's map (components/foundry-drag).
 type Links = {
+  campaign?: Campaign;
   pages: WikiPage[];
   onOpen: (id: string) => void;
   onGo?: (place: GoPlace) => void;
@@ -30,29 +34,48 @@ export function useMentionRenderer(excludeId?: string, every = false) {
     () => mentionIndex(pages || [], excludeId, creatures),
     [pages, excludeId, creatures],
   );
+  const drag = useThingDrag(links?.campaign);
   return (text: string, seen: Set<string>): ReactNode => {
     if (!links) return text;
     return splitMentions(text, index, seen, every).map((part, i) => {
-      if (part.pageId?.startsWith('creature:'))
+      if (part.pageId?.startsWith('creature:')) {
+        const name = part.pageId.slice(9),
+          block =
+            links.campaign &&
+            bestiaryOf(memoryOf(links.campaign))?.statblocks.find((b) => b.name === name);
+        const props = block
+          ? drag?.({ creature: { name, statblock: block.id, base: block.base, cr: block.cr } })
+          : null;
         return (
           <button
             type="button"
             key={i}
             className="wiki-mention creature-mention"
-            title={'Stat block · ' + part.pageId.slice(9)}
+            title={'Stat block · ' + name + (props ? '\n' + dragHint : '')}
             onClick={() => links.onOpen(part.pageId!)}
+            {...props}
           >
             {part.text}
           </button>
         );
+      }
       const page = part.pageId ? links.pages.find((page) => page.id === part.pageId) : undefined;
+      const props = page && drag?.({ page });
       return page ? (
         <button
           type="button"
           key={i}
           className="wiki-mention"
-          title={pageName(page) + ' · ' + page.status + '\n' + plainPreview(page.body, 180)}
+          title={
+            pageName(page) +
+            ' · ' +
+            page.status +
+            '\n' +
+            plainPreview(page.body, 180) +
+            (props && links.campaign ? '\n' + dropHint(links.campaign, { page }) : '')
+          }
           onClick={() => links.onOpen(page.id)}
+          {...props}
         >
           {part.text}
         </button>

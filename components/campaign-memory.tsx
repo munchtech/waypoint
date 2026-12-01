@@ -28,6 +28,7 @@ import {
 import { pageDraft, type WikiDraft } from '../lib/player-site';
 import type { Campaign } from '../lib/campaign';
 import { ProgressClock } from './progress-clock';
+import { useThingDrag } from './foundry-drag';
 import {
   memoryOf,
   draftPage,
@@ -97,6 +98,8 @@ export default function CampaignMemory({
   } = useWikiDraft(campaign, initialId);
   const at = campaign.sessions.findIndex((s) => s.id === sessionId),
     after = at >= 0 ? campaign.sessions[at + 1] : undefined;
+  // A page card drags onto Foundry's map (components/foundry-drag).
+  const drag = useThingDrag(campaign);
   const m = memoryOf(campaign),
     [order, setOrder] = useState('campaign'),
     [pageKind, setPageKind] = useState(''),
@@ -508,6 +511,7 @@ export default function CampaignMemory({
                     className="paper wiki-card"
                     key={p.id}
                     onClick={() => setDraft(structuredClone(p))}
+                    {...drag?.({ page: p })}
                   >
                     <span className="eyebrow">
                       {p.kind} · {p.status}
