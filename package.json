@@ -1,6 +1,6 @@
 {
   "name": "waypoint",
-  "version": "1.51.20",
+  "version": "1.51.21",
   "private": true,
   "engines": {
     "node": ">=22.13.0"
