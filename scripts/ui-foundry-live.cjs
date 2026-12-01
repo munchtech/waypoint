@@ -201,6 +201,36 @@ run(async (args) => {
     );
     await shot('panel-connected', '.foundry-live .foundry-sync');
 
+    // Token pictures go in as a batch, named for their creatures; the next sync puts each on its stat block's actor, once.
+    const actor = W.store.Actor.contents.find((d) => /^actor:/.test(key(d) || ''));
+    assert(actor, 'A stat block went over as an actor');
+    assert.equal(
+      await s.run(`(async()=>{const dt=new DataTransfer();
+        for (const n of [${JSON.stringify(actor.name)}, 'Nobody Here']){const c=document.createElement('canvas');c.width=600;c.height=300;
+          const g=c.getContext('2d');g.fillStyle='#8a3b2b';g.beginPath();g.arc(300,150,140,0,6.28);g.fill();
+          const b=await new Promise(r=>c.toBlob(r,'image/png'));dt.items.add(new File([b],n+'.png',{type:'image/png'}))}
+        dt.items.add(new File(['x'],'notes.txt',{type:'text/plain'}));
+        const i=document.querySelector('input[aria-label="Token pictures to import"]');i.files=dt.files;
+        i.dispatchEvent(new Event('change',{bubbles:true}));return 'ok'})()`),
+      'ok',
+    );
+    await waitFor('the pictures added', async () =>
+      /^2 token pictures added\. Sync to Foundry.*Not added: notes\.txt not a PNG/.test(
+        await text('.token-art .book-message'),
+      ),
+    );
+    const art = (camp().memory.tokens || []).find((t) => t.name === actor.name);
+    assert(art && /^data:image\/(webp|png);base64,/.test(art.image), 'The picture is kept, small and square');
+    assert.equal(await s.run("document.querySelectorAll('.token-art-list li').length"), 2);
+    await shot('token-art', '.token-art');
+    await click('Sync now', '.foundry-live');
+    await waitFor('the actor’s token picture', () =>
+      /^waypoint\/tokens\//.test(W.store.Actor.get(actor.id)?.prototypeToken?.texture?.src || ''),
+      60000,
+    );
+    assert.equal(W.store.Actor.get(actor.id).img, W.store.Actor.get(actor.id).prototypeToken.texture.src);
+    assert.equal(W.uploads.length, 2, 'The token picture uploads once');
+
     // Foundry's chat comes into this session's table log; the DM can say a line back.
     await W.say('Wren', 'I check the bell tower door.');
     assert.equal(await doStep(s, ['nav', 'Session desk']), 'ok');
@@ -512,7 +542,7 @@ run(async (args) => {
       async () => !(await s.run("!!document.querySelector('.foundry-status')")),
     );
     console.log(
-      'Foundry live UI passed: turning on, the module zip, pairing with a code, a sync that keeps DM-only pages and pins GM-only, Foundry chat in the table log and a line back, a GM roll, an encounter as hidden tokens with hit points and conditions coming back, a handout, a map and a wiki page shown, a Foundry edit reviewed and synced back, a pin moved and a note pinned for the party, the party and a Foundry journal brought in, unpairing and turning off.',
+      'Foundry live UI passed: turning on, the module zip, pairing with a code, a sync that keeps DM-only pages and pins GM-only, Foundry chat in the table log and a line back, a GM roll, an encounter as hidden tokens with hit points and conditions coming back, a handout, a map and a wiki page shown, a Foundry edit reviewed and synced back, token pictures imported and put on their actor, a pin moved and a note pinned for the party, the party and a Foundry journal brought in, unpairing and turning off.',
     );
   } finally {
     s.close();

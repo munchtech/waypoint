@@ -630,7 +630,9 @@ export default function CampaignMaps({
     setMessage(
       done.length
         ? parts.join(', ') +
-            (walls ? `; ${walls === done.length ? 'all' : walls} with walls, doors and lights for Foundry` : '') +
+            (walls
+              ? `${walls < done.length ? `; ${walls}` : done.length > 1 ? ', all' : ','} with walls, doors and lights for Foundry`
+              : '') +
             '. Choose Add pin, then click the map to mark a place.'
         : '',
     );
@@ -641,6 +643,7 @@ export default function CampaignMaps({
   function placePin(at: Point) {
     if (!map) return;
     if (map.pins.length >= PIN_LIMIT) {
+      setMessage('');
       setError(`A map can hold ${PIN_LIMIT} pins.`);
       chooseTool('');
       return;
@@ -864,6 +867,7 @@ export default function CampaignMaps({
     if (!map) return;
     setBusy(true);
     setError('');
+    setMessage('');
     try {
       const shownMap = playerMap(map, pages);
       const r = await appFetch('/api/player/show', {
@@ -1014,9 +1018,14 @@ export default function CampaignMaps({
         <FoundryShowButton campaign={campaign} map={map.id} name={map.title} />
         {picker}
       </div>
-      {(message || error) && (
-        <p className={error ? 'error-text' : 'tiny muted'} role={error ? 'alert' : 'status'}>
-          {error || message}
+      {message && (
+        <p className="tiny muted" role="status">
+          {message}
+        </p>
+      )}
+      {error && (
+        <p className="error-text" role="alert">
+          {error}
         </p>
       )}
       <div className="map-layout">

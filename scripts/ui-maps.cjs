@@ -350,8 +350,37 @@ run(async (args) => {
     await wait("!!document.querySelector('.maps-empty')", 'the empty page after removing');
     await s.settle(200);
     assert.equal(maps().length, 0);
+
+    // Dungeon Alchemist's Foundry export: two levels, each picture with its .json, picked at once with a stray .json.
+    // Each becomes a map with its walls and grid; picked again, they update the same maps.
+    const addDa = (dark) =>
+      s.run(`(async()=>{const dt=new DataTransfer();
+      const scene={name:'Belfry',width:1400,height:1050,grid:140,gridDistance:5,gridUnits:'ft',darkness:${dark},globalLight:false,
+        walls:[{c:[0,0,140,0],move:1,sense:1,sound:1,door:0,ds:0},{c:[140,0,280,0],move:1,sense:2,sound:1,door:1,ds:0}],
+        lights:[{x:700,y:700,dim:30,bright:15,tintColor:'#ff9900',tintAlpha:0.4}]};
+      for (const n of ['Belfry_00','Belfry_01']){const c=document.createElement('canvas');c.width=1400;c.height=1050;
+        const g=c.getContext('2d');g.fillStyle=n.endsWith('0')?'#7a6a55':'#556a7a';g.fillRect(0,0,1400,1050);
+        const b=await new Promise(r=>c.toBlob(r,'image/jpeg',0.8));dt.items.add(new File([b],n+'.jpg',{type:'image/jpeg'}));
+        dt.items.add(new File([JSON.stringify(scene)],n+'.json',{type:'application/json'}))}
+      dt.items.add(new File(['{}'],'Lost.json',{type:'application/json'}));
+      const i=document.querySelector('input[type=file][accept^="image/png"]');i.files=dt.files;i.dispatchEvent(new Event('change',{bubbles:true}));return 'ok'})()`);
+    assert.equal(await addDa(0.4), 'ok');
+    await wait('/2 maps added, all with walls, doors and lights/.test(document.querySelector(".maps-view [role=status]")?.textContent||"")', 'the DA message');
+    await s.settle(300);
+    assert.deepEqual(
+      maps().map((x) => [x.title, x.vtt.walls.length, x.vtt.lights.length, x.vtt.darkness, x.grid.type]),
+      [['Belfry (level 1)', 2, 1, 0.4, 'square'], ['Belfry (level 2)', 2, 1, 0.4, 'square']],
+    );
+    assert.match(await s.run('document.querySelector(".maps-view [role=alert]")?.textContent||""'), /Lost\.json: no picture of the same name/);
+    const ids = maps().map((x) => x.id);
+    assert.equal(await addDa(0.7), 'ok');
+    await wait('/2 maps updated/.test(document.querySelector(".maps-view [role=status]")?.textContent||"")', 'the update message');
+    await s.settle(300);
+    assert.deepEqual([maps().map((x) => x.id), maps().map((x) => x.vtt.darkness)], [ids, [0.7, 0.7]]);
+    await noOverflow('after adding Dungeon Alchemist maps');
+    await shot('maps-da-1420');
     console.log(
-      'Maps passed: add and shrink an image, place, name, link, share, drag and nudge pins, pin kinds, show shared pins only, button, wheel and key zoom, grid, measure and scale, party marker, fog of war, open the page and come back from the reader, remove pin and map, no overflow at 1420 or 900.',
+      'Maps passed: add and shrink an image, place, name, link, share, drag and nudge pins, pin kinds, show shared pins only, button, wheel and key zoom, grid, measure and scale, party marker, fog of war, open the page and come back from the reader, remove pin and map, add and update Dungeon Alchemist maps with walls, no overflow at 1420 or 900.',
     );
   } catch (error) {
     if (out) await s.shot(path.join(out, 'failure.png'));
