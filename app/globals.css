@@ -5339,6 +5339,10 @@ input:focus {
   max-width: 820px;
   padding: 30px;
 }
+/* Room between the intro line and the first field, now that the draft note only appears with a draft. */
+.session-editor > h2 + p {
+  margin-bottom: 18px;
+}
 .session-editor .editor-draft-status {
   display: grid;
   gap: 5px;
