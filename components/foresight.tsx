@@ -398,14 +398,17 @@ export default function Foresight({
             </button>
           </div>
         </section>
-        <section className="paper foresight-intro">
-          <h3>Using a published adventure?</h3>
-          <p className="muted">
-            Add its update pack to get a prep brief for every session: the plays it is likely to
-            bring, the rules they use and what each choice changes later.
-          </p>
-          <div className="book-actions">{importer}</div>
-        </section>
+        {/* With an update already offered above, asking whether they use one is beside the point. */}
+        {!offer && (
+          <section className="paper foresight-intro">
+            <h3>Using a published adventure?</h3>
+            <p className="muted">
+              Add its update pack to get a prep brief for every session: the plays it is likely to
+              bring, the rules they use and what each choice changes later.
+            </p>
+            <div className="book-actions">{importer}</div>
+          </section>
+        )}
       </div>
     );
   }

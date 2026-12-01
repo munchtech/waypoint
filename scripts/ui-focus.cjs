@@ -16,12 +16,20 @@ const dialogs = [
   { name: 'New campaign', pre: [['nav', 'Session desk']], open: ['click', 'New campaign'] },
   { name: 'AI & backups', pre: [['nav', 'Session desk']], open: ['click', 'AI & backups'] },
   { name: 'Dice tray', pre: [['nav', 'Session desk']], open: ['click', 'Dice'] },
-  { name: 'Wrap up session', pre: [['nav', 'Session desk']], open: ['click', 'Wrap up session'] },
   {
     name: 'Quick navigation',
     pre: [['nav', 'Session desk']],
     open: ['key', 'K', ['control']],
     opener: 'none',
+  },
+  // Last, because the session banner offers Wrap up only once the game has started.
+  {
+    name: 'Wrap up session',
+    pre: [
+      ['nav', 'Session desk'],
+      ['click', 'Start the game'],
+    ],
+    open: ['click', 'Wrap up session'],
   },
 ];
 run(async (args) => {
@@ -123,6 +131,11 @@ run(async (args) => {
   );
   // Live mode: the Tab path from the top of the page.
   await doStep(s, ['nav', 'Session desk']);
+  // The wrap-up check started the game; leave live mode so this one starts from the top.
+  await s.run(
+    "[...document.querySelectorAll('.topbar button')].find(b=>b.textContent==='Exit live mode')?.click()",
+  );
+  await sleep(200);
   await doStep(s, ['click', 'Live mode']);
   await sleep(400);
   await s.run('document.activeElement&&document.activeElement.blur();window.scrollTo(0,0)');

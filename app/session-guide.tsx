@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { Check, ClipboardList, Play, Flag, ArrowRight } from 'lucide-react';
 import { useDeskContext } from './use-desk';
 import { count } from '../lib/plural';
+import { sessionLabel } from '../lib/campaign';
 
 type Step = 'Prep' | 'Run' | 'Wrap up' | 'Next';
 const KEY = 'waypoint-prepped';
@@ -48,7 +49,7 @@ export default function SessionGuide() {
     ? 'Next'
     : moments
       ? 'Wrap up'
-      : isPrepped || current === 'Prep'
+      : isPrepped || live || current === 'Prep'
         ? 'Run'
         : 'Prep';
   const steps: {
@@ -99,11 +100,7 @@ export default function SessionGuide() {
     {
       step: 'Next',
       icon: ArrowRight,
-      status: after
-        ? /^session\s+\d/i.test(after.title)
-          ? after.title
-          : 'Session ' + (index + 2) + ' · ' + after.title
-        : 'Plan the next one',
+      status: after ? sessionLabel(after.title, index + 2) : 'Plan the next one',
       done: false,
       go: () => {
         setModal('');

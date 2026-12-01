@@ -5,6 +5,7 @@ import { Suspense, useMemo } from 'react';
 import SessionRecorder from '../components/session-recorder';
 import { guideSections } from '../lib/session-notes';
 import { jumpToHeading } from '../lib/plan-jump';
+import { sessionLabel } from '../lib/campaign';
 import {
   ArrowLeft,
   Search,
@@ -503,7 +504,7 @@ function HomeScreen() {
                       >
                         {campaign.sessions.map((s, i) => (
                           <option key={s.id} value={s.id}>
-                            {i + 1} · {s.title}
+                            {sessionLabel(s.title, i + 1)}
                             {s.done ? ' ✓' : ''}
                           </option>
                         ))}

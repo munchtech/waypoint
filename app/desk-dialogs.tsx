@@ -440,14 +440,14 @@ export function DialogBody() {
             setModal('');
             setView('Next session');
           }}
+          onFinish={() => setLive(false)}
           next={(() => {
             const after = campaign.sessions[campaign.sessions.indexOf(session) + 1];
-            return memory.playbook && after
+            return after
               ? {
                   label: 'Session ' + (campaign.sessions.indexOf(after) + 1),
                   go: () => {
                     setModal('');
-                    setLive(false);
                     setSessionId(after.id);
                     setView('Foresight');
                   },

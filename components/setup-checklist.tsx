@@ -13,8 +13,8 @@ function hiddenFor(id: string) {
     return false;
   }
 }
-// Getting a new campaign ready, on the Session desk until every step is done or the DM hides it. The example campaign
-// never shows it. Once the session has notes to run from, it folds to one line so the notes come first.
+// Getting a new campaign ready, on the Session desk until every step is done, the first game is played or the DM
+// hides it. The example campaign never shows it. Once the session has notes to run from, it folds to one line so the notes come first.
 export default function SetupChecklist({
   campaign,
   update,
@@ -46,7 +46,9 @@ export default function SetupChecklist({
   }
   const steps = setupSteps(campaign),
     done = steps.filter((s) => s.done).length;
-  if (hidden || campaign.id === 'demo' || done === steps.length) return null;
+  // Once a game has been played or recorded, the campaign is past setup.
+  const played = campaign.events.length > 0 || campaign.sessions.some((s) => s.done);
+  if (hidden || played || campaign.id === 'demo' || done === steps.length) return null;
   const hide = () => {
     setHidden(true);
     try {

@@ -36,6 +36,7 @@ import {
   Undo2,
   Telescope,
   KeyRound,
+  Play,
 } from 'lucide-react';
 import { Branch } from '../../lib/campaign';
 import { count } from '../../lib/plural';
@@ -100,6 +101,7 @@ export function SessionDeskView() {
     campaigns,
     setAskMode,
     setSessionId,
+    setLive,
   } = useDeskContext();
   // Anything recorded tonight: until then the desk opens on last time's recap.
   const tonight =
@@ -154,49 +156,93 @@ export function SessionDeskView() {
       {campaigns.length === 1 && campaign.id === 'demo' && (
         <Welcome onStart={() => setModal('new')} />
       )}
-      <SetupChecklist
-        compact={!!session.plan.trim()}
-        campaign={campaign}
-        update={update}
-        notify={setNotice}
-        onGo={(step) =>
-          setView(
-            step === 'party'
-              ? 'Party & preferences'
-              : step === 'known'
-                ? 'World wiki'
-                : 'Player site',
-          )
-        }
-        onPlan={() => {
-          const first = campaign.sessions[0];
-          setSessionId(first.id);
-          setPlanTitle(first.title);
-          setDraft(first.plan);
-          setModal('plan');
-        }}
-        onAsk={() => {
-          setError('');
-          setAskMode('assist');
-          setModal('ask');
-        }}
-        onImport={() => setView('Session journal')}
-      />
+      {/* Setup is for before the first game; at the table it only gets in the way. */}
+      {!live && (
+        <SetupChecklist
+          compact={!!session.plan.trim()}
+          campaign={campaign}
+          update={update}
+          notify={setNotice}
+          onGo={(step) =>
+            setView(
+              step === 'party'
+                ? 'Party & preferences'
+                : step === 'known'
+                  ? 'World wiki'
+                  : 'Player site',
+            )
+          }
+          onPlan={() => {
+            const first = campaign.sessions[0];
+            setSessionId(first.id);
+            setPlanTitle(first.title);
+            setDraft(first.plan);
+            setModal('plan');
+          }}
+          onAsk={() => {
+            setError('');
+            setAskMode('assist');
+            setModal('ask');
+          }}
+          onImport={() => setView('Session journal')}
+        />
+      )}
       <div className="desk-grid">
         <section className="desk-main">
           <div className="session-hero">
             <div className="hero-content">
               <div className="hero-label">
                 <span className="pill">SESSION {campaign.sessions.indexOf(session) + 1}</span>
-                <span>{session.done ? 'Completed' : live ? 'Live now' : 'Up next'}</span>
+                <span>
+                  {session.done
+                    ? 'Played'
+                    : live
+                      ? 'Live now'
+                      : tonight
+                        ? 'In progress'
+                        : 'Not played yet'}
+                </span>
               </div>
               <h2>{session.title}</h2>
               {session.summary && !importNote(session.summary) && (
                 <p title={session.summary}>{session.summary}</p>
               )}
             </div>
+            {/* The banner offers what this session needs next: start it, then record and wrap it up, then review it. */}
             <div className="session-toolbar">
               <div className="session-end-actions">
+                {!session.done && !live && (
+                  <button
+                    className="button primary small start-game"
+                    onClick={() => {
+                      setLive(true);
+                      document.getElementById('main')?.scrollTo({ top: 0 });
+                    }}
+                  >
+                    <Play size={14} />
+                    {tonight ? 'Back to the table' : 'Start the game'}
+                  </button>
+                )}
+                {(live || tonight) && !session.done && (
+                  <button className="text-button" onClick={() => record()}>
+                    <Plus size={14} />
+                    Record what happened
+                  </button>
+                )}
+                {(live || tonight || session.done) && (
+                  <button className="text-button wrap-session" onClick={() => setModal('wrap')}>
+                    <CheckCircle2 size={15} />
+                    {session.done ? 'Review session' : 'Wrap up session'}
+                  </button>
+                )}
+                {session.done && (
+                  <button
+                    className="text-button"
+                    onClick={() => updateSession((s) => ({ ...s, done: false }))}
+                  >
+                    Mark unfinished
+                  </button>
+                )}
                 <button
                   className="text-button edit-plan"
                   onClick={() => {
@@ -207,22 +253,6 @@ export function SessionDeskView() {
                 >
                   <Feather size={14} />
                   Edit session plan
-                </button>
-                <button className="text-button" onClick={() => record()}>
-                  <Plus size={14} />
-                  Record what happened
-                </button>
-                {session.done && (
-                  <button
-                    className="text-button"
-                    onClick={() => updateSession((s) => ({ ...s, done: false }))}
-                  >
-                    Mark unfinished
-                  </button>
-                )}
-                <button className="text-button wrap-session" onClick={() => setModal('wrap')}>
-                  <CheckCircle2 size={15} />
-                  {session.done ? 'Review session' : 'Wrap up session'}
                 </button>
               </div>
             </div>

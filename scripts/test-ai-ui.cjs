@@ -453,12 +453,17 @@ app.whenReady().then(async () => {
       "(()=>{const e=document.querySelectorAll('.session-wrap-up textarea')[1];Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(e,'Who hired the courier?');e.dispatchEvent(new Event('input',{bubbles:true}))})()",
     );
     await run("document.querySelector('.finish-session').click()");
+    // Finishing opens the next session's prep, which starts with this session's notes.
     await wait(
-      "document.querySelector('.planner-debrief')?.textContent.includes('Who hired the courier?')",
+      "document.querySelector('.prep-page .carry-over')?.textContent.includes('Who hired the courier?')",
     );
     assert.equal(snapshot.campaigns[0].sessions[0].done, true);
     assert.equal(snapshot.campaigns[0].events.length, 1);
     assert.equal(posts, 0);
+    await run(
+      "(()=>{const e=document.querySelector('select[aria-label=\"Current session\"]');e.selectedIndex=0;e.dispatchEvent(new Event('change',{bubbles:true}))})()",
+    );
+    await go('Session desk');
     await reload();
     await wait("document.querySelector('.wrap-session')?.textContent==='Review session'");
     assert.equal(snapshot.campaigns[0].sessions[0].debrief.openQuestions, 'Who hired the courier?');

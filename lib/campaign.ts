@@ -66,6 +66,9 @@ export type Campaign = {
 };
 export const styles: Style[] = ['Roleplay', 'Exploration', 'Combat', 'Mischief'];
 export const uid = () => crypto.randomUUID();
+// "Session 3 · The Mere", or the title alone when it already says "Session 3: The Mere".
+export const sessionLabel = (title: string, n: number) =>
+  title.match(/^session\s+(\d+)\b/i)?.[1] === String(n) ? title : `Session ${n} · ${title}`;
 export const demo: Campaign = {
   id: 'demo',
   name: 'The Hollow Crown',

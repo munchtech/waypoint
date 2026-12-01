@@ -108,6 +108,10 @@ export default function CampaignMemory({
     [sketching, setSketching] = useState(false),
     [importing, setImporting] = useState(false),
     [noteSession, setNoteSession] = useState(sessionId);
+  // The planner's loose threads: what is still open in the wiki.
+  const threads = m.pages.filter(
+    (p) => p.status === 'Unresolved' || p.status === 'Planned' || p.kind === 'Quest',
+  );
   const [noteSessionFor, setNoteSessionFor] = useState(sessionId);
   if (noteSessionFor !== sessionId) {
     setNoteSessionFor(sessionId);
@@ -380,47 +384,47 @@ export default function CampaignMemory({
               </>
             )}
             <h3>Loose threads</h3>
-            <p className="muted tiny">Tick the ones you want in the next session.</p>
-            {m.pages
-              .filter(
-                (p) => p.status === 'Unresolved' || p.status === 'Planned' || p.kind === 'Quest',
-              )
-              .map((p) => (
-                <article className="memory-thread thread-pick" key={p.id}>
-                  <label className="check-label">
-                    <input
-                      type="checkbox"
-                      checked={m.planner.threadIds?.includes(p.id) || false}
-                      onChange={(e) =>
-                        mutate((mem) => ({
-                          ...mem,
-                          planner: {
-                            ...mem.planner,
-                            threadIds: e.target.checked
-                              ? [...(mem.planner.threadIds || []), p.id]
-                              : (mem.planner.threadIds || []).filter((id) => id !== p.id),
-                          },
-                        }))
-                      }
-                    />
+            {threads.length > 0 && (
+              <p className="muted tiny">Tick the ones you want in the next session.</p>
+            )}
+            {threads.map((p) => (
+              <article className="memory-thread thread-pick" key={p.id}>
+                <label className="check-label">
+                  <input
+                    type="checkbox"
+                    checked={m.planner.threadIds?.includes(p.id) || false}
+                    onChange={(e) =>
+                      mutate((mem) => ({
+                        ...mem,
+                        planner: {
+                          ...mem.planner,
+                          threadIds: e.target.checked
+                            ? [...(mem.planner.threadIds || []), p.id]
+                            : (mem.planner.threadIds || []).filter((id) => id !== p.id),
+                        },
+                      }))
+                    }
+                  />
+                  <span>
+                    <small>{p.status}</small>
+                    <strong>{p.title}</strong>
+                  </span>
+                </label>
+                <p>{plainPreview(p.body, 240)}</p>
+                {p.clock && (
+                  <div className="info-box clock-note">
+                    <ProgressClock value={p.clock.progress} max={6} size={24} />
                     <span>
-                      <small>{p.status}</small>
-                      <strong>{p.title}</strong>
+                      Clock {p.clock.progress}/6 · {p.clock.stakes}
                     </span>
-                  </label>
-                  <p>{plainPreview(p.body, 240)}</p>
-                  {p.clock && (
-                    <div className="info-box clock-note">
-                      <ProgressClock value={p.clock.progress} max={6} size={24} />
-                      <span>
-                        Clock {p.clock.progress}/6 · {p.clock.stakes}
-                      </span>
-                    </div>
-                  )}
-                </article>
-              ))}
-            {!m.pages.length && (
-              <p>Unfinished quests and open questions in your wiki show up here.</p>
+                  </div>
+                )}
+              </article>
+            ))}
+            {!threads.length && (
+              <p className="muted">
+                Unfinished quests and open questions in your wiki show up here.
+              </p>
             )}
             <div className="info-box">
               <Lock size={16} /> A drafted session is only a plan. It never changes what already

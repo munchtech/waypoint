@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import MentionTextarea from './mention-textarea';
 import { Sparkles, Check, ScrollText } from 'lucide-react';
-import { Session, Style, Event, styles } from '../lib/campaign';
+import { Session, Style, Event, styles, sessionLabel } from '../lib/campaign';
 type DraftEvent = { text: string; style: Style; enjoyment: Event['enjoyment'] };
 export default function RecapReview({
   sessions,
@@ -49,7 +49,7 @@ export default function RecapReview({
         >
           {sessions.map((s, i) => (
             <option key={s.id} value={s.id}>
-              Session {i + 1} · {s.title}
+              {sessionLabel(s.title, i + 1)}
             </option>
           ))}
         </select>

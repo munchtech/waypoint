@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import MentionTextarea from './mention-textarea';
-import { styles, type Session, type Style, type Event } from '../lib/campaign';
+import { sessionLabel, styles, type Session, type Style, type Event } from '../lib/campaign';
 import BookText from './book-text';
 
 export type SessionEdit = { title: string; plan: string };
@@ -118,22 +118,23 @@ export default function SessionEditor({
           ? 'Write or import your outline. Preview it as formatted session notes.'
           : 'Record only what actually happened. Leave enjoyment Neutral if you are unsure.'}
       </p>
-      <div className="editor-draft-status" role="status">
-        <strong>
-          {failure
-            ? 'Draft needs attention'
-            : loaded && changed
-              ? 'Recovered local draft'
-              : changed
-                ? 'Draft saved on this computer'
-                : 'Ready to edit'}
-        </strong>
-        <span>
-          Closing keeps unfinished edits.{' '}
-          {plan ? 'Plans stay prepared material.' : 'Nothing enters history until you save.'} Drafts
-          are excluded from exports.
-        </span>
-      </div>
+      {/* Says nothing until there is a draft to talk about. */}
+      {(failure || changed) && (
+        <div className="editor-draft-status" role="status">
+          <strong>
+            {failure
+              ? 'Draft needs attention'
+              : loaded
+                ? 'Recovered local draft'
+                : 'Draft saved on this computer'}
+          </strong>
+          <span>
+            Closing keeps unfinished edits.{' '}
+            {plan ? 'Plans stay prepared material.' : 'Nothing enters history until you save.'}{' '}
+            Drafts are excluded from exports.
+          </span>
+        </div>
+      )}
       {failure && (
         <div role="alert" className="error-text">
           <p>{failure}</p>
@@ -237,16 +238,18 @@ export default function SessionEditor({
             >
               {sessions.map((s, i) => (
                 <option key={s.id} value={s.id}>
-                  Session {i + 1} · {s.title}
+                  {sessionLabel(s.title, i + 1)}
                 </option>
               ))}
             </select>
           </label>
           <label>
-            Confirmed event
+            What happened
             <MentionTextarea
+              data-autofocus
               rows={6}
               maxLength={10000}
+              placeholder="Who did what, and what it changed. A line or two is enough."
               value={(value as OutcomeEdit).text}
               onChange={(e) => change({ ...value, text: e.target.value })}
             />
@@ -298,7 +301,9 @@ export default function SessionEditor({
         </button>
       </div>
       <div className="editor-discard">
-        {discard ? (
+        {!changed ? (
+          <span />
+        ) : discard ? (
           <>
             <span>Discard these unfinished edits?</span>
             <button

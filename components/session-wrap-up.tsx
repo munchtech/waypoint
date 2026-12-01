@@ -15,11 +15,13 @@ type Props = {
   update: (fn: (c: Campaign) => Campaign) => void;
   onRecord: () => void;
   onPlan: () => void;
+  // Finishing ends the game night (live mode off) before moving on.
+  onFinish?: () => void;
   onReview?: () => void;
   onSite?: () => void;
   notify?: (m: string) => void;
   fail?: (m: string) => void;
-  // With a playbook the next session is already written: finishing opens its prep brief instead of the planner.
+  // When the next session already exists, finishing opens its prep instead of the planner.
   next?: { label: string; go: () => void };
 };
 export default function SessionWrapUp({
@@ -29,6 +31,7 @@ export default function SessionWrapUp({
   update,
   onRecord,
   onPlan,
+  onFinish,
   onSite,
   onReview,
   notify,
@@ -94,6 +97,7 @@ export default function SessionWrapUp({
       ...c,
       sessions: c.sessions.map((s) => (s.id === session.id ? { ...s, done: true } : s)),
     }));
+    onFinish?.();
     if (next) next.go();
     else onPlan();
   }
@@ -105,21 +109,24 @@ export default function SessionWrapUp({
         Review the choices that happened, note the loose ends, and give your next session a
         direction. Edits save with your campaign.
       </p>
-      <div className="wrap-summary">
-        <span>
-          <strong>{events.length}</strong> recorded {events.length === 1 ? 'choice' : 'choices'}
-        </span>
-        <span>
-          <strong>{markers.length}</strong> marked {markers.length === 1 ? 'moment' : 'moments'}
-        </span>
-        <span className="wrap-loved">
-          <strong>{loved}</strong> loved
-        </span>
-        <span>
-          <strong>{events.filter((e) => e.enjoyment === 'Less of this').length}</strong> less of
-          this
-        </span>
-      </div>
+      {/* The tally only when there is something to count. */}
+      {(events.length > 0 || markers.length > 0) && (
+        <div className="wrap-summary">
+          <span>
+            <strong>{events.length}</strong> recorded {events.length === 1 ? 'choice' : 'choices'}
+          </span>
+          <span>
+            <strong>{markers.length}</strong> marked {markers.length === 1 ? 'moment' : 'moments'}
+          </span>
+          <span className="wrap-loved">
+            <strong>{loved}</strong> loved
+          </span>
+          <span>
+            <strong>{events.filter((e) => e.enjoyment === 'Less of this').length}</strong> less of
+            this
+          </span>
+        </div>
+      )}
       <h3>The choices you recorded</h3>
       {events.length ? (
         <div className="wrap-events">
@@ -149,10 +156,12 @@ export default function SessionWrapUp({
       <button className="text-button" onClick={onRecord}>
         Record what happened <ArrowRight size={14} />
       </button>
-      <p className="tiny muted">
-        Leave Neutral when enjoyment is unknown. Choosing an action does not automatically mean the
-        players enjoyed it.
-      </p>
+      {events.length > 0 && (
+        <p className="tiny muted">
+          Leave Neutral when enjoyment is unknown. Choosing an action does not automatically mean
+          the players enjoyed it.
+        </p>
+      )}
       <label>
         DM reflections · what worked?
         <MentionTextarea
@@ -203,10 +212,6 @@ export default function SessionWrapUp({
           ))}
         </div>
       )}
-      <div className="info-box">
-        These reflections guide future preparation. They do not automatically create events or wiki
-        facts.
-      </div>
       {wikiDue.length > 0 && (
         <div className="info-box wiki-due">
           <p>
@@ -257,7 +262,7 @@ export default function SessionWrapUp({
       </div>
       <p className="tiny muted">
         {next
-          ? 'The prep brief shows this recap and your notes. Nothing is generated.'
+          ? 'Its prep opens with this recap and your notes. Nothing is generated.'
           : 'Opening the planner does not start AI or generate anything.'}
       </p>
     </section>

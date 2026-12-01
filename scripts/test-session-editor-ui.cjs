@@ -203,7 +203,7 @@ app.whenReady().then(async () => {
     await openPlan();
     assert(
       !(await run(
-        "document.querySelector('.editor-draft-status').textContent.includes('Recovered')",
+        "!!document.querySelector('.editor-draft-status')?.textContent.includes('Recovered')",
       )),
     );
     await type('.session-editor textarea', 'Discard me');

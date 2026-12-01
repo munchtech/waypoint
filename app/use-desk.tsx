@@ -228,7 +228,9 @@ export function useDesk() {
           '[data-autofocus],input:not([type=hidden]):not([disabled]),textarea:not([disabled]),select:not([disabled])',
         ) || []),
       ].filter((n) => n.getClientRects().length);
+      // A field marked data-autofocus wins over the first field in the dialog.
       (
+        fields.find((n) => n.hasAttribute('data-autofocus')) ||
         fields[0] ||
         el?.querySelector<HTMLElement>('button:not(.modal-close):not([disabled])') ||
         el?.querySelector<HTMLElement>('.modal-close')

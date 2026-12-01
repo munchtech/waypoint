@@ -576,7 +576,8 @@ const tourStates = [
     name: 'modal-wrap-up',
     steps: [
       ['nav', 'Session desk'],
-      ['click', 'Wrap up session'],
+      // The step bar's Wrap up works whatever state the session is in, and leaves live mode alone.
+      ['sel', '.session-guide li:nth-child(3) button'],
       ['wait', 350],
     ],
     close: true,
