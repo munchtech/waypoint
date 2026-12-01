@@ -13,6 +13,8 @@ import {
   Copy,
 } from 'lucide-react';
 import RuleBody from './rule-body';
+import { dragHint, ruleCreature, useFoundryDrag } from './foundry-drag';
+import type { Campaign } from '../lib/campaign';
 import HomebrewEditor from './homebrew-editor';
 import {
   HOMEBREW_LIMIT,
@@ -75,7 +77,10 @@ export default function RulesLibrary({
   homebrew = [],
   onHomebrew,
   initialHomebrew,
+  campaign,
 }: {
+  // The campaign, so a creature can be dragged onto Foundry's map while its world is open.
+  campaign?: Campaign;
   initialQuery?: string;
   initialId?: string;
   initialKind?: string;
@@ -103,6 +108,7 @@ export default function RulesLibrary({
     [message, setMessage] = useState(''),
     [editing, setEditing] = useState(initialHomebrew || '');
   const mine = homebrew.find((b) => b.id === editing);
+  const drag = useFoundryDrag(campaign);
   // A search is "loading" until a result is recorded for the exact filters on screen, so no state is reset when the filters change.
   const requestKey = JSON.stringify([query, kind, source, edition, offset, revision]);
   const [settled, setSettled] = useState({ key: '', error: '' }),
@@ -481,6 +487,9 @@ export default function RulesLibrary({
                 aria-pressed={mine?.id === b.id}
                 key={b.id}
                 onClick={() => editHomebrew(b.id)}
+                {...(drag
+                  ? { ...drag(ruleCreature({ ...b, source: 'Homebrew' })), title: dragHint }
+                  : {})}
               >
                 <span>
                   <small>
@@ -516,6 +525,9 @@ export default function RulesLibrary({
                 aria-pressed={!mine && entry?.id === e.id}
                 key={e.id}
                 onClick={() => void open(e.id)}
+                {...(drag && e.kind === 'Creature'
+                  ? { ...drag(ruleCreature(e)), title: dragHint }
+                  : {})}
               >
                 <span>
                   <small>

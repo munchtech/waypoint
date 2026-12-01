@@ -2,6 +2,8 @@
 import { useState } from 'react';
 import { ChevronDown, Crosshair, DoorOpen, Heart, Shield, Swords, Users } from 'lucide-react';
 import CreatureStats from './creature-stats';
+import { dragHint, useFoundryDrag } from './foundry-drag';
+import type { Campaign } from '../lib/campaign';
 import type { EncounterCreature } from '../lib/combat';
 import {
   difficulty,
@@ -17,13 +19,16 @@ function Combatant({
   pb,
   defaultOpen,
   onBrowse,
+  campaign,
 }: {
   creature: EncounterCreature;
   pb: Playbook;
   defaultOpen: boolean;
   onBrowse?: (name: string) => void;
+  campaign?: Campaign;
 }) {
   const [open, setOpen] = useState(defaultOpen);
+  const drag = useFoundryDrag(campaign);
   const body = pb.statblocks.find((block) => block.id === creature.statblock)?.body || '',
     ac = body.match(/\b(?:AC|Armor Class)\b\**:?\**\s*(\d+)/)?.[1],
     hp = body.match(/\b(?:HP|Hit Points)\b\**:?\**\s*(\d+)/)?.[1];
@@ -33,6 +38,7 @@ function Combatant({
         className="combatant-toggle"
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
+        {...(drag ? { ...drag(creature), title: dragHint } : {})}
       >
         <span className="combatant-id">
           <span className="count-token">{creature.count}×</span>
@@ -116,12 +122,15 @@ export default function EncounterCard({
   levels,
   defaultOpen = false,
   onBrowse,
+  campaign,
 }: {
   enc: Encounter;
   pb: Playbook;
   levels: number[];
   defaultOpen?: boolean;
   onBrowse?: (name: string) => void;
+  // The campaign, so a creature's name can be dragged onto Foundry's map while its world is open.
+  campaign?: Campaign;
 }) {
   const xp = encounterXP(enc),
     budget = difficulty(xp, levels),
@@ -164,6 +173,7 @@ export default function EncounterCard({
             pb={pb}
             defaultOpen={defaultOpen}
             onBrowse={onBrowse}
+            campaign={campaign}
           />
         ))}
       </ul>

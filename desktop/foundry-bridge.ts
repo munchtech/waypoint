@@ -110,6 +110,7 @@ export class FoundryBridge {
   private hellos = new Map<string, WorldHello>();
   private seen = new Map<string, number>();
   private assets = new Map<string, { data: Buffer; type: string }>();
+  private drops = new Map<string, { at: number; drop: Record<string, unknown> }>();
   private now: () => number;
   port = 0;
   error = '';
@@ -268,6 +269,17 @@ export class FoundryBridge {
 
   hasAsset(id: string) {
     return this.assets.has(id);
+  }
+
+  // A creature the DM is dragging from Waypoint onto Foundry's map: its actor, kept until the module asks for it on the
+  // drop. The drag itself carries only the id, so nothing large goes through the system's drag and drop.
+  putDrop(id: string, drop: Record<string, unknown>) {
+    if (!/^[\w-]{1,40}$/.test(id)) return false;
+    const old = this.now() - 10 * 60_000;
+    for (const [k, d] of this.drops) if (d.at < old) this.drops.delete(k);
+    this.drops.set(id, { at: this.now(), drop });
+    if (this.drops.size > 30) this.drops.delete(this.drops.keys().next().value as string);
+    return true;
   }
 
   // What the paired worlds reported since the last call.
@@ -467,6 +479,12 @@ export class FoundryBridge {
       if (!file || !fs.existsSync(file))
         return this.reply(req, res, 404, { error: 'Waypoint has no sound called that.' });
       return this.reply(req, res, 200, fs.readFileSync(file), 'audio/mpeg');
+    }
+    const drop = /^\/v1\/drop\/([\w-]{1,40})$/.exec(at);
+    if (get && drop) {
+      const d = this.drops.get(drop[1]);
+      if (!d) return this.reply(req, res, 404, { error: 'Waypoint is still getting that creature ready.' });
+      return this.reply(req, res, 200, { drop: d.drop });
     }
     const asset = /^\/v1\/asset\/([\w-]{1,40})$/.exec(at);
     if (get && asset) {

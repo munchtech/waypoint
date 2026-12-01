@@ -324,6 +324,93 @@ async function ownActor(name) {
   return null;
 }
 
+// The actors a fight or a dragged creature uses. Waypoint's come along (c.bundle) and are made if Foundry doesn't have
+// them yet; a creature that has only the rules library's stat block uses the world's own actor of that name (or a
+// compendium's) when there is one. A creature known only by name uses the world's or a compendium's actor of that name.
+async function readyActors(c) {
+  const b = c.bundle || {};
+  const swap = {};
+  if (opt('reuse'))
+    for (const cr of c.creatures || [])
+      if (cr.source === 'rules' && cr.actor && !swap[cr.actor]) {
+        const own = await ownActor(cr.base || cr.name);
+        if (own) swap[cr.actor] = own;
+      }
+  const newActors = (b.actors || []).filter((a) => !game.actors.has(a._id) && !swap[a._id]);
+  if (newActors.length) {
+    const folders = (b.folders || []).filter((f) => !game.folders.has(f._id));
+    const r = await waypointApply({ folders, actors: newActors }, { gen: gen(), options: { waypoint: true } });
+    if (r.failed.length) console.warn('Waypoint fight problems:\n' + r.failed.join('\n'));
+  }
+  const byName = (cr) => game.actors.contents.find((a) => a.name.toLowerCase() === String(cr.name).toLowerCase());
+  const actorFor = (cr) => swap[cr.actor] || (cr.actor && game.actors.get(cr.actor)) || byName(cr);
+  return { actorFor, made: newActors.length, reused: Object.keys(swap).length };
+}
+
+// A creature dragged from Waypoint onto the map: a token where it landed, with its stat block, ready to roll. As with
+// Foundry's own drops, Alt places it hidden and Shift leaves it off the grid. In a fight on this scene it joins the
+// fight and rolls initiative. The drag carries only an id; Waypoint keeps the actor until the module asks for it.
+async function dropCreature(d, event) {
+  const scene = globalThis.canvas && canvas.scene;
+  if (!scene) throw new Error('Open a scene, then drop ' + (d.name || 'the creature') + ' on it.');
+  if (!state.token) throw new Error('Pair this world with Waypoint first (Game Settings, Waypoint Bridge).');
+  const name = String(d.name || 'that creature').slice(0, 120);
+  let c = null;
+  // Waypoint starts getting the actor ready as the drag begins; a very quick drop waits a moment for it.
+  for (let i = 0; i < 24 && !c; i++) {
+    try {
+      c = (await call('GET', '/v1/drop/' + encodeURIComponent(String(d.id || '').slice(0, 40)))).drop;
+    } catch (e) {
+      if (e.status !== 404) throw e;
+      await new Promise((r) => setTimeout(r, 250));
+    }
+  }
+  if (!c) throw new Error('Waypoint did not get ' + name + ' ready. Drag it again.');
+  if (c.error) throw new Error(String(c.error).slice(0, 300));
+  const { actorFor } = await readyActors(c);
+  const cr = (c.creatures || [])[0] || { name };
+  const actor = actorFor(cr) || (await ownActor(cr.base || cr.name));
+  if (!actor) throw new Error('Foundry has no stat block for ' + name + '.');
+  const proto = actor.prototypeToken || {};
+  const grid = (scene.grid && scene.grid.size) || 100;
+  // Foundry puts where it landed on the map into the drop; the pointer is the fallback.
+  const p =
+    Number.isFinite(Number(d.x)) && Number.isFinite(Number(d.y))
+      ? { x: Number(d.x), y: Number(d.y) }
+      : canvas.canvasCoordinatesFromClient && event
+        ? canvas.canvasCoordinatesFromClient({ x: event.clientX, y: event.clientY })
+        : { x: canvas.stage.pivot.x, y: canvas.stage.pivot.y };
+  const x0 = p.x - ((Number(proto.width) || 1) * grid) / 2;
+  const y0 = p.y - ((Number(proto.height) || 1) * grid) / 2;
+  const free = (event && event.shiftKey) || (scene.grid && scene.grid.type === 0);
+  const at = free ? { x: Math.round(x0), y: Math.round(y0) } : { x: Math.round(x0 / grid) * grid, y: Math.round(y0 / grid) * grid };
+  const hidden = !!(event && event.altKey);
+  // Named as Waypoint names it (Quill, not his stat block's Hushman). A second of it on this scene is numbered, so
+  // the tracker and the copilot can tell them apart.
+  const base = String(cr.name || name).slice(0, 120);
+  const same = scene.tokens.contents.filter(
+    (t) => t.actorId === actor.id && (t.name === base || String(t.name || '').indexOf(base + ' ') === 0),
+  ).length;
+  const t = { x: at.x, y: at.y, hidden, name: same ? base + ' ' + (same + 1) : base };
+  const level = table.levelFor(scene);
+  if (level) t.level = level;
+  const doc = actor.getTokenDocument ? await actor.getTokenDocument(t) : null;
+  const data = doc ? doc.toObject() : Object.assign({ actorId: actor.id, texture: { src: actor.img } }, t);
+  const [token] = await scene.createEmbeddedDocuments('Token', [data], { waypoint: true });
+  const combat = game.combat;
+  const fightScene = combat && combat.scene && typeof combat.scene === 'object' ? combat.scene.id : combat && combat.scene;
+  if (token && combat && (!fightScene || fightScene === scene.id)) {
+    const [joined] = (await combat.createEmbeddedDocuments('Combatant', [{ tokenId: token.id, sceneId: scene.id, actorId: actor.id, hidden }], { waypoint: true })) || [];
+    try {
+      if (joined) await combat.rollInitiative([joined.id]);
+    } catch (e) {
+      // The GM can roll it from the tracker.
+    }
+    ui.notifications.info(token.name + ' joins the fight.');
+  }
+  return token;
+}
+
 const handlers = {
   async sync(c) {
     const r = await waypointApply(c.bundle, { gen: gen(), options: { waypoint: true }, asset: upload });
@@ -370,22 +457,11 @@ const handlers = {
   // (or a compendium's) when there is one. Each creature gets a hidden, numbered token on the scene the GM is looking
   // at, on the scene's spawn region if it has one, else in a block in the middle of the view, and the party's tokens
   // there join too. The same encounter run again uses its tokens again. The copilot keeps the encounter's notes.
+  // With c.place it only puts the tokens out, for the GM to arrange before the fight; running it later uses them.
   async combat(c) {
     const scene = (c.scene && game.scenes.get(c.scene)) || (globalThis.canvas && canvas.scene) || game.scenes.viewed || null;
-    const b = c.bundle || {};
-    const swap = {};
-    if (opt('reuse'))
-      for (const cr of c.creatures || [])
-        if (cr.source === 'rules' && cr.actor && !swap[cr.actor]) {
-          const own = await ownActor(cr.base || cr.name);
-          if (own) swap[cr.actor] = own;
-        }
-    const newActors = (b.actors || []).filter((a) => !game.actors.has(a._id) && !swap[a._id]);
-    if (newActors.length) {
-      const folders = (b.folders || []).filter((f) => !game.folders.has(f._id));
-      const r = await waypointApply({ folders, actors: newActors }, { gen: gen(), options: { waypoint: true } });
-      if (r.failed.length) console.warn('Waypoint fight problems:\n' + r.failed.join('\n'));
-    }
+    if (c.place && !scene) throw new Error('Open a scene in Foundry first, to put the tokens on.');
+    const { actorFor, made, reused } = await readyActors(c);
     const hidden = c.hidden !== false;
     const fight = c.fight ? String(c.fight).slice(0, 80) : '';
     const missing = [];
@@ -393,10 +469,7 @@ const handlers = {
     // One per creature, in the encounter's order; those with an actor get a token when there is a scene.
     const units = [];
     for (const cr of c.creatures || []) {
-      const actor =
-        swap[cr.actor] ||
-        (cr.actor && game.actors.get(cr.actor)) ||
-        game.actors.contents.find((a) => a.name.toLowerCase() === String(cr.name).toLowerCase());
+      const actor = actorFor(cr);
       if (!actor) missing.push(cr.name);
       if (actor) notes.creatures[actor.id] = Object.assign(table.actorNotes(actor), cr.copilot || {});
       const count = Math.max(1, Math.min(30, Number(cr.count) || 1));
@@ -455,6 +528,7 @@ const handlers = {
         });
       }
     }
+    if (c.place) return { placed, already: want.length - placed, missing, made, reused, scene: scene.name };
     const tokens = units.filter((u) => u.data).map((u) => u.data);
     if (scene)
       for (const t of scene.tokens.contents)
@@ -471,7 +545,7 @@ const handlers = {
       rolled = false;
     }
     if (c.start) await combat.startCombat();
-    return { combatants: tokens.length, missing, rolled, placed, made: newActors.length, scene: scene ? scene.name : '', reused: Object.keys(swap).length };
+    return { combatants: tokens.length, missing, rolled, placed, made, scene: scene ? scene.name : '', reused };
   },
   async turn(c) {
     const combat = game.combat;
@@ -612,6 +686,12 @@ function sceneView() {
   queue({ type: 'scene-view', scene: scene.id, name: scene.name, map: k && k.indexOf('scene:') === 0 ? k.slice(6) : '' });
 }
 function listen() {
+  // A creature dragged from Waypoint: handled here, so Foundry doesn't look for an actor of its own.
+  Hooks.on('dropCanvasData', (cv, data, event) => {
+    if (!data || data.type !== 'WaypointCreature') return;
+    dropCreature(data, event).catch((e) => ui.notifications.warn('Waypoint: ' + (e && e.message ? e.message : String(e))));
+    return false;
+  });
   Hooks.on('createChatMessage', (msg, options) => {
     if ((options && options.waypoint) || (msg.flags && msg.flags[ID] && msg.flags[ID].fromWaypoint)) return;
     table.heard(msg);

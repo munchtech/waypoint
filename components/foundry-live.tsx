@@ -984,24 +984,29 @@ export function FoundryFight({
       },
     );
   };
-  const start = () =>
+  // Runs the fight, or with place only puts its tokens on the map for the DM to arrange; running it later uses them.
+  const start = (place = false) =>
     act(async () => {
       // Synced creatures go over first, so the fight uses their newest stat blocks; the fight brings any it still needs.
       if (foundryOf(campaign).parts.includes('creatures')) await syncCampaign(campaign, pairing.id);
-      const [r] = await foundryDo(pairing.id, [
-        await fightCommand(campaign, fightId, creatures, loadBase),
-      ]);
+      const cmd = await fightCommand(campaign, fightId, creatures, loadBase);
+      const [r] = await foundryDo(pairing.id, [place ? { ...cmd, start: false, place } : cmd]);
       const missing = Array.isArray(r.missing) ? (r.missing as string[]) : [];
-      const placed = Number(r.placed) || 0;
+      const placed = Number(r.placed) || 0,
+        already = Number(r.already) || 0;
+      const scene = String(r.scene || '') || 'the scene';
       return [
         placed
           ? placed +
             ' hidden token' +
             (placed === 1 ? '' : 's') +
             ' placed on ' +
-            (String(r.scene || '') || 'the scene') +
+            scene +
             '. Reveal them in Foundry when the party sees them.'
-          : '',
+          : place && already
+            ? 'Their tokens are already on ' + scene + '.'
+            : '',
+        place && (placed || already) ? 'Run in Foundry uses them when the fight starts.' : '',
         missing.length
           ? 'No actor in Foundry for ' + missing.join(', ') + ', so they have no stat block.'
           : '',
@@ -1080,12 +1085,21 @@ export function FoundryFight({
         </>
       ) : (
         <div className="book-actions">
-          <button className="button" disabled={busy || !creatures.length} onClick={start}>
+          <button className="button" disabled={busy || !creatures.length} onClick={() => start()}>
             <Swords size={15} /> {busy ? 'Setting up…' : 'Run in Foundry'}
           </button>
+          <button
+            className="button"
+            disabled={busy || !creatures.length}
+            onClick={() => start(true)}
+          >
+            <MapPin size={15} /> Tokens to the map
+          </button>
           <span className="muted">
-            Puts {title}’s creatures on the scene you are viewing as hidden tokens with their stat
-            blocks, rolls their initiative and adds the party’s tokens there.
+            Run in Foundry puts {title}’s creatures on the scene you are viewing as hidden tokens
+            with their stat blocks, rolls their initiative and adds the party’s tokens there. Tokens
+            to the map only puts them out, to arrange before the fight. Or drag one creature’s name
+            onto the Foundry map.
           </span>
         </div>
       )}

@@ -3699,6 +3699,98 @@ await asyncTest(
       const [none] = await send([{ type: 'turn', action: 'next' }]);
       assert.match((await result(none)).error, /No fight/);
 
+      // A creature dragged from Waypoint onto the map: the drag carries only an id, Waypoint keeps the actor for the
+      // module, and the drop makes the actor and a token where it landed, snapped to the grid, ready to roll. The
+      // second of it is numbered, Alt hides it, and in a running fight it joins.
+      W.setCanvas({ scene: tavern });
+      const archer = await fightCommand(
+        live,
+        '',
+        [{ name: 'Goblin Archer', base: 'Goblin', cr: '1/4', count: 1 }],
+        async () => goblinEntry as RuleEntry,
+      );
+      assert.deepEqual(
+        await api('drop', { id: 'drag1', drop: { creatures: archer.creatures, bundle: archer.bundle } }),
+        { kept: true },
+      );
+      assert.match((await api('drop', { id: 'bad id!', drop: {} })).error, /no id/);
+      const dropped = (id: string, name: string, x: number, y: number, keys = {}) =>
+        W.Hooks.call(
+          'dropCanvasData',
+          {},
+          { type: 'WaypointCreature', id, name, x, y },
+          { altKey: false, shiftKey: false, ...keys },
+        );
+      const archers = () =>
+        tavern.tokens.contents.filter((t: any) => /^Goblin Archer/.test(t.name));
+      assert.equal(dropped('drag1', 'Goblin Archer', 1234, 567), false);
+      await until('the dropped token', () => archers().length === 1);
+      const archerActor = W.store.Actor.get(archer.bundle.actors[0]._id);
+      assert.deepEqual(
+        [archers()[0].x, archers()[0].y, archers()[0].hidden, archers()[0].actorId, archers()[0].disposition],
+        [1200, 500, false, archerActor.id, -1],
+      );
+      assert.equal(archerActor.folder, rulesActorFolder._id);
+      dropped('drag1', 'Goblin Archer', 300, 300, { altKey: true });
+      await until('the second archer', () => archers().length === 2);
+      assert.deepEqual(
+        archers().map((t: any) => [t.name, t.hidden]),
+        [
+          ['Goblin Archer', false],
+          ['Goblin Archer 2', true],
+        ],
+      );
+      assert.equal(W.store.Actor.contents.filter((a: any) => a.name === 'Goblin Archer').length, 1);
+      // Waypoint's reason, when it could not get the creature ready.
+      await api('drop', { id: 'drag2', drop: { error: 'No exact stat block for “Ghoul” is installed.' } });
+      dropped('drag2', 'Ghoul', 0, 0);
+      await until('the warning', () =>
+        W.notes.some(([l, t]) => l === 'warn' && /Waypoint: No exact stat block for “Ghoul”/.test(t)),
+      );
+      // A dropped creature joins the fight on this scene.
+      const [third] = await send([
+        { type: 'combat', fight: 'enc-3', creatures: [{ name: beast.name, actor: beast._id, count: 1 }] },
+      ]);
+      await result(third);
+      dropped('drag1', 'Goblin Archer', 600, 600);
+      await until('the archer to join', () =>
+        W.game.combat?.combatants.contents.some((c: any) => c.name === 'Goblin Archer 3'),
+      );
+      await until('the GM to be told', () =>
+        W.notes.some(([l, t]) => l === 'info' && /Goblin Archer 3 joins the fight/.test(t)),
+      );
+      const [end3] = await send([{ type: 'turn', action: 'end' }]);
+      await result(end3);
+      // Tokens to the map: the encounter's tokens go out with no fight, once; running it then uses them.
+      const wolves = [{ name: beast.name, actor: beast._id, count: 2 }];
+      const staged = () =>
+        tavern.tokens.contents.filter((t: any) => t.flags?.world?.waypointFight === 'enc-5');
+      const [put] = await send([{ type: 'combat', fight: 'enc-5', place: true, creatures: wolves }]);
+      const putR = await result(put);
+      assert.deepEqual([putR.placed, putR.already, putR.scene], [2, 0, tavern.name]);
+      assert.equal(W.game.combat, null);
+      assert.deepEqual(
+        staged().map((t: any) => t.hidden),
+        [true, true],
+      );
+      const [putAgain] = await send([
+        { type: 'combat', fight: 'enc-5', place: true, creatures: wolves },
+      ]);
+      const againR = await result(putAgain);
+      assert.deepEqual([againR.placed, againR.already], [0, 2]);
+      const [run5] = await send([{ type: 'combat', fight: 'enc-5', creatures: wolves }]);
+      await result(run5);
+      const ids = staged().map((t: any) => t.id);
+      await until('the staged tokens in the fight', () =>
+        ids.every((id: string) =>
+          W.game.combat?.combatants.contents.some((c: any) => c.tokenId === id),
+        ),
+      );
+      assert.equal(staged().length, 2);
+      const [end5] = await send([{ type: 'turn', action: 'end' }]);
+      await result(end5);
+      W.setCanvas(null);
+
       // Pins: moving a shared pin's note in Foundry moves the pin; a note the GM adds comes in for the DM to take.
       const dock = scene.notes.contents.find((n: any) => n.text === 'Dock');
       assert.equal(dock.flags.world.waypoint, 'pin:m1:p1');

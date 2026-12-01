@@ -130,6 +130,13 @@ export function foundryLink(deps: FoundryLinkDeps) {
         return bad((e as Error).message);
       }
     }
+    if (at === 'drop') {
+      const drop = b.drop;
+      if (typeof b.id !== 'string' || !drop || typeof drop !== 'object' || Array.isArray(drop))
+        return bad('That is not a creature to drag.');
+      if (!bridge.putDrop(b.id, drop as Record<string, unknown>)) return bad('That drag has no id.');
+      return ok({ kept: true });
+    }
     if (at === 'sync') {
       const bundle = b.bundle as LiveBundle | undefined;
       if (!bundle || bundle.format !== 'waypoint-foundry' || !Array.isArray(bundle.journal))

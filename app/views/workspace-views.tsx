@@ -96,6 +96,7 @@ export function RulesView() {
     <Suspense fallback={<ViewLoading />}>
       <RulesLibrary
         key={campaign.id + session.id + (targetHit?.id || '')}
+        campaign={campaign}
         initialKind={targetHit?.status === 'Creature lookup' ? 'Creature' : undefined}
         initialHomebrew={targetHit?.kind === 'Creature' ? targetHit.id : undefined}
         homebrew={memoryOf(campaign).homebrew}

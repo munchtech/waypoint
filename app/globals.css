@@ -11522,3 +11522,11 @@ fieldset.relation-labels input {
     transition: none;
   }
 }
+
+/* A creature's name that can be dragged onto Foundry's map (only while its world is open). */
+[data-foundry-drag] {
+  cursor: grab;
+}
+[data-foundry-drag]:active {
+  cursor: grabbing;
+}

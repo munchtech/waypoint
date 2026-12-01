@@ -805,7 +805,7 @@ export default function Foresight({
                 </div>
               </div>
               {encounters.map((e) => (
-                <EncounterCard key={e.id} enc={e} pb={pb} levels={levels} />
+                <EncounterCard key={e.id} enc={e} pb={pb} levels={levels} campaign={campaign} />
               ))}
             </section>
           )}

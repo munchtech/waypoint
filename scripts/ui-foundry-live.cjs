@@ -288,6 +288,36 @@ run(async (args) => {
       /Run in Foundry/.test(await text('.foundry-fight')),
     );
     assert.equal(W.game.combat, null);
+    // Tokens to the map only puts them out, with no fight; this encounter's are there already.
+    await click('Tokens to the map', '.foundry-fight');
+    await waitFor('the tokens note', async () =>
+      /already on Tavern\. Run in Foundry uses them/.test(await text('.foundry-fight')),
+    );
+    assert.equal(W.game.combat, null);
+    // A creature's name dragged onto the map: the drag carries an id, and the drop makes its token there.
+    const dragged = await s.run(`(()=>{
+      const el=document.querySelector('.combatant-toggle[data-foundry-drag]');
+      if(!el)return '';
+      const dt=new DataTransfer();
+      el.dispatchEvent(new DragEvent('dragstart',{bubbles:true,cancelable:true,dataTransfer:dt}));
+      return dt.getData('text/plain');
+    })()`);
+    const drag = JSON.parse(dragged || '{}');
+    assert.equal(drag.type, 'WaypointCreature', dragged);
+    const before = tavern.tokens.contents.length;
+    W.setCanvas({ scene: tavern });
+    W.Hooks.call(
+      'dropCanvasData',
+      {},
+      { ...drag, x: 700, y: 700 },
+      { altKey: false, shiftKey: false },
+    );
+    await waitFor('the dropped token', () => tavern.tokens.contents.length === before + 1);
+    const droppedToken = tavern.tokens.contents.at(-1);
+    // Named as Waypoint names it, numbered after the fight's own token of it.
+    assert.equal(droppedToken.name, drag.name + ' 2');
+    assert(W.store.Actor.get(droppedToken.actorId)?.items?.size > 0, 'With its stat block');
+    W.setCanvas(null);
 
     // A handout and a map shown to the players.
     assert.equal(await doStep(s, ['nav', 'Player handouts']), 'ok');

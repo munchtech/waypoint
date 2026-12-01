@@ -13,6 +13,7 @@ import EncounterCard from './encounter-card';
 import CreatureStats from './creature-stats';
 import RuleBody from './rule-body';
 import { FoundryFight } from './foundry-live';
+import { dragHint, ruleCreature, useFoundryDrag } from './foundry-drag';
 
 export default function SessionCombat({
   campaign,
@@ -49,6 +50,7 @@ export default function SessionCombat({
       fightSections(fights).fights.length > 0 &&
       encounters.some((e) => fightNotes(fights, e.title)),
     shown = !fights ? '' : split && encounter ? fightNotes(fights, encounter.title) : fights;
+  const drag = useFoundryDrag(campaign);
   const pinned = (session.ruleReferences || []).filter(
     (reference) => reference.kind === 'Creature',
   );
@@ -91,7 +93,16 @@ export default function SessionCombat({
         <div className="combat-main">
           {block && (
             <section className="paper combat-target">
-              <h3>{block.name}</h3>
+              <h3
+                {...(drag
+                  ? {
+                      ...drag({ name: block.name, statblock: block.id, base: block.base, cr: block.cr }),
+                      title: dragHint,
+                    }
+                  : {})}
+              >
+                {block.name}
+              </h3>
               <CreatureStats
                 creature={{
                   name: block.name,
@@ -147,6 +158,7 @@ export default function SessionCombat({
                   levels={levels}
                   defaultOpen
                   onBrowse={onBrowse}
+                  campaign={campaign}
                 />
               )}
               {encounter && (
@@ -165,7 +177,9 @@ export default function SessionCombat({
               <h3>Pinned creature references</h3>
               {pinned.map((reference) => (
                 <details key={reference.id} open>
-                  <summary>
+                  <summary
+                    {...(drag ? { ...drag(ruleCreature(reference)), title: dragHint } : {})}
+                  >
                     {reference.name} · {reference.edition}
                   </summary>
                   <RuleBody body={reference.body} />
