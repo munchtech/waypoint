@@ -32,6 +32,9 @@ import {
   newMap,
   newPin,
   niceLength,
+  pairMapFiles,
+  readVtt,
+  withVtt,
   pathLength,
   pinKindOf,
   pinName,
@@ -156,6 +159,8 @@ import {
 import { foundryMacro } from '../lib/foundry-macro';
 import http from 'node:http';
 import { mockWorld } from './foundry-stand-in';
+import { artFor, tokenName, withArt, type TokenArt } from '../lib/token-art';
+import { guessMap, linkSceneMap, sceneMapFor } from '../lib/scene-maps';
 import { foundryApplyCore } from '../lib/foundry-apply';
 import { bridgeCore, bridgeModuleVersion } from '../lib/foundry-module';
 import { FoundryBridge, crc32, type BridgeSaved } from '../desktop/foundry-bridge';
@@ -2911,6 +2916,203 @@ await asyncTest(
   },
 );
 
+// Dungeon Alchemist's Foundry export: a picture and a scene file of the same name. Its walls (Foundry 9 numbers) and
+// lights come along with the map, and its Foundry scene is the export's size, so they line up.
+const daScene = {
+  name: 'Belfry',
+  width: 2800,
+  height: 2100,
+  grid: 140,
+  gridDistance: 5,
+  gridUnits: 'ft',
+  darkness: 0.4,
+  globalLight: false,
+  walls: [
+    { c: [0, 0, 140, 0], move: 1, sense: 1, sound: 1, door: 0, ds: 0 },
+    { c: [140, 0, 280, 0], move: 1, sense: 2, sound: 1, door: 1, ds: 0 },
+    { c: [1, 2, 3] },
+  ],
+  lights: [{ x: 700, y: 700, dim: 30, bright: 15, tintColor: '#ff9900', tintAlpha: 0.4 }, { x: 'a' }],
+};
+test('a Dungeon Alchemist export reads as walls, doors and lights, and its files pair by name', () => {
+  const vtt = readVtt(daScene);
+  assert.deepEqual(vtt.walls, [
+    [0, 0, 140, 0, 20, 20, 20, 20, 0, 0],
+    [140, 0, 280, 0, 20, 10, 10, 20, 1, 0],
+  ]);
+  assert.deepEqual(vtt.lights, [{ x: 700, y: 700, dim: 30, bright: 15, color: '#ff9900', alpha: 0.4 }]);
+  assert.deepEqual([vtt.width, vtt.height, vtt.grid, vtt.distance, vtt.units, vtt.darkness], [2800, 2100, 140, 5, 'ft', 0.4]);
+  // A Foundry 10 or newer scene file reads the same.
+  const v10 = readVtt({
+    width: 2800,
+    height: 2100,
+    grid: { size: 140, distance: 5, units: 'ft' },
+    environment: { darknessLevel: 0.4, globalLight: { enabled: false } },
+    walls: [{ c: [140, 0, 280, 0], move: 20, light: 10, sight: 10, sound: 20, door: 1, ds: 0 }],
+    lights: [{ x: 700, y: 700, config: { dim: 30, bright: 15, color: '#ff9900', alpha: 0.4 } }],
+  });
+  assert.deepEqual([v10.walls, v10.lights, v10.darkness], [[vtt.walls[1]], vtt.lights, 0.4]);
+  assert.throws(() => readVtt({ width: 10 }), /not a Foundry scene file/);
+  assert.throws(() => readVtt({ width: 900, height: 900, pages: [] }), /not a Foundry scene file/);
+  // The map takes the export's grid and size, unless the DM set their own.
+  const harbour = memoryOf(live).maps![0];
+  const map = withVtt(harbour, vtt);
+  assert.deepEqual([map.grid, map.scale], [{ type: 'square', size: 0.05 }, { across: 100, unit: 'feet' }]);
+  const own = withVtt({ ...harbour, scale: { across: 300, unit: 'feet' } }, vtt);
+  assert.deepEqual(own.scale, { across: 300, unit: 'feet' });
+  // Picked together: each picture with its scene file; a level of a map is named for its level.
+  const files = ['Belfry_00.jpg', 'Belfry_00.json', 'Belfry_01.jpg', 'BELFRY_01.JSON', 'Crypt.png', 'Crypt.json', 'Port.webp', 'Lost.json', 'notes.txt'];
+  const p = pairMapFiles(files.map((name) => ({ name })));
+  assert.deepEqual(
+    p.pairs.map((x) => [x.image.name, x.scene?.name ?? null, x.title]),
+    [
+      ['Belfry_00.jpg', 'Belfry_00.json', 'Belfry (level 1)'],
+      ['Belfry_01.jpg', 'BELFRY_01.JSON', 'Belfry (level 2)'],
+      ['Crypt.png', 'Crypt.json', 'Crypt'],
+      ['Port.webp', null, 'Port'],
+    ],
+  );
+  assert.deepEqual(p.alone, ['Lost.json']);
+});
+
+await asyncTest(
+  'a Dungeon Alchemist map brings its walls, doors, lights and grid to its scene, and a new export replaces only those',
+  async () => {
+    const harbour = memoryOf(live).maps![0];
+    const withMap = (m: CampaignMap): Campaign => ({ ...live, memory: { ...memoryOf(live), maps: [m] } });
+    const { bundle } = liveBundle(withMap(withVtt(harbour, readVtt(daScene))), ['maps'], 'T');
+    const id = foundryDocId(live, 'scene:m1');
+    const s0 = bundle.scenes.find((s) => s._id === id)!;
+    assert.deepEqual(
+      [s0.width, s0.height, s0.grid, s0.tokenVision],
+      [2800, 2100, { type: 1, size: 140, distance: 5, units: 'ft' }, true],
+    );
+    const W = mockWorld('http://localhost:30000');
+    const apply = W.load(foundryApplyCore + '\nreturn waypointApply;');
+    const asset = async () => 'waypoint/belfry.webp';
+    assert.deepEqual((await apply(bundle, { gen: 13, asset })).failed, []);
+    const scene = W.store.Scene.get(id);
+    const walls = () => scene.walls.contents.map((w: any) => (w.flags?.world?.waypoint === 'vtt' ? [w.c, w.door, w.sight] : 'mine'));
+    assert.deepEqual(walls(), [
+      [[0, 0, 140, 0], 0, 20],
+      [[140, 0, 280, 0], 1, 10],
+    ]);
+    assert.deepEqual(
+      scene.lights.contents.map((l: any) => [l.x, l.y, l.config.dim, l.config.bright, l.config.color]),
+      [[700, 700, 30, 15, '#ff9900']],
+    );
+    assert.deepEqual(
+      [scene.environment.darknessLevel, scene.environment.globalLight.enabled, scene.grid.size, scene.tokenVision],
+      [0.4, false, 140, true],
+    );
+    // Pins sit where they do on the picture, at the export's size.
+    assert.equal(scene.notes.contents.find((n: any) => n.text === 'Dock').x, 280);
+    // Synced again: the DM's own wall and grid stay. A new export replaces Waypoint's walls and lights, not the DM's.
+    await scene.createEmbeddedDocuments('Wall', [{ c: [5, 5, 6, 6], flags: {} }], {});
+    scene.grid.size = 150;
+    scene.environment.darknessLevel = 0.9;
+    assert.deepEqual((await apply(bundle, { gen: 13, asset })).failed, []);
+    assert.deepEqual([walls().length, scene.grid.size, scene.environment.darknessLevel], [3, 150, 0.9]);
+    const next = liveBundle(withMap(withVtt(harbour, readVtt({ ...daScene, walls: [daScene.walls[0]], lights: [] }))), ['maps'], 'T').bundle;
+    assert.deepEqual((await apply(next, { gen: 13, asset })).failed, []);
+    assert.deepEqual(walls(), ['mine', [[0, 0, 140, 0], 0, 20]]);
+    assert.deepEqual([scene.lights.size, scene.grid.size, scene.environment.darknessLevel], [0, 140, 0.4]);
+    // Foundry 11 keeps the lighting on the scene itself.
+    const W11 = mockWorld('http://localhost:30000');
+    await W11.load(foundryApplyCore + '\nreturn waypointApply;')(bundle, { gen: 11, asset });
+    const old = W11.store.Scene.get(id);
+    assert.deepEqual([old.darkness, old.globalLight, 'environment' in old], [0.4, false, false]);
+  },
+);
+
+// Token pictures: named for their creatures, one for a kind covers them all.
+test('a token picture goes with its creature by name, and a new one of the same name replaces it', () => {
+  const art = (name: string): TokenArt => ({ id: name, name, image: 'data:image/png;base64,' + PNG, updated: 'T' });
+  const arts = ['Hushman', 'Tobias Quill', 'Memory-eel', 'Bell'].map(art);
+  const name = (...n: (string | undefined)[]) => artFor(arts, ...n)?.name;
+  assert.equal(name('Tobias Quill'), 'Tobias Quill');
+  assert.equal(name('Gate Hushman 2'), 'Hushman');
+  assert.equal(name('Hushman Tobias Quill', 'Hushman'), 'Tobias Quill');
+  assert.equal(name('Quill’s escort', 'Hushman'), 'Hushman');
+  assert.equal(name('memory eel'), 'Memory-eel');
+  assert.equal(name('Bellows'), undefined);
+  assert.equal(name('Goblin'), undefined);
+  assert.deepEqual(['Tobias Quill.png', 'Gate_Hushman.webp', ' x .png'].map(tokenName), ['Tobias Quill', 'Gate Hushman', 'x']);
+  const next = withArt(arts, [{ ...art('HUSHMAN'), id: 'new' }, art('Ghoul')]);
+  assert.deepEqual(
+    next.map((a) => [a.id, a.name]),
+    [['Hushman', 'HUSHMAN'], ['Tobias Quill', 'Tobias Quill'], ['Memory-eel', 'Memory-eel'], ['Bell', 'Bell'], ['Ghoul', 'Ghoul']],
+  );
+});
+
+await asyncTest('a token picture goes on its stat block’s actor, and only a new one replaces the DM’s choice', async () => {
+  const first = liveBundle(live, ['creatures'], 'T').bundle.actors[0];
+  assert.ok(first, 'the campaign has a stat block');
+  const tokens = (image: string): Campaign => ({
+    ...live,
+    memory: { ...memoryOf(live), tokens: [{ id: 'a1', name: first.name, image, updated: 'T' }] },
+  });
+  const { bundle, assets } = liveBundle(tokens('data:image/png;base64,' + PNG), ['creatures'], 'T');
+  const a = bundle.actors.find((x) => x._id === first._id)!;
+  assert.ok(a.art && assets[a.art.id]);
+  assert.match(a.art.name, /^[a-z0-9-]+-[a-z0-9]{6}\.png$/);
+  const W = mockWorld('http://localhost:30000');
+  const apply = W.load(foundryApplyCore + '\nreturn waypointApply;');
+  const asked: string[] = [];
+  const asset = async (x: { name: string }, dir: string) => {
+    asked.push(dir + '/' + x.name);
+    return dir + '/' + x.name;
+  };
+  assert.deepEqual((await apply(bundle, { gen: 13, asset })).failed, []);
+  const doc = W.store.Actor.get(a._id);
+  const src = 'waypoint/tokens/' + a.art.name;
+  assert.deepEqual([doc.img, doc.prototypeToken.texture.src], [src, src]);
+  // The same picture again isn't sent again, and a token picture the DM chose in Foundry stays.
+  doc.prototypeToken.texture.src = 'mine.png';
+  assert.deepEqual((await apply(bundle, { gen: 13, asset })).failed, []);
+  assert.deepEqual([asked.length, doc.prototypeToken.texture.src], [1, 'mine.png']);
+  // A new picture from Waypoint replaces it.
+  const next = liveBundle(tokens('data:image/webp;base64,UklGRg=='), ['creatures'], 'T').bundle;
+  assert.deepEqual((await apply(next, { gen: 13, asset })).failed, []);
+  const art2 = next.actors.find((x) => x._id === a._id)!.art!;
+  assert.match(art2.name, /\.webp$/);
+  assert.deepEqual([doc.img, doc.prototypeToken.texture.src], ['waypoint/tokens/' + art2.name, 'waypoint/tokens/' + art2.name]);
+  // An upload that fails is said, and the actor is still made.
+  const W2 = mockWorld('http://localhost:30000');
+  const r = await W2.load(foundryApplyCore + '\nreturn waypointApply;')(bundle, {
+    gen: 13,
+    asset: async () => {
+      throw Error('Foundry did not take the image.');
+    },
+  });
+  assert.deepEqual(r.failed, ['Actor "' + a.name + '" token picture: Foundry did not take the image.']);
+  assert.ok(W2.store.Actor.get(a._id));
+});
+
+// Foundry following the scene: each session's scene has a map, the DM's pick or the one whose name fits.
+test('a scene’s map is the DM’s pick, or else the map whose name fits the scene’s', () => {
+  const m = (id: string, title: string) => ({ ...memoryOf(live).maps![0], id, title });
+  const maps = [m('a', 'Seventh Bell (level 1)'), m('b', 'Seventh Bell (level 2)'), m('c', 'The Hollow Docks'), m('d', 'Old Mill Road')];
+  const fit = (scene: string) => guessMap(maps, scene)?.id;
+  assert.equal(fit('Scene 3: Under the Seventh Bell'), 'a');
+  assert.equal(fit('Scene 1: Hollow docks at dusk'), 'c');
+  assert.equal(fit('Scene 2: The road'), undefined);
+  assert.equal(fit('Scene 4: The mill'), undefined);
+  const c: Campaign = { ...live, memory: { ...memoryOf(live), maps } };
+  assert.equal(sceneMapFor(c, 's1', 'Scene 1: Hollow docks at dusk')?.id, 'c');
+  const picked = linkSceneMap(c, 's1', 'Scene 1: Hollow docks at dusk', 'd');
+  assert.equal(sceneMapFor(picked, 's1', 'Scene 1: Hollow docks at dusk')?.id, 'd');
+  assert.equal(sceneMapFor(picked, 's2', 'Scene 1: Hollow docks at dusk')?.id, 'c');
+  const none = linkSceneMap(c, 's1', 'Scene 1: Hollow docks at dusk', '');
+  assert.equal(sceneMapFor(none, 's1', 'Scene 1: Hollow docks at dusk'), undefined);
+  const back = linkSceneMap(none, 's1', 'Scene 1: Hollow docks at dusk', null);
+  assert.equal(sceneMapFor(back, 's1', 'Scene 1: Hollow docks at dusk')?.id, 'c');
+  // A pick of a map since removed goes back to the fit by name.
+  const gone = { ...picked, memory: { ...memoryOf(picked), maps: maps.filter((x) => x.id !== 'd') } };
+  assert.equal(sceneMapFor(gone, 's1', 'Scene 1: Hollow docks at dusk')?.id, 'c');
+  assert.equal(sceneMapFor(c, 's1', ''), undefined);
+});
+
 test('Foundry journal HTML comes back as Markdown, without scripts or unsafe links', () => {
   assert.equal(
     htmlToMarkdown(
@@ -3761,6 +3963,46 @@ await asyncTest(
       );
       const [end3] = await send([{ type: 'turn', action: 'end' }]);
       await result(end3);
+      // A creature with its own token picture: the picture goes over with the drag, into waypoint/tokens, once.
+      const pictured: Campaign = {
+        ...live,
+        memory: {
+          ...memoryOf(live),
+          tokens: [{ id: 'art1', name: 'Goblin', image: 'data:image/png;base64,' + PNG, updated: 'T' }],
+        },
+      };
+      const archer2 = await fightCommand(
+        pictured,
+        '',
+        [{ name: 'Goblin Archer', base: 'Goblin', cr: '1/4', count: 1 }],
+        async () => goblinEntry as RuleEntry,
+      );
+      const art = archer2.creatures[0].art!;
+      assert.deepEqual(Object.keys(archer2.assets || {}), [art.id]);
+      const uploads = W.uploads.length;
+      for (const id of ['drag3', 'drag4']) {
+        await api('drop', { id, drop: { creatures: archer2.creatures, bundle: archer2.bundle, assets: archer2.assets } });
+        dropped(id, 'Goblin Archer', 900, 900);
+      }
+      await until('the pictured archers', () =>
+        archers().filter((t: any) => t.texture?.src === 'waypoint/tokens/' + art.name).length === 2,
+      );
+      assert.deepEqual(W.uploads.slice(uploads).map((u: any) => u.path), ['waypoint/tokens/' + art.name]);
+      // A map, handout or page dragged from Waypoint's Show in Foundry button: the map becomes the players' scene,
+      // the handout opens for each of them.
+      const activated = W.activated.length;
+      await api('drop', { id: 'show1', drop: { show: { type: 'scene', id: scene.id, activate: true } } });
+      W.Hooks.call('dropCanvasData', {}, { type: 'WaypointShow', id: 'show1', name: 'Harbour' }, {});
+      await until('the map shown', () => W.activated.length > activated && W.activated.at(-1) === scene.id);
+      const letter = entry('handout:h1');
+      await api('drop', { id: 'show2', drop: { show: { type: 'show', id: letter.id } } });
+      assert.equal(W.Hooks.call('dropCanvasData', {}, { type: 'WaypointShow', id: 'show2', name: 'A letter' }, {}), false);
+      await until('the letter shown', () => W.shown.at(-1) === letter.id);
+      await api('drop', { id: 'show3', drop: { error: 'That world is not open in Foundry right now.' } });
+      W.Hooks.call('dropCanvasData', {}, { type: 'WaypointShow', id: 'show3', name: 'A letter' }, {});
+      await until('the show warning', () =>
+        W.notes.some(([l, t]) => l === 'warn' && /Waypoint: That world is not open/.test(t)),
+      );
       // Tokens to the map: the encounter's tokens go out with no fight, once; running it then uses them.
       const wolves = [{ name: beast.name, actor: beast._id, count: 2 }];
       const staged = () =>

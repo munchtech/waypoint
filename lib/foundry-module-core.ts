@@ -275,11 +275,19 @@ async function store(dir, file, what) {
 }
 // A picture from Waypoint (a map's, or a token's into waypoint/tokens). Its name changes with the picture, so one
 // already in Foundry under that name is used as it is.
+// Two drops of the same creature at once share one upload.
 const uploaded = {};
-async function upload(asset, folder) {
+function upload(asset, folder) {
   const dir = folder || 'waypoint';
   const path = dir + '/' + asset.name;
-  if (uploaded[path]) return uploaded[path];
+  if (!uploaded[path])
+    uploaded[path] = uploadOnce(asset, dir, path).catch((e) => {
+      delete uploaded[path];
+      throw e;
+    });
+  return uploaded[path];
+}
+async function uploadOnce(asset, dir, path) {
   // Already in Foundry? On The Forge an upload lands in the Assets Library, at an address that ends with the same path.
   const same = (src) => typeof src === 'string' && (src === path || src.endsWith('/' + path));
   const imagesOf = (s) =>
@@ -288,11 +296,11 @@ async function upload(asset, folder) {
       : [s.background && s.background.src];
   const tokenOf = (a) => [a.img, a.prototypeToken && a.prototypeToken.texture && a.prototypeToken.texture.src];
   const have = game.scenes.contents.flatMap(imagesOf).concat(game.actors.contents.flatMap(tokenOf)).find(same);
-  if (have) return (uploaded[path] = have);
+  if (have) return have;
   const res = await lfetch(state.url + '/v1/asset/' + asset.id, authed());
   if (!res.ok) throw new Error('Waypoint did not send the image.');
   const blob = await res.blob();
-  return (uploaded[path] = await store(dir, new File([blob], asset.name, { type: blob.type }), 'image'));
+  return store(dir, new File([blob], asset.name, { type: blob.type }), 'image');
 }
 // The creature's own picture from Waypoint for its token, when it has one (Quill's, though his stat block is a Hushman's).
 async function tokenPicture(cr, t) {

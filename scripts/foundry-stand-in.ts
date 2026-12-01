@@ -105,7 +105,10 @@ export function mockWorld(
       };
       for (const [field, sub] of n) {
         const list = new Docs<any>();
-        for (const e of data[field] || []) list.set(e._id, child(sub, e));
+        for (const e of data[field] || []) {
+          const id = e._id || 'tok' + String(++made).padStart(13, '0');
+          list.set(id, child(sub, { ...e, _id: id }));
+        }
         doc[field] = list;
         lists[sub] = list;
       }

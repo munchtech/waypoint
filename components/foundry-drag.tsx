@@ -52,7 +52,7 @@ export function useFoundryDrag(campaign?: Campaign) {
       e.dataTransfer.setData('text/plain', foundryDragData(id, creature.name));
       const { load, ...rest } = creature;
       void fightCommand(campaign, '', [{ ...rest, count: 1 }], (n) => (load ? load() : loadBase(n)))
-        .then((cmd) => ({ creatures: cmd.creatures, bundle: cmd.bundle }))
+        .then((cmd) => ({ creatures: cmd.creatures, bundle: cmd.bundle, assets: cmd.assets }))
         .catch((err: unknown) => ({
           error: err instanceof Error ? err.message : 'Waypoint could not get it ready.',
         }))

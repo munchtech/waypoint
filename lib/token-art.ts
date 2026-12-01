@@ -32,21 +32,18 @@ export const tokenName = (file: string) =>
     .trim()
     .slice(0, 120);
 
-// The picture for a creature, from its names in order (its name in the encounter, then its stat block's): one named
-// exactly for it, else the longest whose name is a whole-word part of it, so Hushman serves Gate Hushman and Tobias
-// Quill serves Hushman Tobias Quill.
+// The picture for a creature, from its names in order (its name in the encounter, then its stat block's): for the
+// first name that has one, the picture named exactly for it, else the longest whose name is a whole-word part of it.
+// So Hushman serves Gate Hushman, and Tobias Quill serves Hushman Tobias Quill though his stat block is a Hushman's.
 export function artFor(arts: readonly TokenArt[], ...names: (string | undefined)[]) {
-  const wanted = names.filter((n): n is string => !!n).map((n) => ' ' + words(n) + ' ');
-  const named = arts.map((a) => ({ a, w: words(a.name) })).filter((x) => x.w);
-  for (const w of wanted) {
-    const exact = named.find((x) => ' ' + x.w + ' ' === w);
-    if (exact) return exact.a;
-  }
-  for (const w of wanted) {
-    const part = named
-      .filter((x) => w.includes(' ' + x.w + ' '))
-      .sort((x, y) => y.w.length - x.w.length)[0];
-    if (part) return part.a;
+  const named = arts.map((a) => ({ a, w: ' ' + words(a.name) + ' ' })).filter((x) => x.w.trim());
+  for (const n of names) {
+    const w = n ? ' ' + words(n) + ' ' : '';
+    if (!w.trim()) continue;
+    const best = named
+      .filter((x) => w.includes(x.w))
+      .sort((x, y) => Number(y.w === w) - Number(x.w === w) || y.w.length - x.w.length)[0];
+    if (best) return best.a;
   }
   return undefined;
 }

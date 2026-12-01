@@ -126,13 +126,18 @@ export const foundryApplyCore = String.raw`async function waypointApply(data, op
     // Token pictures from Waypoint go on new actors and their tokens. An actor already there gets one only when
     // Waypoint's picture is new, so a picture the DM chose in Foundry stays until then.
     const art = {};
+    const sent = {};
+    const told = {};
     const artOf = (doc) => (doc && doc.flags && doc.flags.world && doc.flags.world.waypointArt) || '';
     for (const a of actors) {
       if (!a.art || !opts.asset || artOf(game.actors.get(a._id)) === a.art.id) continue;
       try {
-        art[a._id] = await opts.asset(a.art, 'waypoint/tokens');
+        // One picture can serve several stat blocks (Hushman for each kind of Hushman); it goes over once.
+        if (!sent[a.art.id]) sent[a.art.id] = opts.asset(a.art, 'waypoint/tokens');
+        art[a._id] = await sent[a.art.id];
       } catch (e) {
-        failed.push('Actor "' + a.name + '" token picture: ' + why(e));
+        if (!told[a.art.id]) failed.push('Actor "' + a.name + '" token picture: ' + why(e));
+        told[a.art.id] = true;
       }
     }
     const pictured = (a, d) => {
@@ -222,11 +227,13 @@ export const foundryApplyCore = String.raw`async function waypointApply(data, op
         ? { environment: { darknessLevel: s.darkness || 0, globalLight: { enabled: !!s.globalLight } } }
         : { darkness: s.darkness || 0, globalLight: !!s.globalLight };
     const hadVtt = {};
+    const lit = {};
     for (const s of scenes) {
       if (game.scenes.has(s._id)) hadVtt[s._id] = vttOf(game.scenes.get(s._id));
-      if (vttOf(s) && !game.scenes.has(s._id)) Object.assign(s, lighting(s));
+      lit[s._id] = lighting(s);
       delete s.darkness;
       delete s.globalLight;
+      if (vttOf(s) && !game.scenes.has(s._id)) Object.assign(s, lit[s._id]);
     }
     // A scene that is already there keeps the DM's grid, lighting, walls, ownership and scene-bar choices, until a new
     // export of its map comes from Waypoint.
@@ -243,7 +250,7 @@ export const foundryApplyCore = String.raw`async function waypointApply(data, op
           if (oldLights.length) await scene.deleteEmbeddedDocuments('AmbientLight', oldLights, withExtra({}));
           if (s.walls && s.walls.length) await scene.createEmbeddedDocuments('Wall', s.walls, withExtra({}));
           if (s.lights && s.lights.length) await scene.createEmbeddedDocuments('AmbientLight', s.lights, withExtra({}));
-          if (vttOf(s)) await scene.update(Object.assign({ grid: s.grid, tokenVision: s.tokenVision }, lighting(s)), withExtra({}));
+          if (vttOf(s)) await scene.update(Object.assign({ grid: s.grid, tokenVision: s.tokenVision }, lit[s._id]), withExtra({}));
         } catch (e) {
           failed.push('Scene "' + s.name + '" walls and lights: ' + why(e));
         }
