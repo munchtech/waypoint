@@ -12,7 +12,7 @@ const campaignIn = (file) =>
 const live = campaignIn(P.snapshot),
   baseline = campaignIn(P.baseline);
 const { rename } = require(pack('terms.cjs'));
-const flags = JSON.parse(fs.readFileSync(pack('flags.json'), 'utf8'));
+const flags = require(pack('flags-all.cjs'));
 const lore = require(pack('lore.cjs')),
   statblocks = require(pack('statblocks.cjs')),
   endings = require(pack('endings.cjs'));

@@ -2,7 +2,7 @@
 const fs = require('fs'),
   path = require('path');
 const root = path.join(__dirname, '..');
-const flags = JSON.parse(fs.readFileSync(path.join(root, 'pack/flags.json'), 'utf8'));
+const flags = require(path.join(root, 'pack/flags-all.cjs'));
 const sessions = JSON.parse(fs.readFileSync(path.join(root, 'ref/sessions.json'), 'utf8'));
 const flagById = new Map(flags.map((f) => [f.id, f]));
 const sessionIds = new Set(sessions.map((s) => s.id));

@@ -1,7 +1,7 @@
 // 2024-format stat blocks for Corvane creatures. Each is built on a 2024 Monster Manual (SRD 5.2) creature, usually of the same CR,
 // keeping its defensive and offensive numbers close to the base so the 2024 XP budget stays meaningful.
-const XP={'1/4':50,'1/2':100,'1':200,'2':450,'3':700,'4':1100,'5':1800,'6':2300,'7':2900,'8':3900,'9':5000,'10':5900,'11':7200,'12':8400};
-const PB={'1/4':2,'1/2':2,'1':2,'2':2,'3':2,'4':2,'5':3,'6':3,'7':3,'8':3,'9':4,'10':4,'11':4,'12':4};
+const XP={'0':10,'1/8':25,'1/4':50,'1/2':100,'1':200,'2':450,'3':700,'4':1100,'5':1800,'6':2300,'7':2900,'8':3900,'9':5000,'10':5900,'11':7200,'12':8400,'13':10000,'14':11500,'15':13000,'16':15000,'17':18000,'18':20000,'19':22000,'20':25000};
+const PB={'0':2,'1/8':2,'1/4':2,'1/2':2,'1':2,'2':2,'3':2,'4':2,'5':3,'6':3,'7':3,'8':3,'9':4,'10':4,'11':4,'12':4,'13':5,'14':5,'15':5,'16':5,'17':6,'18':6,'19':6,'20':6};
 const mod=s=>{const m=Math.floor((s-10)/2);return (m>=0?'+':'')+m};
 function block(b){const [str,dex,con,int,wis,cha]=b.abil;const lines=[];
  lines.push(`***${b.size} ${b.type}${b.align?', '+b.align:''}*** · **CR ${b.cr}** (XP ${XP[b.cr].toLocaleString('en-US')}; PB +${PB[b.cr]}) · *2024 base: ${b.base}*`);
@@ -116,4 +116,6 @@ const list=[
   bonus:[['Cunning Action','The agent takes the Dash, Disengage, or Hide action.']],
   notes:'Isolde retreats after one round of a fight that turns against her (v5, Session 15).'}
 ];
+// Revision 7.27: statblocks-7.27-<scope>.cjs files each export an array of entries in the same shape as list (copy the Silent Hands trait text from list if needed).
+for(const f of require('fs').readdirSync(__dirname).filter(n=>/^statblocks-7\.27-.*\.cjs$/.test(n)).sort())for(const b of require('./'+f)){if(list.some(x=>x.id===b.id))throw new Error(f+': statblock '+b.id+' already exists');list.push(b);}
 module.exports=list.map(b=>({id:b.id,name:b.name,cr:b.cr,base:b.base,body:block(b)}));
