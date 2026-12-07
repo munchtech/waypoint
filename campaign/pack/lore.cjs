@@ -51,7 +51,9 @@ const chainEdits=(name,texts)=>{const last=texts[texts.length-1];return texts.sl
  return rs.map(([a,b])=>{const find=old.slice(a,b).join('\n'),replace=now.slice(a,b).join('\n'),fin=last.slice(a,b).join('\n');if(early(a,b))throw new Error(name+' line '+(a+1)+' still reads as applied');if(old.join('\n').split(find).length!==2)throw new Error(name+' line '+(a+1)+' is not unique');return {find,replace,...(fin!==replace?{unless:fin}:{}),guide:true}})})};
 const versions=(file,list)=>list.map(v=>read(file.replace('.md',v?'-'+v+'.md':'.md')).split('\n'));
 // Revision 7.7 rewords one line of Session 3 (Quill's Influence DC follows the 2024 rule), so its 7.5 to 7.6 text is kept as guide-s3-7.6.md.
-const links=n=>chainEdits('guide-s'+n,versions('guide-s'+n+'.md',n===3?['7.1','7.2','7.3','7.4','7.6','7.16','']:n===1?['7.1','7.2','7.3','7.4','7.10','7.16','7.17','']:guideVersions));
+// Revision 7.27 freezes a guide's 7.24-7.26 text as guide-sN-7.26.md (or table-card-sN-7.26.md) before rewording it; late() adds it to the chain.
+const late=(file,list)=>[...list.slice(0,-1),...['7.26'].filter(v=>fs.existsSync(path.join(__dirname,file+'-'+v+'.md'))),''];
+const links=n=>chainEdits('guide-s'+n,versions('guide-s'+n+'.md',late('guide-s'+n,n===3?['7.1','7.2','7.3','7.4','7.6','7.16','']:n===1?['7.1','7.2','7.3','7.4','7.10','7.16','7.17','']:guideVersions)));
 const s1Guide=guide(1,`**Session 1 end:** The Hushmen raid Ila's house that night, or the party hears the Drowned Choir for the first time. Either way, end on the question: "Who was singing?"`);
 const s2Guide=guide(2,`**Session 2 end:** End on the question: "Who was on the ferry?" Mother Sallow's ledger is missing a page, which opens Session 3.`);
 const s3Guide=guide(3,`**DO (v6):** The letter's grey seal is a writ of passage for everyone it names, Stormborn included.`);
@@ -76,7 +78,7 @@ const guideRevs={4:'7.9',5:'7.9',8:'7.9',10:'7.13',11:'7.13',12:'7.13',13:'7.13'
 // Revision 7.18 adds a magic item to the Rewards of Sessions 2, 6, 14 and 18A and the Act I debts to Session 22's "Who comes";
 // those guides' 7.17 text is kept as guide-sN-7.17.md.
 const act2=(n,find)=>{const rev=guideRevs[n],file='guide-s'+n+'.md';
- return [{find,replace:find+'\n\n'+read(rev?'guide-s'+n+'-'+rev+'.md':file),unless:'## Running this session (new DM guide)',guide:true},...(rev?chainEdits('guide-s'+n,versions(file,[rev,...['7.16','7.17','7.18','7.23'].filter(v=>fs.existsSync(path.join(__dirname,'guide-s'+n+'-'+v+'.md'))),''])):[])]};
+ return [{find,replace:find+'\n\n'+read(rev?'guide-s'+n+'-'+rev+'.md':file),unless:'## Running this session (new DM guide)',guide:true},...(rev?chainEdits('guide-s'+n,versions(file,[rev,...['7.16','7.17','7.18','7.23','7.26'].filter(v=>fs.existsSync(path.join(__dirname,'guide-s'+n+'-'+v+'.md'))),''])):[])]};
 // Revision 7.10: the plans now match the play cards (vault lock 17, Tessa's forged order 16, Vaer theft 17) and Vaer's dawn lasts a year.
 const s5Lock={find:"- Entry requires a DC 15 Thieves' Tools check, or a bribe",replace:"- Entry requires a DC 17 Thieves' Tools check, or a bribe"};
 const s6Tessa={find:'A forged transfer order (DC 14 Deception)',replace:'A forged transfer order (DC 16 Deception)'};
@@ -148,7 +150,7 @@ const s14Guide=act2(14,'**Session 14 end:** End on the question: "What did the F
 const s9Guide=act2(9,'**Transition to Act III.** The party heads for Glassreach with whatever they took from Hallowmere: a diary, a Tongue, a jar, a wooden bird, or a Court seal.');
 // Revision 7.4: a one-page table card after each guide (Waypoint prints it from the session notes).
 // The card is inserted as 7.4 had it; later rewordings follow as edits (revision 7.5: the Toll warning).
-const card=n=>{const last=read('guide-s'+n+'.md').split('\n').pop();return [{find:last,replace:last+'\n\n'+read('table-card-s'+n+'-7.4.md'),unless:'## Table card',guide:true},...chainEdits('table-card-s'+n,versions('table-card-s'+n+'.md',['7.4','']))]};
+const card=n=>{const last=read('guide-s'+n+'.md').split('\n').pop();return [{find:last,replace:last+'\n\n'+read('table-card-s'+n+'-7.4.md'),unless:'## Table card',guide:true},...chainEdits('table-card-s'+n,versions('table-card-s'+n+'.md',late('table-card-s'+n,['7.4',''])))]};
 
 // Revision 7.7: before each Act I session's first scene, Key people tonight (a table of who matters, their attitude, Influence DC and secret),
 // Places at a glance and a d6 rumour table, as the 2024 adventures lay them out (people-sN.md). When people-sN.md is reworded,
@@ -821,4 +823,12 @@ for (const id of ['sb-a3f365d1e9b361a9','sb-bece93de40fb19cc','sb-fd617b364bd1b1
 for (const id of ['sb-462b2b0d93fd03c2','sb-74c9bfaa3dfbf94e','sb-426b1a753733a92d','sb-efcdea29187495d0','sb-e9524d40bd0eac74',
  'sb-f7d5d89f237775c9','sb-30af780baa82038c','sb-4e937adebacff0b7','sb-2ba366669232d0c6','sb-f04ad09a8410cbb6','sb-a642c9ff7f79bce3',
  'sb-a1447c6459ffc27a','sb-72c0b21c8d4cfbdb','sb-5fa6f7b9c0fd5635','sb-655447336897e411','sb-9183922a9ac8e591']) setKind(id,'Location');
+// Revision 7.27: each audit scope keeps its new wiki pages and page edits in its own wiki-7.27-<scope>.json
+// ({pages:[{id,title,aliases,kind,body}], pageEdits:[{id,edits:[{find,replace}]}]}), so the scopes never edit this file at once.
+for (const file of fs.readdirSync(__dirname).filter(x=>/^wiki-7.27-.*.json$/.test(x)).sort()) {
+ const d=JSON.parse(fs.readFileSync(path.join(__dirname,file),'utf8'));
+ for (const p of d.pages||[]) { if (pages.some(x=>x.id===p.id)) throw new Error(file+': page id '+p.id+' already exists');
+  if (p.kind==='NPC') pages.push({id:p.id,title:p.title,kind:'NPC',status:'Confirmed',visibility:'DM only',aliases:p.aliases||'',body:p.body}); else lorePage(p.id,p.title,p.aliases||'',p.body,p.kind||'Lore'); }
+ for (const e of d.pageEdits||[]) { const at=pageEdits.find(x=>x.id===e.id); if (at) at.edits.push(...e.edits); else pageEdits.push({id:e.id,edits:[...e.edits]}); }
+}
 module.exports={pages,pageEdits,cardEdits,sessions,campaign,planner,pellmoorBody,remove};

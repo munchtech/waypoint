@@ -174,6 +174,18 @@ const encIds = new Set(encounters.map((e) => e.id));
 for (const b of briefs)
   for (const id of b.encounters)
     if (!encIds.has(id)) warn('brief ' + b.sessionId + ' lists missing encounter ' + id);
+// Waypoint's update-pack limits (lib/update-pack.ts, lib/playbook-schema.ts).
+for (const s of sessions) {
+  if ((s.plays || []).length > 60) warn('session ' + s.id + ' has ' + s.plays.length + ' plays; Waypoint accepts 60');
+  if ((s.edits || []).length > 80) warn('session ' + s.id + ' has ' + s.edits.length + ' edits; Waypoint accepts 80');
+}
+for (const x of pageEdits) if (x.edits.length > 40) warn('page ' + x.id + ' has ' + x.edits.length + ' edits; Waypoint accepts 40');
+for (const p of lore.pages) if (p.body.length > 12000) warn('page ' + p.id + ' body is ' + p.body.length + ' characters; Waypoint accepts 12000');
+if (lore.pages.length > 200) warn(lore.pages.length + ' pages; Waypoint accepts 200');
+if (pageEdits.length > 200) warn(pageEdits.length + ' page edits; Waypoint accepts 200');
+if (anytime.length > 300) warn(anytime.length + ' anytime plays; Waypoint accepts 300');
+if (encounters.length > 200) warn(encounters.length + ' encounters; Waypoint accepts 200');
+if (flags.length > 200) warn(flags.length + ' flags; Waypoint accepts 200');
 const memoryPage = lore.pages.find((p) => p.id === 'v6-memory-money');
 const sessionCount = sessions.filter((s) => s.plays).length,
   playCount = [...bySession.values()].reduce((n, l) => n + l.length, 0);
