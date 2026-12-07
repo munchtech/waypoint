@@ -230,6 +230,16 @@ export function syncCampaign(c: Campaign, pairing: string, full = false): Promis
   running.set(pairing, job);
   return job.done;
 }
+// Why Foundry refused a sync. A core that does not know the sync command is one the module was built with, run because
+// the world opened before Waypoint did; it is not sent the bundle (lib/foundry-module.ts, syncCommand).
+export function syncRefusal(error?: string) {
+  if (error && /does not know "/.test(error))
+    return (
+      'Foundry is running the older Waypoint Bridge it was installed with, because it opened before Waypoint. ' +
+      'Reload the Foundry page (F5) while Waypoint is open, then sync again.'
+    );
+  return error || 'Foundry could not take the changes.';
+}
 async function syncOnce(c: Campaign, pairing: string, full: boolean) {
   closed(pairing);
   const parts = foundryOf(c).parts;
@@ -249,7 +259,7 @@ async function syncOnce(c: Campaign, pairing: string, full: boolean) {
   if (!r.seq) return r;
   void refreshFoundry();
   const a = await foundryAnswer(pairing, r.seq, 90000);
-  if (!a.ok) throw Error(a.error || 'Foundry could not take the changes.');
+  if (!a.ok) throw Error(syncRefusal(a.error));
   const failed = Array.isArray(a.failed) ? a.failed.length : 0;
   if (failed)
     throw Error(

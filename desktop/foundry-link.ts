@@ -2,7 +2,7 @@
 // for a world and sending a campaign's changes. Kept free of electron so the tests and the UI harness run it as it is;
 // desktop/routes/foundry.ts gives it the app's file, version and save dialog.
 import { diffBundle, type LiveBundle } from '../lib/foundry-diff';
-import { bridgeCore, bridgeManifest, bridgeScript } from '../lib/foundry-module';
+import { bridgeCore, bridgeManifest, bridgeScript, syncCommand } from '../lib/foundry-module';
 import { FoundryBridge, storeZip, type BridgeSaved, type ReportedDoc } from './foundry-bridge';
 
 type Req = { path: string; method: string; body?: string };
@@ -180,7 +180,7 @@ export function foundryLink(deps: FoundryLinkDeps) {
       if (need.length) return ok({ need });
       let seq: number;
       try {
-        [seq] = bridge.send(pairing, [{ type: 'sync', bundle: diff.bundle }]);
+        [seq] = bridge.send(pairing, [{ type: syncCommand, bundle: diff.bundle }]);
       } catch (e) {
         return bad((e as Error).message);
       }

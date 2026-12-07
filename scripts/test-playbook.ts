@@ -144,7 +144,7 @@ import {
   rulesActorFolder,
 } from '../lib/foundry-export';
 import { creatureSheet, dnd5eActor } from '../lib/foundry-actor';
-import { fightCommand } from '../lib/foundry-live';
+import { fightCommand, syncRefusal } from '../lib/foundry-live';
 import {
   ambienceWords,
   copilotNotes,
@@ -162,7 +162,7 @@ import { mockWorld } from './foundry-stand-in';
 import { artFor, tokenName, withArt, type TokenArt } from '../lib/token-art';
 import { guessMap, linkSceneMap, sceneMapFor } from '../lib/scene-maps';
 import { foundryApplyCore } from '../lib/foundry-apply';
-import { bridgeCore, bridgeModuleVersion } from '../lib/foundry-module';
+import { bridgeCore, bridgeModuleVersion, syncCommand } from '../lib/foundry-module';
 import { FoundryBridge, crc32, type BridgeSaved } from '../desktop/foundry-bridge';
 import { foundryLink, moduleFiles } from '../desktop/foundry-link';
 import { diffBundle, keyPart, type LiveBundle } from '../lib/foundry-diff';
@@ -5078,6 +5078,64 @@ await asyncTest(
         memoryOf(sessionCapture(live, ended)).notes.at(-1)!.text,
         /^0 fights, 1 rolls, 1 chat messages\.\nSpotlight: Sam: 1 messages, 1 rolls\.$/,
       );
+    } finally {
+      await link.stop();
+    }
+  },
+);
+await asyncTest(
+  'a Foundry world running an older core is refused the sync, so a re-exported map does not get its walls twice',
+  async () => {
+    const link = foundryLink({ version: '9.9', port: 0, wait: 150, saveZip: async (_zip, name) => name });
+    const api = async (at: string, body?: unknown) =>
+      (await link.route({
+        path: '/api/foundry/' + at,
+        method: body === undefined ? 'GET' : 'POST',
+        body: body === undefined ? undefined : JSON.stringify(body),
+      }))!.body as any;
+    const got: any[] = [];
+    const until = async <T>(what: string, fn: () => T | Promise<T>, ms = 5000): Promise<NonNullable<T>> => {
+      const end = Date.now() + ms;
+      for (;;) {
+        got.push(...(await api('poll')).events);
+        const v = await fn();
+        if (v) return v as NonNullable<T>;
+        if (Date.now() > end) throw Error('Timed out waiting for ' + what);
+        await pause(20);
+      }
+    };
+    try {
+      const on = await api('bridge', { on: true });
+      // The world opened before Waypoint, so it runs the core its module was built with: one that knew the command
+      // as "sync", and added a map's walls and lights next to the ones already there.
+      const script = moduleFiles(on.url).files['scripts/waypoint-bridge.js'];
+      const name = "['" + syncCommand + "']";
+      assert.ok(script.includes(name));
+      const W = mockWorld('http://localhost:30000');
+      W.load(script.split(name).join("['sync']"));
+      W.Hooks.call('init');
+      W.Hooks.call('ready');
+      W.setCode((await api('pair-code', {})).code.code);
+      await W.openMenu('waypoint-bridge.pair');
+      const st = await until('the world to come online', async () => {
+        const s = await api('status');
+        return s.pairings[0]?.online && s.pairings[0].hello && s;
+      });
+      const harbour = memoryOf(live).maps![0];
+      const camp: Campaign = { ...live, memory: { ...memoryOf(live), maps: [withVtt(harbour, readVtt(daScene))] } };
+      const { bundle, assets } = liveBundle(camp, ['maps'], 'T');
+      const sent = await api('sync', { pairing: st.pairings[0].id, bundle, parts: ['maps'], assets });
+      assert.ok(sent.seq > 0);
+      const r = await until('the answer', () => got.find((e) => e.type === 'result' && e.for === sent.seq));
+      assert.deepEqual(
+        [r.ok, r.error],
+        [false, 'This module does not know "' + syncCommand + '". Update Waypoint Bridge.'],
+      );
+      assert.equal(W.store.Scene.get(foundryDocId(live, 'scene:m1')), undefined);
+      // What the DM reads in Waypoint.
+      assert.match(syncRefusal(r.error), /^Foundry is running the older Waypoint Bridge .*Reload the Foundry page \(F5\)/);
+      assert.equal(syncRefusal('Boom'), 'Boom');
+      assert.equal(syncRefusal(), 'Foundry could not take the changes.');
     } finally {
       await link.stop();
     }

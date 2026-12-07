@@ -454,7 +454,7 @@ async function dropCreature(d, event) {
 }
 
 const handlers = {
-  async sync(c) {
+  async ['__WAYPOINT_SYNC__'](c) {
     const r = await waypointApply(c.bundle, { gen: gen(), options: { waypoint: true }, asset: upload });
     await hello(false);
     state.synced = Date.now();

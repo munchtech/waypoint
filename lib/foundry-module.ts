@@ -13,6 +13,10 @@ import { tableCore } from './foundry-module-table';
 // are JavaScript for Foundry 12 and newer, not Waypoint code.
 export const bridgeModuleId = 'waypoint-bridge';
 export const bridgeModuleVersion = '1.1.1';
+// The name of the sync command. It changes whenever an older core would get a newer bundle wrong, so that core answers
+// that it does not know the command instead of applying it. A world opened before Waypoint runs the core its module was
+// built with, and Waypoint Bridge 1.1.1's own core put a re-exported map's walls and lights next to the old ones.
+export const syncCommand = 'sync-v2';
 
 export function bridgeManifest(base: string) {
   return {
@@ -33,7 +37,13 @@ export function bridgeManifest(base: string) {
 export const coreParams = ['game', 'ui', 'Hooks', 'foundry', 'CONFIG', 'ChatMessage', 'Roll', 'fetch', 'console'];
 
 const fill = (s: string, base: string) =>
-  s.split('__WAYPOINT_URL__').join(base).split('__WAYPOINT_VERSION__').join(bridgeModuleVersion);
+  s
+    .split('__WAYPOINT_URL__')
+    .join(base)
+    .split('__WAYPOINT_VERSION__')
+    .join(bridgeModuleVersion)
+    .split('__WAYPOINT_SYNC__')
+    .join(syncCommand);
 
 // The core as a function body: it returns what the loader boots.
 function coreBody(base: string) {
