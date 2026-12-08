@@ -15,7 +15,7 @@
 - **The Empty Choir:** Scene 2, in whispers, then [the Court rules on](play:s28-court-rules) in Scene 5.
 - **They waited, or the Key's with the Court and they're still fighting:** you're not here yet.
 
-**Then check the world state for each person, before you say a word about them:** Ila, Eld, Quill, Ansel, Rook, Haldric, Maudrin, Kessa, the lamp, Corin, Ilam and Jonah, Wren and Tessa, the jars, Pellmoor, the Stormwall, the Choir and the verse. Each has a play gated on what happened: [Eld's page](play:p727-act5-s28-eld-page), [Ansel's shelf](play:p727-act5-s28-ansel-shelf), [Jonah's birds](play:p727-act5-s28-jonah), [Tessa's sleeve](play:p727-act5-s28-tessa), [Garrow's lamp with Kessa](play:p727-act5-s28-kessa-lamp), [Corin's empty workshop](play:p727-act5-s28-corin-workshop), [Pellmoor](play:p727-act5-s28-pellmoor), [the wall still standing](play:p727-act5-s28-stormwall-stands), [the Choir's names](play:p727-act5-s28-ondra-name), [the Roll beside the Ledger](play:p727-act5-s28-roll-and-ledger), [Aurelie's dawn](play:p727-act5-s28-aurelie-dawn), [what they dream now](play:p727-act5-s28-dreams), [what's left of the Key](play:p727-act5-s28-key-remnant), [the empty vault as a Bastion](play:p727-act5-s28-empty-shelves), [the Sleeping Hall, unsung](play:p727-act5-s28-hall-unsung). The FINALE LEDGER: WHO COMES BACK page lists every thread. **From the first acts:** [Rest your oar](play:p727-act5-s28-rest-your-oar) · [Ila at the tiller](play:p727-act5-s28-ila-pilot) · [Ila goes north](play:p727-act5-s28-ila-goes-north) · [Ila remembers](play:p727-act5-s28-ila-remembers) · [Cobb's mother](play:p727-act5-s28-cobb-mother) · [Hadrik's last page](play:p727-act5-s28-hadrik-names) · [Lysse reads](play:p727-act5-s28-lysse-reads) · [Bet's bread](play:p727-act5-s28-bets-bread) · [the families at the Tor](play:p727-act5-s28-letters-families) · [bed sixty](play:p727-act5-s28-bed-sixty) · [the three ships](play:p727-act5-s28-strange-ships).
+**Then check the world state for each person, before you say a word about them:** Ila, Eld, Quill, Ansel, Rook, Haldric, Maudrin, Kessa, the lamp, Corin, Ilam and Jonah, Wren and Tessa, the jars, Pellmoor, the Stormwall, the Choir and the verse. Each has a play, or a part of one, that runs only on what happened: [Eld's page](play:s28-ledger), [Ansel's shelf](play:s28-ledger), [Jonah's birds](play:s28-ilam-jonah), [Tessa's sleeve](play:s28-return-jars), [Garrow's lamp with Kessa](play:s28-yenna-lamp), [Corin's empty workshop](play:s28-corin-epilogue), [Pellmoor](play:s28-ledger), [the wall still standing](play:p727-act5-s28-stormwall-stands), [the Choir's names](play:p727-act5-s28-roll-and-ledger), [the Roll beside the Ledger](play:p727-act5-s28-roll-and-ledger), [Aurelie's dawn](play:p727-act5-s28-aurelie-dawn), [what they dream now](play:p727-act5-s28-hall-unsung), [what's left of the Key](play:p727-act5-s28-key-remnant), [the empty vault as a Bastion](play:s28-return-jars), [the Sleeping Hall, unsung](play:p727-act5-s28-hall-unsung). The FINALE LEDGER: WHO COMES BACK page lists every thread. **From the first acts:** [Rest your oar](play:p727-act5-s28-rest-your-oar) · [Ila at the tiller](play:p727-act5-s28-ila-pilot) · [Ila goes north](play:s28-ila-nessa) · [Ila remembers](play:s28-ila-nessa) · [Cobb's mother](play:p727-act5-s28-cobb-mother) · [Hadrik's last page](play:p727-act5-s28-roll-and-ledger) · [Lysse reads](play:s28-who-rules) · [Bet's bread](play:p729-act5-s28-bell-fair) · [the families at the Tor](play:p727-act5-s28-hall-unsung) · [bed sixty](play:p727-act5-s28-hall-unsung) · [the three ships](play:p727-act5-s28-stormwall-stands).
 
 **How to split it:**
 - **One evening:** Scene 2, Scene 3, Scene 5.
@@ -110,7 +110,7 @@
 
 **If they…**
 - **Look for their own Tolls:** there's no jar. There never was one. Lysse is the only person who says it properly: "I can't find it. I looked twice. I'm going to leave a page."
-- **Ask about [those who paid the stairs](play:s28-stairs-payers):** Ilam says nothing about a morning he cannot remember. Each ally who went down says one thing that's gone soft at the edges. Let the players answer.
+- **Ask about [those who paid the stairs](play:p727-act5-s28-hall-unsung):** Ilam says nothing about a morning he cannot remember. Each ally who went down says one thing that's gone soft at the edges. Let the players answer.
 - **Meet Yara Thenn:** selling tools for opening jars. She's got a glass-flower on the counter, not for sale. If somebody's kind, she opens it, and the whole room hears Teo laugh, once. Then it's a flower.
 - **Want to open one that isn't theirs:** it won't.
 
@@ -160,13 +160,13 @@
 
 **Who's here:**
 - **[Captain Rook](play:s28-haldric-rook),** if she's alive. If she won the duel, half the city'd follow her. *Clipped. "We" for "I," till tonight.* "We'd want… no. *I'd* want it looked after. I don't want to be looked at." If she lost, she's on the edge of the crowd in somebody else's coat.
-- **[Tristan Vesk](play:s28-tristan-chair),** if Maudrin's gone. "Tristan Vesk sits in the chair a little too carefully." He stands straight back up again. *Soft. Writes it down.* "I'm not her. I know you'd rather I was worse. I'd do the drains."
+- **[Tristan Vesk](play:s28-who-rules),** if Maudrin's gone. "Tristan Vesk sits in the chair a little too carefully." He stands straight back up again. *Soft. Writes it down.* "I'm not her. I know you'd rather I was worse. I'd do the drains."
 - **Thane Kessa,** if he's alive, with rain on him. *Big. "Rider."* "End the Tithe-tax on my grass and you can put a goat in it."
 - **The Blanks,** if they were freed, right at the front. Nobody's asked them. If a player does, it goes very quiet, and one says, "Could it be a *bench?*"
 
 **Maudrin.**
 - **[Captured](play:s28-maudrin-trial):** "She sits in the Dawn Order's hall in plain grey." No gloves. The party speaks last. Trial, exile, or her own office's Tithe: say all three out loud and let the table choose. She'll answer anything. She doesn't ask for anything.
-- **[Exiled](play:s28-maudrin-exile):** "A ship at the Pellmouth." She carries her own bag. She stops next to whoever answered her on the Tor, and says their name.
+- **[Exiled](play:s28-maudrin-trial):** "A ship at the Pellmouth." She carries her own bag. She stops next to whoever answered her on the Tor, and says their name.
 - **Dead:** Haldric's got the letters. He reads one out. It's about watching a small boy learn to fence, from across a hall.
 - **The bell's voice:** nobody can remember who sat there. There's a dove-grey glove on the arm of the chair. It seems a shame to move it.
 
@@ -211,7 +211,7 @@
 
 **Where and why.** Session 30. Find your ending:
 
-**The Concord, or the Second Dawn.** They're all in one room, or at one fire. Ask them where. Then [the Epilogue round](#epilogue-round-session-30), just above this guide: it's four steps, and it does the work.
+**The Concord, or the Second Dawn.** They're all in one room, or at one fire, or at [the Bell-Fair](play:p729-act5-s28-bell-fair). Ask them where. Then [the Epilogue round](#epilogue-round-session-30), just above this guide: it's four steps, and it does the work.
 
 **A Remake.**
 
@@ -254,7 +254,7 @@
 
 *Use a Knight (AC 18, 52 HP) or a Hushman (AC 12, 32 HP), and only until somebody sits down.*
 
-- **Setup:** a drunk, a duel for old times' sake, a bar.
+- **Setup:** a drunk, a duel for old times' sake ([a friendly bout](play:p729-act5-s28-friendly-bout) at the Bell-Fair), a bar.
 - **What happens:** one round. Everybody's level 11. It's over, and someone's buying.
 - **When it ends:** when the first person laughs.
 - **Non-lethal:** all of it.
@@ -274,7 +274,7 @@
 
 - **Where to break:** between the two people, while everybody's still smiling.
 - **Running long:** "And what happened to…?" Answer in a sentence. **Core tonight:** [They return the Tithed memories](play:s28-return-jars) · [They return to Pellmoor](play:s28-ledger) · [They decide who rules the Ninefold Shore](play:s28-who-rules) · [They see the Stormwall open](play:s28-new-world) · [Rebuild around what survived](play:s28-remake-rebuild) · [The last night](play:s28-last-night). Everything else on the play list is a drop-in: run it only if the table goes there.
-- **Running short:** ask who they haven't seen. There's always somebody.
+- **Running short:** ask who they haven't seen. There's always somebody. Or run one contest at [the Bell-Fair](play:p729-act5-s28-bell-fair).
 - **If you need to stop early:** ask the closing question anyway.
 
 ### If you get stuck (Session 28)

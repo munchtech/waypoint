@@ -12,7 +12,7 @@
    "response": "Piece it together with them: the Seventh keeps Oum asleep; the Key is its only Tongue; Imber struck the Key against the bells and the discord cracked the lullaby; Maudrin has known since she took the Key. The sources: Corin's Notes (with the Quiet Night leaf), the diary, or the Librarian, who reads the page aloud for one true memory (not if the party robbed the courier). One line in the Notes says Thrane's weather \"will go to the rim and wait\": a sharp player may connect it to the Stormwall.",
    "rules": "Study action, Intelligence (History or Arcana) DC 13 to connect the line about Thrane's weather to the Stormwall; no roll needed for the main truth.",
    "consequence": "The party knows what every ending costs and why.",
-   "later": "S22: Telling Isolde (s22-tell-isolde) and Haldric (s24-haldric-truth) the truth can turn them. S24 to S27: the four endings are now informed choices.",
+   "later": "S22: Telling Isolde (They tell Isolde the Key's truth) and Haldric (They tell Haldric he is Maudrin's son) the truth can turn them. S24 to S27: the four endings are now informed choices.",
    "fallback": "If they miss every source, the Librarian's courier finds them with the page, unless they robbed it; then Corin or Wren brings a copy.",
    "keywords": "diary, notes, edda, truth, key, quiet night, read, librarian, lullaby, oum"
   },
@@ -23,9 +23,9 @@
    "style": "Exploration",
    "likelihood": "Likely",
    "why": "She leaves Hallowmere within a day of the second ringing.",
-   "tells": "The second Act IV bell has rung.",
+   "tells": "The second Act IV bell has rung. Or Maudrin has marched and the Key still shows the palace.",
    "readAloud": "The scout is out of breath and still won't sit down. \"She's left the city. Hushmen, Dawn Order knights, wagons. She's wearing it on a chain around her neck. A grey case.\"",
-   "response": "Maudrin carries the Key in a silence-stone case on a chain and marches on Vael Tor with Hushmen and Dawn Order knights (only Haldric's knights if Rook won the duel; Rook's knights stay with Rook). The palace vault is empty: the Key goes with her. The Strike is a day or two away because the Hush frays faster with every bell: she must bring the Key near the Seventh to hold it steady (s22-why-maudrin-marches).",
+   "response": "Maudrin carries the Key in a silence-stone case on a chain and marches on Vael Tor with Hushmen and Dawn Order knights (only Haldric's knights if Rook won the duel; Rook's knights stay with Rook). The palace vault is empty: the Key goes with her. The Strike is a day or two away because the Hush frays faster with every bell: she must bring the Key near the Seventh to hold it steady (Why Maudrin leaves Hallowmere now). If she has already marched but the Key still shows the palace, this is the same news, told late: the vault stands open and empty, and Ansel is dusting the shelf where the case used to sit. Record the Key on her chain.",
    "rules": "",
    "consequence": "The race to the Tor begins; the Key is on her chain.",
    "later": "S23: the Strike at the foot of the Tor. The palace vault is empty; going back to Hallowmere for the Key finds only Ansel and the Tithe-Ledger.",
@@ -35,7 +35,8 @@
     {
      "flag": "maudrin",
      "in": [
-      "hallowmere"
+      "hallowmere",
+      "marching"
      ]
     },
     {
@@ -57,43 +58,6 @@
    ]
   },
   {
-   "id": "s22-key-leaves-vault",
-   "sessionId": "sb-742e25b3e3af8fbf",
-   "title": "The Key leaves the palace vault",
-   "style": "Exploration",
-   "likelihood": "Possible",
-   "why": "Only when Maudrin was marked as marching but the Key was never recorded as leaving.",
-   "tells": "Maudrin has marched and the Key still shows the palace.",
-   "readAloud": "The palace vault stands open and empty. Ansel Quay is dusting the shelf where the case used to sit.",
-   "response": "Update the world state: the Key is on Maudrin's chain from now on. The palace route is closed; the chain route opens.",
-   "rules": "",
-   "consequence": "The Key travels with Maudrin.",
-   "later": "S23: the chain route (any-steal-key-chain) and the summit (S24).",
-   "fallback": "If anyone still plans for the palace, a contact in Hallowmere sends word that the vault guards have been sent home.",
-   "keywords": "key, vault, palace, chain, maudrin, carried",
-   "when": [
-    {
-     "flag": "key",
-     "in": [
-      "palace"
-     ]
-    },
-    {
-     "flag": "maudrin",
-     "in": [
-      "marching",
-      "summit"
-     ]
-    }
-   ],
-   "effects": [
-    {
-     "flag": "key",
-     "set": "maudrin"
-    }
-   ]
-  },
-  {
    "id": "s22-gather-allies",
    "sessionId": "sb-742e25b3e3af8fbf",
    "title": "They call in their allies",
@@ -102,12 +66,12 @@
    "why": "Everything the party did in Acts I–IV pays off here.",
    "tells": "Players list who owes them.",
    "readAloud": "Word goes out along every road you have travelled, and some of the people you helped start walking toward the Tor.",
-   "response": "Ask each player which ally they want to bring and which they trust, then run one ally play per company that agrees: each is +1 on the allies clock and takes an objective (hold the ridge, cut the retreat, break the line), not a creature count. The clock stops at 6. Ally logistics: Hallowmere to the Tor is about four days; Pellmoor is six; the Choir cannot leave the Mere, so its hymn arrives by a Mere-glass vial (Mother Sallow's message); the Stilled walk slowly and arrive at dusk.",
-   "rules": "Ally actions: Rook's knights take one Hushman off the line; Yenna's riders cut the retreat; the Cantor's hymn gives Advantage on saves against Frightened; the Stilled stand as living walls; the Blanks break the line by numbers; the Stormborn's ship guns or Harper sabotage remove one Warden.",
+   "response": "Ask each player which ally they want to bring and which they trust, then run one ally play per company that agrees: each is +1 on the allies clock and takes an objective (hold the ridge, cut the retreat, break the line), not a creature count. The clock stops at 6. Ally logistics: Hallowmere to the Tor is about four days; Pellmoor is six; the Choir cannot leave the Mere, so its hymn arrives by a Mere-glass vial (Mother Sallow's message); the Stilled walk slowly and arrive at dusk. When the list is done, whoever keeps it (Ansel, or Linnet with his route-book) adds one last line in careful capitals: \"SOUP (OWED).\" Nobody admits to starting it. If Yara is here, she asks who's paying.",
+   "rules": "Ally actions: Rook's knights take one Hushman off the line; Yenna's riders cut the retreat; the Cantor's hymn gives Advantage on saves against Frightened; the Stilled stand as living walls; the Blanks break the line by numbers; the Stormborn's ship guns or Harper sabotage remove one Warden. *Kell's Crossing defended:* three wagons come down the North Road with Bet Ostrow on top of the flour (or a farmer's daughter with Bet's starter jar): no company leaves for hunger, and each character gets 2 Potions of Healing (Greater) from the healers' crate. If Bet rang, she asks one character to carry a loaf up the Tor and won't say why until S28. *The Blanks never helped:* nobody comes from the vault but Monday, one grey coat at the edge of the camp. \"Nobody helped us, so nobody's coming. I came to see why.\" A real answer about what they're fighting for and he stays as a scout (nobody looks twice at a Blank: Advantage on one Stealth or Perception check at the Strike); if not, he leaves half his loaf on a stone and goes. *They marched short-handed:* the road they skipped sends no one, so that player brings someone from Act I or II instead; the Court isn't ready, so at the Strike remove one squad from each fight and let one objective (a gate, a supply train) be won by walking in. *Three or more companies and a claimant to back:* the leaders argue about the chair round the fires; one speech wins them (Charisma (Persuasion) DC 14, Advantage if the claimant speaks), and that is They win a backer for their claimant.",
    "consequence": "The party knows exactly who stands with it.",
-   "later": "S23 and S24: each ally's objective changes the encounter; at 3 allies the party picks which flank to hold; at 6 the Court cannot hold the Tor road and Maudrin must come in person.",
+   "later": "S23 and S24: each ally's objective changes the encounter; at 3 allies the party picks which flank to hold; at 6 the Court cannot hold the Tor road and Maudrin must come in person. S28: Bet's loaf, and somebody finally pays for the soup.",
    "fallback": "If the list stalls, go round the table once: each player names one person who owes them, and that's who comes.",
-   "keywords": "allies, gather, call in, help, army, friends, ironhorn, dawn order, stilled, blanks, choir, harpers"
+   "keywords": "allies, gather, call in, help, army, friends, ironhorn, dawn order, stilled, blanks, choir, harpers , Kell's Crossing, wagons, Monday, short-handed, chair, soup"
   },
   {
    "id": "s22-tell-kessa",
@@ -118,10 +82,10 @@
    "why": "Kessa believes the Key will heal his lightning-sickness (H-21), and he deserves the truth.",
    "tells": "Kessa is alive and asks about the Key.",
    "readAloud": "Kessa laughs, and then stops laughing, and looks at his blackened hands for a long time. \"Well. Then I'd better die somewhere with weather.\"",
-   "response": "He takes it hard and honestly. If Thrane has rung, he asks to die in the open air during a storm. He keeps his alliance if the party has kept its word. The decision is his and the table's; he is not predestined to die.",
+   "response": "He takes it hard and honestly. If Thrane has rung, he asks to die in the open air during a storm. He keeps his alliance if the party has kept its word. The decision is his and the table's; he is not predestined to die. From tonight, whenever thunder rolls, Kessa looks up, judges the cloud like a horse he might buy, and says, \"Not this one.\" Let him do it every time there's weather.",
    "rules": "",
    "consequence": "Kessa fights for the party, or for a good death, not for a cure.",
-   "later": "S28: Kessa's last storm if the table wants it (s28-kessa-storm).",
+   "later": "S28: Kessa's last storm if the table wants it (Kessa's last storm).",
    "fallback": "If nobody can say it, Kessa reads it in their faces and says it for them.",
    "keywords": "kessa, cure, sickness, lightning, key, truth, thane, dying",
    "when": [
@@ -130,30 +94,6 @@
      "in": [
       "alive",
       "eased"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "s22-corin-strike",
-   "sessionId": "sb-742e25b3e3af8fbf",
-   "title": "Corin offers to pay the Great Toll himself",
-   "style": "Roleplay",
-   "likelihood": "Possible",
-   "why": "Corin's whole family has tried to finish this song for three generations, and the Notes now name the price.",
-   "tells": "Corin is allied and reads the Notes with the party.",
-   "readAloud": "“If the price is a name, then let it be mine. My grandmother died one breath into this song. Let me finish it.”",
-   "response": "Corin, who misread the \"whole name\" for years, now understands the Great Toll and offers to be the Ringer himself. He is wrong to want it for the family's sake, not evil. Let the party argue; his offer does not remove their consent for anyone else. He can defer a Toll for an hour, never cancel it.",
-   "rules": "",
-   "consequence": "A willing Ringer is on the table that is not a PC.",
-   "later": "S26: if the party refuses him, he may still try to reach the bell (s26-corin-cracks-the-lullaby). S27: the Concord with Corin as the Seventh's voice (s27-corin-voice).",
-   "fallback": "If the argument goes round, Corin says he'll stand at the bell either way and they can decide at the summit.",
-   "keywords": "corin, strike, ring the seventh, bellwright, argue, wake oum",
-   "when": [
-    {
-     "flag": "corin",
-     "in": [
-      "ally"
      ]
     }
    ]
@@ -171,7 +111,7 @@
    "rules": "Surprise (2024): surprised creatures have Disadvantage on their Initiative rolls. Group Stealth: DC 14 against the column's Passive Perception.",
    "consequence": "The Strike happens on the party's terms.",
    "later": "S23 as normal, with terrain and surprise in the party's favour: Maudrin's remaining column is smaller, and she will not underestimate them again.",
-   "fallback": "If they'd rather hurt the column without meeting it, get ahead of it to the Quiet Quarry (s22-quiet-quarry).",
+   "fallback": "If they'd rather hurt the column without meeting it, get ahead of it to the Quiet Quarry (The Quiet Quarry: spoil the Wardens' stones).",
    "keywords": "ambush, road, column, attack first, ansel, route, surprise",
    "when": [
     {
@@ -192,29 +132,12 @@
    "why": "Every silence-stone the Court carries is cut from one hill on the Tor road, and the column stops there for fresh ones. It's the session's big dungeon, and the Court's weak point.",
    "tells": "They ask Ansel (or his route-book) where the column stops, or want to hurt the Court before the Strike without fighting the whole vanguard.",
    "readAloud": "Ansel's finger runs up the map and stops on a hill north of the ridge. \"The quarry. The column always stops there. The Wardens' stones go dull on the road, you see, so they take on fresh ones. There's a goat-path. I used to count the carts.\"",
-   "response": "Run it from The Quiet Quarry, area by area in the wiki, in place of the ambush. Nine areas: the rim, the cutters' terraces and their foreman, the overseers' house and the quarry guard, the bucket-crane, the dead galleries where no spell works, the pump-room and its sluice, Old Patient and the fresh stones on the cutting floor, the hidden Mother Seam, and the spoil chute down to the road. The short way (1, 4, 7, 9) takes about 45 minutes; the long way about 1 hour 15 to 1 hour 30. Break in the pump-room. They arrive by noon; the column arrives at dusk.",
+   "response": "Run it from The Quiet Quarry, area by area in the wiki, in place of the ambush. Nine areas: the rim, the cutters' terraces and their foreman, the overseers' house and the quarry guard, the bucket-crane, the dead galleries where no spell works, the pump-room and its sluice, Old Patient and the fresh stones on the cutting floor, the hidden Mother Seam, and the spoil chute down to the road. The short way (1, 4, 7, 9) takes about 45 minutes; the long way about 1 hour 15 to 1 hour 30. Break in the pump-room. They arrive by noon; the column arrives at dusk. *Dagny Thurl* (area 2), the foreman of the silent cutters, is Friendly if they're kind to her cutters (Influence DC 15 otherwise). She tells them the guard's shifts, the chalk marks in the dead galleries, the sluice and, once Friendly, the Mother Seam. She teaches them the sign for \"rest\" (palm down, then a closed fist), which Old Patient obeys. If the Blanks are their allies, the cutters raise dust to cover the bucket-crane: Advantage on the group Stealth check. Talk with the cutters is by sign: no check to be understood, and no lying either. If nobody talks to her, the sign can be worked out by watching (Insight DC 15).",
    "rules": "Ansel's goat-path: no roll (his route-book, if he's dead). The ambush or the quarry, not both: the column can't be hit in two places on one day. Raw silence-stone: no spells and no sound beyond 10 feet in the dead galleries. Soaked silence-stone goes dull for a month.",
    "consequence": "If they spoil or steal the fresh stones, the Wardens march to the Strike on dull ones: their Emanations reach only 5 feet. Up to three fights, and an Amulet of Proof against Detection and Location.",
-   "later": "S23: the Wardens' stones reach only 5 feet if the stock was spoiled or stolen.",
-   "fallback": "If they'd rather fight on open ground, the ambush on the road is still there (s22-ambush).",
-   "keywords": "dungeon, side dungeon, crawl, cellar, basement, hideout, traps, trap, treasure, hidden, loot, quiet quarry, quarry, silence-stone, warden's stones, wardens, goat-path, ansel, column, sabotage, spoil, stones",
-   "effects": []
-  },
-  {
-   "id": "s22-quarry-cutters",
-   "sessionId": "sb-742e25b3e3af8fbf",
-   "title": "Dagny Thurl and the silent cutters",
-   "style": "Roleplay",
-   "likelihood": "Possible",
-   "why": "The cutters are Blanks, sent where nothing they hear matters. Their foreman isn't, and she hates where her stone goes.",
-   "tells": "They take the cutters' stair down the terraces (area 2), or someone signs back.",
-   "readAloud": "The foreman wipes her hands on her smock and looks you over. Then, slowly, she makes a sign, palm down and then a closed fist, and points at the grey giant sitting on the floor below.",
-   "response": "Dagny is Friendly if they're kind to her cutters, Influence DC 15 otherwise. She tells them the guard's shifts, the chalk marks in the dead galleries and the sluice in the pump-room, and, once Friendly, the Mother Seam. She teaches them the sign for \"rest\", which Old Patient obeys. If the Blanks are the party's allies, some cutters know their faces; they won't fight, but they'll raise dust to cover the bucket-crane (Advantage on the group Stealth check).",
-   "rules": "Influence DC 15 (Indifferent). The sign: palm down, then a closed fist. Talk with the cutters is by sign: no check to be understood, and no lying either.",
-   "consequence": "A guide through the quarry, the golem's word, and the cutters' cover.",
-   "later": "S23: if they ask her, Dagny watches the Strike from the road, to see what her stone does.",
-   "fallback": "If nobody talks to her, the sign can still be worked out by watching the cutters (Insight DC 15).",
-   "keywords": "cutters, blanks, foreman, dagny, dagny thurl, sign, hand-sign, rest, quarry, quiet quarry, ally",
+   "later": "S23: the Wardens' stones reach only 5 feet if the stock was spoiled or stolen. If they ask her, Dagny watches the Strike from the road, to see what her stone does.",
+   "fallback": "If they'd rather fight on open ground, the ambush on the road is still there (They ambush Maudrin's column on the road).",
+   "keywords": "dungeon, side dungeon, crawl, cellar, basement, hideout, traps, trap, treasure, hidden, loot, quiet quarry, quarry, silence-stone, warden's stones, wardens, goat-path, ansel, column, sabotage, spoil, stones , Dagny Thurl, cutters, rest sign",
    "effects": []
   },
   {
@@ -226,12 +149,12 @@
    "why": "Two Xorns found a hill full of stone nobody else can work, and silver in every Hushman's purse.",
    "tells": "They take the long way through the dead galleries (area 5).",
    "readAloud": "In perfect silence the gallery wall bulges, and a squat, three-armed thing pushes its way out of the stone. Its wide mouth opens. Then it leans close to your belt pouch, and sniffs.",
-   "response": "They're hungry, not cruel. 25 gp in silver, or a gem, for each, and they sink back into the stone and leave the party alone; Friendly, they point out the deadfall. Draw steel on them, or refuse, and they take what they smell: The Xorns in the Combat tab. Nobody can cast a spell in the galleries, on either side.",
-   "rules": "Raw silence-stone: no spells, no sound beyond 10 feet. The deadfall: Perception DC 15 spots the chalk warning; DC 15 Dexterity saving throw, 4d10 Bludgeoning damage, half on a success.",
-   "consequence": "A toll paid, or a fight in the deaf dark.",
+   "response": "They're hungry, not cruel, and each one has a taste. Roll a d6 for each Xorn, or pick: 1 silver, 2 copper, 3 gems, 4 belt buckles, 5 holy symbols, 6 Warden's stones. A character holds something out and guesses; a Xorn's sniff gives it away (Wisdom (Insight) DC 12), or they can just guess out loud. The right thing, worth about 25 gp, and that Xorn sinks back into the stone, Friendly. The wrong thing, and it eats that too, and sniffs again. Draw steel on them, or refuse, and they take what they smell: The Xorns in the Combat tab. Nobody can cast a spell in the galleries, on either side.",
+   "rules": "A wrong guess costs the item. A Xorn whose taste is belt buckles takes the buckle straight off a belt: that character has Disadvantage on Stealth checks until somebody ties their trousers up with string. Raw silence-stone: no spells, no sound beyond 10 feet. The deadfall: Perception DC 15 spots the chalk warning; DC 15 Dexterity saving throw, 4d10 Bludgeoning damage, half on a success.",
+   "consequence": "A toll paid, a belt lost, or a fight in the deaf dark. Two Friendly Xorns point out the deadfall and leave an uncut garnet (50 gp) on the floor: they found it too dull to eat.",
    "later": "",
    "fallback": "If the fight goes badly for them, the Xorns sink into the wall with whatever they grabbed.",
-   "keywords": "xorn, xorns, dead galleries, galleries, silence-stone, toll, silver, gems, deadfall, trap, quiet quarry",
+   "keywords": "xorn, xorns, dead galleries, galleries, silence-stone, toll, silver, gems, deadfall, trap, quiet quarry , haggle, taste, belt buckle",
    "effects": []
   },
   {
@@ -243,46 +166,12 @@
    "why": "The first cutters carved a golem to haul their blocks. The Court kept it, and taught it to guard them.",
    "tells": "They reach the cutting floor (area 7), by the bucket-crane or the galleries.",
    "readAloud": "The grey giant by the lead cases lifts its head, slowly, like an old man who has heard his name. Dust runs off its shoulders. The two Wardens beside it reach for their mauls.",
-   "response": "If a character makes the cutters' \"rest\" sign (palm down, then a closed fist), Old Patient sits back down and stays down. The Wardens fight anyway: Old Patient in the Combat tab, without the golem. Otherwise both: Old Patient walks at whoever is nearest the cases. Flooding the floor from the pump-room mid-fight soaks the stock, and any Warden knocked Prone in the water soaks his own stone.",
-   "rules": "Old Patient is a Stone Golem; the Wardens use the Hushman Warden, each with a Warden's Stone (a 10-foot Emanation where spells can't be cast). A Moderate encounter for four level 9 characters; much less if the golem sits down.",
-   "consequence": "The stock is theirs to spoil or steal: twelve Warden's Stones. Flood them, soak them at the cutters' troughs (a minute each), smash them (AC 12, 10 HP each) or carry them off (20 pounds a case).",
-   "later": "S23: if the stock is spoiled or stolen, the Wardens' stones reach only 5 feet at the Strike.",
+   "response": "If a character makes the cutters' \"rest\" sign (palm down, then a closed fist), Old Patient sits back down and stays down. The Wardens fight anyway: Old Patient in the Combat tab, without the golem. Otherwise both: Old Patient walks at whoever is nearest the cases. Flooding the floor from the pump-room mid-fight soaks the stock, and any Warden knocked Prone in the water soaks his own stone. *The sluice (area 6):* turning the pump-room wheel floods the floor knee-deep in 2 rounds: Difficult Terrain for everyone, and every silence-stone in the water goes dull for a month. The guard hears the water and comes in 5 rounds unless someone has dealt with them. If nobody can turn it, Dagny does, and says she's wanted to for years. *The Mother Seam:* behind a slab in the back wall (Investigation DC 16, or Dagny shows them) is the old quarry-master's hiding place: a stool, a candle stub, and a tin box with a dead man's initials scratched in the lid. Inside are an Amulet of Proof against Detection and Location, three garnets (100 gp each) and two Potions of Healing (Greater). If Dagny showed them the seam, one garnet is hers, and she takes it.",
+   "rules": "Old Patient is a Stone Golem; the Wardens use the Hushman Warden, each with a Warden's Stone (a 10-foot Emanation where spells can't be cast). A Moderate encounter for four level 9 characters; much less if the golem sits down. The wheel: Strength (Athletics) DC 15, or two people and ten minutes. **Amulet of Proof against Detection and Location** (uncommon, requires attunement): while you wear it, you can't be targeted by Divination spells or perceived through magical scrying sensors unless you allow it. **Potion of Healing (Greater)** (uncommon): regain 4d4 + 4 Hit Points.",
+   "consequence": "The stock is theirs to spoil or steal: twelve Warden's Stones. Flood them, soak them at the cutters' troughs (a minute each), smash them (AC 12, 10 HP each) or carry them off (20 pounds a case). The Mother Seam gives one character the Court can't scry, all the way to the Tor.",
+   "later": "S23: if the stock is spoiled or stolen, the Wardens' stones reach only 5 feet at the Strike. Next treasure: the Court's trunks in Session 23. See Treasure in the wiki.",
    "fallback": "If the fight stalls, Old Patient stops mid-swing, looks at the cases, and sits down to guard them instead.",
-   "keywords": "old patient, golem, stone golem, wardens, warden's stones, cutting floor, boss, quarry, quiet quarry, stones, sabotage",
-   "effects": []
-  },
-  {
-   "id": "s22-quarry-sluice",
-   "sessionId": "sb-742e25b3e3af8fbf",
-   "title": "They open the sluice and flood the cutting floor",
-   "style": "Exploration",
-   "likelihood": "Possible",
-   "why": "Silence-stone only drinks sound while it's dry, and the quarry's old drainage cistern sits right above the floor.",
-   "tells": "They reach the pump-room (area 6), or Dagny tells them about the wheel.",
-   "readAloud": "The wheel groans, then gives. Somewhere below, a sound like a held breath let go, and a grey wave runs out across the cutting floor between the blocks.",
-   "response": "The floor floods knee-deep in 2 rounds: Difficult Terrain for everyone, and every silence-stone in the water goes dull for a month. That spoils the fresh stock in its open cases, and any Warden knocked Prone in it soaks his own stone. The guard hears the water: if nobody has dealt with them, they come in 5 rounds.",
-   "rules": "Turning the wheel: a DC 15 Strength (Athletics) check, or two people and ten minutes. Soaked silence-stone is just stone for a month.",
-   "consequence": "The Court's fresh stones are spoiled, and the cutters lose a week's work (Dagny doesn't mind).",
-   "later": "S23: the Wardens' stones reach only 5 feet.",
-   "fallback": "If they can't work the wheel, Dagny turns it for them and says she's wanted to for years.",
-   "keywords": "sluice, flood, water, pump-room, wheel, wet, dull, silence-stone, sabotage, quiet quarry",
-   "effects": []
-  },
-  {
-   "id": "s22-quarry-treasure",
-   "sessionId": "sb-742e25b3e3af8fbf",
-   "title": "Treasure: the Mother Seam",
-   "style": "Exploration",
-   "likelihood": "Possible",
-   "why": "The quarry-master who ran this hill before the Court came hid from them for a year, in the one place no spell could find him.",
-   "tells": "Dagny tells them, or they search the cutting floor's back wall (Investigation DC 16).",
-   "readAloud": "Behind the slab, a little chamber of black, glassy stone, so pure it hurts your ears. A stool, a candle stub, and a tin box with a dead man's initials scratched in the lid.",
-   "response": "An Amulet of Proof against Detection and Location, three garnets (100 gp each) and two Potions of Greater Healing. The amulet needs attunement and hides its wearer from divination magic, the Court's scrying included. If Dagny showed them the seam, one garnet is hers, and she takes it.",
-   "rules": "**Amulet of Proof against Detection and Location** (uncommon, requires attunement): while you wear it, you can't be targeted by Divination spells or perceived through magical scrying sensors unless you allow it. **Potion of Greater Healing** (uncommon): regain 4d4 + 4 Hit Points.",
-   "consequence": "One character the Court can't scry, all the way to the Tor.",
-   "later": "Next treasure: the Court's trunks in Session 23. See Treasure in the wiki.",
-   "fallback": "If nobody searches the back wall, Dagny taps it with her pick on the way out and says the old seam is behind it.",
-   "keywords": "dungeon, side dungeon, crawl, cellar, basement, hideout, traps, trap, treasure, hidden, loot, amulet, amulet of proof against detection and location, garnets, gems, potion of greater healing, mother seam, reward, quiet quarry",
+   "keywords": "old patient, golem, stone golem, wardens, warden's stones, cutting floor, boss, quarry, quiet quarry, stones, sabotage , sluice, flood, pump-room, Mother Seam, amulet, treasure",
    "effects": []
   },
   {
@@ -291,20 +180,21 @@
    "title": "Maudrin calls in the Session 4 favor",
    "style": "Roleplay",
    "likelihood": "Likely",
-   "why": "If the party accepted her bargain at the Assembly, she collects now.",
-   "tells": "The Bargain log shows the favor still owed.",
+   "why": "If the party accepted her bargain at the Assembly, she collects now. If they refused her bargain early on, she kept the letter.",
+   "tells": "The Bargain log shows the favor still owed, or refused.",
    "readAloud": "\"One favor, dear, and I am calling it in now. Go, before I change my mind.\"",
-   "response": "She asks them to stand aside. Run the next two plays for the answer: they keep the favor (s23-favor-kept) or break it (s23-favor-broken). If the favor was already repaid or never owed, she says \"You have repaid me. Go,\" and runs the Strike normally.",
-   "rules": "",
+   "response": "She asks them to stand aside. Run the next two plays for the answer: they keep the favor (They stand aside for Maudrin) or break it (They break the favor). If the favor was already repaid or never owed, she says \"You have repaid me. Go,\" and runs the Strike normally. *Refused:* \"You said no to me once. Politely, which I appreciated. I still have the letter.\" She makes no offer tonight, but she respects it: she gives them fair warning and tells them when the Wardens will move. If they ask why, nobody has refused her in a very long time.",
+   "rules": "Refused: the party has Advantage on Initiative at the Strike.",
    "consequence": "The favor is called in.",
-   "later": "S23: the answer decides the flag. S24: kept means she reaches the summit unhurt.",
+   "later": "S23: the answer decides the flag. S24: kept means she reaches the summit unhurt. Refused: the Final Offer still comes in S24, and she expects them to refuse it.",
    "fallback": "If the table freezes, Maudrin gives them until the count of ten, and says she'll take silence as a no.",
-   "keywords": "favor, maudrin, bargain, owe, called in, stand aside, go",
+   "keywords": "favor, maudrin, bargain, owe, called in, stand aside, go , refused, letter, fair warning",
    "when": [
     {
      "flag": "maudrin_favor",
      "in": [
-      "owed"
+      "owed",
+      "refused"
      ]
     }
    ],
@@ -319,12 +209,12 @@
    "why": "Most parties won't give up the Tongues.",
    "tells": "Weapons out on the ridge; the party refuses her offer.",
    "readAloud": "Hushmen on grey horses come over the ridge in a long line. Their gloves catch the light and throw it back as silence. Behind them rides a figure in dove-grey. \"Good evening,\" Maudrin Vesk says. \"I'm so sorry to interrupt. But I believe you have something that belongs to me.\"",
-   "response": "Run the Strike. She wants the unrung Tongues the party carries (rung Tongues are worthless to her), the Key back if they hold it, and the Ringer. She retreats toward the Tor when Bloodied: \"I'll see you at the Shrine.\" Track her HP and the Key's possession into the next scene. Each ally takes its objective (do not delete creatures).",
-   "rules": "Encounter: the Strike (pick the version for the oath-duel and for Maudrin). Surprise (2024) gives surprised creatures Disadvantage on Initiative.",
+   "response": "Run the Strike. She wants the unrung Tongues the party carries (rung Tongues are worthless to her), the Key back if they hold it, and the Ringer. She retreats toward the Tor when Bloodied: \"I'll see you at the Shrine.\" Track her HP and the Key's possession into the next scene. Each ally takes its objective (do not delete creatures). *The orders (stolen in Session 15):* read aloud to the column in the open, Maudrin's own order that the thawed of Glassreach be \"counted to the Tithe as unclaimed persons\" splits it. She doesn't deny the hand: \"It was the only arithmetic left.\" *The Seam lost:* among the grey coats are red ones, and a sergeant shouting in Common with a Waterdeep accent: marines the Court bought at the Landing. They're paid, not loyal. *A character drops:* allies drag them out. Revivify within 1 minute; Raise Dead through Sister Aurelie's mission. No Toll or stairs cost on the dead (A player character dies).",
+   "rules": "Encounter: the Strike (pick the version for the oath-duel and for Maudrin). Surprise (2024) gives surprised creatures Disadvantage on Initiative. Maudrin uses her Legendary Actions (Command the Line, Step Toward the Key); break her line or drop her two sergeants and she loses Command the Line. Reading the orders (an action, once per fight): each Hushman and Sergeant that hears makes a DC 13 Wisdom save, and on a failure lowers its weapon and stays out of this fight; Wardens are unaffected. Marines: add six Guards and a Veteran captain, and work out the new budget in Prep; Charisma (Persuasion or Intimidation) DC 15 on the captain, or simply paying more, ends their part.",
    "consequence": "The Court's army is broken or holds the road.",
-   "later": "S24: Maudrin at the summit, as the Keeper, Bloodied if she was Bloodied here. Level 10 after the Strike.",
-   "fallback": "If the fight turns, the allies' actions (riders, the Stilled, the Choir) are the cavalry.",
-   "keywords": "fight, strike, battle, ridge, maudrin, hushmen, army, combat",
+   "later": "S24: Maudrin at the summit, as the Keeper, Bloodied if she was Bloodied here. Level 10 after the Strike. If the orders were read, Haldric asks to see them before he fights in S24 (Advantage on telling him the truth).",
+   "fallback": "If the fight turns, the allies' actions (riders, the Stilled, the Choir) are the cavalry. If a character falls and the table panics, an ally reaches them first and drags them clear. If nobody thinks of the orders, Osk Merrow (if he's with them) taps the pack where they keep them.",
+   "keywords": "fight, strike, battle, ridge, maudrin, hushmen, army, combat , orders, marines, Seam lost, character drops, Revivify, Legendary Actions",
    "when": [
     {
      "flag": "maudrin",
@@ -350,12 +240,12 @@
    "why": "Outnumbered parties sometimes yield.",
    "tells": "Players ask her terms.",
    "readAloud": "\"Thank you. That was wise. Now: the Tongues, please. And your Ringer will come with me to the Quiet Court.\"",
-   "response": "She takes the unrung Tongues, and the Key if the party holds it. She demands the party's Ringer come to be Tithed; the player chooses whether to accept. A saving throw never decides consent. Record each Tongue handed over as Court custody in World state. Refusal leads to negotiation, escape (s23-escape-captivity) or a capture attempt. The Empty Choir needs the group's choice to end its resistance (s23-accept-tithe).",
+   "response": "She takes the unrung Tongues, and the Key if the party holds it. She demands the party's Ringer come to be Tithed; the player chooses whether to accept. A saving throw never decides consent. Record each Tongue handed over as Court custody in World state. Refusal leads to negotiation, escape (below) or a capture attempt. The Empty Choir needs the group's choice to end its resistance (The Ringer accepts the Tithe). *Refusal and escape:* four Hushmen take their arms. \"Please do not make us do this.\" Offer a way out: Brannagh's pilots, Yenna's riders, a Stormborn ship. The Court keeps whatever Hearts it took, and resistance stays active.",
    "rules": "",
    "consequence": "The Court holds the Tongues and the Key.",
-   "later": "S27: s27-empty-choir if they accept. A rescue chapter can reverse it.",
-   "fallback": "Offer an escape: Brannagh's pilots, Yenna's riders, or a Stormborn ship waiting off the coast.",
-   "keywords": "surrender, give up, yield, hand over tongues, captured, terms",
+   "later": "S27: The Court seals the shrine if they accept. A rescue chapter can reverse it. Escaped: the Court is ahead in S24.",
+   "fallback": "Offer an escape: Brannagh's pilots, Yenna's riders, or a Stormborn ship waiting off the coast. If the escape plan stalls, Yenna's riders make a noise on the far side of the camp and the guards run toward it.",
+   "keywords": "surrender, give up, yield, hand over tongues, captured, terms , escape, refuse the Tithe, arrest",
    "when": [
     {
      "flag": "maudrin",
@@ -382,25 +272,19 @@
   {
    "id": "s23-haldric-hesitates",
    "sessionId": "sb-007cc9c6ed7fecff",
-   "title": "The Key in the party's hands breaks the Court's line",
+   "title": "Haldric's line breaks: the Key, a purse, or Imber",
    "style": "Combat",
    "likelihood": "Possible",
-   "why": "Haldric didn't know the Key was real until he sees it.",
-   "tells": "The party takes the Key mid-fight and Haldric is present.",
-   "readAloud": "Ser Haldric Mose sees the grey case in your hands and stops, sword half raised, like a man who has just heard his own name spoken in a language he never learned.",
-   "response": "Haldric loses his next turn. His knights look to him and hesitate too. The Court's line breaks; Hushmen fall back to Maudrin.",
-   "rules": "Haldric and the Dawn Order Knights lose their next turns.",
-   "consequence": "The Strike turns in the party's favour.",
-   "later": "S24: Haldric may be turned by the truth of his parentage (s24-haldric-truth).",
-   "fallback": "If the table doesn't press it, Haldric's knights lower their spears on their own and wait for an order that doesn't come.",
-   "keywords": "haldric, hesitate, key, line breaks, knights, court",
+   "why": "Haldric didn't know the Key was real until he sees it. He is also a knight who sells his sword to the highest offer. And a freed Imber is a living witness.",
+   "tells": "The party takes the Key mid-fight with Haldric there, offers coin, or the Sexton is with them.",
+   "readAloud": "Ser Haldric Mose stops, sword half raised, like a man who has just heard his own name spoken in a language he never learned.",
+   "response": "*They hold the Key and he sees it:* Haldric loses his next turn. His knights look to him and hesitate too. The Court's line breaks; Hushmen fall back to Maudrin. *They offer coin:* Haldric weighs a purse. \"Fair price for a lie.\" 500 gp or a title, and his knights stand down. He remembers who paid. *Imber speaks:* the old man steps out onto the grass, frail and upright. \"I struck it. I am the one who did it.\" His testimony shakes the knights. He is frail, and doesn't fight.",
+   "rules": "Only while Haldric is still a knight. The Key, or Imber's words: Haldric and the Dawn Order Knights lose their next turns. The purse: remove Haldric and the Dawn Order Knights from the Strike.",
+   "consequence": "The Strike turns in the party's favour, or Haldric is neutral.",
+   "later": "S24: Haldric may be turned by the truth of his parentage (They tell Haldric he is Maudrin's son). Bought, he does not fight at the summit.",
+   "fallback": "If the table doesn't press it, Haldric's knights lower their spears on their own and wait for an order that doesn't come. If the haggling stalls, Haldric names his own price and says it's not open to argument. If Imber can't find the words, he takes off his Sexton's chain and holds it up, and that is enough.",
+   "keywords": "haldric, hesitate, key, line breaks, knights, court , purse, bribe, neutrality, Imber, Sexton, testimony",
    "when": [
-    {
-     "flag": "key",
-     "in": [
-      "party"
-     ]
-    },
     {
      "flag": "haldric",
      "in": [
@@ -448,7 +332,7 @@
    "why": "If Ilam and Jonah were reunited, Ilam has his own reasons to be here.",
    "tells": "Ilam is an ally in World state.",
    "readAloud": "Ilam Bray stands in the road with his grey gloves off. Behind him, Jonah holds the wooden bird in both hands and watches his father, and knows him.",
-   "response": "Ilam stays between the boy and the fight and holds the southern road: the Court's reinforcements do not reach the ridge. Jonah is kept far from the fight with a trusted adult and a clear exit; give him one quiet moment of recognition away from the line. Objective: hold the south.",
+   "response": "Ilam stays between the boy and the fight and holds the southern road: the Court's reinforcements do not reach the ridge. Jonah is kept far from the fight with a trusted adult and a clear exit; give him one quiet moment of recognition away from the line. Objective: hold the south. Jonah holds his bird up to the nearest character, very seriously. \"It's a heron.\" It is not a heron. It isn't clearly a bird. Ilam carved the eyes, and won't discuss the rest.",
    "rules": "Child-peril: Jonah is never harmed on-screen; offer a retreat if the table is uncomfortable.",
    "consequence": "The Strike is smaller; a family is whole.",
    "later": "S29: Ilam stays with his son.",
@@ -469,14 +353,14 @@
    "style": "Roleplay",
    "likelihood": "Likely",
    "why": "Players ask why she waited thirty-eight years and goes now.",
-   "tells": "A player asks Isolde, Ansel, a prisoner, or casts Detect Thoughts.",
+   "tells": "A player asks Isolde, Ansel, a prisoner, or casts Detect Thoughts. Or a caster prepares Scrying, or Ansel is dead, or Maudrin is.",
    "readAloud": "“She has had it thirty-eight years,” Ansel says, quietly. “She never took it out of the vault. Why would she take it out now?”",
-   "response": "The truth, for the DM: the Court's silence-stones and gloves are tuned to the Key's hum, and a sealed Key would go quiet and end them. She kept it close to the Seventh's tune and far from any recess. Each bell rung shifts the world's key, so the Key's hum from the palace no longer holds the lullaby; she must carry it to the Tor to keep it steady. She wants the unrung Tongues (rung Tongues are worthless to her), the Key, and the Ringer, to Tithe, so no one can pay the Great Toll or strike. She will seal the stairs, not the Key.",
-   "rules": "Insight DC 15 (Isolde or Ansel); Detect Thoughts on Maudrin: \"keep it as it is.\"",
+   "response": "The truth, for the DM: the Court's silence-stones and gloves are tuned to the Key's hum, and a sealed Key would go quiet and end them. She kept it close to the Seventh's tune and far from any recess. Each bell rung shifts the world's key, so the Key's hum from the palace no longer holds the lullaby; she must carry it to the Tor to keep it steady. She wants the unrung Tongues (rung Tongues are worthless to her), the Key, and the Ringer, to Tithe, so no one can pay the Great Toll or strike. She will seal the stairs, not the Key. *If Ansel is dead:* a palace clerk brings his route-book in brown paper and string. \"He kept it under the shelf. It has your names in it. He wrote that you were polite.\" It holds every column the Court has marched in thirty-eight years, and where each one stopped to water the horses. Use it wherever Ansel would talk about roads. On the last page is a list of things he meant to say sorry for; the party is on it, crossed out. *If Maudrin is dead:* Tristan Vesk marches in her place with the Key in the same grey case, Wardens, a hundred Hushmen and Dawn Order knights. He is cautious and clever, less frightening and less certain, and knows the Key's truth only from her papers. If the table expects Maudrin, a herald rides ahead of the column and names the new Chancellor.",
+   "rules": "Insight DC 15 (Isolde or Ansel); Detect Thoughts on Maudrin: \"keep it as it is.\" Scrying the column: a Wisdom save against the caster's DC, and her gloves give her Advantage only if she knows she is watched. A success shows her face, her escort and the column's size; the Key is in a silence-stone case and can't be seen. If the spell fails, a scout counts the column's fires and brings back the same numbers. The route-book: an hour's study and Intelligence (Investigation) DC 13 gives Advantage on the group Stealth check for the ambush, or the goat-path to the Quiet Quarry with no roll.",
    "consequence": "The table has a reason for her march.",
-   "later": "S24: she negotiates a seal. S26: her last offer.",
+   "later": "S24: she negotiates a seal. S26: her last offer. S23: the party knows the column's size if they scried it. With Tristan, the Strike is They fight Tristan's column. S28: somebody dusts Ansel's shelf every morning.",
    "fallback": "If no one asks, a captured Hushman says it without being asked: she has to be at the Tor, or the stones go quiet.",
-   "keywords": "maudrin, why, motive, key, silence stones, march",
+   "keywords": "maudrin, why, motive, key, silence stones, march , scry, Scrying, route-book, Ansel, Tristan",
    "sessionId": "sb-742e25b3e3af8fbf",
    "when": [],
    "effects": []
@@ -492,7 +376,7 @@
    "response": "With the Key gone, Maudrin marches on the Tor by the party's route with every Hushman she can spare. She means to retake the Key and the Ringer. She is angrier and less patient.",
    "rules": "",
    "consequence": "The Court marches.",
-   "later": "S23: the Strike, with the party holding the Key. Haldric hesitates if he sees it (s23-haldric-hesitates).",
+   "later": "S23: the Strike, with the party holding the Key. Haldric hesitates if he sees it (Haldric's line breaks: the Key, a purse, or Imber).",
    "fallback": "If the table doesn't notice, they see her column's dust on the road behind them the next morning.",
    "keywords": "maudrin, march, retake, key, party holds",
    "sessionId": "sb-742e25b3e3af8fbf",
@@ -518,70 +402,21 @@
    ]
   },
   {
-   "id": "s22-tristan-takes-the-march",
-   "title": "Tristan Vesk marches in her place",
-   "style": "Exploration",
-   "likelihood": "Likely",
-   "why": "If Maudrin is dead, her cousin takes the Key.",
-   "tells": "Maudrin was killed before Act IV.",
-   "readAloud": "The man in dove-grey is not a woman, and he is not alone: Wardens, a hundred Hushmen, Dawn Order knights.",
-   "response": "Tristan Vesk, now Chancellor, carries the Key in the same grey case. He is cautious and clever, less frightening and less certain. He wants the Tongues and the Ringer. He knows the Key's truth only from Maudrin's papers.",
-   "rules": "",
-   "consequence": "The Court marches under a new Chancellor.",
-   "later": "S23: the Strike with Tristan (enc-s23-strike-tristan). S24: no Maudrin at the summit; Tristan or Haldric hold the stones.",
-   "fallback": "If the table expects Maudrin, a herald rides ahead of the column and names the new Chancellor.",
-   "keywords": "tristan, chancellor, march, maudrin dead",
-   "sessionId": "sb-742e25b3e3af8fbf",
-   "when": [
-    {
-     "flag": "maudrin",
-     "in": [
-      "dead"
-     ]
-    },
-    {
-     "flag": "key",
-     "in": [
-      "tristan"
-     ]
-    }
-   ],
-   "effects": [
-    {
-     "flag": "maudrin",
-     "set": "dead"
-    }
-   ]
-  },
-  {
    "id": "s22-ally-dawn-order",
    "title": "Rook and the Dawn Order stand with the party",
    "style": "Roleplay",
    "likelihood": "Possible",
-   "why": "Rook won the duel, and her knights owe the party.",
-   "tells": "Players list who owes them.",
+   "why": "Rook won the duel and her knights owe the party; or Rook is dead, and the knights who won't follow Haldric come anyway.",
+   "tells": "Players list who owes them, or ask after the Dawn Order.",
    "readAloud": "Captain Dessa Rook arrives at dusk with forty knights, mud to the thigh.",
-   "response": "Rook's knights hold the ridge at the Strike and take one Warden's attention. They also carry any Tongue still in the armory (s22-rook-returns-the-tongues). Rook's company is an ally: +1 on the allies clock.",
-   "rules": "",
-   "consequence": "The Dawn Order stands with the party.",
-   "later": "S23: Rook holds the ridge. S28: Rook leads a restored Order.",
-   "fallback": "If Rook's role is unclear, she asks the party which ridge to hold and goes there.",
-   "keywords": "rook, dawn order, ally, knights",
+   "response": "Rook's knights hold the ridge at the Strike and take one Warden's attention. They also carry any Heart still in the armory (Rook returns the armory Tongues). *If Rook is dead:* twelve riders come up the road at dusk with their shields turned to the wall side, which is how the Dawn Order mourns. Ser Aldis carries Rook's sword across her saddle. \"We don't ride with Haldric. We'd like to ride with whoever she would have ridden with. If that's you.\" They ask one thing: that someone tells them, truthfully, how she died. Tell it straight and they swear on the sword. Lie, and Aldis knows: the knights still come, but she takes the sword home. If Rook lost the duel and lives, nobody comes: untick it. *If the party already carries her sword* (her last order, after the duel), Aldis has nothing across her saddle. Her eyes go to the sword in their hands and stay there. “That's the Captain's,” she says, very quietly. “Tell us where to stand.” The company forms up on whoever carries it, and the sword stays with them.",
+   "rules": "A lie to Aldis: Charisma (Deception) against her Insight (+4). Rook's sword (a +1 Longsword; while its wielder fights beside a Dawn Order knight they can't be Frightened) goes to whoever Aldis chooses.",
+   "consequence": "The Dawn Order stands with the party: Allies for the Strike +1.",
+   "later": "S23: Rook, or Aldis, holds the ridge. S25: Rook's step on the stairs, if she died. S28: Rook leads a restored Order, or her sword lies across the empty chair.",
+   "fallback": "If Rook's role is unclear, she asks the party which ridge to hold and goes there. If the talk about Rook stalls, Aldis lays the sword on the table and lets them look at it.",
+   "keywords": "rook, dawn order, ally, knights , Ser Aldis, Rook's sword, mourning , Dawn-Steel, her sword, Aldis",
    "sessionId": "sb-742e25b3e3af8fbf",
-   "when": [
-    {
-     "flag": "duel",
-     "in": [
-      "rook"
-     ]
-    },
-    {
-     "flag": "rook",
-     "in": [
-      "alive"
-     ]
-    }
-   ],
+   "when": [],
    "effects": [
     {
      "flag": "allies",
@@ -594,81 +429,17 @@
    "title": "The Ironhorn ride for the party",
    "style": "Roleplay",
    "likelihood": "Possible",
-   "why": "The oath was kept; Kessa remembers.",
-   "tells": "The oath is kept and Kessa lives.",
-   "readAloud": "The earth shakes before you see them: Kessa on a brown horse, bronze wire glinting, a thousand riders behind.",
-   "response": "Kessa and Yenna's riders cut the Hushmen's retreat and charge the rear. Objective: cut the retreat. +1 on the allies clock. (If the moot voted to ride, the riders come as in The Ironhorn ride instead.)",
-   "rules": "",
-   "consequence": "The Ironhorn stand with the party.",
-   "later": "S23: the retreat is cut. S28: Kessa's last storm.",
-   "fallback": "If the table forgets them, Kessa's horn sounds from behind the Court's line at the worst moment for the Hushmen.",
-   "keywords": "ironhorn, kessa, ally, riders",
+   "why": "The Ironhorn come south if the party earned it: the moot at the Long Tables voted to ride (all of them, or half), the oath to Kessa was kept, Yenna has her father's lamp, or Kessa was never sworn and can be argued round. This is the only Ironhorn arrival tonight.",
+   "tells": "The party is mustering allies, or sends north for riders.",
+   "readAloud": "You hear them before you see them. Bronze-shod hooves on the North Road make a noise like a smithy falling downstairs. The Ironhorn come over the rise in a column with Kessa's colours at the head. They don't cheer or wave. The first rider swings down, plants a spear in the turf beside your fire, and says: “The tables voted. Where do you want us?”",
+   "response": "Use the case that's true. *The moot voted ride:* all of them came. *Split:* half came and half stayed at Brassfall with Kessa, and the riders say so plainly. *The oath to a living Kessa is kept:* he is at their head himself, bronze wire glinting, a thousand riders behind. *Yenna has her father's lamp:* it is tied to her saddle, and she rides in at the head of fifty riders, humming. *Kessa was never sworn:* his rider won't get off his horse. “The Thane says you never swore him anything, and he never swore you anything, and he likes it that way. If you want a thousand riders, come and ask him to his face, in the rain. He'll laugh at you. Then he'll listen.” Someone rides two days north (or casts Sending and then rides) and argues in front of the clans: three Influence checks, one each for what the Key really is, who he'd ride beside, and what the steppe gets after. Two successes and he comes with half his riders; three and he brings all of them, laughing the whole way. One or none: he stays, and sends Yenna with a war-horn, blown once at the Tor, and the Ironhorn arrive for one round of the summit fight. Whoever comes wants an objective, not a speech: a gate to hold, a road to close, a signal to carry.",
+   "rules": "Ally +1. Their objective: cut the retreat, so the Hushmen can't come round behind; horsemen reach it without spending a round. If the vote was split, the riders need an answer about Brassfall: who covers it if the Court turns north? (Insight DC 14 shows it's their real worry.) Arguing with an unsworn Kessa: Influence DC 15, Charisma (Persuasion), or (Intimidation) only if they bring up the Court's Tithe on the steppe; a speech that makes the clans laugh earns Heroic Inspiration. If Yenna rides with the lamp and the argument also brings Kessa's half, tick a second ally by hand.",
+   "consequence": "The Ironhorn stand with the party: Allies for the Strike +1. If only the war-horn came, untick it.",
+   "later": "S23: the retreat is cut, and Bree Garrow rides with them (Bree Garrow carries the signal). S28: Kessa's last storm; an unsworn Kessa who came anyway says so in the rain.",
+   "fallback": "If the table forgets them, the horn sounds from behind the Court's line at the worst moment for the Hushmen. If nobody will ride north, the horn arrives anyway, with a note in Yenna's hand: “In case.”",
+   "keywords": "Ironhorn, ride, moot, Long Tables, Kessa, oath, Yenna, lamp, riders, war-horn, argue, allies, cut the retreat",
    "sessionId": "sb-742e25b3e3af8fbf",
-   "when": [
-    {
-     "flag": "kessa_oath",
-     "in": [
-      "kept"
-     ]
-    },
-    {
-     "flag": "kessa",
-     "in": [
-      "alive",
-      "eased"
-     ]
-    },
-    {
-     "flag": "act4_moot",
-     "not": [
-      "ride",
-      "split"
-     ]
-    }
-   ],
-   "effects": [
-    {
-     "flag": "allies",
-     "add": 1
-    }
-   ]
-  },
-  {
-   "id": "s22-ally-yenna-riders",
-   "title": "Yenna's riders stand with the party",
-   "style": "Roleplay",
-   "likelihood": "Possible",
-   "why": "The lamp reached Yenna, but Kessa is dead or the oath is not kept.",
-   "tells": "Yenna is the party's friend.",
-   "readAloud": "Yenna rides in at the head of fifty riders, her father's lamp tied to her saddle, humming.",
-   "response": "Half the clan, Yenna's, cut the Hushmen's retreat. Fewer riders, same objective. +1 on the allies clock. (If the moot voted to ride, Yenna rides in The Ironhorn ride instead.)",
-   "rules": "",
-   "consequence": "Yenna's riders stand with the party.",
-   "later": "S23: the retreat is cut. S28: the lamp is set on her tent.",
-   "fallback": "If the table forgets them, Yenna's riders come over the rise and close the road behind the Hushmen.",
-   "keywords": "yenna, riders, ally, lamp",
-   "sessionId": "sb-742e25b3e3af8fbf",
-   "when": [
-    {
-     "flag": "lamp",
-     "in": [
-      "yenna"
-     ]
-    },
-    {
-     "flag": "kessa_oath",
-     "not": [
-      "kept"
-     ]
-    },
-    {
-     "flag": "act4_moot",
-     "not": [
-      "ride",
-      "split"
-     ]
-    }
-   ],
+   "when": [],
    "effects": [
     {
      "flag": "allies",
@@ -682,14 +453,14 @@
    "style": "Roleplay",
    "likelihood": "Possible",
    "why": "Corin trusts the party.",
-   "tells": "Corin is an ally.",
+   "tells": "Corin is an ally. Corin reads the Notes with the party.",
    "readAloud": "Corin comes up the road with a cart of half-finished bells and four Tongue-Hounds that heel to him.",
-   "response": "The hounds screen the party's casters from the Wardens' stones (the hounds' ring is loud; Hushmen have Disadvantage on Stealth near them). Corin can defer one Toll for an hour. +1 on the allies clock.",
+   "response": "The hounds screen the party's casters from the Wardens' stones (the hounds' ring is loud; Hushmen have Disadvantage on Stealth near them). Corin can defer one Toll for an hour. +1 on the allies clock. *Corin's offer:* reading the Notes with the party, he finally understands the Great Toll. \"If the price is a name, then let it be mine. My grandmother died one breath into this song. Let me finish it.\" He offers to be the Ringer himself. He's wrong to want it for the family's sake, not evil. Let the party argue; his offer doesn't remove their consent for anyone else, and he can defer a Toll for an hour, never cancel it. If the argument goes round, he says he'll stand at the bell either way and they can decide at the summit.",
    "rules": "",
-   "consequence": "The Bellwrights stand with the party.",
-   "later": "S23 and S24: the hounds screen casters.",
+   "consequence": "The Bellwrights stand with the party. A willing Ringer who is not a player character is on the table.",
+   "later": "S23 and S24: the hounds screen casters. S26: if they refuse him, he may still try for the bell (Corin seats the Key too soon). S27: the Concord with Corin as the Seventh's voice (Corin becomes the Seventh's voice).",
    "fallback": "If the hounds' job is unclear, they find the casters on their own and stand around them, ringing.",
-   "keywords": "corin, bellwrights, hounds, ally",
+   "keywords": "corin, bellwrights, hounds, ally , Corin, Great Toll, offer, Ringer",
    "sessionId": "sb-742e25b3e3af8fbf",
    "when": [
     {
@@ -708,27 +479,20 @@
   },
   {
    "id": "s22-ally-cantor",
-   "title": "The Cantor's hymn arrives in a vial",
+   "title": "The Cantor's hymn arrives, or the Cantor does",
    "style": "Roleplay",
    "likelihood": "Possible",
-   "why": "Ossa rang, so the Choir is quiet, and Mother Sallow can send the hymn.",
-   "tells": "Ossa has rung.",
+   "why": "Ossa rang, so the Choir is quiet and Mother Sallow can send the hymn; or the party released the Drowned Choir, and the Cantor said she would come once.",
+   "tells": "Ossa has rung, or the Choir was released.",
    "readAloud": "The courier hands you a stoppered vial of Mere-water that hums, faintly, a hymn you almost know.",
-   "response": "The Drowned Choir cannot leave the Mere (three days from the Tor), but Mother Sallow sent the Cantor's response hymn in a Mere-glass vial. Poured at the summit, the hymn gives the party Advantage on saves against Frightened for one scene. +1 on the allies clock.",
-   "rules": "",
+   "response": "The Drowned Choir cannot leave the Mere (three days from the Tor), but Mother Sallow sent the Cantor's response hymn in a Mere-glass vial. Poured at the summit, the hymn gives the party Advantage on saves against Frightened for one scene. +1 on the allies clock. *If the Choir was released:* the Cantor comes herself, once, as she promised: a woman standing in the ditch by the road, up to her shins in rainwater, smiling, and not wet. She walks with the party as far as the Tor and asks for nothing. If both are true, tick Allies once more by hand. If neither, untick it.",
+   "rules": "The hymn: poured at the summit, Advantage on saves against Frightened for one scene. The Cantor: once at the Strike, a creature the party chooses that drops to 0 Hit Points drops to 1 instead, and hears the drowned singing its name.",
    "consequence": "The Choir sings with the party.",
-   "later": "S24: the hymn at the summit (Advantage on Wisdom saves against Frightened).",
-   "fallback": "If nobody thinks of the vial, it starts to hum in its owner's pack when fear first comes over the summit.",
-   "keywords": "cantor, choir, hymn, vial, ally",
+   "later": "S23: the Cantor's verse saves one life. S24: the hymn at the summit. S28: Mother Sallow sings the last verse with Ila.",
+   "fallback": "If nobody thinks of the vial, it starts to hum in its owner's pack when fear first comes over the summit. If the table forgets the Cantor, her promise keeps itself: the first one to drop hears singing and stays at 1.",
+   "keywords": "cantor, choir, hymn, vial, ally , Cantor, released Choir, promise",
    "sessionId": "sb-742e25b3e3af8fbf",
-   "when": [
-    {
-     "flag": "bell_ossa",
-     "in": [
-      "rung"
-     ]
-    }
-   ],
+   "when": [],
    "effects": [
     {
      "flag": "allies",
@@ -741,24 +505,17 @@
    "title": "The Stilled walk to the Tor",
    "style": "Roleplay",
    "likelihood": "Possible",
-   "why": "The thaw was kind and they were helped.",
-   "tells": "The Stilled trust the party.",
+   "why": "The Stilled trust the party because the thaw was kind, or the party raised the Warm House at Yara's camp in Act III and Glassreach has a roof because of them.",
+   "tells": "The Stilled trust the party, or the north road comes up.",
    "readAloud": "Down the road come glass figures in a slow line, frost on their shoulders.",
-   "response": "The Stilled arrive at dusk as living walls: they block a flank and the Court's horses will not charge them. Objective: block the flank. +1 on the allies clock.",
-   "rules": "",
+   "response": "The Stilled arrive at dusk as living walls: they block a flank and the Court's horses will not charge them. Objective: block the flank. +1 on the allies clock. *If the Warm House was raised:* smoke on the north road, and under it thirty of the thawed walking south in coats too big for them, Yara Thenn in front. \"You gave us a roof. We've come to stand under yours.\" They aren't soldiers: they hold the camp, carry water and the wounded, and aren't afraid of cold or silence. Yara asks one thing: that the Roll of the Stilled is read at the end, whatever happens. She has brought her slate. It still says \"Paid,\" and under it, already, is one new line: \"Soup, for an army: owed.\" If both are true, tick Allies once more by hand. If neither, untick it.",
+   "rules": "Living walls: the Court's horses will not charge them. The thawed can carry a fallen character out of any fight in Act V: a non-lethal exit the players can call once per fight.",
    "consequence": "The Stilled stand with the party.",
-   "later": "S23: a flank is walled.",
-   "fallback": "If the table forgets them, the Stilled are already standing on the open flank when the Court's horses arrive.",
-   "keywords": "stilled, glass, ally, walls",
+   "later": "S23: a flank is walled. S28: the Roll beside the Tithe-Ledger (The names, read aloud), and Yara's soup bill at the Bell-Fair.",
+   "fallback": "If the table forgets them, the Stilled are already standing on the open flank when the Court's horses arrive. If the party has no time for Yara, she sets up the soup and waits.",
+   "keywords": "stilled, glass, ally, walls , Warm House, Yara Thenn, thawed, soup",
    "sessionId": "sb-742e25b3e3af8fbf",
-   "when": [
-    {
-     "flag": "stilled_trust",
-     "in": [
-      "yes"
-     ]
-    }
-   ],
+   "when": [],
    "effects": [
     {
      "flag": "allies",
@@ -777,7 +534,7 @@
    "response": "The Blanks break the Hushmen's line by numbers: they stand in the road, unarmed, and the Hushmen will not strike them. Objective: break the line. +1 on the allies clock. Never put them in lethal danger on-screen.",
    "rules": "",
    "consequence": "The Blanks stand with the party.",
-   "later": "S23: the line breaks. S28: their jars (s28-return-jars).",
+   "later": "S23: the line breaks. S28: their jars (They return the Tithed memories).",
    "fallback": "If the table forgets them, the Blanks walk into the road in front of the Hushmen and stand there.",
    "keywords": "blanks, ally, march, crowd",
    "sessionId": "sb-742e25b3e3af8fbf",
@@ -831,26 +588,17 @@
    "title": "The Faerunian friends arrive",
    "style": "Roleplay",
    "likelihood": "Possible",
-   "why": "The party earned friends beyond the Stormwall.",
-   "tells": "A Stormborn contact answers a message.",
+   "why": "The party earned friends beyond the Stormwall, or held the Seam under its Charter and the fleets owe them.",
+   "tells": "A Stormborn contact answers a message, or the Seam is held.",
    "readAloud": "The rider is not Corvanese. He wears a coat of a cut you have not seen since Pellmoor, and he carries a harp.",
-   "response": "Harper saboteurs shut a Warden's Stone (objective: take one Warden's stone); Sister Aurelie's Dawn Mission brings healers (one party member regains Hit Points or has a condition removed once); a Baldurian crew brings rowing-boats up the Mere to land the Blanks. +1 on the allies clock.",
+   "response": "Harper saboteurs shut a Warden's Stone (objective: take one Warden's stone); Sister Aurelie's Dawn Mission brings healers (one party member regains Hit Points or has a condition removed once); a Baldurian crew brings rowing-boats up the Mere to land the Blanks. +1 on the allies clock. *If the Seam is held:* the Charter fleets send a company of marines up the Tor road in red coats and blue, out of step, singing a song nobody in Corvane knows. They have never seen a Hushman or a silence-stone and are badly frightened of both, which makes them brave in an odd way. If both are true, tick Allies once more by hand. If neither, untick it.",
    "rules": "",
    "consequence": "Faerunian friends stand with the party.",
-   "later": "S23: one Warden's stone is disabled, or a healer helps.",
-   "fallback": "If nobody calls on them, a Harper slips into camp the night before and asks which stone to shut.",
-   "keywords": "stormborn, harpers, aurelie, dawn mission, crew, ally",
+   "later": "S23: one Warden's stone is disabled, or a healer helps. S28: the fleets' captains want a say when the chair is decided.",
+   "fallback": "If nobody calls on them, a Harper slips into camp the night before and asks which stone to shut. Forgotten marines arrive late, out of breath, and ask who they should be afraid of.",
+   "keywords": "stormborn, harpers, aurelie, dawn mission, crew, ally , Charter fleets, marines, Seam held",
    "sessionId": "sb-742e25b3e3af8fbf",
-   "when": [
-    {
-     "flag": "stormborn",
-     "in": [
-      "harpers",
-      "dawn_mission",
-      "crew"
-     ]
-    }
-   ],
+   "when": [],
    "effects": [
     {
      "flag": "allies",
@@ -863,24 +611,17 @@
    "title": "The Hush Cult comes to the Tor",
    "style": "Roleplay",
    "likelihood": "Possible",
-   "why": "The Cult stopped feeding the Hush.",
-   "tells": "The Cult has ceased.",
+   "why": "The Cult stopped feeding the Hush, or the party is sworn to the Sleeping Hall and its sleepers get up for them.",
+   "tells": "The Cult has ceased, or the party is sworn to the Sleeping Hall.",
    "readAloud": "The Leader walks out of the dark with twenty robed figures, humming very softly.",
-   "response": "The Cult knows the shrine and quiets the Sleepless for one scene: the Sleepless do not form while they hum. Objective: keep the summit quiet. +1 on the allies clock.",
-   "rules": "",
+   "response": "The Cult knows the shrine and quiets the Sleepless for one scene: the Sleepless do not form while they hum. Objective: keep the summit quiet. +1 on the allies clock. *If the party is sworn to the Hush:* the sleepers of the Sleeping Hall come down the road in nightgowns and old-fashioned coats, barefoot, holding hands, perfectly calm, with Brother Lull at the back with the blankets. They don't fight. Hushmen near them grow drowsy, and they stand between the party and harm. If both are true, tick Allies once more by hand. If neither, untick it.",
+   "rules": "Within 30 feet of the sleepers, a Hushman Warden's stone stops working.",
    "consequence": "The Cult stands with the party.",
-   "later": "S25: no Sleepless on the stairs while they hum.",
+   "later": "S25: no Sleepless on the stairs while they hum. S27: if the lullaby is sung, the sleepers go home and wake.",
    "fallback": "If the table forgets them, the Cult starts humming as the Sleepless rise, and the shapes fall apart.",
-   "keywords": "cult, hush, ally, hum",
+   "keywords": "cult, hush, ally, hum , sleepers, Sleeping Hall, Brother Lull, sworn",
    "sessionId": "sb-742e25b3e3af8fbf",
-   "when": [
-    {
-     "flag": "cult",
-     "in": [
-      "ceased"
-     ]
-    }
-   ],
+   "when": [],
    "effects": [
     {
      "flag": "allies",
@@ -899,7 +640,7 @@
    "response": "He will help if the party tells him the truth about the Great Toll and does not mock his family. Persuasion DC 15 if they fought him; automatic if they offer the Notes' Quiet Night leaf. He becomes an ally.",
    "rules": "Influence (Persuasion) DC 15.",
    "consequence": "Corin is an ally.",
-   "later": "S27: s27-corin-voice becomes possible.",
+   "later": "S27: Corin becomes the Seventh's voice becomes possible.",
    "fallback": "If the roll fails, Corin still comes to the Tor alone, and asks to stand at the back.",
    "keywords": "corin, round, ally, truth",
    "sessionId": "sb-742e25b3e3af8fbf",
@@ -920,24 +661,6 @@
    ]
   },
   {
-   "id": "s22-scry-the-column",
-   "title": "They scry on the column",
-   "style": "Exploration",
-   "likelihood": "Possible",
-   "why": "A seventh-level caster has Scrying.",
-   "tells": "A caster prepares Scrying.",
-   "readAloud": "In the bowl of water a column winds up a road, grey horses, grey gloves, and one rider in dove-grey at the centre.",
-   "response": "Scrying (Wisdom save DC from the caster): Maudrin's gloves give her Advantage on the save only if she knows she is watched. On a success you see her face and escort; the Key is in a silence-stone case and cannot be seen. You learn the column's size.",
-   "rules": "Scrying (5th level): Wisdom save against the target's save.",
-   "consequence": "The party knows the column's size.",
-   "later": "S23: the party has the Strike's numbers.",
-   "fallback": "If the spell fails, a scout counts the column's fires from a hilltop and brings back the same numbers.",
-   "keywords": "scrying, spy, watch, column",
-   "sessionId": "sb-742e25b3e3af8fbf",
-   "when": [],
-   "effects": []
-  },
-  {
    "id": "s22-tell-isolde",
    "title": "They tell Isolde the Key's truth",
    "style": "Roleplay",
@@ -945,12 +668,12 @@
    "why": "Isolde sells secrets, and the biggest secret is for sale.",
    "tells": "Isolde follows the party or has been turned.",
    "readAloud": "Isolde Drave sits very still. “So the Court has been keeping the lullaby, not the peace. What a waste.”",
-   "response": "Isolde switches sides if the truth costs her nothing. She can fetch the Frost Tongue if the Court holds it (it is with her).",
+   "response": "Isolde switches sides if the truth costs her nothing. If the Court has the Frost Heart, she has it with her: she hands over a velvet bundle, as if it were a gift to a lover. \"You did not hear it from me.\" It's still cold enough to frost the cloth it's wrapped in. Set it to With the party in World state.",
    "rules": "",
-   "consequence": "Isolde turns informant.",
-   "later": "S28: she sells the Court's last secrets or is arrested.",
+   "consequence": "Isolde turns informant, and the Frost Heart may come home with her.",
+   "later": "S28: she sells the Court's last secrets or is arrested. S23: if nobody set the Frost Heart, it's still in the column's baggage (They recover the Frost Tongue from the Court's column).",
    "fallback": "If Isolde won't decide, she asks for one night, and in the morning the Frost Tongue is on their doorstep.",
-   "keywords": "isolde, tell, truth, informant",
+   "keywords": "isolde, tell, truth, informant , Frost Heart, Hieme, velvet bundle",
    "sessionId": "sb-742e25b3e3af8fbf",
    "when": [
     {
@@ -1110,7 +833,7 @@
    "response": "The party joins the Court's column. They end their resistance by choice. Maudrin accepts them as guests, and the allies they gathered become enemies of the Court or leave. The Strike never happens; at the Tor they face Corin's line or the Ironhorn if either is present.",
    "rules": "",
    "consequence": "The party marches with the Court.",
-   "later": "S24: s24-for-the-court (enc-s24-for-the-court). S26: help seal the stairs.",
+   "later": "S24: They hold the summit for the Court (enc-s24-for-the-court). S26: help seal the stairs.",
    "fallback": "If the march drags, cut to the Tor: the column reaches the foot of it at dusk.",
    "keywords": "join, court, march, side with maudrin",
    "sessionId": "sb-007cc9c6ed7fecff",
@@ -1149,7 +872,7 @@
    "response": "The Ringer's player chooses to go with her; no saving throw decides consent. Existing ringings stand. The Court secures the Key and the Tongues. The Empty Choir is open.",
    "rules": "",
    "consequence": "The Court holds the Key and the Tongues.",
-   "later": "S27: the Empty Choir (s27-empty-choir).",
+   "later": "S27: the Empty Choir (The Court seals the shrine).",
    "fallback": "If the table falls quiet, Maudrin holds out her gloved hand and waits for the Ringer to take it.",
    "keywords": "surrender, tithe, ringer, accept",
    "sessionId": "sb-007cc9c6ed7fecff",
@@ -1175,24 +898,6 @@
    ]
   },
   {
-   "id": "s23-escape-captivity",
-   "title": "They refuse the Tithe and escape",
-   "style": "Exploration",
-   "likelihood": "Possible",
-   "why": "Players surrender, then change their minds.",
-   "tells": "The Ringer refuses.",
-   "readAloud": "Four Hushmen take your arms. “Please do not make us do this.”",
-   "response": "Refusal leads to negotiation, escape or a capture attempt. Offer: Brannagh's pilots, Yenna's riders, a Stormborn ship. The Court keeps whatever Tongues it took. Resistance stays active.",
-   "rules": "",
-   "consequence": "The party escapes.",
-   "later": "S24: the Court is ahead.",
-   "fallback": "If the plan stalls, Yenna's riders make a noise on the far side of the camp and the guards run toward it.",
-   "keywords": "escape, refuse, captivity, flee",
-   "sessionId": "sb-007cc9c6ed7fecff",
-   "when": [],
-   "effects": []
-  },
-  {
    "id": "s23-capture-maudrin",
    "title": "They capture Maudrin at the Strike",
    "style": "Combat",
@@ -1203,7 +908,7 @@
    "response": "Maudrin is captured and the column surrenders. The Key is in the case. The Court is leaderless; Tristan Vesk moves. S24 is the Court's remnants.",
    "rules": "Non-lethal: declare it when the melee attack drops her to 0 HP.",
    "consequence": "Maudrin is a prisoner; the party holds the Key.",
-   "later": "S24: s24-remnant. S28: her fate.",
+   "later": "S24: The Court remnant holds the stones. S28: her fate.",
    "fallback": "If the fight drags, Maudrin's captain throws down his sword, and the column follows him.",
    "keywords": "capture, maudrin, strike, take her alive, prisoner, manacles, surrender, key case",
    "sessionId": "sb-007cc9c6ed7fecff",
@@ -1238,7 +943,7 @@
    "response": "She dies. The Key is on her body. Haldric, if present, takes her down the hill. Tristan Vesk takes up the chair.",
    "rules": "",
    "consequence": "Maudrin is dead.",
-   "later": "S24: s24-remnant. S28: Tristan.",
+   "later": "S24: The Court remnant holds the stones. S28: Tristan.",
    "fallback": "If the table doesn't know what comes next, Haldric kneels by her body and asks for an hour to bury her.",
    "keywords": "kill, maudrin, strike, finish her, death, key, chancellor dies, no mercy",
    "sessionId": "sb-007cc9c6ed7fecff",
@@ -1267,21 +972,22 @@
    "title": "Kessa intercepts the Strike",
    "style": "Combat",
    "likelihood": "Possible",
-   "why": "The oath is broken; Kessa has his own reasons.",
-   "tells": "The party kept the Tongue.",
+   "why": "The oath is broken; Kessa has his own reasons. If no oath was ever sworn, he comes as a stranger with a grievance, and offers the oldest Ironhorn answer.",
+   "tells": "The party kept the Heart, or Kessa was never sworn and isn't riding with them.",
    "readAloud": "The earth shakes. The Ironhorn come over the north ridge, and Kessa is at the head.",
-   "response": "Kessa fights for the Tongue and for the Court's throat. He may attack the party first. Run enc-s23-kessa-intercept; he yields on Bloodied.",
-   "rules": "",
+   "response": "Kessa fights for the Heart and for the Court's throat. He may attack the party first. Run enc-s23-kessa-intercept; he yields on Bloodied. *Never sworn:* skip this if Kessa came to the Tor as their ally (The Ironhorn ride for the party). Otherwise he rides out alone and plants his axe in the road. “I don't know you. You don't owe me. But you're between me and my Heart. One of you. Me. Nobody else bleeds.” Accept, and it's single combat with Thane's Honour: no Legendary Actions, no riders, and he stops the moment his foe yields. Win, and his riders leave the road. Lose by yielding, and the party owes him Thrane's Heart or the road. Refuse, and run the full intercept.",
+   "rules": "Single combat: one character against Kessa. The champion gains Heroic Inspiration if the table cheers. If the duel goes badly, Kessa stops on his own when his foe is Bloodied: “Enough. You've shown me.”",
    "consequence": "The Ironhorn intervene.",
-   "later": "S24: Kessa survives or not.",
+   "later": "S24: Kessa survives or not. S28: Kessa remembers a champion by name.",
    "fallback": "If the fight drags, Kessa takes one hit too many and yields early, laughing.",
-   "keywords": "kessa, intercept, ironhorn, thane, thrane's tongue, kept tongue, riders, oath broken",
+   "keywords": "kessa, intercept, ironhorn, thane, thrane's tongue, kept tongue, riders, oath broken , never sworn, stranger, single combat, duel, Thane's Honour, Thrane's Heart",
    "sessionId": "sb-007cc9c6ed7fecff",
    "when": [
     {
      "flag": "kessa_oath",
      "in": [
-      "broken"
+      "broken",
+      "none"
      ]
     },
     {
@@ -1295,56 +1001,6 @@
    "effects": []
   },
   {
-   "id": "s23-bargain-with-haldric",
-   "title": "They buy Haldric's neutrality",
-   "style": "Roleplay",
-   "likelihood": "Wildcard",
-   "why": "A knight sells his sword to the highest offer.",
-   "tells": "Players offer coin.",
-   "readAloud": "Haldric weighs a purse. “Fair price for a lie.”",
-   "response": "Haldric's knights stand down. Remove Haldric and the Dawn Order Knights from the Strike. He remembers who paid.",
-   "rules": "",
-   "consequence": "Haldric is neutral.",
-   "later": "S24: he does not fight at the summit.",
-   "fallback": "If the haggling stalls, Haldric names his own price and says it's not open to argument.",
-   "keywords": "bribe, haldric, neutral, pay off, coin, dawn order, stand down, knights, buy him",
-   "sessionId": "sb-007cc9c6ed7fecff",
-   "when": [
-    {
-     "flag": "haldric",
-     "in": [
-      "knight"
-     ]
-    }
-   ],
-   "effects": []
-  },
-  {
-   "id": "s23-imber-speaks",
-   "title": "Imber speaks to the knights",
-   "style": "Roleplay",
-   "likelihood": "Possible",
-   "why": "A freed Imber is a living witness.",
-   "tells": "The Sexton is with them.",
-   "readAloud": "The old man steps out onto the grass, frail and upright. “I struck it. I am the one who did it.”",
-   "response": "Imber's testimony shakes the Dawn Order knights; Haldric hesitates. The Sexton is frail: no fight.",
-   "rules": "",
-   "consequence": "The knights hesitate.",
-   "later": "S24: Haldric may be turned.",
-   "fallback": "If Imber can't find the words, he takes off his Sexton's chain and holds it up, and that is enough.",
-   "keywords": "imber, witness, testimony, sexton, speech, dawn order, knights hesitate, truth",
-   "sessionId": "sb-007cc9c6ed7fecff",
-   "when": [
-    {
-     "flag": "sexton",
-     "in": [
-      "freed"
-     ]
-    }
-   ],
-   "effects": []
-  },
-  {
    "id": "s23-hushmen-take-mirel",
    "title": "Hushmen take an unrung Tongue",
    "style": "Combat",
@@ -1352,7 +1008,7 @@
    "why": "A raid on the baggage.",
    "tells": "The party leaves a Tongue unguarded.",
    "readAloud": "The mule is gone, and so is the pack.",
-   "response": "A Hushman gang takes Mirel's Tongue. Recover it at the Strike (s23-recover-mirel).",
+   "response": "A Hushman gang takes Mirel's Tongue. Recover it at the Strike (They recover Mirel's Heart from the Court's column).",
    "rules": "",
    "consequence": "Mirel's Tongue is in the Court's custody.",
    "later": "S23: recover it.",
@@ -1381,24 +1037,6 @@
    ]
   },
   {
-   "id": "s23-pc-drops",
-   "title": "A character drops at the Strike",
-   "style": "Combat",
-   "likelihood": "Possible",
-   "why": "High damage hits.",
-   "tells": "A character falls.",
-   "readAloud": "Your friend lies in the grass, and the Hushmen's gloves are still raised.",
-   "response": "Allies drag them out. Revivify within 1 minute; Raise Dead via Sister Aurelie's mission. No Toll or stairs cost on the dead. See any-pc-dies.",
-   "rules": "",
-   "consequence": "A character is out.",
-   "later": "See any-pc-dies.",
-   "fallback": "If the table panics, an ally reaches the fallen character first and drags them clear of the line.",
-   "keywords": "death, revive, fall, drop, strike",
-   "sessionId": "sb-007cc9c6ed7fecff",
-   "when": [],
-   "effects": []
-  },
-  {
    "id": "s23-allies-take-objectives",
    "title": "The allies take their objectives",
    "style": "Combat",
@@ -1406,40 +1044,17 @@
    "why": "Allies change the encounter by objectives, not numbers.",
    "tells": "Allies are present.",
    "readAloud": "The ridge fills with friends.",
-   "response": "Each ally takes an objective: hold a flank, cut the retreat, break the line. Do not remove creatures; make the fight winnable.",
+   "response": "Each ally takes an objective: hold a flank, cut the retreat, break the line. Do not remove creatures; make the fight winnable. The objectives are the guide's three things worth doing: hurt Maudrin, take the Key if she has it, break the Wardens' line. Each ally takes one; the party takes what's left. *At six allies:* the Court can't hold the Tor road. Maudrin must come in person, and no second wave arrives. She looks over the ridge, and her gloved hand tightens on the chain.",
    "rules": "",
    "consequence": "The allies act.",
-   "later": "S24: the same allies hold the stones.",
-   "fallback": "If the table forgets an ally, that ally's leader sends a runner to ask where they're wanted.",
-   "keywords": "allies, objectives, strike, hold the flank, cut the retreat, break the line, companies, who comes",
+   "later": "S24: the same allies hold the stones. At six, Maudrin has fewer Hushmen at the summit.",
+   "fallback": "If the table forgets an ally, that ally's leader sends a runner to ask where they're wanted. If the party is overwhelmed, an ally finishes its objective and comes to help.",
+   "keywords": "allies, objectives, strike, hold the flank, cut the retreat, break the line, companies, who comes , six allies, coalition, no second wave",
    "sessionId": "sb-007cc9c6ed7fecff",
    "when": [
     {
      "flag": "allies",
      "min": 3
-    }
-   ],
-   "effects": []
-  },
-  {
-   "id": "s23-coalition-breaks-the-column",
-   "title": "The coalition breaks the column",
-   "style": "Combat",
-   "likelihood": "Possible",
-   "why": "Six allies close the Tor road.",
-   "tells": "The allies clock is full.",
-   "readAloud": "Maudrin looks over the ridge, and her gloved hand tightens on the chain.",
-   "response": "At 6 allies the Court cannot hold the Tor road. Maudrin must come in person; no second wave arrives.",
-   "rules": "",
-   "consequence": "The Court's reinforcement does not arrive.",
-   "later": "S24: Maudrin has fewer Hushmen.",
-   "fallback": "If the table doesn't notice, a Hushman scout comes back down the road with his hands up.",
-   "keywords": "coalition, six allies, strike, allies clock, full clock, no reinforcements, court column, road",
-   "sessionId": "sb-007cc9c6ed7fecff",
-   "when": [
-    {
-     "flag": "allies",
-     "min": 6
     }
    ],
    "effects": []
@@ -1452,7 +1067,7 @@
    "why": "Maudrin is dead; her cousin leads.",
    "tells": "The Court marches under Tristan.",
    "readAloud": "The man in grey speaks softly. “I regret this.”",
-   "response": "Tristan wants the Tongues and the Ringer; he surrenders if the Key is taken. Run the Strike fights as for Maudrin's column, but Tristan stays behind his line and fights only if he is cornered.",
+   "response": "Tristan wants the Tongues and the Ringer; he surrenders if the Key is taken. Run the Strike fights as for Maudrin's column, but Tristan stays behind his line and fights only if he is cornered. The rest of the Strike still applies: Maudrin's stolen orders split his column too (each Hushman and Sergeant that hears makes a DC 13 Wisdom save or lowers its weapon), the bought marines march with him if the Seam was lost (six Guards and a Veteran; DC 15 Persuasion or Intimidation on the captain ends it), and a character who drops is dragged out by allies (Revivify within a minute; Raise Dead through Aurelie's mission).",
    "rules": "",
    "consequence": "The column is broken.",
    "later": "S24: the remnants.",
@@ -1484,7 +1099,7 @@
    "id": "s23-recover-vaer",
    "title": "They recover Vaer's Tongue from the Court's column",
    "style": "Combat",
-   "likelihood": "Likely",
+   "likelihood": "Possible",
    "why": "The Court's column carries the Tongues it took; the Strike is the chance to take them back.",
    "tells": "The Court holds a Tongue and the column has broken.",
    "readAloud": "Among the baggage on the broken line lies a grey case, and in it a Tongue wrapped in silence-stone cloth.",
@@ -1521,7 +1136,7 @@
    "id": "s23-recover-ossa",
    "title": "They recover Ossa's Tongue from the Court's column",
    "style": "Combat",
-   "likelihood": "Likely",
+   "likelihood": "Possible",
    "why": "The Court's column carries the Tongues it took; the Strike is the chance to take them back.",
    "tells": "The Court holds a Tongue and the column has broken.",
    "readAloud": "Among the baggage on the broken line lies a grey case, and in it a Tongue wrapped in silence-stone cloth.",
@@ -1558,7 +1173,7 @@
    "id": "s23-recover-calla",
    "title": "They recover Calla's Tongue from the Court's column",
    "style": "Combat",
-   "likelihood": "Likely",
+   "likelihood": "Possible",
    "why": "The Court's column carries the Tongues it took; the Strike is the chance to take them back.",
    "tells": "The Court holds a Tongue and the column has broken.",
    "readAloud": "Among the baggage on the broken line lies a grey case, and in it a Tongue wrapped in silence-stone cloth.",
@@ -1595,7 +1210,7 @@
    "id": "s23-recover-hieme",
    "title": "They recover the Frost Tongue from the Court's column",
    "style": "Combat",
-   "likelihood": "Likely",
+   "likelihood": "Possible",
    "why": "The Court's column carries the Tongues it took; the Strike is the chance to take them back.",
    "tells": "The Court holds a Tongue and the column has broken.",
    "readAloud": "Among the baggage on the broken line lies a grey case, and in it a Tongue wrapped in silence-stone cloth.",
@@ -1632,7 +1247,7 @@
    "id": "s23-recover-thrane",
    "title": "They recover Thrane's Tongue from the Court's column",
    "style": "Combat",
-   "likelihood": "Likely",
+   "likelihood": "Possible",
    "why": "The Court's column carries the Tongues it took; the Strike is the chance to take them back.",
    "tells": "The Court holds a Tongue and the column has broken.",
    "readAloud": "Among the baggage on the broken line lies a grey case, and in it a Tongue wrapped in silence-stone cloth.",
@@ -1669,7 +1284,7 @@
    "id": "s23-recover-mirel",
    "title": "They recover Mirel's Tongue from the Court's column",
    "style": "Combat",
-   "likelihood": "Likely",
+   "likelihood": "Possible",
    "why": "The Court's column carries the Tongues it took; the Strike is the chance to take them back.",
    "tells": "The Court holds a Tongue and the column has broken.",
    "readAloud": "Among the baggage on the broken line lies a grey case, and in it a Tongue wrapped in silence-stone cloth.",
@@ -1703,42 +1318,6 @@
    ]
   },
   {
-   "id": "s22-isolde-returns-frost-tongue",
-   "title": "Isolde brings the Frost Tongue",
-   "style": "Roleplay",
-   "likelihood": "Possible",
-   "why": "She turned, and the Frost Tongue is the price.",
-   "tells": "Isolde is an informant.",
-   "readAloud": "Isolde hands over a velvet bundle, as if it were a gift to a lover. “You did not hear it from me.”",
-   "response": "She returns the Frost Tongue she took at S15. It is still cold enough to frost the cloth it's wrapped in. Set it to With the party in World state.",
-   "rules": "",
-   "consequence": "The party holds the Frost Tongue.",
-   "later": "The bell can be rung.",
-   "fallback": "If they don't meet, Isolde leaves the Tongue with a sentry and a note in her own hand.",
-   "keywords": "isolde, frost tongue, return, informant, hieme, gives back, bring tongue, turned",
-   "sessionId": "sb-742e25b3e3af8fbf",
-   "when": [
-    {
-     "flag": "isolde",
-     "in": [
-      "ally"
-     ]
-    },
-    {
-     "flag": "t_hieme",
-     "in": [
-      "court"
-     ]
-    }
-   ],
-   "effects": [
-    {
-     "flag": "t_hieme",
-     "set": "party"
-    }
-   ]
-  },
-  {
    "id": "s22-venn-ships-for-court",
    "sessionId": "sb-742e25b3e3af8fbf",
    "title": "Venn's Coster supplies the Court's march",
@@ -1764,36 +1343,6 @@
    ]
   },
   {
-   "id": "s22-ally-choir",
-   "sessionId": "sb-742e25b3e3af8fbf",
-   "title": "The released Choir keeps its promise",
-   "style": "Roleplay",
-   "likelihood": "Possible",
-   "why": "The party gave the drowned their rest, and the Cantor said she would come once.",
-   "tells": "The Drowned Choir was released.",
-   "readAloud": "There's a woman standing in the ditch by the road, up to her shins in rainwater, smiling. It's the Cantor, and she isn't wet.",
-   "response": "The Cantor comes once, as she promised, and walks with the party as far as the Tor. Her job: once during the Strike, when one of the party or their allies drops to 0 Hit Points, they drop to 1 instead, and hear the drowned singing their name. She asks for nothing. +1 on the allies clock.",
-   "rules": "Once at the Strike, a creature the party chooses that drops to 0 Hit Points drops to 1 instead.",
-   "consequence": "The drowned stand with the party.",
-   "later": "S23: the verse saves one life. S28: Mother Sallow sings the last verse with Ila.",
-   "fallback": "If the table forgets her, the Cantor's promise keeps itself: the first one to drop hears singing and stays at 1.",
-   "keywords": "choir, cantor, released, drowned, verse, ally, sing",
-   "when": [
-    {
-     "flag": "choir",
-     "in": [
-      "released"
-     ]
-    }
-   ],
-   "effects": [
-    {
-     "flag": "allies",
-     "add": 1
-    }
-   ]
-  },
-  {
    "id": "s22-ally-quill",
    "sessionId": "sb-742e25b3e3af8fbf",
    "title": "Tobias Quill changes sides",
@@ -1802,7 +1351,7 @@
    "why": "Quill took the party's money once, and the Court never forgave him the quota. He has nowhere else to go.",
    "tells": "Quill was bribed, or has turned.",
    "readAloud": "A man in a mud-spattered grey coat is waiting by the road with his hands open. It takes you a moment to see it's Tobias Quill, without his badge.",
-   "response": "Quill was demoted over the quota, and he knows how the Court will march. He brings its order of march: the party chooses where the Strike starts, and the Court can't take them by surprise. He wants a pardon if they win, and his name left out of the story. +1 on the allies clock.",
+   "response": "Quill was demoted over the quota, and he knows how the Court will march. He brings its order of march: the party chooses where the Strike starts, and the Court can't take them by surprise. He wants a pardon if they win, and his name left out of the story. +1 on the allies clock. He has filled in a form about it: Form Fifty-One, Notice of Change of Side, in triplicate. He would like one copy back, signed.",
    "rules": "At the Strike the party chooses the ground and has Advantage on Initiative.",
    "consequence": "Quill is the party's man now, for good or ill.",
    "later": "S23: the party picks the ground. S28: what becomes of Quill is one line of the epilogue.",
@@ -1827,200 +1376,6 @@
      "add": 1
     }
    ]
-  },
-  {
-   "id": "s23-favor-refused",
-   "sessionId": "sb-007cc9c6ed7fecff",
-   "title": "Maudrin remembers they said no",
-   "style": "Roleplay",
-   "likelihood": "Possible",
-   "why": "The party turned down her bargain early on. She kept the letter.",
-   "tells": "The party refused Maudrin's bargain.",
-   "readAloud": "\"You said no to me once. Politely, which I appreciated. I still have the letter.\"",
-   "response": "She makes no offer tonight; they turned down the last one. But she respects it, so she gives them fair warning and tells them when the Wardens will move. If they ask why, she says nobody has refused her in a very long time.",
-   "rules": "The party has Advantage on Initiative at the Strike.",
-   "consequence": "There is no bargain on the table. The fight is a fair one.",
-   "later": "S24: the Final Offer still comes, and she expects them to refuse it.",
-   "fallback": "If the table expects a fight at once, Maudrin's warning comes by messenger, with the hour the Wardens will move.",
-   "keywords": "refused, maudrin, bargain, letter, fair warning, no deal",
-   "when": [
-    {
-     "flag": "maudrin_favor",
-     "in": [
-      "refused"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "s23-agents-in-the-column",
-   "sessionId": "sb-007cc9c6ed7fecff",
-   "title": "They march inside Maudrin's column",
-   "style": "Roleplay",
-   "likelihood": "Possible",
-   "why": "Court agents are not outside the Strike; they are part of it.",
-   "tells": "The party still works for the Court when the Court marches on the Tor.",
-   "readAloud": "Maudrin rides beside them under the grey banner. \"Stay close,\" she says. \"If this goes badly I want someone I trust near the Key.\"",
-   "response": "They are inside the column. They can open it for their allies, stand with Maudrin, or try to talk the column down. Reformers can ask the Wardens they have helped to stand aside: one squad for each reform won. Whatever they choose, tell the table it is their choice, and that every answer is a real story.",
-   "rules": "Opening the column: DC 14 Dexterity (Sleight of Hand), or DC 14 Charisma (Deception) to pass a false order. Success removes one Court squad from the Strike before initiative.",
-   "consequence": "The Strike is fought from inside. If they stand with her, Maudrin reaches the summit unhurt.",
-   "later": "S24: reformers with a full Reform clock get s24-reformed-court.",
-   "fallback": "If they can't decide, Maudrin keeps them close anyway. She trusts them.",
-   "keywords": "column, strike, inside, court agents, open the gate, wardens stand aside, march, maudrin, grey banner",
-   "when": [
-    {
-     "flag": "court_path",
-     "in": [
-      "agent",
-      "reformer"
-     ]
-    }
-   ],
-   "effects": []
-  },
-  {
-   "id": "s22-companies-and-the-chair",
-   "sessionId": "sb-742e25b3e3af8fbf",
-   "title": "The companies at the Tor argue about the chair",
-   "style": "Roleplay",
-   "likelihood": "Possible",
-   "why": "Every company that came to the Tor came for something, and the chair is the biggest something.",
-   "tells": "Three or more companies stand with the party, and the party backs a claimant.",
-   "readAloud": "Round the fires that night it isn't the battle they argue about. It's afterwards.",
-   "response": "Let each company's leader say who they want in the chair, and why. If the party's claimant can win the room, with a speech, a promise, or the claimant turning up in person, the companies back the claim together.",
-   "rules": "One speech: DC 14 Charisma (Persuasion); Advantage if the claimant speaks for themself.",
-   "consequence": "On a success the army behind the party backs their claimant.",
-   "later": "S28: s28-chair-seated.",
-   "fallback": "If the speeches drag, the leaders vote by show of hands, and the party's claimant needs one more voice.",
-   "keywords": "fires, companies, chair, claimant, speech, after the battle, army, who rules",
-   "when": [
-    {
-     "flag": "chair",
-     "not": [
-      "open"
-     ]
-    },
-    {
-     "flag": "allies",
-     "min": 3
-    }
-   ],
-   "effects": [
-    {
-     "flag": "clock_claim",
-     "add": 1
-    }
-   ]
-  },
-  {
-   "id": "s22-ally-fleets",
-   "sessionId": "sb-742e25b3e3af8fbf",
-   "title": "The Charter fleets send marines to the Tor",
-   "style": "Combat",
-   "likelihood": "Possible",
-   "why": "A Landing that holds under the party's Charter owes them.",
-   "tells": "The Seam is held when the party counts who comes.",
-   "readAloud": "They come up the Tor road in red coats and blue, out of step, singing a song nobody in Corvane knows.",
-   "response": "The Charter fleets send a company of marines. They have never seen a Hushman or a silence-stone and are badly frightened of both, which makes them brave in an odd way.",
-   "rules": "One ally company, like the others in the \"Who comes\" table.",
-   "consequence": "One more ally at the Strike.",
-   "later": "S28: the fleets' captains want a say when the chair is decided.",
-   "fallback": "If the table forgets them, the marines arrive late, out of breath, and ask who they should be afraid of.",
-   "keywords": "fleets, marines, ally, sword coast, charter, red coats, who comes, foreign",
-   "when": [
-    {
-     "flag": "seam",
-     "in": [
-      "held"
-     ]
-    }
-   ],
-   "effects": [
-    {
-     "flag": "allies",
-     "add": 1
-    }
-   ]
-  },
-  {
-   "id": "s23-fleet-marines",
-   "sessionId": "sb-007cc9c6ed7fecff",
-   "title": "Foreign marines march with the Court",
-   "style": "Combat",
-   "likelihood": "Possible",
-   "why": "The Court bought soldiers at the Landing.",
-   "tells": "The Seam is lost when the Court marches.",
-   "readAloud": "Among the grey coats there are red ones, and a sergeant shouting orders in Common with a Waterdeep accent.",
-   "response": "Add a marine company to the Court's side. They are paid, not loyal: if the party shows them the Court lied to them, or simply pays more, they stop fighting.",
-   "rules": "Add six marines (Guards) and a marine captain (Veteran) to the Strike, and work out the new budget in Foresight. DC 15 Charisma (Persuasion or Intimidation) on the captain ends their part.",
-   "consequence": "The Strike is harder, unless the marines are turned.",
-   "later": "",
-   "fallback": "If the table doesn't try to turn them, the marines' sergeant shouts across the field, asking what the Court is paying.",
-   "keywords": "marines, foreign, waterdeep, mercenaries, court, strike, red coats, hired",
-   "when": [
-    {
-     "flag": "seam",
-     "in": [
-      "lost"
-     ]
-    }
-   ],
-   "effects": []
-  },
-  {
-   "id": "s22-ally-sleepers",
-   "sessionId": "sb-742e25b3e3af8fbf",
-   "title": "The sleepers of the Sleeping Hall walk to the Tor",
-   "style": "Roleplay",
-   "likelihood": "Possible",
-   "why": "Four hundred years of listeners, and the Hush has asked them to get up for its sworn.",
-   "tells": "The party is sworn to the Sleeping Hall when it counts who comes.",
-   "readAloud": "They come down the road in nightgowns and old-fashioned coats, barefoot, holding hands, perfectly calm. Brother Lull is at the back with the blankets.",
-   "response": "The sleepers do not fight. Hushmen near them grow drowsy, and the silence-stones go quiet in their company. They walk where they are asked and stand between the party and harm.",
-   "rules": "One ally company. Within 30 feet of the sleepers, a Hushman Warden's stone stops working.",
-   "consequence": "One more ally at the Strike, and a strange one.",
-   "later": "S27: if the lullaby is sung, they go home and wake.",
-   "fallback": "If the table forgets them, the sleepers are already standing between the party and the Hushmen when the fight starts.",
-   "keywords": "sleepers, sleeping hall, ally, walk, nightgowns, brother lull, who comes, barefoot",
-   "when": [
-    {
-     "flag": "hush_side",
-     "in": [
-      "sworn"
-     ]
-    }
-   ],
-   "effects": [
-    {
-     "flag": "allies",
-     "add": 1
-    }
-   ]
-  },
-  {
-   "id": "s22-short-handed-strike",
-   "sessionId": "sb-742e25b3e3af8fbf",
-   "title": "The Court isn't ready for them",
-   "style": "Combat",
-   "likelihood": "Possible",
-   "why": "They came early, and it shows.",
-   "tells": "They skipped the second road (s20-march-short-handed).",
-   "readAloud": "The Tor's new wall stops at waist height. Masons drop their trowels and run. Somewhere above, someone is ringing an alarm bell, badly.",
-   "response": "The Strike is against a half-built Court. Remove one squad from each Strike fight, and let one objective (a gate, a supply train) be won by walking in. Fewer companies come up the road: the road they skipped sends no one, so in \"Who comes\" that player brings someone from Act I or II instead.",
-   "rules": "",
-   "consequence": "The Strike is shorter and easier. The Concord still needs the unrung bell.",
-   "later": "Going back for the bell is Session 22's detour.",
-   "fallback": "If the table wonders why it's easy, a prisoner says the Court expected them by the other road.",
-   "keywords": "strike, early, short-handed, court, unready, wall, fewer, companies, tor, skip",
-   "when": [
-    {
-     "flag": "short_handed",
-     "in": [
-      "yes"
-     ]
-    }
-   ],
-   "effects": []
   },
   {
    "id": "s23-treasure-court-trunks",
@@ -2425,7 +1780,8 @@
     {
      "flag": "kessa_oath",
      "in": [
-      "broken"
+      "broken",
+      "none"
      ]
     }
    ]

@@ -35,7 +35,7 @@
 
 **Rules you'll use tonight, in plain words (D&D 2024):**
 - **The armory grille:** Dexterity (Sleight of Hand) with Thieves' Tools, DC 17. The yard: Stealth DC 15. Pass without Trace makes the yard easy; the lock is still a lock.
-- **The chains on the bell:** Rook's chain-key opens them; or Thieves' Tools DC 17; or break three chain-stones (AC 12, 10 HP each), which is loud. 7.27: the bell chamber has [lair actions](play:p727-act2-s09-belfry-lair) if it comes to a fight.
+- **The chains on the bell:** Rook's chain-key opens them; or Thieves' Tools DC 17; or break three chain-stones (AC 12, 10 HP each), which is loud. 7.27: the bell chamber has [lair actions](play:s09-ring-vaer) if it comes to a fight.
 - **The Toll warning:** before any ringing, say what kind of thing it takes and how heavy, never exactly what. Weight: 0 to 1 bells already rung is Heavy, 2 to 3 is Grievous, 4 to 5 is Ruinous. Wait for a yes. You choose what's lost after it rings. Children never ring, and an absent player's character never pays.
 - **The Silence Warrant:** any Hushman may arrest the Ringer on sight in a Court city. A bluff about the Ringer is 2 harder.
 - **The gate:** Group Stealth DC 15 through the drains; Deception DC 17 to bluff a search (+2 if Sergeant Cole remembers them from Session 4).
@@ -124,7 +124,7 @@
 - **Jonah and Ilam,** if still apart: [Ilam comes to Bet's door](play:s09-jonah-bakery) with his gloves off. Or [they fetch Jonah from the Hall](play:s09-free-jonah): a forged transfer (Deception or Forgery Kit DC 16) or Ilam's key, Stealth DC 15; Tithe Clock +1. Jonah is never shown in danger.
 - **[Go back for the jars](play:s09-second-vault-visit)** with Ilam's key, if they skipped [the Tithe-works](play:s08-tithe-works) in Session 8: no roll at the door; Hushmen pass every ten minutes (Stealth DC 15 to wait in the shadows); Tithe Clock +1. Mara Bray's jar can leave in a satchel; only she can open it.
 
-**Bring it back.** The gate bell clangs once for a shift change, and every Hushman on the road turns to look at it. Ask: "Who moves now?" 7.27: if the Blanks trust them, [they sit down at the north gate](play:p727-act2-s09-blanks-sit-down); [Sergeant Gaunt](play:p727-act2-s09-gaunt-at-gate) may be there too.
+**Bring it back.** The gate bell clangs once for a shift change, and every Hushman on the road turns to look at it. Ask: "Who moves now?" 7.27: if the Blanks trust them, [they sit down at the north gate](play:s09-smuggle-out); [Sergeant Gaunt](play:s09-smuggle-out) may be there too.
 
 **How it ends.** They're through the gate and on the North Road.
 
@@ -159,7 +159,7 @@
 
 > **SAY:** "The sound is warm and round, and it smells of baking bread. The ash on the fields stirs. Somewhere a child laughs, and a woman begins to cry without knowing why. For one season, the grain comes up green across the plain."
 
-- **After it rings:** one harvest season of bread for everyone. Any character who gives a gift at Kell's Crossing gains Heroic Inspiration, once per session. Decide with them where the Heart goes: left in the frame, or on with the party. 7.27: they can [leave the Heart in the frame](play:p727-act2-s09-leave-calla-in-frame); if Aurelie is with them, [she sings over the first harvest](play:p727-act2-s09-aurelie-blesses-harvest).
+- **After it rings:** one harvest season of bread for everyone. Any character who gives a gift at Kell's Crossing gains Heroic Inspiration, once per session. Decide with them where the Heart goes: left in the frame, or on with the party. 7.27: they can [leave the Heart in the frame](play:p727-act2-s09-leave-calla-in-frame); if Aurelie is with them, [she sings over the first harvest](play:s09-ring-calla).
 - **Nessa** comes out to look at the green fields. If anyone says Ila's name, she sits down in the ash. Let it be quiet. 7.27: if a character promised Ila, [they find her as promised](play:p727-act2-s09-promise-mother-kept); [give Nessa her jar](play:p727-act2-s09-harrow-jar-to-nessa) if they carried it out of the vault.
 - **The Court's collectors** will raid the Crossing for the rest of the season and try to take the Ringer. If the party stays, play it out; don't assume it. 7.27: run it the next day: [defend Kell's Crossing](play:p727-act2-s09-kells-defense), or [the raid](play:p727-act2-s09-kells-raided).
 - **If nobody wants to pay,** Bet (if she's with them and remembers) asks to ring it herself. She has paid before. 7.27: see [Bet rings Calla herself](play:p727-act2-s09-bet-rings-calla).

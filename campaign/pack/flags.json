@@ -82,7 +82,7 @@
     "label": "Rung"
    }
   ],
-  "help": "The Lightning Shafts, Brassfall. Toll: a Sense for one day. Ringing loosens the Stormwall."
+  "help": "The Lightning Shafts, Brassfall. Toll: a sense, dulled for a year at the least. Ringing loosens the Stormwall."
  },
  {
   "id": "bell_mirel",
@@ -1134,7 +1134,7 @@
    },
    {
     "at": 12,
-    "text": "The Court raises the Silence: silence-stones in every street (Part 2.6 suppression zones)."
+    "text": "The Court raises the Silence: silence-stones in every street (2.6 Bell Magic: Tonework suppression zones)."
    }
   ]
  },
@@ -1396,7 +1396,7 @@
     "label": "Turned on the Court"
    }
   ],
-  "help": "Set when a party that owes Maudrin the Session 4 favor takes her commission (any-court-commission). Agents carry her writ; reformers have won at least one reform (the Reform clock); turned means they used the writ against her. While they work for her, tick the Court Clock only when they are caught working against the Court."
+  "help": "Set when a party that owes Maudrin the Session 4 favor takes her commission (Maudrin offers them a commission). Agents carry her writ; reformers have won at least one reform (the Reform clock); turned means they used the writ against her. While they work for her, tick the Court Clock only when they are caught working against the Court."
  },
  {
   "id": "clock_reform",
@@ -1498,7 +1498,7 @@
     "label": "The party sailed out for good"
    }
   ],
-  "help": "Widens once Thrane is rung (any-seam-widens). Then Pellmoor is a front: write the Charter, or the Seam clock runs to 6 and the Landing falls. Left is the Far Shore ending."
+  "help": "Widens once Thrane is rung (The Stormwall pulls back from the Seam). Then Pellmoor is a front: write the Charter, or the Seam clock runs to 6 and the Landing falls. Left is the Far Shore ending."
  },
  {
   "id": "clock_seam",
@@ -1558,7 +1558,7 @@
     "label": "Sung: Oum sleeps on, by choice"
    }
   ],
-  "help": "Only the Dreamer's Sleep sets it (s27-sing-the-lullaby)."
+  "help": "Only the Dreamer's Sleep sets it (They sing the Dreamer's lullaby)."
  },
  {
   "id": "clock_glass",
@@ -1566,7 +1566,7 @@
   "label": "Glassreach clock (the Long Cold)",
   "initial": 0,
   "max": 6,
-  "help": "Ticks once on arriving in Glassreach (s10-the-long-cold), once for each Long Rest there, and once each time the party leaves the path or turns back. It is a reason to hurry, not a punishment.",
+  "help": "Ticks once on arriving in Glassreach (Start the Glassreach clock (the Long Cold)), once for each Long Rest there, and once each time the party leaves the path or turns back. It is a reason to hurry, not a punishment.",
   "thresholds": [
    {
     "at": 3,
@@ -1574,7 +1574,7 @@
    },
    {
     "at": 6,
-    "text": "The Court's envoy reaches the Chapel of Winter with a Hushman squad (s12-envoy-at-the-door)."
+    "text": "The Court's envoy reaches the Chapel of Winter with a Hushman squad (The Court's envoy at the chapel door (Glassreach clock 6))."
    }
   ]
  },
@@ -1593,7 +1593,7 @@
     "label": "Skipped the second road"
    }
   ],
-  "help": "Set when the party skips the second Act IV road and goes straight to the Strike (s20-march-short-handed). The Court is not ready, the second bell stays unrung, and the Concord needs it later."
+  "help": "Set when the party skips the second Act IV road and goes straight to the Strike (They skip the second road and march on the Tor short-handed). The Court is not ready, the second bell stays unrung, and the Concord needs it later."
  },
  {
   "id": "skipped_north",
@@ -1610,6 +1610,6 @@
     "label": "Skipped Glassreach"
    }
   ],
-  "help": "Set when the party turns back at the edge of the glass (s10-leave-the-north). Sessions 10 to 15 are skipped, the Court takes the Frost Tongue and the Sexton, and Hieme stays unrung until they go back north (any-go-back-north)."
+  "help": "Set when the party turns back at the edge of the glass (They turn south and leave Glassreach to the Court). Sessions 10 to 15 are skipped, the Court takes the Frost Tongue and the Sexton, and Hieme stays unrung until they go back north (They go back north to ring Hieme after all)."
  }
 ]

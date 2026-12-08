@@ -365,7 +365,7 @@
    "response": "Each night now, one character (the players choose) loses a minor memory to the stones, recorded as a Tithe-ledger line. Leaving is a skill challenge (DC 14, 8 before 3) through the gate sweeps; hiding for the night is a Stealth check (DC 15) in a place without a stone (the Dawn Mission, the Inkwell's cellar).",
    "rules": "Tithe Clock 9+: one minor memory per night (player's choice). Skill challenge DC 14 to leave.",
    "consequence": "The city's debt paid in small things, or escaped.",
-   "later": "At 12 the Tithe is taken (any-long-rest). A week away resets the Clock.",
+   "later": "At 12 the Tithe is taken (They rest for a long time in a Court city). A week away resets the Clock.",
    "fallback": "If the party is trapped, a Harper safehouse takes them in for one night, no stones.",
    "keywords": "Tithe Clock, stones, memory, Court city, escape, hide, nights, Reckoner",
    "when": [

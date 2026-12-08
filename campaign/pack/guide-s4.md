@@ -11,8 +11,8 @@
 **Check the world state first.** Open Foresight and look at five facts. They decide which scenes run:
 - **Ossa's Heart:** with the party (Maudrin bargains for it in Scene 3), with Ila (she asks where it is), at the Ossa Belfry (rung or returned: no bargain for it), with the Court (she offers an exemption for Ila instead), or sold to Venn (she knows, and asks what they were paid).
 - **Pellmoor:** "Under Court pressure" means they stayed to defend it. Run Scene 4 first; the city waits for next session.
-- **Writ of passage:** the Court invitation or a true writ gets them through the gate with a nod; a forged writ or none means Sergeant Cole looks closely. 7.27: [a forged writ](play:p727-act2-s04-forged-wax) · [the invitation](play:p727-act2-s04-invited-letter) · [a true writ in Quill's hand](play:p727-act2-s04-true-writ).
-- **Brother Eld:** forgiven (an informant who meets their eyes), exposed and fled to Hallowmere (a frightened Court chaplain at the masque), or neither (use an unnamed chaplain). 7.27: if he fled, [a Court priest asks after him](play:p727-act2-s04-eld-chaplain).
+- **Writ of passage:** the Court invitation or a true writ gets them through the gate with a nod; a forged writ or none means Sergeant Cole looks closely. 7.27: [a forged writ](play:p727-act2-s04-forged-wax) · [the invitation](play:s04-refuse-courtesy-memory) · [a true writ in Quill's hand](play:s04-stormborn-at-gate).
+- **Brother Eld:** forgiven (an informant who meets their eyes), exposed and fled to Hallowmere (a frightened Court chaplain at the masque), or neither (use an unnamed chaplain). 7.27: if he left or died, [a Court priest asks after him](play:s04-eld-at-assembly).
 - **Sister Aurelie:** if she's a devoted ally, she wants to come in with them (Scene 1).
 
 **What this session is about.** The party walks into the Quiet Court's own city. The gate takes a small memory from each of them, politely. At a masque in the white palace they meet the woman who runs the Silence, and she is kind, patient and reasonable. Then she makes them an offer. Whatever they answer, they leave knowing they're watched.
@@ -95,7 +95,7 @@ Start with a recap: the Chronicler's lines first if you have one, then this shap
 - **[Give the memory:](play:s04-give-courtesy-memory)** each player chooses a small memory and writes one line in the Memory Ledger, as a Tithe. No check. The clerk touches a tuning fork to a grey vial by their temple. Tell them where it goes: a labelled jar, which they can open again one day.
 - **[Refuse:](play:s04-refuse-courtesy-memory)** Cole steps in. Influence DC 15 to be let through as a refuser; or run (Athletics or Acrobatics DC 13), or lie (Deception DC 15). Failure: one day in Vaer's Belfry, and the Dawn Order hears of it. Refusers are remembered.
 - **[Bring Stormborn friends in](play:s04-stormborn-at-gate)** or **[charm their way past](play:s04-charm-the-gate):** see the plays. Every spell hums, and Cole writes down whoever cast it.
-- **[Bring Aurelie in without a writ:](play:s04-bring-aurelie)** Influence DC 15 on Cole, or Stealth DC 15. If they fail, [she's arrested](play:s04-aurelie-caught) (gently; the Court likes a bargaining chip).
+- **[Bring Aurelie in without a writ:](play:s04-stormborn-at-gate)** Influence DC 15 on Cole, or Stealth DC 15. If they fail, [she's arrested](play:s04-aurelie-caught) (gently; the Court likes a bargaining chip).
 - **Start a fight:** see the gate Hushmen below. Nobody here wants a death. Or [run the fog-lane chase](play:p727-act2-s04-fog-chase).
 
 **Bring it back.** Cole raps his silence-stone glove on the counter and the sound dies in the air. "Next."
@@ -141,7 +141,7 @@ Start with a recap: the Chronicler's lines first if you have one, then this shap
 - **If she already holds it:** she offers [an exemption for Ila](play:s04-exemption-for-ila), or [Ila's release](play:s04-exemption-releases-ila) if Ila was arrested. They can also [ask for Ossa's Heart back](play:s04-ask-ossa-back) (Influence DC 17).
 - **[Threaten her:](play:s04-threaten-maudrin)** she laughs. "Haldric, please see to our guests." See Haldric's escort below.
 - **[Mention a key:](play:s04-mention-key)** her face goes still for half a second (Insight DC 15: fear, not anger). "I have no idea what you mean." The Assembly ends early, and they're the Court's enemies.
-- **[Skip the Assembly](play:s04-skip-assembly)** or **[go to Rook instead](play:s04-go-to-rook):** no bargain, no favor; Rook or Wren brings the investigation to them.
+- **[Skip the Assembly](play:s04-go-to-rook)** or **[go to Rook instead](play:s04-go-to-rook):** no bargain, no favor; Rook or Wren brings the investigation to them.
 
 **Bring it back.** Maudrin says the quietest player's character's name, warmly, and waits for an answer.
 

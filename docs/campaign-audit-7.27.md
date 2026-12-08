@@ -27,6 +27,66 @@ After 7.23, every row was at 8 by the authors' own estimate. For 7.27, two indep
 - **Reviewer 1's penalty was partly our mistake.** It counted 168 empty "()" pointers and 39 cut-off "enc-sNN-" ids as broken references. These were an artifact of the anonymising export, which stripped revision-tagged ids out of the text. In the real pack, every play and encounter reference resolves.
 - **Reviewer 2 read less than asked:** three sessions in full rather than nine. Weigh its scores accordingly.
 
+## Revision 7.29: fun pass and pacing pass
+
+7.29 is a fun pass and a second pacing pass. Two independent reviewers scored it blind against the final 7.28: Opus as R1, Sonnet as R2. Each got both packs as anonymous drafts, with the same rubric. Their reports are [blind-7.29-reviewer-1.md](campaign-audit-7.27/blind-7.29-reviewer-1.md) (draft Q is 7.29, W is 7.28) and [blind-7.29-reviewer-2.md](campaign-audit-7.27/blind-7.29-reviewer-2.md).
+
+| Row | 7.28 blind: R1 / R2 | 7.28 (avg) | 7.29 blind: R1 / R2 | 7.29 (avg) |
+|---|---|---|---|---|
+| 1. Fun | 8.0 / 8.0 | 8.0 | 8.5 / 8.0 | **8.25** |
+| 2. Proper D&D things to do | 8.5 / 8.5 | 8.5 | 8.5 / 8.0 | **8.25** |
+| 3. Room for improv | 8.5 / 8.5 | 8.5 | 8.0 / 8.0 | **8.0** |
+| 4. Ways to grow | 8.0 / 7.5 | 7.75 | 8.0 / 7.5 | **7.75** |
+| 5. Can it change completely | 8.5 / 8.5 | 8.5 | 8.5 / 8.0 | **8.25** |
+| 6. Pacing | 7.5 / 7.0 | 7.25 | 8.0 / 7.5 | **7.75** |
+| *Emotional impact* | 8.5 / 8.5 | 8.5 | 9.0 / 8.5 | **8.75** |
+| *Callbacks and tie-ins* | 8.5 / 9.0 | 8.75 | 9.0 / 8.5 | **8.75** |
+| *Choices that matter* | 8.5 / 8.5 | 8.5 | 8.5 / 8.0 | **8.25** |
+| **Total (of 90)** | 74.5 / 74.0 | 74.25 | 76.0 / 72.0 | **74.0** |
+
+The 7.28 columns here come from this round's reviewers, so they differ a little from the 7.28 round below.
+
+**The read:**
+- **What was asked for moved up.** Pacing rose by half a point and fun by a quarter, and emotional impact went up too.
+- **The cost is breadth.** Room for improv fell by half a point, and D&D things, change and choices each fell by a quarter. R2 says 7.29 is "cleaner and tighter, with a better capstone, but thinner on contingencies". R1 says the merged cards are richer, but long and harder to scan.
+- **The reviewers split.** R1 prefers 7.29 (76.0 to 74.5) and R2 prefers 7.28 (74.0 to 72.0), so overall it is level.
+- **Why breadth fell.** Most of the 114 cuts were merged into the plays that absorbed them, so a lot of branch-specific content moved off its own card. That includes 71 cards with their own conditions, which showed only when their branch had happened. The S22 allies and the S28 callbacks are now sections of bigger cards that say "run the parts that apply".
+- **Guide links still work.** Links such as [Tessa's sleeve] open the merged card that carries that beat. R1 read them as links to cards that no longer exist, because the link text no longer matches the card's title.
+
+**What changed in 7.29:**
+- **Fewer, merged plays.** 111 duplicate plays were merged into the plays that now carry their lines, rules and callbacks, and 3 were added. Plays went from 963 to 852. The biggest cuts:
+
+  | Session | Plays (7.28 → 7.29) |
+  |---|---|
+  | S1 | 49 → 35 |
+  | S2 | 44 → 34 |
+  | S3 | 50 → 41 |
+  | S4 | 41 → 34 |
+  | S9 | 43 → 35 |
+  | S22 | 58 → 35 |
+  | S23 | 48 → 32 |
+  | S28 | 53 → 33 |
+
+  The busiest session now has 41 plays, and there are 195 Likely plays in all.
+- **A laugh and a toy every session.** Each session has a funny beat in a Core or Likely play, and a physical game or object with a small prize.
+- **Running gags with payoffs:**
+  - Quill's forms run from Form Nine in S1 to Form Sixty, "Notice of Retirement", in the Aftermath.
+  - Pim falls in the water and says "I had it."
+  - Ila keeps a count of times someone told her "it'll be fine".
+  - Yara keeps a bill, and the S22 ally list ends "SOUP (OWED)."
+  - Garrow's joke is always cut off.
+  - Kessa says "Not this one" at every storm.
+  - Jonah's birds are all herons.
+- **The Bell-Fair.** The Aftermath gets *The Bell-Fair: an evening of games* (Likely), *A friendly bout* (Possible), and an optional bout encounter with Kessa, Kettle Marr and two Ironhorn riders (6,100 XP). S17B gets *Pip's stone-throwing match*. Both reviewers named the Bell-Fair as the best addition.
+- **Cleanup:**
+  - 79 old raw-id citations in play, flag and wiki text now show the play's title.
+  - The revision 6 change log is retired from the wiki.
+  - Thrane's Toll now reads "a sense, dulled for a year at the least".
+  - The S28 guide now says each person has a play, or a part of one, that runs on what happened.
+- **Shorter skill challenges.** Several skill challenges need 6 successes instead of 8, and each says what happens if the party is short on time.
+
+**Still open:** splitting the S22 ally and S28 callback sections back out as short gated cards. That would win back room for improv and choices without adding prep, because gated cards stay hidden until they apply.
+
 ## Revision 7.28: pacing pass and ways to grow
 
 7.28 is the pacing pass the blind reviewers asked for, plus a light pass on ways to grow. As before, two independent reviewers scored it blind: Opus as R1, Sonnet as R2. Each got the 7.27 and 7.28 packs as anonymous drafts, with the same rubric. Their reports are [blind-7.28-reviewer-1.md](campaign-audit-7.27/blind-7.28-reviewer-1.md) and [blind-7.28-reviewer-2.md](campaign-audit-7.27/blind-7.28-reviewer-2.md). R2's own file write failed, so its file records the table and notes from its final message.

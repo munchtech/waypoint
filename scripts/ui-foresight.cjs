@@ -51,7 +51,7 @@ run(async (args) => {
   );
   check(
     'install button counts the changes',
-    /Install \d+ changes/.test(installLabel),
+    /Install [\d,]+ changes/.test(installLabel),
     installLabel,
   );
   await s.clickText(installLabel);

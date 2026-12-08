@@ -97,7 +97,7 @@
 - **Brother Lull, doing the beds.** He knows every name. He talks to them while he tucks them in. *If they ask if he's given a dream:* he drops a pillow. "I've been meaning to."
 - **Sister Nod, at the wall of nails.** A nail for every dream. She can say whose each one was. She can't say what it was. Her own is a paper boat. *"I think I was going to go somewhere."* She doesn't sound upset. That's what's wrong with it.
 - **Wat Furrow, chopping wood.** He came up in the autumn to fetch his wife. Bed two hundred and twelve. He sat down for a minute. *"I was going to take her home. I expect I still am."*
-- **Pip, throwing stones.** He's six and he's furious. *"There's a man on the stairs. He's got a hammer. Nobody believes me because they're all asleep even when they're not."*
+- **Pip, throwing stones.** He's six and he's furious. *"There's a man on the stairs. He's got a hammer. Nobody believes me because they're all asleep even when they're not."* [Take him on at stones.](play:p729-act4-s17b-pips-stones)
 
 **If they…**
 - **Offer to help:** they get on better with everybody. Give one free Advantage on any Influence roll tonight to whoever worked hardest.

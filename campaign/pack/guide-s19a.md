@@ -27,7 +27,7 @@
 - **Tokens or minis:** the four characters; three Wardens; three Sergeants; three knights; eight Hushmen; a handful of riders. You'll need only some of them.
 - **Maps:** a round shaft with a ledge and a bell; a straight mountain road with a ridge above it.
 - **Props:** a tray and some dried rice or lentils, for rain. Pour it slowly when the bell rings.
-- **The Toll Deck,** and the Toll rules in Part 2.7 and 2.11.
+- **The Toll Deck,** and the Toll rules in 2.7 The Toll and 2.11 The Ring Table.
 
 **Rules you'll use tonight, in plain words (D&D 2024):**
 - **A Sense, dulled:** what it means is agreed between you and the player, and it's never worse than they signed up for. **Sight or hearing only if that player said yes at session zero.** Taste, smell and touch are always fair.

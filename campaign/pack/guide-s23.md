@@ -109,7 +109,7 @@
 > **SAY:** "The mule is gone, and so is the pack."
 
   It's in her wagons by nightfall. They can win it back in Scene 5.
-- **[Have Imber with them:](play:s23-imber-speaks)** he asks whether he might say something to the knights, when they come. He isn't fit for a fight. He knows that.
+- **[Have Imber with them:](play:s23-haldric-hesitates)** he asks whether he might say something to the knights, when they come. He isn't fit for a fight. He knows that.
 - **Ask what's up there:** Linnet's been to the first stone. "It's warm," she says. "I put my hand on it and it was *warm.*"
 
 **Bring it back.** Someone's the first to see it: each stone up there's the shape of a bell, if you stop looking straight at it.
@@ -124,7 +124,7 @@ Put the glove on.
 
 > **SAY:** "Hushmen on grey horses come over the ridge in a long line. Their gloves catch the light and throw it back as silence. Behind them rides a figure in dove-grey. 'Good evening,' Maudrin Vesk says. 'I'm so sorry to interrupt. But I believe you have something that belongs to me.'"
 
-**[At six on the allies clock,](play:s23-coalition-breaks-the-column)** add:
+**[At six on the allies clock,](play:s23-allies-take-objectives)** add:
 
 > **SAY:** "Maudrin looks over the ridge, and her gloved hand tightens on the chain."
 
@@ -152,7 +152,7 @@ Put the glove on.
 
 > **SAY:** "Thank you. That was wise. Now: the Hearts, please. And your Ringer will come with me to the Quiet Court."
 
-  She takes the unrung Hearts, and the Key. Record each one. **Then ask the Ringer's player, out of character, and wait.** If it's yes, [she takes them;](play:s23-accept-tithe) if it's no, [it's an arrest, and they can get away:](play:s23-escape-captivity) Brannagh's pilots, Yenna's riders, or a ship lying off.
+  She takes the unrung Hearts, and the Key. Record each one. **Then ask the Ringer's player, out of character, and wait.** If it's yes, [she takes them;](play:s23-accept-tithe) if it's no, [it's an arrest, and they can get away:](play:s23-surrender) Brannagh's pilots, Yenna's riders, or a ship lying off.
 
 > **SAY (yes):** "'Thank you,' she says, gently. 'This will not hurt.'"
 
@@ -164,11 +164,11 @@ Put the glove on.
 > **SAY:** "Maudrin looks at you for a long time. 'Come, then.'"
 
   They end their resistance by choosing to. Their allies leave or turn. No Strike. It's a real road, and it goes to Session 24 with somebody else on the other side.
-- **[Offer Haldric money:](play:s23-bargain-with-haldric)** it's quick and it's ugly. 500 gp, or a title. Take him and both Knights out of the fight.
+- **[Offer Haldric money:](play:s23-haldric-hesitates)** it's quick and it's ugly. 500 gp, or a title. Take him and both Knights out of the fight.
 
 > **SAY:** "Haldric weighs a purse. 'Fair price for a lie.'"
 
-- **[Let Imber speak:](play:s23-imber-speaks)** the Knights hesitate: they lose their first turns, and so does Haldric.
+- **[Let Imber speak:](play:s23-haldric-hesitates)** the Knights hesitate: they lose their first turns, and so does Haldric.
 
 > **SAY:** "The old man steps out onto the grass, frail and upright. 'I struck it. I am the one who did it.'"
 
@@ -209,7 +209,7 @@ The boy's a long way back with somebody sensible. Nobody goes near him. Ilam's h
 
 ### Scene 4: The Strike
 
-**Where and why.** [The battle.](play:s23-fight) An hour. Pick your version from the fights section and lay it out. **Before it, by what they've done:** [steal the board of faces](play:p727-act5-s23-faces-on-the-board) if the Court recorded them, or [walk in unseen](play:p727-act5-s23-nobody-knows-your-faces) if it never did; [the grey paper from Session 1](play:p727-act5-s23-grey-paper) at the carts; [Maudrin's own orders, read to her column](play:p727-act5-s23-orders-read-aloud); ["You were ours"](play:p727-act5-s23-you-were-ours) if they turned on her; [the Blanks as her porters](play:p727-act5-s23-blanks-in-column) if they informed. **Faces from earlier acts:** Isolde's [one true answer](play:p727-act5-s23-isolde-pays) or [what she learned](play:p727-act5-s23-isolde-knows); Orla Gaunt [hunting them](play:p727-act5-s23-gaunt-hunts) or [opening the line](play:p727-act5-s23-gaunt-deserts); [Warden Cobb Stillwell](play:p727-act5-s23-cobb-hunts); [Bree's signal](play:p727-act5-s23-bree-signal); [Thale's company](play:p727-act5-s23-thale-company).
+**Where and why.** [The battle.](play:s23-fight) An hour. Pick your version from the fights section and lay it out. **Before it, by what they've done:** [steal the board of faces](play:p727-act5-s23-faces-on-the-board) if the Court recorded them, or [walk in unseen](play:p727-act5-s23-faces-on-the-board) if it never did; [the grey paper from Session 1](play:p727-act5-s23-grey-paper) at the carts; [Maudrin's own orders, read to her column](play:s23-fight); ["You were ours"](play:p727-act5-s23-you-were-ours) if they turned on her; [the Blanks as her porters](play:p727-act5-s23-blanks-in-column) if they informed. **Faces from earlier acts:** Isolde's [one true answer](play:p727-act5-s23-isolde-pays) or [what she learned](play:p727-act5-s23-isolde-pays); Orla Gaunt [hunting them](play:p727-act5-s23-gaunt-hunts) or [opening the line](play:p727-act5-s23-gaunt-hunts); [Warden Cobb Stillwell](play:p727-act5-s23-gaunt-hunts); [Bree's signal](play:p727-act5-s23-bree-signal); [Thale's company](play:p727-act5-s23-thale-company).
 
 > **SAY:** "The first thing that goes is the wind. You can see the grass moving and you can't hear it. Then the line comes down the hill, all together, like a page turning."
 
@@ -243,7 +243,7 @@ The boy's a long way back with somebody sensible. Nobody goes near him. Ilam's h
 
 > **SAY:** "The man in grey speaks softly. 'I regret this.'"
 
-- **[Somebody goes down for good:](play:s23-pc-drops)** their allies get them out. Aurelie's people are behind the wall.
+- **[Somebody goes down for good:](play:s23-fight)** their allies get them out. Aurelie's people are behind the wall.
 
 > **SAY:** "Your friend lies in the grass, and the Hushmen's gloves are still raised."
 

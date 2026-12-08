@@ -11,7 +11,7 @@
 **Check the world state first.** Five facts change tonight:
 - **Who carries the Frost Heart?** Ask now, so nobody argues about it at the top.
 - **Is Imber with them?** He watches from the foot of the Spire, in somebody's cloak. If he's in the glass, he'll hear it from the chapel. If he's dead, finish his sermon for him, if they promised to.
-- **How many bells have rung?** That sets the weight of the Toll: none or one is **heavy**, two or three is **grievous**, four or five is **ruinous**. Look up what that means for a memory in Part 2.7 before you start.
+- **How many bells have rung?** That sets the weight of the Toll: none or one is **heavy**, two or three is **grievous**, four or five is **ruinous**. Look up what that means for a memory in 2.7 The Toll before you start.
 - **Did the wolves ever see them in Session 11?** If not, they can have surprise.
 - **Exhaustion.** Write down each character's level. It's −2 for each level on every climbing check.
 
@@ -133,7 +133,7 @@
 > **SAY:** "Hieme will take a memory from you, and it will be *(heavy / grievous / ruinous)*. I'll choose which memory after the winter breaks. You won't get it back, and no spell will. Do you ring it?"
 
 **If they…**
-- **Ask what the weight means:** tell them straight, from Part 2.7. *Heavy:* one defining memory, gone for good. You rewrite what it held up. *Grievous:* one person who matters to you, gone from memory. You know of them. You don't know them. *Ruinous:* a whole year of your life, gone, with everyone you met in it.
+- **Ask what the weight means:** tell them straight, from 2.7 The Toll. *Heavy:* one defining memory, gone for good. You rewrite what it held up. *Grievous:* one person who matters to you, gone from memory. You know of them. You don't know them. *Ruinous:* a whole year of your life, gone, with everyone you met in it.
 - **Ask which memory:** "I don't know yet. I'll tell you after." That's the bell's rule, not yours.
 - **Say no:** [the bell doesn't ring.](play:s14-refuse-to-ring) "The bell keeps its one soft note in your teeth, patient as snow." Nothing is taken. Somebody else can ring. Nobody at all is a real choice; record it and don't shame it. Go to the end of the session.
 - **Say yes:** [they ring it.](play:s14-ring-hieme) Make them describe the swing. Go to Scene 4.
@@ -214,7 +214,7 @@
 
 **If nobody will pay:** it's all right. Ask, once: "Has everybody who wants to say something said it?" Then go to camp. Hieme can be rung another day. Isolde will still come for the Heart.
 
-**If someone argues about the weight:** show them Part 2.7. It isn't a punishment, and it isn't a vote.
+**If someone argues about the weight:** show them 2.7 The Toll. It isn't a punishment, and it isn't a vote.
 
 ### End of session 14
 

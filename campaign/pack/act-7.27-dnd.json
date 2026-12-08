@@ -1,40 +1,6 @@
 {
  "plays": [
   {
-   "id": "p727-dnd-s01-bells-and-silence",
-   "scene": "Scene 3: The port (optional)",
-   "sessionId": "sb-ce895de5912506a9",
-   "title": "They play Bells-and-Silence at the Brass Lantern",
-   "style": "Mischief",
-   "likelihood": "Possible",
-   "why": "A table with a night off in a port wants to gamble, and a dice game played with real dice is a scene everyone joins.",
-   "tells": "Players ask what people do for fun, look for a card table, or want to win back a few gold. If they're drinking at the Shuttered Bell instead, run Motes and Bones there: one dice game a night is plenty.",
-   "readAloud": "\"Cups slam down on the long table: three dice under each, and a Mirabar dwarf shouting that nobody ever has four bells. 'Ante's a gold piece,' says the woman with the cup. 'Liars pay double.'\"",
-   "response": "Run Bells-and-Silence from the Games, wagers and jobs page with real dice: the dwarf (Brokk Ironvein, loud, losing), a Harper fiddler, and Smiling Dace's runner. Whoever beats the dwarf hears him complain, too loudly, that nobody in Corvane will sell him bronze. A character who cheats and beats the runner's Insight is invited to \"a better game\" at the Undertow.",
-   "rules": "Ante 1 gp. Cheating: Dexterity (Sleight of Hand) against the best Wisdom (Insight) at the table (+3). Getting caught starts a brawl (unarmed, Tough-level patrons), not a duel.",
-   "consequence": "Winnings (the pot is usually 4 to 6 gp), and a contact: the dwarf, the Harper or Dace's runner.",
-   "later": "S3: Dace's runner offers a Zhentarim job (Games, wagers and jobs). S10 onward: the Mirabar dwarves staff the Chapel-House Smithy if the party remembers Brokk. S22: Dorra Pell's Gaming Hall uses the same game.",
-   "fallback": "If the game drags, the dwarf flips the table on a bad roll and the night becomes a scene about who pays for it.",
-   "keywords": "gamble, dice, game, bet, cards, tavern, Brass Lantern, cheat, bells and silence, wager"
-  },
-  {
-   "id": "p727-dnd-s01-pearl-dive",
-   "scene": "Scene 3: The port (optional)",
-   "sessionId": "sb-ce895de5912506a9",
-   "title": "They dive for memory-pearls off the Mere Memory Shore",
-   "style": "Exploration",
-   "likelihood": "Possible",
-   "why": "Memory is money in Pellmoor, and a dive is a short, real dungeon in water with Suffocation as the clock.",
-   "tells": "Players ask where memory-pearls come from, or want to earn money without selling their own memories.",
-   "readAloud": "\"The water off the Memory Shore is black and still. Two fathoms down, something pale glints among the reeds, then another, and another, like coins someone dropped one at a time over a hundred years.\"",
-   "response": "Old Wenna the pearl-diver rents them a skiff and a weighted line for 2 sp and warns them about \"the reeds that move\". Each character can make one dive per Short Rest: a DC 12 Wisdom (Survival) or Intelligence (Investigation) check finds 1d4 motes (1 sp each), and on a 15+ a keep (about 1 gp). The third dive wakes the reed-grasp: run Reed-grasps at the Memory Shore; its den holds the real hoard.",
-   "rules": "Holding breath: 1 + Constitution modifier minutes (2024); Frigid Water (DC 10 Constitution each minute in winter, or 1 Exhaustion level); memory-silt (DC 11 Wisdom or forget a minor memory, player's choice, until a Long Rest). See Hazards and traps.",
-   "consequence": "Motes and keeps they didn't have to sell themselves for, and memory-pearls for Bellcraft (25 gp each as an ingredient).",
-   "later": "S2: Mother Sallow will brew a Reed-Draught (Water Breathing) from two pearls. S3: pearls pay a month of the chapel's rent if Eld still keeps it. Chapel-House Treasure events (Bastion events) come from the same water.",
-   "fallback": "If a diver runs out of breath, Wenna hauls the line and the reed-grasp lets go to grab the next pale thing.",
-   "keywords": "dive, swim, pearls, memory pearls, money, Mere, underwater, treasure, reeds, octopus, Memory Shore"
-  },
-  {
    "id": "p727-dnd-s01-mere-regatta",
    "scene": "Scene 3: The port (optional)",
    "sessionId": "sb-ce895de5912506a9",
@@ -50,23 +16,6 @@
    "later": "S3: Brannagh gives her Weather-Coat to the party she raced (Brannagh Wick gives them her Weather-Coat). S10 onward: a pilot's courier carries Chapel-House orders.",
    "fallback": "If no one wants to row, Brannagh offers to let them bet on the race instead (Bells-and-Silence odds).",
    "keywords": "race, boats, skiff, regatta, row, pilots, Brannagh, competition, belfry, contest"
-  },
-  {
-   "id": "p727-dnd-s01-job-board",
-   "scene": "Scene 3: The port (optional)",
-   "sessionId": "sb-ce895de5912506a9",
-   "title": "They take a job from the Pilots' Hall board",
-   "style": "Roleplay",
-   "likelihood": "Possible",
-   "why": "Parties look for paid work in a new port, and a faction job is a short side quest with a standing reward.",
-   "tells": "Players ask for work, a notice board, or who is hiring.",
-   "readAloud": "\"Nailed to the door of the Pilots' Hall: a list in chalk. NETS FOULED BY EELS, OLD SHORE, PAYS. SKIFF SUNK AT THE BELFRY, BRING UP THE BOX, PAYS MORE. And at the bottom, in a different hand: ASK FOR DACE.\"",
-   "response": "Offer the Ferry-folk jobs from Games, wagers and jobs: clearing the eels (six memory-eels, or a DC 13 skill challenge with fire and noise) or raising the sunk skiff's strongbox (a dive with the belfry hazards). Dace's job is a Zhentarim debt-collection from a Blank's family; the party can refuse it, or pay the debt themselves.",
-   "rules": "Skill challenge DC 12 (level 3): 8 successes before 3 failures. Diving: Suffocation and Frigid Water (Hazards and traps).",
-   "consequence": "50 gp and free passage from the Ferry-folk, or 200 gp from Dace and a debt to the Zhentarim.",
-   "later": "S3: the Ferry-folk bring the Chapel-House keys sooner to a party that worked their nets. S7: the Blank family Dace wanted paid remembers who paid instead.",
-   "fallback": "If the party doesn't bite, Brannagh's clerk mentions the strongbox has a Corvane Venture seal on it, and someone else wants it.",
-   "keywords": "job, work, board, hire, quest, notice, pilots, eels, nets, side quest, Dace, Zhentarim"
   },
   {
    "id": "p727-dnd-s02-skiff-chase",
@@ -96,7 +45,7 @@
    "tells": "The party reaches the belfry and asks how to get in, up or down.",
    "readAloud": "\"Forty feet down, the belfry stands in the drowned street like a finger pointing at the sky. A door in its side opens on a stair that spirals down into water the colour of old ink. A bell-rope, green with weed, trails up from the bell-chamber toward the light.\"",
    "response": "Use this only if the divers want to go inside the tower, not just to the bell. Three zones, all under water: the open bell-chamber at the top, where the Cantor waits; the stair inside the tower (rotten steps: Detect DC 12, and a diver who misses one is tangled and loses a round of breath); and the flooded crypt below, where the Drowned Singers sleep. A character who sings Mother Sallow's response hymn in the crypt can pass them. The bell-rope is the quick way between the chamber and the crypt: climbing it is a DC 12 Athletics check.",
-   "rules": "Rotten stair: Detect DC 12 (Search); a tangled diver loses one round of breath. Climbing the bell-rope: Athletics DC 12. Breath and cold: use s02-dive-belfry (or the Tidewarden's air pocket); there is no second breath rule. Response Hymn: see the Drowned Singer stat block.",
+   "rules": "Rotten stair: Detect DC 12 (Search); a tangled diver loses one round of breath. Climbing the bell-rope: Athletics DC 12. Breath and cold: use They dive to the drowned belfry (or the Tidewarden's air pocket); there is no second breath rule. Response Hymn: see the Drowned Singer stat block.",
    "consequence": "They can reach the bell-chamber and the crypt by more than one route, and see the Singers before the Singers see them.",
    "later": "S3: knowing the belfry's routes makes the ferry-stair guard fight optional. Bellcraft: a clapper from this belfry makes a Ringer's Clapper-Stone.",
    "fallback": "If a diver is tangled on the stair, the bell-rope is right there: grab it (Dexterity DC 10), and the noise of the old bell wakes everything.",
@@ -118,39 +67,6 @@
    "later": "S3: a party that learned from her is given Sallow's Pitch-Pipe more readily. S10 onward: Sallow staffs the Chapel-House Garden and each Harvest yields a Potion of Healing.",
    "fallback": "If no one can craft, she sells them two Potions of Healing at 40 gp each and tells them it's robbery.",
    "keywords": "potion, craft, brew, herbalism, Sallow, recipe, teach, water breathing, healing, formula"
-  },
-  {
-   "id": "p727-dnd-s03-chapel-keys",
-   "scene": "Scene 7: The letter",
-   "sessionId": "sb-4296a01bb560bd61",
-   "title": "The Ferry-folk give them the keys to Eld's empty chapel",
-   "style": "Roleplay",
-   "likelihood": "Possible",
-   "why": "With Brother Eld gone, fled or dead, the Old Shore's chapel needs a keeper, and the party needs a home: this is their Bastion.",
-   "tells": "The party asks where to stay, what happens to the chapel, or who keeps the light now.",
-   "readAloud": "\"Brannagh Wick puts an iron key on the table between you, heavy as a fist. 'The chapel's empty. Somebody should keep the light. The Old Shore thinks it should be you.' She doesn't say why, and she doesn't take the key back.\"",
-   "response": "Give them the Chapel-House as a foothold (The Chapel-House page): the loft as a Bedroom, the crypt as Storage, a safe Long Rest and an address. If Eld fled, his things are still in the vestry, including a letter he never sent to the Court. If Eld is dead, his burial is part of the memorial (A memorial with no friar); don't run it twice.",
-   "rules": "2024 Bastions start at level 5; until then it's a foothold: two basic facilities, no orders. Nights here never tick the Tithe Clock.",
-   "consequence": "The party has a home on the Old Shore and a reason to come back to Pellmoor.",
-   "later": "S9: the first letter from the Old Shore. S10: at level 5 it becomes a full Bastion. S22: it can send a company to the Strike. S28: the party comes home to it.",
-   "fallback": "If they refuse the key, Brannagh leaves it on the table anyway: \"Then just keep it for whoever does.\"",
-   "keywords": "home, base, house, chapel, keys, stay, Bastion, Eld, lodging, headquarters",
-   "when": [
-    {
-     "flag": "eld",
-     "in": [
-      "gone",
-      "fled",
-      "dead"
-     ]
-    }
-   ],
-   "effects": [
-    {
-     "flag": "dnd_bastion",
-     "set": "foothold"
-    }
-   ]
   },
   {
    "id": "p727-dnd-s03-chapel-eld",
@@ -185,38 +101,6 @@
    ]
   },
   {
-   "id": "p727-dnd-s03-pitch-pipe",
-   "scene": "Scene 7: The letter",
-   "sessionId": "sb-4296a01bb560bd61",
-   "title": "Mother Sallow gives them her pitch-pipe",
-   "style": "Roleplay",
-   "likelihood": "Possible",
-   "why": "With the Drowned Choir at rest, Sallow has a reed pipe she no longer needs to keep the hymn, and someone in the party should carry it.",
-   "tells": "The Choir is resting or released, and the party goes back to thank Sallow or say goodbye.",
-   "readAloud": "\"She presses a little reed pipe into your palm, warm from her pocket. 'Davin cut that. I've played the response on it every night for thirty years. Somebody else can play it now.' She closes your fingers over it. 'Don't lose it in the water.'\"",
-   "response": "Give Sallow's Pitch-Pipe (Ringers' Heirlooms) to the spellcaster who did the most for the Choir. Attunement is playing the response hymn once on the jetty; Sallow listens and corrects one note. If the Cantor's verse was sung, the pipe plays it back on its own that night, and she cries without hiding it.",
-   "rules": "Heirloom, Quiet tier (Uncommon, requires attunement by a spellcaster): +1 spell attack and save DC; once per Long Rest cast Calm Emotions by playing the response hymn.",
-   "consequence": "The party has its first heirloom. Mark dnd_heirloom Quiet.",
-   "later": "S13: the heirlooms ring (Rare). S24: they peal (Very Rare). S28: the holder decides whether the pipe goes back to the Mere.",
-   "fallback": "If no one in the party casts spells, Sallow gives it to whoever sang the hymn, and it works as a +1 to Charisma (Performance) checks until someone can use it.",
-   "keywords": "Sallow, pipe, gift, heirloom, magic item, hymn, reward, focus, Choir, music",
-   "when": [
-    {
-     "flag": "choir",
-     "in": [
-      "resting",
-      "released"
-     ]
-    }
-   ],
-   "effects": [
-    {
-     "flag": "dnd_heirloom",
-     "set": "quiet"
-    }
-   ]
-  },
-  {
    "id": "p727-dnd-s03-weather-coat",
    "scene": "Scene 7: The letter",
    "sessionId": "sb-4296a01bb560bd61",
@@ -224,36 +108,20 @@
    "style": "Roleplay",
    "likelihood": "Possible",
    "why": "A party that helped the pilots (the regatta, the nets, holding the Gilded Heron) earns a pilot's parting gift before the road inland.",
-   "tells": "The party is about to leave Pellmoor and goes to the Pilots' Hall, or the Ferry-folk are Friendly.",
+   "tells": "The party is about to leave Pellmoor and goes to the Pilots' Hall, or the Ferry-folk are Friendly. Or the Choir is resting or released, and they go back to thank Mother Sallow or say goodbye.",
    "readAloud": "\"Brannagh throws an oilskin coat over your shoulders, stiff with salt and older than you are. 'Forty years of Mere weather in that. It'll keep the rain off. It'll keep worse off, if you wear it long enough.'\"",
-   "response": "Give Brannagh's Weather-Coat (Ringers' Heirlooms) to whoever stands in front. Attunement is wearing it through one storm or one night crossing; she tells them the coat knows the difference. If the party didn't earn it, she sends it later with a Bastion letter (S10), \"for the cold\".",
-   "rules": "Heirloom, Quiet tier (Uncommon, requires attunement): +1 to AC and saving throws.",
+   "response": "Give Brannagh's Weather-Coat (Ringers' Heirlooms) to whoever stands in front. Attunement is wearing it through one storm or one night crossing; she tells them the coat knows the difference. If the party didn't earn it, she sends it later with a Bastion letter (S10), \"for the cold\". If the Choir is resting or released, Mother Sallow comes down to the jetty too and presses a little reed pipe, warm from her pocket, into the palm of the spellcaster who did the most for the Choir: \"Davin cut that. I've played the response on it every night for thirty years. Somebody else can play it now. Don't lose it in the water.\" That is Sallow's Pitch-Pipe (Ringers' Heirlooms): attunement is playing the response hymn once on the jetty, and she corrects one note. If the Cantor's verse was sung, the pipe plays it back on its own that night. If nobody casts spells, she gives it to whoever sang the hymn, and it works as +1 to Charisma (Performance) checks until someone can use it.",
+   "rules": "Heirloom, Quiet tier (Uncommon, requires attunement): +1 to AC and saving throws. Sallow's Pitch-Pipe: Heirloom, Quiet tier (Uncommon, requires attunement by a spellcaster): +1 spell attack and save DC; once per Long Rest cast Calm Emotions by playing the response hymn.",
    "consequence": "A second heirloom. Mark dnd_heirloom Quiet if it isn't already.",
-   "later": "S10: the glass is where the coat starts to matter (Extreme Cold). S13: it gains Cold and Lightning resistance. S24: it can shelter the whole party from the Stormwall's wind.",
+   "later": "S10: the glass is where the coat starts to matter (Extreme Cold). S13: it gains Cold and Lightning resistance. S24: it can shelter the whole party from the Stormwall's wind. The pipe: S13 it rings (Rare), S24 it peals (Very Rare), S28 the holder decides whether it goes back to the Mere.",
    "fallback": "If no one wants a coat, Brannagh shrugs and hangs it on the Chapel-House door: \"Then the house can have it.\"",
-   "keywords": "Brannagh, coat, gift, heirloom, cloak, armour, pilots, reward, weather, oilskin",
+   "keywords": "Brannagh, coat, gift, heirloom, cloak, armour, pilots, reward, weather, oilskin, pitch-pipe, pipe, mother sallow, calm emotions, spellcaster",
    "effects": [
     {
      "flag": "dnd_heirloom",
      "set": "quiet"
     }
    ]
-  },
-  {
-   "id": "p727-dnd-s04-rooftop-chase",
-   "sessionId": "sb-0408eb3a9ef383eb",
-   "title": "A chase through Hallowmere's streets and roofs",
-   "style": "Exploration",
-   "likelihood": "Possible",
-   "why": "Foreigners without papers in the Grey City get chased: by gate Hushmen, a pickpocket, or a Reckoner's runner with their names.",
-   "tells": "Someone runs from the Gate Hushmen, or the party chases someone who stole from them.",
-   "readAloud": "\"A whistle shrills behind you. The lane ahead is a staircase of grey roofs, laundry lines strung between them, and a Tithe-procession filling the street below with candles and silence.\"",
-   "response": "Run it with the fog-lane chase rules (Chase through the lamp-lit fog lanes). Use the Tithe-procession, the silence-stone square and the roof gap on purpose: they make the city feel like a trap. If the party escapes, they end up somewhere useful (the Inkwell's back door, or the Dawn Mission's gate).",
-   "rules": "Use Chase through the lamp-lit fog lanes: Dash 3 + Constitution modifier times freely, then a DC 10 Constitution save or 1 Exhaustion level; escape by ending a round 60 feet ahead and out of sight, or after five rounds. This play only adds the roofs, the Tithe-procession and the silence-stone square as complications.",
-   "consequence": "They lose the Hushmen (no record of them) or are caught (run Gate Hushmen, or a fine and their faces recorded).",
-   "later": "S5: escaping clean helps the heist (Heat starts lower while the Court doesn't know their faces).",
-   "fallback": "If they're cornered, a door opens and an old Reckoner beckons: hiding costs a memory-mote each.",
-   "keywords": "chase, run, flee, rooftops, streets, escape, Hushmen, whistle, pursue, Hallowmere"
   },
   {
    "id": "p727-dnd-s04-silence-stones",
@@ -320,8 +188,8 @@
    "why": "A party the Court has already drawn has to plan around being recognised, which makes disguises and misdirection matter.",
    "tells": "The party plans the job after the Court has their faces, or sees their own portraits on a Hushman board.",
    "readAloud": "\"Pinned beside the vault-guards' roster, in charcoal: your faces. Good likenesses. Someone has written underneath, in a careful clerk's hand: DETAIN, DO NOT HARM.\"",
-   "response": "Use the legwork and flashbacks (Casing the vault: legwork and flashbacks). The portraits make disguises matter: a character with no disguise makes their legwork check with Disadvantage. The Hat of Disguise from the Inkwell, Disguise Self, or a Disguise Kit (Charisma (Deception) DC 15, as for posing as clerks in s05-clerks-and-lysse) lets one character ignore the portraits. A party that steals the portraits on the way in (a DC 13 Sleight of Hand) is off the guards' minds for the night.",
-   "rules": "Legwork and flashbacks: Casing the vault: legwork and flashbacks, with Disadvantage on legwork for an undisguised character. Disguise Kit: Deception DC 15 (s05-clerks-and-lysse). Alarm: the guide's vault alarm.",
+   "response": "Use the legwork and flashbacks (Casing the vault: legwork and flashbacks). The portraits make disguises matter: a character with no disguise makes their legwork check with Disadvantage. The Hat of Disguise from the Inkwell, Disguise Self, or a Disguise Kit (Charisma (Deception) DC 15, as for posing as clerks in They go in as clerks, or bring Lysse) lets one character ignore the portraits. A party that steals the portraits on the way in (a DC 13 Sleight of Hand) is off the guards' minds for the night.",
+   "rules": "Legwork and flashbacks: Casing the vault: legwork and flashbacks, with Disadvantage on legwork for an undisguised character. Disguise Kit: Deception DC 15 (They go in as clerks, or bring Lysse). Alarm: the guide's vault alarm.",
    "consequence": "The job is harder and the Court learns more if it goes wrong.",
    "later": "S9: a party that set off the vault alarm finds the gate sweep waiting for them by name.",
    "fallback": "If the plan collapses, a Hushman who has looked at those portraits for a week hesitates a round too long: he isn't sure they're monsters.",
@@ -387,8 +255,8 @@
    "why": "The party can't fight the duel for Rook, but they can spend the days before it making her better.",
    "tells": "The party asks how they can help Rook, or offers to spar with her.",
    "readAloud": "\"Rook wipes her face and hands you the practice sword. 'Again. Haldric drops his shield a finger's width when he steps left. I need to see it a hundred times before I see it once.'\"",
-   "response": "Run a skill challenge (Chases, heists and contests): 8 successes before 3 failures at DC 12, one check per character per day. Good checks: Athletics (sparring), Insight (reading Haldric's habits), History (the Dawn Order's dueling forms), Medicine (her old wound), Persuasion (her nerve). Success: Rook has Heroic Inspiration at the duel. Success with 2 failures: Inspiration, but she starts the duel with 5 fewer HP from a training bruise.",
-   "rules": "Skill challenge DC 12; Heroic Inspiration for Rook on success (she can reroll one d20).",
+   "response": "Run a skill challenge (Chases, heists and contests): 6 successes before 3 failures at DC 12, one check per character per day. Good checks: Athletics (sparring), Insight (reading Haldric's habits), History (the Dawn Order's dueling forms), Medicine (her old wound), Persuasion (her nerve). Success: Rook has Heroic Inspiration at the duel. Success with 2 failures: Inspiration, but she starts the duel with 5 fewer HP from a training bruise.",
+   "rules": "Skill challenge DC 12; Heroic Inspiration for Rook on success (she can reroll one d20). Short on time: stop at 3 successes and narrate the rest.",
    "consequence": "Rook goes into the duel better prepared, and closer to the party.",
    "later": "S6: whoever won the duel gives the party the Dawn-Steel. S22: Rook (if alive) remembers who sparred with her.",
    "fallback": "If the challenge fails, Rook laughs it off: \"Then I'll have to be lucky,\" and the duel runs as written.",
@@ -468,7 +336,7 @@
    "response": "If Rook is alive, she gives it herself, dry-eyed: \"Where they're sending me I won't need it.\" If Rook is dead, the squire brings it and stays long enough to hear what they say about her. Give the Dawn-Steel (Ringers' Heirlooms) to whoever argued with her most.",
    "rules": "Heirloom, Quiet tier (Uncommon, requires attunement): +1 Weapon; Bonus Action to shed Bright Light 20 feet.",
    "consequence": "A weapon heirloom, and a debt to someone who lost. Mark dnd_heirloom Quiet if it isn't already.",
-   "later": "S23: if Rook died, her old company at the Strike knows her sword (Rook's old company sees her sword). S28: the holder decides whether the sword goes back to the Dawn Order.",
+   "later": "S22: if Rook died, her old company knows her sword in the party's hands and rides with them (Rook and the Dawn Order stand with the party). S28: the holder decides whether the sword goes back to the Dawn Order.",
    "fallback": "If the party won't take it, the squire leaves it at the Chapel-House door.",
    "keywords": "Rook, sword, squire, gift, heirloom, Dawn-Steel, grief, weapon, last order",
    "when": [
@@ -526,7 +394,7 @@
    "style": "Roleplay",
    "likelihood": "Possible",
    "why": "A party that helped the Blanks has to put them somewhere safe, and they have a house on the Old Shore.",
-   "tells": "Blanks have got out of the city by any route (s07-smuggle-blanks-out, Pellmoor's pilots take the Blanks out by water, Pim Rowe calls in the crossing), and the party asks where they can go.",
+   "tells": "Blanks have got out of the city by any route (They smuggle Blanks out of the city, Pellmoor's pilots take the Blanks out by water, Pim Rowe calls in the crossing), and the party asks where they can go.",
    "readAloud": "\"A woman who doesn't know her own name holds your sleeve. 'You said there was a house. By the water. Is it far?' Behind her, thirty people are waiting to hear the answer.\"",
    "response": "Whoever got out can go to the Chapel-House instead of the quays: no extra roll, because getting out of Hallowmere was the hard part. Whoever keeps the house (Eld, the Ferry-folk) takes them in.",
    "rules": "No check (the getting-out play already rolled). Bastion: the Blanks add 2 to Chapel-House defenders and staff one facility for free from S10.",
@@ -588,77 +456,26 @@
    "keywords": "trap, machine, pump, jars, Tithe-works, dungeon, sabotage, shelves, press"
   },
   {
-   "id": "p727-dnd-s09-gate-escape",
-   "sessionId": "sb-3b8d18ebd647c28a",
-   "title": "The gates are closing: getting out of Hallowmere",
-   "style": "Exploration",
-   "likelihood": "Possible",
-   "why": "A party that stayed too many nights in the Grey City has the Tithe Clock nearly full and the gates closing on them.",
-   "tells": "The Tithe Clock is high and the party tries to leave by the north gate.",
-   "readAloud": "\"The north gate's bell has been muffled with a sack. Under it, Hushmen are checking every face against a sheaf of drawings, and the Tithe-stones set into the arch have started to hum, the way they do when someone in the queue owes the city a memory.\"",
-   "response": "Use the routes and checks in s09-smuggle-out; don't run a second procedure. At Tithe Clock 6 or more, each failed gate check also lets the Tithe-stones pull one minor memory-mote from someone (player's choice), and a failure that starts the Gate Sweep brings one more Hushman.",
-   "rules": "Checks: s09-smuggle-out. Tithe Clock 6+: one minor memory per failed check (player chooses).",
-   "consequence": "They get out with the Clock's debt paid in small things, or they fight at the gate.",
-   "later": "S10: the Clock resets after a week away (any-long-rest). Bastion letters can reach them on the North Road from here.",
-   "fallback": "If they stall, Ilam Bray (if an ally) or a Harper opens the kiln-yard gate for one minute.",
-   "keywords": "escape, gate, leave, Tithe Clock, sneak out, wall, kilns, run, Hallowmere",
-   "when": [
-    {
-     "flag": "tithe_clock",
-     "min": 6
-    }
-   ]
-  },
-  {
    "id": "p727-dnd-s09-letter-whole",
    "sessionId": "sb-3b8d18ebd647c28a",
-   "title": "A letter from the Old Shore: the house is well",
+   "title": "A letter from the Old Shore",
    "style": "Roleplay",
    "likelihood": "Possible",
    "why": "The party's first letter from home shows the Chapel-House is real and waiting.",
-   "tells": "The party leaves Hallowmere with a foothold in Pellmoor and an address someone could write to.",
+   "tells": "The party leaves Hallowmere with a foothold in Pellmoor and an address someone could write to. If Pellmoor was changed or evacuated in S4, the letter is short and the hand shakes.",
    "readAloud": "\"A pilot's boy catches you at the last inn before the North Road, out of breath, with a letter sealed in candle wax. The handwriting is careful and the news is small: the roof is mended, the eels are back in the nets, and somebody lit the lamp in the loft every night you were gone.\"",
-   "response": "Read the letter in the steward's voice (Eld, Sallow or the Ferry-folk). Roll one Bastion event; on All is well, the news is a person they helped doing well. If Pellmoor is still under Court pressure, the letter says the Hushmen came to the Old Shore and left again, because the Old Shore stood in the chapel doorway and didn't move.",
-   "rules": "Foothold: one Bastion event roll (Bastion events), no orders yet.",
+   "response": "Read the letter in the steward's voice (Eld, Sallow or the Ferry-folk). Roll one Bastion event; on All is well, the news is a person they helped doing well. If Pellmoor is still under Court pressure, the letter says the Hushmen came to the Old Shore and left again, because the Old Shore stood in the chapel doorway and didn't move. If Pellmoor was changed or evacuated, read this instead: \"They nailed the chapel door shut. We came in through the crypt. The lamp is still lit. Come home when you can.\" Changed: the chapel door is still nailed shut, and the steward won't pull the nails until the party comes home to do it. Evacuated: the letter comes from the only lit window on an empty shore, and whoever keeps the house is alone with the lamp; Refugees means the Old Shore's own people are coming back.",
+   "rules": "Foothold: one Bastion event roll (Bastion events), no orders yet. Evacuated: the first event after this is Refugees.",
    "consequence": "The party knows home is safe, and roughly what it is waiting for.",
-   "later": "S10: at level 5 the house opens as a full Bastion; the same courier carries the deed.",
+   "later": "S10: at level 5 the house opens as a full Bastion; the same courier carries the deed. Changed: when the Bastion opens, the boarded windows count as walls; evacuated: hirelings are halved until S15. S28: pulling the nails out, or lighting the second window, is the homecoming.",
    "fallback": "If no one reads it, it stays in a pack until someone needs a reason to keep going.",
-   "keywords": "letter, home, Pellmoor, news, chapel, Old Shore, courier, Bastion",
+   "keywords": "letter, home, Pellmoor, news, chapel, Old Shore, courier, Bastion, siege, nailed, evacuated, grief",
    "when": [
     {
      "flag": "pellmoor",
      "in": [
       "whole",
-      "siege"
-     ]
-    },
-    {
-     "flag": "dnd_bastion",
-     "in": [
-      "foothold"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "p727-dnd-s09-letter-scarred",
-   "sessionId": "sb-3b8d18ebd647c28a",
-   "title": "A letter from the Old Shore: what the siege left",
-   "style": "Roleplay",
-   "likelihood": "Possible",
-   "why": "If the siege changed Pellmoor or emptied the Old Shore, the first letter home should hurt.",
-   "tells": "Pellmoor was changed or evacuated in S4, and the party has the Chapel-House.",
-   "readAloud": "\"The letter is short and the hand shakes. 'They nailed the chapel door shut. We came in through the crypt. The lamp is still lit. Come home when you can.'\"",
-   "response": "If Pellmoor was changed, the letter says the chapel door is still nailed shut, and the steward won't pull the nails until the party comes home to do it. If the Old Shore was evacuated, the letter comes from the only lit window on an empty shore: whoever keeps the house is alone with the lamp. Roll a Bastion event; Refugees means the Old Shore's own people are coming back.",
-   "rules": "Foothold: one Bastion event roll. Evacuated: the first event after this is Refugees.",
-   "consequence": "The party knows what the siege cost, and that the house held.",
-   "later": "S10: when the Bastion opens, the boarded windows count as walls (changed) or hirelings are halved until S15 (evacuated). S28: pulling the nails out, or lighting the second window, is the homecoming.",
-   "fallback": "If the party wants to go back now, a pilot can take a message instead: the steward writes back that the light is enough.",
-   "keywords": "letter, siege, Pellmoor, nailed, evacuated, chapel, home, grief, Old Shore",
-   "when": [
-    {
-     "flag": "pellmoor",
-     "in": [
+      "siege",
       "changed",
       "evacuated"
      ]
@@ -732,7 +549,7 @@
    "why": "Glassreach is the campaign's first true wilderness; the road in should be a journey, not a cut.",
    "tells": "The party sets out north from Kell's Crossing, or asks how far it is.",
    "readAloud": "\"An hour past the last ash-field, the ground begins to shine. By noon you are walking on glass: miles of it, frosted and cracked, and under it, very far down, the shapes of a town.\"",
-   "response": "Use the Journeys procedure: assign Guide, Scout, Forager and Quartermaster; Guide DC 15, forage DC 20 (there's almost nothing). Each day roll weather and a d6 hazard (whiteout or mirror-ice on a 1). Extreme Cold is every hour, not only after dark: use s10-extreme-cold. A Scout who fails leads the party off the path (s10-off-the-path).",
+   "response": "Use the Journeys procedure: assign Guide, Scout, Forager and Quartermaster; Guide DC 15, forage DC 20 (there's almost nothing). Each day roll weather and a d6 hazard (whiteout or mirror-ice on a 1). Extreme Cold is every hour, not only after dark: use They push into the glass without proper gear. A Scout who fails leads the party off the path (They leave the safe paths or split up).",
    "rules": "Journeys: Guide Wisdom (Survival) DC 15; Extreme Cold (DC 10 Constitution per hour without gear, 2024); mirror-ice (Wisdom DC 13 or Charmed 1 minute).",
    "consequence": "They arrive with rations, Exhaustion and stories to match how well they travelled.",
    "later": "S11: a party that lost days arrives as the Long Cold deepens (clock_glass). S14: the same roles carry them up the Frost Spire.",
@@ -771,22 +588,6 @@
    ]
   },
   {
-   "id": "p727-dnd-s10-wolves-on-ice",
-   "sessionId": "sb-578cbd5020d97b1f",
-   "title": "Glass-wolves on the mirror-ice",
-   "style": "Combat",
-   "likelihood": "Possible",
-   "why": "S10 has fights but no plays for them; the wolves are better on terrain that fights back.",
-   "tells": "The Off the path fight starts (s10-off-the-path): this play is its terrain, not a second wolf fight. On the Rime Pan, use the Rime-Mother's chase (The Rime-Mother's chase (sled run to the trees)).",
-   "readAloud": "\"The ice under you is a mirror: you can see yourselves in it, and the sky, and the wolves coming. They make no sound on the glass. Their reflections get there first.\"",
-   "response": "Run Off the path: Glass-wolves on a field of glass-ice and mirror-ice (Hazards and traps). The wolves are built for it: they ignore glass-ice. A character who looks down at the wrong moment sees a memory they sold and is Charmed for a minute unless an ally Helps. Fire on the ice makes the area Difficult Terrain for the wolves too.",
-   "rules": "Glass-ice: Difficult Terrain, Dash means Dexterity DC 12 or Prone and 1d6 Slashing. Mirror-ice: Wisdom DC 13 or Charmed for 1 minute (Help ends it).",
-   "consequence": "A hard fight that teaches the glass's rules.",
-   "later": "Bellcraft: glass-wolf glass from the pack is an ingredient (100 gp each). S14: the same rules at the echo stair.",
-   "fallback": "If it turns bad, the wolves stop at the edge of a firelit circle: they hate the light on the glass.",
-   "keywords": "wolves, glass-wolves, fight, ice, mirror, ambush, combat, terrain, cold"
-  },
-  {
    "id": "p727-dnd-s11-whiteout",
    "sessionId": "sb-0c7fc8fe12e71ad5",
    "title": "Through the whiteout to the Stilled town",
@@ -795,28 +596,12 @@
    "why": "Getting to the Stilled should be hard; a whiteout skill challenge makes the arrival feel earned.",
    "tells": "The weather closes in on the glass, or the Long Cold clock is 3 or more.",
    "readAloud": "\"The world goes white. Not snow: light, thrown back from every face of the glass at once. You can't see your own hand. Somewhere ahead, very faintly, a bell that doesn't ring is making the shape of a sound.\"",
-   "response": "Run a skill challenge (DC 14, 8 successes before 3 failures): Survival to keep a heading, Perception to hear the silent bell, Athletics to break trail, Medicine against frostbite, Arcana to read the light. Each failure is 1 Exhaustion level for one character (they choose who). Success: they arrive with time to spare. Failure: they arrive at night, and the Stilled Ambush happens in the dark.",
-   "rules": "Skill challenge DC 14; Extreme Cold as in s10-extreme-cold, and from Glassreach clock 3 as in s11-the-cold-comes-down (a cloak gives Advantage instead of a pass); Heavily Obscured. Brannagh's Weather-Coat gives its wearer Advantage on the Survival checks.",
+   "response": "Run a skill challenge (DC 14, 6 successes before 3 failures): Survival to keep a heading, Perception to hear the silent bell, Athletics to break trail, Medicine against frostbite, Arcana to read the light. Each failure is 1 Exhaustion level for one character (they choose who). Success: they arrive with time to spare. Failure: they arrive at night, and the Stilled Ambush happens in the dark.",
+   "rules": "Skill challenge DC 14; Extreme Cold as in S10 (They push into the glass without proper gear), and from Glassreach clock 3 the harder cold of S11 (The cold comes down (Glassreach clock 3)), where a cloak gives Advantage instead of a pass; Heavily Obscured. Brannagh's Weather-Coat gives its wearer Advantage on the Survival checks. Short on time: stop at 3 successes and narrate the rest.",
    "consequence": "Arrival by day or by night, with the Exhaustion to show for it.",
    "later": "S12: a party that arrived by day has seen the chapel from outside and knows where the braziers are.",
    "fallback": "If the challenge stalls, a Stilled child's lantern appears in the white, always just ahead.",
    "keywords": "whiteout, blizzard, storm, lost, navigate, cold, snow, glass, skill challenge, travel"
-  },
-  {
-   "id": "p727-dnd-s11-frozen-caravan",
-   "sessionId": "sb-0c7fc8fe12e71ad5",
-   "title": "The frozen caravan",
-   "style": "Exploration",
-   "likelihood": "Possible",
-   "why": "Treasure with a story: a merchant train caught by the Freeze, its goods intact and its people still inside.",
-   "tells": "The party searches the glass or follows the Stilled's old roads.",
-   "readAloud": "\"Six wagons stand in a line on the glass, horses mid-stride, a driver with his whip raised. Frost has grown over everything like fur. In the lead wagon, a woman sits with a ledger open on her knees, her pen still touching the page.\"",
-   "response": "The caravan holds Corvane trade goods from before the Freeze: bolts of cloth (200 gp), a strongbox (Thieves' Tools DC 15; inside, a Spell Scroll of Remove Curse and a Potion of Resistance (Cold)), and glass-wolf glass enough for one Bellcraft item. The woman is Stilled and alive. Her ledger's last line is a name and a sum: she was carrying someone's heartkeep home.",
-   "rules": "Search DC 13 finds the strongbox; Thieves' Tools DC 15 opens it. The Stilled merchant wakes only in the Thaw (S15).",
-   "consequence": "Treasure, and a question: do they take a Stilled woman's cargo?",
-   "later": "S15: if the party left her goods (or returned them), Merchant Ottilie Brand wakes in the Thaw and pays them back double; if they took them, she asks for them in front of everyone.",
-   "fallback": "If they hesitate, a DC 12 Insight on her frozen face: she is not angry. She is waiting.",
-   "keywords": "treasure, loot, caravan, frozen, wagon, merchant, strongbox, search, Stilled, glass"
   },
   {
    "id": "p727-dnd-s12-sermon-contest",
@@ -1105,7 +890,7 @@
    "tells": "The party finds the rail-carts, or needs to get out of the workings fast.",
    "readAloud": "\"The cart is iron, rusted orange, and the rails under it run downhill into the dark further than your light goes. Behind you, something in the shaft has started to crackle.\"",
    "response": "Run it as a skill challenge (DC 14, 6 successes before 3 failures) or a chase. Brake (Strength), lean on the curves (Acrobatics), spot the broken rail (Perception), shoot out a lantern to see (any attack against AC 12). Each failure: one character takes 2d6 Bludgeoning, or the cart jumps the rails (DC 14 Dexterity save or 4d6 Bludgeoning and Prone).",
-   "rules": "Skill challenge DC 14; one automatic success for a clever spell (Feather Fall, Mage Hand on the brake).",
+   "rules": "Skill challenge DC 14; one automatic success for a clever spell (Feather Fall, Mage Hand on the brake). Short on time: stop at 3 successes and narrate the rest.",
    "consequence": "They are out of the deep workings, fast, with a story.",
    "later": "S16A: the cart ends at the storm-stone vault's lower door, behind its golems.",
    "fallback": "If they fail, the cart stops in a pile of soft spoil, and they are lost for an hour instead.",
@@ -1134,7 +919,7 @@
    "style": "Exploration",
    "likelihood": "Possible",
    "why": "Vael Tor's danger is sleep, and the fog makes rest itself a hazard.",
-   "tells": "Dusk falls on the road to the Tor, before they reach the stones. Once they camp on the Tor, use s16b-rest-on-tor instead.",
+   "tells": "Dusk falls on the road to the Tor, before they reach the stones. Once they camp on the Tor, use They take a long rest on Vael Tor instead.",
    "readAloud": "\"At dusk the fog comes up from the valley, white and thick and smelling of lavender. Your eyelids are suddenly heavy. Somewhere in it, someone is humming a lullaby you almost know.\"",
    "response": "Each hour in the fog, Constitution DC 14 or Unconscious for 10 minutes (an ally can wake them as an action). Make the party set a watch-order and decide who stays awake: a character can keep watch all night only with 1 Exhaustion level in the morning. Anyone who sleeps near the shrine stones falls under the S17B dream rule.",
    "rules": "Sleep fog: Constitution DC 14 per hour, Unconscious 10 minutes. Exhaustion (2024) for a sleepless watch.",
@@ -1166,7 +951,7 @@
    "style": "Exploration",
    "likelihood": "Possible",
    "why": "The Ironhorn respect riders; a race is the quickest way to Kessa's attention.",
-   "tells": "One event of Kessa's contest (s17a-contest: its DC 14, one success), or a side wager on another day. The party asks how to earn the Ironhorn's respect, or wants to ride.",
+   "tells": "One event of Kessa's contest (They take Kessa's steppe contest: its DC 14, one success), or a side wager on another day. The party asks how to earn the Ironhorn's respect, or wants to ride.",
    "readAloud": "\"The riders line up at the first standing stone, laughing. 'Three times round the stones,' a scarred woman shouts. 'First back drinks from the Thane's cup. Last back mucks out his horses.'\"",
    "response": "Run the Ironhorn race (Games, wagers and jobs): three Animal Handling checks at DC 13, 15 and 17 against rider Hask (+5). Each beaten DC is a lap won. Kessa watches from his tent. A winner drinks from his cup and gets an audience; a loser who doesn't complain gets the riders' respect.",
    "rules": "Animal Handling (Wisdom) DC 13, 15, 17; Boots of Speed or a mount with more speed give Advantage on one lap.",
@@ -1182,7 +967,7 @@
    "style": "Combat",
    "likelihood": "Possible",
    "why": "Pit fighting is downtime with an audience, and the Ironhorn love a foreigner who will step into the ring.",
-   "tells": "One event of Kessa's contest (s17a-contest: its DC 14, one success), or a side wager on another day. Someone accepts a challenge, or wants to show strength.",
+   "tells": "One event of Kessa's contest (They take Kessa's steppe contest: its DC 14, one success), or a side wager on another day. Someone accepts a challenge, or wants to show strength.",
    "readAloud": "\"In a ring of torches, two riders are wrestling in the mud while the camp howls. The winner climbs to her feet, spits, and points straight at you.\"",
    "response": "Run pit fighting from Downtime in Corvane as three bouts (Athletics or Acrobatics, a Constitution check, an attack-bonus check against DC 5 + 2d10), or a real unarmed bout against an Ironhorn Champion who fights to Grapple and pin, not hurt. Wins pay 50 to 200 gp in Ironhorn silver, and a winner is invited to the Thane's fire.",
    "rules": "Unarmed Strike and Grapple (2024): escape DC 8 + Strength modifier + Proficiency Bonus. A pin is three rounds of Grappled and Prone.",
@@ -1214,7 +999,7 @@
    "style": "Combat",
    "likelihood": "Possible",
    "why": "If the shrine becomes a battle, the Cult Leader should fight on ground that is theirs, with a way to win that isn't killing sitters.",
-   "tells": "The same fight as They refuse the Cult and fight (s17b-refuse-cult): this play adds the shrine's lair actions and the dream-jars. The party attacks the shrine or the Cult, or refuses to leave.",
+   "tells": "The same fight as They refuse the Cult and fight (They refuse the Cult and fight): this play adds the shrine's lair actions and the dream-jars. The party attacks the shrine or the Cult, or refuses to leave.",
    "readAloud": "\"The fog thickens around the shrine. On the altar, four clay jars begin to glow, each one with a dream moving inside it like a fish in a bowl. The leader raises a hand, and every sitter on the steps opens their eyes.\"",
    "response": "Run The Hush Cult defends the shrine with the Cult Leader's 7.27 block: lair actions on initiative 20 (Sleep Fog, Dream-Shapes, The Stones Hum), 2 Legendary Actions, and the Waking Dream when Bloodied. The objective is the four dream-jars: each smashed turns off a lair action (Sleep Fog first), and when all four are free, the sitters stop fighting to weep.",
    "rules": "Dream-jars: AC 10, HP 5 each. Lair actions on initiative 20 (losing ties).",
@@ -1294,10 +1079,10 @@
    "style": "Exploration",
    "likelihood": "Possible",
    "why": "The shrine's stairs are a climb through fog and sitters; a skill challenge makes the ascent a scene.",
-   "tells": "The approach, before the arch at the top step. At the top step, use s18b-pass-the-cult.",
+   "tells": "The approach, before the arch at the top step. At the top step, use They pass the Hush Cult at the stairs.",
    "readAloud": "\"The stairs go up into the fog, worn into dips by centuries of feet. On every tenth step someone is sitting, eyes closed, hands in their lap. None of them moves as you pass. One of them is breathing in time with you.\"",
-   "response": "Run a skill challenge (DC 14, 8 successes before 3 failures): Constitution against the fog, Stealth past the sitters, Insight to tell sleepers from watchers, Athletics up the broken flight, Religion to answer a sitter's question. Each failure wakes a sitter (they ask why the party is here; a bad answer adds a Hush Cultist to the top-step fight). A missing step (Detect DC 14) drops a character 20 feet.",
-   "rules": "Skill challenge DC 14; sleep fog (Constitution DC 14); missing step: Dexterity DC 14, 2d6 Bludgeoning.",
+   "response": "Run a skill challenge (DC 14, 6 successes before 3 failures): Constitution against the fog, Stealth past the sitters, Insight to tell sleepers from watchers, Athletics up the broken flight, Religion to answer a sitter's question. Each failure wakes a sitter (they ask why the party is here; a bad answer adds a Hush Cultist to the top-step fight). A missing step (Detect DC 14) drops a character 20 feet.",
+   "rules": "Skill challenge DC 14; sleep fog (Constitution DC 14); missing step: Dexterity DC 14, 2d6 Bludgeoning. Short on time: stop at 3 successes and narrate the rest.",
    "consequence": "They reach the top step quietly, or with a crowd behind them.",
    "later": "S18B: the number of sitters woken changes the top-step fight. S25: the Stairs of the Hush are this, worse.",
    "fallback": "If the climb stalls, a sitter opens her eyes and points: \"The left wall. The steps there are new.\"",
@@ -1310,7 +1095,7 @@
    "style": "Combat",
    "likelihood": "Possible",
    "why": "The top-step fight is the Cult Leader's last stand on the Tor; the jars make it a fight with a choice.",
-   "tells": "The top-step fight from the loud route (s18b-loud-route): this play adds the jars. The party reaches the top step and the sitters rise.",
+   "tells": "The top-step fight from the loud route (The loud route: they force the top step): this play adds the jars. The party reaches the top step and the sitters rise.",
    "readAloud": "\"On the top step the leader waits beside the four dream-jars, one hand resting on the nearest. 'You can break them,' the leader says. 'Everyone inside will wake at once. Are you sure they want to?'\"",
    "response": "Run The Cult's sitters on the top step with the Cult Leader's lair actions, Legendary Actions and Waking Dream. The jars hold dreams taken from real sleepers: breaking one turns off a lair action but its sleeper wakes screaming somewhere on the stairs. Opening one carefully (Sleight of Hand DC 15, an action) frees the dream and its sleeper wakes gently.",
    "rules": "Dream-jars: AC 10, HP 5; careful opening: Sleight of Hand DC 15 (action). Lair actions on initiative 20.",
@@ -1374,8 +1159,8 @@
    "why": "The Court's Hushmen are coming to the Tor, and there are sleepers who can't walk away.",
    "tells": "Only before the Court goes for the sleepers; after that, use the stretchers (The stretchers: the Court tries to carry the sleepers off). The party sees the Hushmen coming and decides to save the sleepers instead of fighting.",
    "readAloud": "\"From the shrine's height you can see them: a column of grey coats on the valley road, an hour out. Behind you, forty people are asleep on the steps, and none of them will wake on their own.\"",
-   "response": "Run a skill challenge (DC 14, 8 successes before 3 failures) against the clock: wake sleepers gently (Medicine, Performance), carry the ones who won't wake (Athletics), hide them in the Sleeping Hall's cellars (Stealth, Investigation), or slow the column (Survival to block the road, Deception to send a false message). Each failure: the Hushmen arrive one round earlier in Court Hushmen reach the Tor, and some sleepers are still on the steps.",
-   "rules": "Skill challenge DC 14; one automatic success for a fitting spell (Sleep reversed is not a spell; Calm Emotions, Pass without Trace, Fog Cloud count).",
+   "response": "Run a skill challenge (DC 14, 6 successes before 3 failures) against the clock: wake sleepers gently (Medicine, Performance), carry the ones who won't wake (Athletics), hide them in the Sleeping Hall's cellars (Stealth, Investigation), or slow the column (Survival to block the road, Deception to send a false message). Each failure: the Hushmen arrive one round earlier in Court Hushmen reach the Tor, and some sleepers are still on the steps.",
+   "rules": "Skill challenge DC 14; one automatic success for a fitting spell (Sleep reversed is not a spell; Calm Emotions, Pass without Trace, Fog Cloud count). Short on time: stop at 3 successes and narrate the rest.",
    "consequence": "The sleepers safe, or some of them in the crossfire.",
    "later": "S22: every sleeper saved is someone the Hush Cult remembers (Hush Cult standing up one step if all were saved).",
    "fallback": "If the challenge fails, Mother Lumen's sitters form a line on the stairs, and the Hushmen stop to argue with them.",
@@ -1516,8 +1301,8 @@
    "why": "With the Stormwall loosened, the Seam is wide; the crossing is a challenge with a squall waiting in it.",
    "tells": "The party needs to cross the Stormwall or the Seam after the Second Ringing.",
    "readAloud": "\"Where the Stormwall used to be a cliff of cloud, it's a gate now: a wide grey road through the weather, lit from inside, with things moving in it that are made of rain.\"",
-   "response": "Run a skill challenge (DC 16, 8 successes before 3 failures): Survival to find the calm, Water Vehicles or Animal Handling to keep a boat or horse steady, Arcana to read the lightning, Constitution against the cold. The first failure brings a Wrongweather squall; each failure after it is 2d10 Lightning to one character. Faerûnian ships are already crossing in the other direction.",
-   "rules": "Skill challenge DC 16; the Weather-Coat gives its wearer Advantage; Answers a Bell works on the squall.",
+   "response": "Run a skill challenge (DC 16, 6 successes before 3 failures): Survival to find the calm, Water Vehicles or Animal Handling to keep a boat or horse steady, Arcana to read the lightning, Constitution against the cold. The first failure brings a Wrongweather squall; each failure after it is 2d10 Lightning to one character. Faerûnian ships are already crossing in the other direction.",
+   "rules": "Skill challenge DC 16; the Weather-Coat gives its wearer Advantage; Answers a Bell works on the squall. Short on time: stop at 3 successes and narrate the rest.",
    "consequence": "Across, and with news of what is on the other side.",
    "later": "S22: the ships that came through want allies. S28: if the Stormwall thins, this crossing is calm water.",
    "fallback": "If the challenge fails, a Faerûnian captain throws them a line and tows them through.",
@@ -1614,22 +1399,6 @@
    ]
   },
   {
-   "id": "p727-dnd-s23-strike-objectives",
-   "sessionId": "sb-007cc9c6ed7fecff",
-   "title": "Running the Strike as objectives",
-   "style": "Combat",
-   "likelihood": "Possible",
-   "why": "The Strike is a battle, not a duel; objectives make it winnable by a party of four.",
-   "tells": "The Strike begins.",
-   "readAloud": "\"The column fills the road from hill to hill: grey coats, Dawn Order sunrises, wagons. Maudrin rides at the back, and she is looking straight at you.\"",
-   "response": "Use the guide's three things worth doing as the objectives: hurt Maudrin, take the Key if she has it (any-steal-key-chain), and break the Wardens' line. Each ally takes one; the party takes what's left. Use Maudrin's 7.27 Legendary Actions (Command the Line, Step Toward the Key): break her line or drop her two sergeants and she loses Command the Line. The fight itself is s23-fight.",
-   "rules": "Allies take objectives (Allies for the Strike). Maudrin: 2 Legendary Actions; she retreats when Bloodied unless she broke a bargain with the party.",
-   "consequence": "The Strike won or lost by objectives.",
-   "later": "S24: the summit fight depends on who holds the Key after the Strike.",
-   "fallback": "If the party is overwhelmed, an ally finishes their objective and comes to help.",
-   "keywords": "Strike, battle, objectives, Key-coach, Maudrin, column, war, allies"
-  },
-  {
    "id": "p727-dnd-s23-haldric-blade",
    "sessionId": "sb-007cc9c6ed7fecff",
    "title": "Haldric's knights see his sword",
@@ -1649,74 +1418,6 @@
      "flag": "haldric",
      "in": [
       "dead"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "p727-dnd-s23-rook-blade",
-   "sessionId": "sb-007cc9c6ed7fecff",
-   "title": "Rook's old company sees her sword",
-   "style": "Roleplay",
-   "likelihood": "Possible",
-   "why": "If Rook died, her sword in the party's hands is a banner her old company will follow.",
-   "tells": "Rook is dead, and Dawn Order soldiers at the Strike see the Dawn-Steel.",
-   "readAloud": "\"A grizzled sergeant in Dawn Order red pulls up beside you, and his eyes go to the sword and stay there. 'That's the Captain's,' he says. His voice is very quiet. 'Tell us where to stand.'\"",
-   "response": "Rook's old company (ten veterans, two Knights) joins the party: count them as an ally for the Strike (Allies for the Strike +1) and give them an objective. Their sergeant asks to hear how she died, after.",
-   "rules": "Allies for the Strike: each ally takes an objective.",
-   "consequence": "Allies for the Strike +1.",
-   "later": "S28: Rook's company carries her sword home, or asks the party to.",
-   "fallback": "If the party is in the thick of it, the company simply forms up on them without a word.",
-   "keywords": "Rook, sword, company, Dawn Order, allies, grief, Strike, Dawn-Steel",
-   "when": [
-    {
-     "flag": "rook",
-     "in": [
-      "dead"
-     ]
-    }
-   ],
-   "effects": [
-    {
-     "flag": "allies",
-     "add": 1
-    }
-   ]
-  },
-  {
-   "id": "p727-dnd-s23-kessa-stranger",
-   "sessionId": "sb-007cc9c6ed7fecff",
-   "title": "Kessa offers single combat",
-   "style": "Combat",
-   "likelihood": "Possible",
-   "why": "If the party never swore an oath to Kessa, he comes to the Strike as a stranger with a grievance, and offers the oldest Ironhorn answer.",
-   "tells": "Kessa intercepts the party and no oath was ever sworn to him.",
-   "readAloud": "\"Kessa rides out alone and plants his axe in the road. 'I don't know you. You don't owe me. But you're between me and my Tongue.' He gets down from his horse. 'One of you. Me. Nobody else bleeds.'\"",
-   "response": "Not if Kessa came to the Tor as their ally in Session 22 (Kessa owes them nothing, and comes if they ask): then skip it. If they accept, run single combat with Thane's Honour: no Legendary Actions, no riders, and he stops the moment his foe yields. Win, and his riders leave the road. Lose by yielding, and the party owes him Thrane's Tongue or the road. Refuse, and run Kessa intercepts with his full Legendary Actions.",
-   "rules": "Single combat: one character against Kessa (Thane's Honour). Heroic Inspiration to the champion from the party's cheers if the table cheers.",
-   "consequence": "The Ironhorn out of the Strike, or a debt to Kessa.",
-   "later": "S28: Kessa remembers the champion by name.",
-   "fallback": "If the duel goes badly, Kessa stops on his own when his foe is Bloodied: \"Enough. You've shown me.\"",
-   "keywords": "Kessa, duel, single combat, challenge, honour, Ironhorn, fight",
-   "when": [
-    {
-     "flag": "kessa_oath",
-     "in": [
-      "none"
-     ]
-    },
-    {
-     "flag": "kessa",
-     "in": [
-      "alive",
-      "eased"
-     ]
-    },
-    {
-     "flag": "act4_moot",
-     "not": [
-      "ride",
-      "split"
      ]
     }
    ]
@@ -1784,7 +1485,7 @@
    "why": "At the summit Maudrin wants the bell, not the party; tracking her route makes the fight a race.",
    "tells": "The summit fight begins with Maudrin holding the Key.",
    "readAloud": "\"She doesn't look at you. She looks past you, at the stairs, and starts walking.\"",
-   "response": "Draw her route to the stairs on the map: four moves. Each round she gets closer unless grappled, blocked or bargained with; when she's Bloodied she goes down them (s24-fight-maudrin, s24-maudrin-flees-down). Knocking the Key from her hand (DC 17 Strength (Athletics) or Dexterity (Sleight of Hand), Advantage while she is Bloodied) is the win, not her Hit Points. Use the Keeper's lair actions (Silence Falls, Stormwall Gust) and The Key Sings when she is Bloodied.",
+   "response": "Draw her route to the stairs on the map: four moves. Each round she gets closer unless grappled, blocked or bargained with; when she's Bloodied she goes down them (They fight Maudrin at the summit, Maudrin goes down the stairs). Knocking the Key from her hand (DC 17 Strength (Athletics) or Dexterity (Sleight of Hand), Advantage while she is Bloodied) is the win, not her Hit Points. Use the Keeper's lair actions (Silence Falls, Stormwall Gust) and The Key Sings when she is Bloodied.",
    "rules": "Maudrin, Keeper of the Seventh (7.27): Legendary Resistance, Legendary Actions, lair actions on initiative 20, Six Bells Answer, The Key Sings.",
    "consequence": "The Key in someone's hand at the end of the fight.",
    "later": "S25-S26: who holds the Key decides the Stairs and the shrine.",
@@ -1800,7 +1501,7 @@
    "why": "The Stairs are the last dungeon; their own hazards should test everything the party has learned.",
    "tells": "The party begins the descent.",
    "readAloud": "\"The stairs go down into a dark that swallows your light a few steps ahead. Your footsteps make no sound. Then, a dozen steps down, you hear one of them, a beat late, and it is not yours.\"",
-   "response": "Layer the Stairs' hazards (Hazards and traps) over the price read at the top (s25-descend), which they never change: echo-steps (Wisdom DC 16 or Frightened), a missing step (Detect DC 16; a fall drops them to the landing below), and a drifting silence column. Each landing is a choice of two stairs; the wrong one loops back to the same landing: it costs time, never a memory. A Ringer's Tuning-Fork or Ila's Ferry-Bell shows which way is down.",
+   "response": "Layer the Stairs' hazards (Hazards and traps) over the price read at the top (They descend the stairs of the Hush), which they never change: echo-steps (Wisdom DC 16 or Frightened), a missing step (Detect DC 16; a fall drops them to the landing below), and a drifting silence column. Each landing is a choice of two stairs; the wrong one loops back to the same landing: it costs time, never a memory. A Ringer's Tuning-Fork or Ila's Ferry-Bell shows which way is down.",
    "rules": "Echo-steps: Wisdom DC 16. Missing step: Dexterity DC 16, 2d6 Bludgeoning. Silence column: magical silence, moves 10 feet a round.",
    "consequence": "They reach the bottom with the cost the count demands, and no more.",
    "later": "S26: the shrine. Every memory paid is in the Toll-ledger.",
@@ -1864,7 +1565,7 @@
    "why": "The party reached the shrine; the last fight should use everything: the Key, the bells, the Hush itself.",
    "tells": "The party reaches the shrine and Maudrin (or Corin) is there.",
    "readAloud": "\"The shrine is a cave as big as a cathedral, and in its heart hangs Ysh: a bell so dark it looks like a hole in the air. The silence here isn't empty. It is breathing.\"",
-   "response": "The fight itself is the standard bell (s26-stop-the-strike) or the legendary one (Maudrin at the Seventh Bell (the legendary fight)), with the strike clock in s26-stop-the-strike: the win is the Key, not Hit Points. This play adds only the oath: anyone sworn to the Hush shrugs off The Hush Breathes; anyone who broke that oath has Disadvantage against it.",
+   "response": "The fight itself is the standard bell (They stop Maudrin striking Ysh) or the legendary one (Maudrin at the Seventh Bell (the legendary fight)), with the strike clock in They stop Maudrin striking Ysh: the win is the Key, not Hit Points. This play adds only the oath: anyone sworn to the Hush shrugs off The Hush Breathes; anyone who broke that oath has Disadvantage against it.",
    "rules": "Maudrin, Keeper of the Seventh (7.27): lair on initiative 20, Six Bells Answer, The Key Sings.",
    "consequence": "The last fight, with every rung bell on the party's side.",
    "later": "S27: the Four Paths.",
@@ -1978,7 +1679,7 @@
    "why": "The party has a house; the Aftermath should start with them walking up to its door.",
    "tells": "The party returns to Pellmoor.",
    "readAloud": "\"Every window of the chapel is lit when your boat comes in, and the steward is on the step with a list.\"",
-   "response": "Take the last Bastion turn. The town's own homecoming (the chapel boards, the bell, the Old Shore coming back) is Pellmoor, home: run it once, there. Then let each hireling say one thing.",
+   "response": "Take the last Bastion turn. The town's own homecoming (the chapel boards, the bell, the Old Shore coming back) is part of They return to Pellmoor: run it once, there. Then let each hireling say one thing.",
    "rules": "Last Bastion turn; any outstanding orders complete.",
    "consequence": "They are home.",
    "later": "The Aftermath: the Chapel-House is where the epilogue scenes happen.",
@@ -2028,7 +1729,7 @@
    "why": "If the Stormwall is thinning for good, Corvane is joining the world, and the Mere is full of strangers.",
    "tells": "The Stormwall is thinning and the party is in Pellmoor.",
    "readAloud": "\"The Mere is full of sails: Waterdhavian cogs, a Calishite galley, a ship from Mirabar with dwarves on the rigging, all waiting for a pilot.\"",
-   "response": "The arrival itself is s28-new-world and s28-landing-fleets; this adds what it does for the Chapel-House. The new world comes to Pellmoor: the Chapel-House's Trade orders earn a quarter more, the Bastion's Friendly visitors double, and a Mere regatta is held with foreign crews. A Faerûnian captain offers the party passage anywhere.",
+   "response": "The arrival itself is They see the Stormwall open and The fleets reach Pellmoor; this adds what it does for the Chapel-House. The new world comes to Pellmoor: the Chapel-House's Trade orders earn a quarter more, the Bastion's Friendly visitors double, and a Mere regatta is held with foreign crews. A Faerûnian captain offers the party passage anywhere.",
    "rules": "Bastion: Trade +25%; Friendly visitors on 59-72.",
    "consequence": "Pellmoor is a world port.",
    "later": "",
@@ -2039,30 +1740,6 @@
      "flag": "stormwall",
      "in": [
       "thinning"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "p727-dnd-s28-jars-home",
-   "sessionId": "sb-5c4fc37d597122e9",
-   "title": "The Tithe jars come home",
-   "style": "Roleplay",
-   "likelihood": "Possible",
-   "why": "If the jars were returned, the Old Shore's lost memories come back one by one, and the party sees it.",
-   "tells": "The jars were returned to their owners.",
-   "readAloud": "\"Down on the Old Shore a woman stands in the shallows with an open jar in her hands, laughing and crying at once. 'My wedding,' she says to nobody. 'I'd forgotten it rained.'\"",
-   "response": "A memory returned from a jar is real again. The Blanks at the Chapel-House get theirs back first; each of them finds a party member and tells them one thing they remember now. If the party sold memories in Pellmoor, they were never Tithed, so they don't come back: say so, gently.",
-   "rules": "",
-   "consequence": "The Old Shore remembers.",
-   "later": "",
-   "fallback": "If the scene is too much, end it on the woman in the shallows.",
-   "keywords": "jars, memories, return, Blanks, remember, Tithe, Old Shore",
-   "when": [
-    {
-     "flag": "jars",
-     "in": [
-      "returned"
      ]
     }
    ]

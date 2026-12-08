@@ -12,7 +12,7 @@
 - **Who's marching?** Maudrin, with the Key (the usual). **If the party holds the Key,** she marches to take it back. **If she's dead,** Tristan marches in her place.
 - **Which bells are silent?** Open the Forecast. Is the Concord still possible? Be ready to say so in one sentence.
 - **Who's available?** Tick each one that's true: **Rook** won the duel and lives · **Kessa** lives, and the oath's **kept** · the **lamp's** with Yenna · **Corin's** an ally · **Ossa** rang · **the Stilled** trust them · **the Blanks** were helped · **Ilam's** an ally · **Stormborn friends** · **the Cult** has ceased.
-- **Isolde:** where is she? **Ansel:** alive? If not, [his route-book](play:p727-act5-s22-ansel-route-book) comes instead. **Also check:** Rook dead ([her knights come anyway](play:p727-act5-s22-order-without-rook)) · Kessa never sworn ([argue for him](play:p727-act5-s22-kessa-owes-nothing)) · Tessa rescued ([Wren and Tessa](play:p727-act5-s22-wren-and-tessa)) · the Warm House raised ([the north comes south](play:p727-act5-s22-warm-house-muster)) · Osk Merrow with them ([two more deserters](play:p727-act5-s22-osk-brings-two)) · Pellmoor ([Sallow's letter](play:p727-act5-s22-word-from-pellmoor)) · the Blanks turned ([they inform](play:p727-act5-s22-blanks-informed)) or never helped ([only Monday comes](play:p727-act5-s22-nobody-from-the-vault)). **Old debts:** [Pim Rowe's crossing](play:p727-act5-s22-pim-at-the-tiller) · [the Old Shore's doors](play:p727-act5-s22-old-shore-doors) · [Brother Hadrik's temples](play:p727-act5-s22-hadrik-comes) · [the Ironhorn ride](play:p727-act5-s22-ironhorn-ride) · [Kell's Crossing wagons](play:p727-act5-s22-kells-crossing-wagons) · [Rushe's arrest list](play:p727-act5-s22-arrest-list).
+- **Isolde:** where is she? **Ansel:** alive? If not, [his route-book](play:s22-why-maudrin-marches) comes instead. **Also check:** Rook dead ([her knights come anyway](play:s22-ally-dawn-order)) · Kessa never sworn ([argue for him](play:s22-ally-ironhorn)) · Tessa rescued ([Wren and Tessa](play:p727-act5-s22-wren-and-tessa)) · the Warm House raised ([the north comes south](play:s22-ally-stilled)) · Osk Merrow with them ([two more deserters](play:p727-act5-s22-osk-brings-two)) · Pellmoor ([Sallow's letter](play:p727-act5-s22-word-from-pellmoor)) · the Blanks turned ([they inform](play:p727-act5-s22-blanks-informed)) or never helped ([only Monday comes](play:s22-gather-allies)). **Old debts:** [Pim Rowe's crossing](play:p727-act5-s22-pim-at-the-tiller) · [the Old Shore's doors](play:p727-act5-s22-word-from-pellmoor) · [Brother Hadrik's temples](play:p727-act5-s22-hadrik-comes) · [the Ironhorn ride](play:s22-ally-ironhorn) · [Kell's Crossing wagons](play:s22-gather-allies) · [Rushe's arrest list](play:p727-act5-s22-arrest-list).
 - **Hearts the Court holds.** Make a list. They can be won back at the Strike.
 - **The Librarian:** did they rob the courier?
 
@@ -91,7 +91,7 @@
 - **Want more:** Study, Intelligence (History or Arcana), DC 13. One line in the margin: Thrane's weather "will go to the rim and wait". Somebody may connect it to the Stormwall.
 - **Are angry with Imber:** they've met him, or they might. Edda wasn't angry. She'd underlined *he did not hear me* once.
 - **Are angry with Maudrin:** she's kept a lullaby going for thirty-eight years with other people's memories. Both halves of that are true.
-- **Have Corin here:** he's read that page a hundred times. He goes very quiet, and then: [he offers to pay the price himself.](play:s22-corin-strike)
+- **Have Corin here:** he's read that page a hundred times. He goes very quiet, and then: [he offers to pay the price himself.](play:s22-ally-bellwrights)
 
 > **SAY (Corin):** "If the price is a name, then let it be mine. My grandmother died one breath into this song. Let me finish it."
 
@@ -115,7 +115,7 @@
 
 > **SAY:** "Isolde Drave sits very still. 'So the Court has been keeping the lullaby, not the peace. What a waste.'"
 
-  She'll change sides if it costs her nothing. If the Court's got the Frost Heart, [she's got it with her:](play:s22-isolde-returns-frost-tongue)
+  She'll change sides if it costs her nothing. If the Court's got the Frost Heart, [she's got it with her:](play:s22-tell-isolde)
 
 > **SAY:** "Isolde hands over a velvet bundle, as if it were a gift to a lover. 'You did not hear it from me.'"
 
@@ -145,7 +145,7 @@
 
 > **SAY:** "The scout is out of breath. 'She's left the city. No case on the chain, this time. She's wearing her gloves and nothing else.'"
 
-- **[Maudrin's dead:](play:s22-tristan-takes-the-march)**
+- **[Maudrin's dead:](play:s22-why-maudrin-marches)**
 
 > **SAY:** "The man in dove-grey is not a woman, and he is not alone: Wardens, a hundred Hushmen, Dawn Order knights."
 
@@ -153,7 +153,7 @@
 
 **Then Ansel.** Stooped, ink-stained cuffs, spectacles he wipes when he's nervous. *Lines:* "I counted that shelf every morning for thirty-eight years. I've just dusted it. There's nothing on it." · "I thought if I kept the books straight, it'd be all right. I'm so sorry." · "Ask me about roads. I do know about roads." · "There's a goat-path to the quarry. The column always stops there." (If he's dead, Linnet brings his route-book.)
 
-[If they ask about the vault:](play:s22-key-leaves-vault)
+[If they ask about the vault:](play:s22-maudrin-moves)
 
 > **SAY:** "The palace vault stands open and empty. Ansel Quay is dusting the shelf where the case used to sit."
 
@@ -166,7 +166,7 @@
 Insight DC 15 off him or Isolde, or let a player guess: the Key's hum used to hold the lullaby steady from the palace. Every bell they've rung has shifted the world's key. From that far away it doesn't hold any more. **She has to carry it to the Tor to keep things as they are.** She wants the unrung Hearts, the Key, and the Ringer, Tithed, so nobody can ever strike it. She means to seal the stairs.
 
 **If they…**
-- **[Scry on her:](play:s22-scry-the-column)** she's got Advantage on the save only if she knows she's being watched.
+- **[Scry on her:](play:s22-why-maudrin-marches)** she's got Advantage on the save only if she knows she's being watched.
 
 > **SAY:** "In the bowl of water a column winds up a road, grey horses, grey gloves, and one rider in dove-grey at the centre."
 
@@ -184,13 +184,13 @@ Insight DC 15 off him or Isolde, or let a player guess: the Key's hum used to ho
 
 > **SAY:** "Word goes out along every road you have travelled, and some of the people you helped start walking toward the Tor."
 
-**How to run it.** Go round the table. Each player picks **one** company to meet, and they're the one who walks out to the road. Read the line. The player says one thing to them. They get a job. **Tick the clock.** Then the next player. Only run the ones that are true. Debts from Act I come up the road too, when they're true: [Venn's carts for the Court](play:s22-venn-ships-for-court), [the released Choir](play:s22-ally-choir) and [Tobias Quill, out of uniform](play:s22-ally-quill).
+**How to run it.** Go round the table. Each player picks **one** company to meet, and they're the one who walks out to the road. Read the line. The player says one thing to them. They get a job. **Tick the clock.** Then the next player. Only run the ones that are true. Debts from Act I come up the road too, when they're true: [Venn's carts for the Court](play:s22-venn-ships-for-court), [the released Choir](play:s22-ally-cantor) and [Tobias Quill, out of uniform](play:s22-ally-quill).
 
 | Company | If… | Their job |
 |---|---|---|
 | **[Rook's Dawn Order](play:s22-ally-dawn-order)** | Rook won, and lives | Hold the ridge |
 | **[The Ironhorn](play:s22-ally-ironhorn)** | The oath's kept | Cut the retreat |
-| **[Yenna's riders](play:s22-ally-yenna-riders)** | She's got the lamp, and the oath isn't kept | Cut the retreat |
+| **[Yenna's riders](play:s22-ally-ironhorn)** | She's got the lamp, and the oath isn't kept | Cut the retreat |
 | **[The Bellwrights](play:s22-ally-bellwrights)** | Corin's an ally | Screen the casters from the stones |
 | **[The Cantor's hymn](play:s22-ally-cantor)** | Ossa rang | Advantage on saves against Frightened, one scene at the summit |
 | **[The Stilled](play:s22-ally-stilled)** | They trust the party | Wall off a flank |

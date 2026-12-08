@@ -18,7 +18,7 @@
 **What this session is about.** The thing that's holding the world together is tired, and it would like them to be quiet. It's the first person in the campaign to ask for nothing but rest, and they can't give it any.
 
 **Your goals tonight:**
-- **State the price of the stairs before anyone takes a step.** Then count. New in 7.27: you can run the descent as [the forgetting stairs](play:p727-act4-s18b-forgetting-stairs), with a counter for every step and a small question every five, and halfway down [the stone shivers with dry thunder](play:p727-act4-s18b-thunder-in-the-stone) from the mountain they didn't go to.
+- **State the price of the stairs before anyone takes a step.** Then count. New in 7.27: you can run the descent as [the forgetting stairs](play:p727-act4-s18b-forgetting-stairs), with a counter for every step, a small question every five and a step save at 5, 10 and 15 (a failure takes a small thing, never a memory, until the Hush is struck), and halfway down [the stone shivers with dry thunder](play:p727-act4-s18b-thunder-in-the-stone) from the mountain they didn't go to.
 - Let each player hear the Hush in their own voice, and answer it.
 - Have Corin's whole offer, if they haven't had it: his plan, and the part that frightens him.
 - End on the question: **"What did the Hush ask of you?"** Then stop.
@@ -30,7 +30,7 @@
 - **Sit close together tonight,** and talk low.
 
 **Rules you'll use tonight, in plain words (D&D 2024):**
-- **The price:** the first nineteen steps are free. **Every full twenty steps costs one memory.**
+- **The price:** the first nineteen steps cost no memory (on the forgetting stairs they can cost small things, which come back). **Every full twenty steps costs one memory.**
 - **The save:** the first time a character reaches step 20, they make a Wisdom save, DC 13, once in the whole campaign. **Fail: they'll never pay more than five, in all. Succeed: never more than two.** Going up is free.
 - **Write each memory in the ledger as Stairs.** It counts toward the same limit in Session 25.
 - **The player chooses the memory,** and says it aloud. It's gone from the character, not the player.
@@ -81,7 +81,7 @@
 
 **Say the price, in full, before anyone moves:**
 
-> **SAY (Lumen, or the writing on the arch):** "The first nineteen are free. It's every twenty after that. A memory. You'll choose it yourself. It'll be one save, when you get to twenty, and after that it knows how much it can ask you for. Nobody's ever paid more than five."
+> **SAY (Lumen, or the writing on the arch):** "The first nineteen are free, near enough. It's every twenty after that. A memory. You'll choose it yourself. It'll be one save, when you get to twenty, and after that it knows how much it can ask you for. Nobody's ever paid more than five."
 
 **If they…**
 - **Ask Lumen what she paid:** "Five. I know they were good ones." She touches the side of her own face, as if checking that it's there. "I had a mother. I must have had."
@@ -98,7 +98,7 @@
 
 > **SAY:** "The stairs spiral down into the hill, each step worn smooth by feet that came to listen. Your footsteps are muffled, though the stone is bare. Under the lullaby, very faintly, something breathes."
 
-**What's really going on.** [The first nineteen cost nothing.](play:s18b-few-steps) Use them. Every few steps, ask one player a question. **They don't lose anything for answering.** It's the stair getting to know them.
+**What's really going on.** [The first nineteen cost nothing.](play:s18b-few-steps) Use them. Every few steps, ask one player a question. **They don't lose anything for answering.** It's the stair getting to know them. (On [the forgetting stairs](play:p727-act4-s18b-forgetting-stairs), a failed step save at 5, 10 or 15 takes a small thing until the Hush is struck, sealed or tuned.)
 
 - **Step 3:** "What did your first house smell of?"
 - **Step 7:** "Who taught you to whistle, or tried to?"
@@ -266,7 +266,7 @@ They can walk round it. They can't ring it; there's a place for the Key, and it'
 | **Mother Lumen** | Falling, gentle | You not to lose five | "I had a mother. I must have had." |
 | **Pip** | Six; thrilled | To be told he was right | "I *said* there was a man." |
 
-**The stair:** 100 steps. First 19 free; **each full 20 = one memory, player's choice.** At step 20, **Wisdom DC 13, once ever: fail = cap 5, succeed = cap 2.** Up is free. Ledger: Stairs. Say it all first.
+**The stair:** 100 steps. First 19 cost no memory (forgetting stairs: Wisdom DC 13 at 5, 10, 15; fail = lose a small thing till the Hush is struck); **each full 20 = one memory, player's choice.** At step 20, **Wisdom DC 13, once ever: fail = cap 5, succeed = cap 2.** Up is free. Ledger: Stairs. Say it all first.
 
 **Top step:** ceased = they make way; feeding = Persuasion or group Stealth DC 14. **Ask the Hush:** one true memory, one true, partial answer. **Ysh can't be rung without the Key.**
 

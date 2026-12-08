@@ -117,7 +117,7 @@ The answer: a Court patrol stopped Tam's boat on the Mere, took his memory of th
 
 **If they…**
 - **[…tell her the truth, plainly and kindly:](play:s03-comfort-ila)** she trusts them. She argues for returning the Heart to the Mere, "where Dad was taking it," and asks if she can come. Give that character Heroic Inspiration.
-- **[…say "don't worry about it":](play:s03-dont-worry-ila)** she stops talking to that character for the rest of the act.
+- **[…say "don't worry about it":](play:s03-comfort-ila)** she stops talking to that character for the rest of the act.
 - **[…want to hide her:](play:s03-hide-ila)** Brannagh's loft at the Pilots' Hall, with a pilot on the stair, is the safest place on the Mere. The three households (if they filled Quill's quota) also offer one. Ila argues, then accepts it if someone explains why.
 - **[…want to take her with them:](play:s03-take-ila-along)** Mother Sallow allows it only if an adult promises to bring her home. Ila is fourteen. She travels with the party but is never put in a fight or described in harm; give her a quiet place at the edge of every scene.
 
@@ -195,7 +195,7 @@ If none of those apply and the Choir is Hunting, see [the ferry-stair guard](#th
 
 **After the ringing:**
 - **[Mother Sallow remembers.](play:s03-ring-ossa)** On the shore, she suddenly remembers her husband Davin's face, and the night of the Wrongweather. She sits down on the stones and laughs and cries at once. Give it time. If anyone knows Tam's line, [sing it as the last note rolls out](play:p727-act1-s03-tams-line-at-the-bell): the Mere sings it back, one voice too loud, and Sallow, holding Ila, says, "There he is."
-- **[The release verse.](play:s03-sing-release)** If anyone learned it from the Cantor (or Mother Sallow reads it from the ledger: an hour's work), singing it now releases the Choir. The singer must sincerely remember someone who has died. The Cantor speaks her own name, "Ondra," and goes quiet. Released spirits may return once, willingly, as allies later: where Ondra was, [a grey pearl](play:p727-act1-s03-ondras-gift) hangs in the water, and crushing it while singing the hymn is that one return.
+- **[The release verse.](play:s03-sing-release)** If anyone learned it from the Cantor (or Mother Sallow reads it from the ledger: an hour's work), singing it now releases the Choir. The singer must sincerely remember someone who has died. The Cantor speaks her own name, "Ondra," and goes quiet. Released spirits may return once, willingly, as allies later: where Ondra was, [a grey pearl](play:s03-sing-release) hangs in the water, and crushing it while singing the hymn is that one return.
 - **The Court notices.** The Hushmen pull their collectors back from the newly quiet Mere for a while. The Court still wants the Heart.
 
 **How it ends.** The party climbs back up the stair into a breeze nobody on the Mere has felt in four hundred years. Go to Scene 7.
@@ -209,9 +209,9 @@ If none of those apply and the Choir is Hunting, see [the ferry-stair guard](#th
 **Hand over the letter prop and read the letter in the plan above aloud.** Then let them react.
 
 **If they…**
-- **[…accept:](play:s03-accept-invitation)** the letter is a writ. Brannagh offers the Mere crossing. Ten days to the Assembly. Whatever paper they carry, it is tested at [the first checkpoint on the Mere road](play:p727-act1-s03-leaving-pellmoor), where Court seals hum to a tuning fork and forgeries don't.
+- **[…accept:](play:s03-accept-invitation)** the letter is a writ. Brannagh offers the Mere crossing. Ten days to the Assembly. Whatever paper they carry, it is tested at [the first checkpoint on the Mere road](play:s03-accept-invitation), where Court seals hum to a tuning fork and forgeries don't.
 - **[…refuse:](play:s03-refuse-invitation)** don't force the trip. Act II comes to them instead: a Dawn Order rider, or a Bellwright courier asking for help. The letter still works as a writ if they keep it.
-- **[…burn it:](play:s03-burn-letter)** a grey seal hisses in the fire and doesn't melt. Mother Sallow says, "That's Court wax. It remembers." The Court will invite them again.
+- **[…burn it:](play:s03-refuse-invitation)** a grey seal hisses in the fire and doesn't melt. Mother Sallow says, "That's Court wax. It remembers." The Court will invite them again.
 
 ### Running the fights (Session 3)
 
@@ -282,5 +282,5 @@ Most tables won't fight tonight. These are here if they do. Both are written for
 - **The letter:** a true writ of passage for everyone it names.
 - **Evidence:** the page, the Court forms and the patrol entry. Keep them; the Dawn Order will want them in Session 6.
 - **Coin:** 600 to 900 gp if they sold the Heart. Nothing if they didn't.
-- **Gifts:** if they returned the Heart, Brannagh gives them a pilot-letter: any pilot of the Hall will carry them anywhere on the Mere, free, for as long as she runs it; if they earned [her Weather-Coat](play:p727-dnd-s03-weather-coat), it comes in the same goodbye. If Ossa rang, Mother Sallow gives the Ringer one of Davin's net-needles, carved bone, and says, "So you remember what you paid for." If the Choir is at rest, [her pitch-pipe](play:p727-dnd-s03-pitch-pipe) goes to a caster in that same goodbye: one goodbye each, not two.
+- **Gifts:** if they returned the Heart, Brannagh gives them a pilot-letter: any pilot of the Hall will carry them anywhere on the Mere, free, for as long as she runs it; if they earned [her Weather-Coat](play:p727-dnd-s03-weather-coat), it comes in the same goodbye. If Ossa rang, Mother Sallow gives the Ringer one of Davin's net-needles, carved bone, and says, "So you remember what you paid for." If the Choir is at rest, [her pitch-pipe](play:p727-dnd-s03-weather-coat) goes to a caster in that same goodbye: one goodbye each, not two.
 - **Heroic Inspiration:** to the Ringer who paid the Toll, to whoever told Ila the truth gently, and to anyone who protected Eld or Ila when it cost them something.

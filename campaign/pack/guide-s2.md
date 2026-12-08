@@ -69,8 +69,8 @@
 **If they…**
 - **[…sing:](play:s02-sing-response)** read "the singing stops, all at once, as if someone had laid a hand on it." Mark which characters sang with a dead person in mind. The Cantor will know.
 - **[…refuse to sing or mock it:](play:s02-refuse-song)** nothing attacks, but the ferry-folk turn their backs, and Mother Sallow says, "Then don't go on the water tonight." If they stole the Heart in Session 1 and haven't given it back, Sallow won't teach the hymn at all until they make amends: hand it back to Ila, and speak a dead person's name on the shore.
-- **[…try to stop the song with magic:](play:s02-magic-on-song)** the spell Silence doesn't stop it. The Drowned hear grief, not sound.
-- **[…try to wade in toward the voice:](play:s02-wade-to-voice)** the water is black and cold and goes deep fast. Mother Sallow catches a sleeve: "Not at night. Not without the answer."
+- **[…try to stop the song with magic:](play:s02-sing-response)** the spell Silence doesn't stop it. The Drowned hear grief, not sound.
+- **[…try to wade in toward the voice:](play:s02-stay-the-night)** the water is black and cold and goes deep fast. Mother Sallow catches a sleeve: "Not at night. Not without the answer."
 
 **Brother Hadrik Voss (optional complication).** Use him if your table likes arguing with allies. Halfway through the song, a grey-robed Faerûnian priest of Kelemvor walks down the shore swinging a smoking censer, a flask of holy water in his other hand.
 - *Voice:* low, certain. Quotes the Doomguide.
@@ -78,7 +78,7 @@
 - *Wants:* to bless the Mere and "lay the dead to rest," by force.
 - *First words:* "The Lord of the Dead does not permit the dead to linger. I will give them peace."
 - *Lines:* "These souls are owed judgment, not this endless keening." · "You would leave them singing in the cold forever?" · (if argued well) "...Judged. And remembered. Yes. The Doomguide says both."
-- **[Talking him down:](play:s02-stop-hadrik)** Influence, Charisma (Persuasion) DC 15. He's Indifferent. A Study check first, Intelligence (Religion) DC 12, about what Kelemvor actually teaches gives Advantage: Kelemvor's dead are owed judgment and remembrance, not erasure. Restraining him also works (the ferry-folk will thank you). Hold Person works too, but he's Hostile when it ends. Talked down with respect, he may [join the hymn](play:p727-act1-s02-hadrik-sings) and write every name of the Mere's dead in his prayer book; made a fool of, he [leaves with a grudge and a pen](play:p727-act1-s02-hadrik-shamed).
+- **[Talking him down:](play:p727-act1-s02-hadrik-sings)** Influence, Charisma (Persuasion) DC 15. He's Indifferent. A Study check first, Intelligence (Religion) DC 12, about what Kelemvor actually teaches gives Advantage: Kelemvor's dead are owed judgment and remembrance, not erasure. Restraining him also works (the ferry-folk will thank you). Hold Person works too, but he's Hostile when it ends. Talked down with respect, he may [join the hymn](play:p727-act1-s02-hadrik-sings) and write every name of the Mere's dead in his prayer book; made a fool of, he [leaves with a grudge and a pen](play:p727-act1-s02-hadrik-shamed).
 - **[If he pours the holy water:](play:s02-hadrik-pours)** the Choir rises angry and one Drowned Singer climbs out of the shallows for him. Singing the response hymn stops it at once. Mother Sallow steps between Hadrik and the Singer and takes 5 damage if nobody covers her. The Old Shore blames "the Loud Quarter."
 
 **How it ends.** The song fades, or stops for an hour, and the ferry-folk go home. Mother Sallow speaks to the party before she goes:
@@ -107,8 +107,8 @@
 
 **If they…**
 - **[…go without a pilot:](play:s02-row-to-ferry)** the drowned rooftops just under the surface are a maze. A Wisdom (Survival) check, DC 12. On a failure they still get there, but the skiff scrapes a roof, ships water, and wakes the eels early: the eels get a free first round. For a fuller journey, pilot or no pilot, run [the crossing as a skill challenge](play:p727-act1-s02-crossing-the-drowned-town) instead: four stages, four successes before three failures, and the read knot-cord counts as two.
-- **[…want to swim or wade the whole way:](play:s02-swim-whole-way)** it's half a mile of cold water. Frigid Water applies. Talk them into a boat, or let them, and count minutes.
-- **[…ask Brannagh about the Court:](play:s02-brannagh-court)** "The Court can't cross this water without my people. They know it. I know it. We're very polite to each other."
+- **[…want to swim or wade the whole way:](play:s02-row-to-ferry)** it's half a mile of cold water. Frigid Water applies. Talk them into a boat, or let them, and count minutes.
+- **[…ask Brannagh about the Court:](play:s02-ask-brannagh)** "The Court can't cross this water without my people. They know it. I know it. We're very polite to each other."
 
 **How it ends.** They push off.
 
@@ -175,7 +175,7 @@
 
 **What they can learn here:**
 - **Tam came to find a safe path to her and never arrived.** Free if anyone mentions Tam or Ila. This is another source on how Tam died; with Brannagh's or a Mere Memory, the Court's part is clear.
-- **[The Heart belongs in this bell.](play:s02-ask-about-tongue)** Free.
+- **[The Heart belongs in this bell.](play:s02-truth-to-cantor)** Free.
 - **A verse of Ossa's hymn,** if they answer truthfully: Advantage on the next saving throw against a Drowned Singer.
 - **The full release verse,** four lines that let a spirit set down its song, if someone shares a sincere memory of a person who has died. The player can keep the details private and describe only the feeling. If your table is shy, she accepts someone grieving on Ila's behalf.
 
@@ -183,9 +183,9 @@
 - **[…answer truthfully:](play:s02-truth-to-cantor)** she sings the name back. The water warms. She teaches the hymn verse.
 - **[…share a real memory of someone who died:](play:s02-grieve-to-cantor)** she teaches the release verse too. Give that player Heroic Inspiration.
 - **[…lie, or refuse her question:](play:s02-lie-to-cantor)** her eyes go dark and the Choir moves. See [the Drowned Singers](#drowned-singers-at-the-belfry). She keeps singing and doesn't join the fight.
-- **[…swim up to the bell:](play:s02-swim-to-bell)** she raises a hand and asks their purpose. Returning the Heart earns safe access. Attacking or scraping the bell after that warning makes a Singer intervene.
+- **[…swim up to the bell:](play:s02-dive-belfry)** she raises a hand and asks their purpose. Returning the Heart earns safe access. Attacking or scraping the bell after that warning makes a Singer intervene.
 - **[…brought the Heart and want to ring the bell tonight:](play:s02-ring-ossa-early)** let them; it's a wild and wonderful early choice. Before anyone fits the Heart, **warn the Ringer and wait for a yes**: "Ossa will take a memory of the dead from you, and it will be heavy. You won't know which until it's paid, and it can never be undone. If you say no, the bell doesn't ring and nothing is taken." You choose which memory after it rings (World wiki → 2.7 The Toll: a defining memory of someone who has died, gone for good). Ila may not be the Ringer; she's fourteen and has just lost her father, so if she's here she stands beside an adult who rings it. If they say yes, use the bell-ringing text in Session 3's plan, record the Toll in the Memory ledger, and record "They bring the Heart down and ring Ossa tonight" in Foresight.
-- **[…use a druid's swimming Wild Shape:](play:s02-wild-shape-dive)** no breath clock for the druid. The Cantor reads an animal shape as a lie until the druid changes back or a friend names them to her (a beast shape cannot speak).
+- **[…use a druid's swimming Wild Shape:](play:s02-dive-belfry)** no breath clock for the druid. The Cantor reads an animal shape as a lie until the druid changes back or a friend names them to her (a beast shape cannot speak).
 
 **How it ends.** They surface: with the verse, with a fight behind them, or with the bell rung. Row home. Go to Scene 6.
 
