@@ -210,7 +210,7 @@ Both fights are written for four level-3 characters. Foresight shows the 2024 di
 | 2:15 to 3:00 | Scene 4: Quill, and a fight if it happens |
 | 3:00 to 3:30 | Scene 5: the raid or the song; the closing question |
 
-- **Running long:** cut Scene 3 to a single person (Sela or Brannagh), or skip it and let Venn's note arrive at the inn instead. Skip the raid if Quill left happy.
+- **Running long:** cut Scene 3 to a single person (Sela or Brannagh), or skip it and let Venn's note arrive at the inn instead. Skip the raid if Quill left happy. **Core tonight:** [Cold open: they pull a drowning pilot out of the Mere](play:p727-act1-s01-man-overboard) · [They speak gently to Ila](play:s01-kind-to-ila) · [They ask Ila about her father](play:s01-ask-ila-father) · [They accept Mother Sallow's three-day bargain](play:s01-sallow-bargain) · [Social contest: they win the quota hearing on the doorstep](play:p727-act1-s01-quota-hearing) · [They lie to Quill](play:s01-lie-to-quill). Everything else on the play list is a drop-in: run it only if the table goes there.
 - **Running short:** add the Memory Shore visit, the Brass Lantern's Harper, or the Dawn Mission. Or let Quill's three households knock on the party's door asking for help. Or a game of [Motes and Bones](play:p727-act1-s01-motes-and-bones) at the Shuttered Bell, where a drunk off-duty Hushman, Edric Lusk, confesses he held the fork on Tam's patrol.
 - **If you need to stop early:** stop at the end of Scene 2, after Mother Sallow says "when they sing, you sing back." Ask the closing question anyway. Next time, start with Quill's lantern on the lane.
 

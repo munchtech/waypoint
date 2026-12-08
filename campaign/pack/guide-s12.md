@@ -205,7 +205,7 @@
 | 3:00 to 3:30 | Scene 5: will you listen? |
 
 - **Where to break:** straight after the first crack in the glass, or after he says "Then it stayed in the family."
-- **Running long:** skip Scene 1's options, and let Yara lead Hobb out.
+- **Running long:** skip Scene 1's options, and let Yara lead Hobb out. **Core tonight:** [They sit in the pews and listen](play:s12-sit-and-listen) · [They resist the sermon's pull](play:s12-resist-sermon) · [They argue with the Sexton](play:s12-argue) · [The disputation (answer the Sexton by his own rules)](play:p727-act3-s12-disputation) · [They lead the silent travelers out](play:s12-lead-out). Everything else on the play list is a drop-in: run it only if the table goes there.
 - **Running short:** start the confession.
 - **If you need to stop early:** stop on "Vesk. Then it stayed in the family."
 

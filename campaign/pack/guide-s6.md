@@ -174,7 +174,7 @@ Read Wren's box from the plan above. Then stop talking.
 | 3:15 to 3:30 | Level 4; the closing question |
 
 - **Where to break:** after the duel's verdict, before Bet's bakery. The confession lands better after a breath.
-- **Running long:** move Tessa's rescue to the start of Session 7.
+- **Running long:** move Tessa's rescue to the start of Session 7. **Core tonight:** [They take Captain Rook's commission](play:s06-take-commission) · [The oath-hearing: three questions for Haldric](play:p727-act2-s06-three-questions) · [They present Haldric's payments at the oath-duel](play:s06-present-evidence) · [They hear Wren's confession](play:s06-wren-confesses) · [They get Tessa out of the Hall of Tithes](play:s06-rescue-tessa). Everything else on the play list is a drop-in: run it only if the table goes there.
 - **Running short:** let the defeated knight's men come to the party that night with an offer or a threat.
 - **If you need to stop early:** stop at the verdict and ask the closing question.
 

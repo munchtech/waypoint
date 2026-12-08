@@ -287,7 +287,7 @@ Say to that player, "What do you feel?" Then read them, word for word, what they
 | 3:05 to 3:15 | The question |
 
 - **Where to break:** after Scene 4, always, before anyone decides anything.
-- **Running long:** cut the fight at round three; somebody gets a hand on the Key.
+- **Running long:** cut the fight at round three; somebody gets a hand on the Key. **Core tonight:** [The winter-moment figure waits with empty hands](play:s26-winter-figure-empty-hands) · [They stop Maudrin striking Ysh](play:s26-stop-the-strike) · [They talk with Maudrin at the bell](play:s26-parley-at-the-bell) · [They take the Key from Maudrin at the bell](play:s26-grapple-the-key) · [The party stands at the bell with the Key](play:s26-the-choice). Everything else on the play list is a drop-in: run it only if the table goes there.
 - **Running short:** go on into Session 27. There's nothing in the way.
 - **If you need to stop early:** stop on Maudrin's shaking hand.
 

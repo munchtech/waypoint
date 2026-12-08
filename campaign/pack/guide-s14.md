@@ -201,7 +201,7 @@
 | 2:50 to 3:30 | Scene 4: the thaw, the Toll, the question |
 
 - **Where to break:** at the top of the stair, before anyone steps under the bell.
-- **Running long:** let the stair cover all three checks, and skip the wolves once they're over sixty feet.
+- **Running long:** let the stair cover all three checks, and skip the wolves once they're over sixty feet. **Core tonight:** [They sneak past the guards](play:s14-sneak-guards) · [They fight the Spire's guards](play:s14-fight-guards) · [They climb the Frost Spire](play:s14-climb) · [They ring Hieme](play:s14-ring-hieme) · [Sing it whole (the gentle thaw)](play:p727-act3-s14-sing-it-whole) · [The melt-run (down before the Spire lets go)](play:p727-act3-s14-melt-run). Everything else on the play list is a drop-in: run it only if the table goes there.
 - **Running short:** start Session 15's first scene at sunrise.
 - **If you need to stop early:** stop with somebody's hand on the rope. Ask "Do you ring it?" and don't take an answer.
 

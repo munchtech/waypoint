@@ -275,7 +275,7 @@ Let each of them answer. It isn't a test. "That's all right," it says, to anythi
 | 3:00 to 3:15 | The question |
 
 - **Where to break:** straight after the first memory's written down.
-- **Running long:** no fight. Show the Key, say the name, or walk past with eyes shut.
+- **Running long:** no fight. Show the Key, say the name, or walk past with eyes shut. **Core tonight:** [Allies refuse to go down](play:s25-allies-refuse) · [They descend the stairs of the Hush](play:s25-descend) · [The Court's sealers hold the stairs](play:s25-sealers-on-the-stairs) · [They reach the bottom of the stairs](play:s25-reach-the-bottom). Everything else on the play list is a drop-in: run it only if the table goes there.
 - **Running short:** more voices. Each player makes one up for somebody else's character to hear.
 - **If you need to stop early:** stop on the landing. Nobody likes it, but it's a place.
 

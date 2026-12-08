@@ -18,7 +18,7 @@
 **What this session is about.** The thing that's holding the world together is tired, and it would like them to be quiet. It's the first person in the campaign to ask for nothing but rest, and they can't give it any.
 
 **Your goals tonight:**
-- **State the price of the stairs before anyone takes a step.** Then count. New in 7.27: you can run the descent as [the forgetting stairs](play:p727-act4-s18b-forgetting-stairs), a skill challenge with a counter for every step, and halfway down [the stone shivers with dry thunder](play:p727-act4-s18b-thunder-in-the-stone) from the mountain they didn't go to.
+- **State the price of the stairs before anyone takes a step.** Then count. New in 7.27: you can run the descent as [the forgetting stairs](play:p727-act4-s18b-forgetting-stairs), with a counter for every step and a small question every five, and halfway down [the stone shivers with dry thunder](play:p727-act4-s18b-thunder-in-the-stone) from the mountain they didn't go to.
 - Let each player hear the Hush in their own voice, and answer it.
 - Have Corin's whole offer, if they haven't had it: his plan, and the part that frightens him.
 - End on the question: **"What did the Hush ask of you?"** Then stop.
@@ -222,7 +222,7 @@ They can walk round it. They can't ring it; there's a place for the Key, and it'
 | 3:10 to 3:20 | The question |
 
 - **Where to break:** on the light coming up.
-- **Running long:** cut the step questions to three.
+- **Running long:** cut the step questions to three. **Core tonight:** [They pass the Hush Cult at the stairs](play:s18b-pass-the-cult) · [They walk a few steps down to the Hush](play:s18b-few-steps) · [The forgetting stairs](play:p727-act4-s18b-forgetting-stairs) · [They ask the Hush a question](play:s18b-ask-the-hush) · [Corin comes up the shrine stairs](play:s18b-corin-arrives). Everything else on the play list is a drop-in: run it only if the table goes there.
 - **Running short:** let Lumen come down to nineteen with them, to meet Corin.
 - **If you need to stop early:** stop at step nineteen with the counter under your finger.
 

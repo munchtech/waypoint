@@ -2,10 +2,10 @@
  "flags": [
   {"id": "act3_second_verse", "group": "Bells", "label": "Maren's second verse (the thaw song)", "initial": "none",
    "options": [{"id": "none", "label": "Not learned"}, {"id": "learned", "label": "Learned by heart"}],
-   "help": "Set when the party learns the Talla thaw song's lost second verse from Maren (p727-act3-s11-second-verse). Read in S12 (it holds the sermon off) and S14 (the thaw wakes the Stilled whole). A song that ends rising wakes instead of lulling."},
+   "help": "Set when the party learns the Talla thaw song's lost second verse from Maren (Learn the second verse (Maren's thaw song)). Read in S12 (it holds the sermon off) and S14 (the thaw wakes the Stilled whole). A song that ends rising wakes instead of lulling."},
   {"id": "act3_rose", "group": "People", "label": "Teo's glass rose (Yara's brother's laugh)", "initial": "none",
    "options": [{"id": "none", "label": "Still Yara's, unopened"}, {"id": "kept", "label": "Given to the party to carry"}, {"id": "opened", "label": "Opened on the Spire crown"}],
-   "help": "Yara trusts the party with the rose in S10 (p727-act3-s10-teos-rose); they open it with her on the Spire crown in S14 (p727-act3-s14-teos-laugh)."},
+   "help": "Yara trusts the party with the rose in S10 (Teo's rose (Yara's brother's laugh)); they open it with her on the Spire crown in S14 (Teo's laugh at the top of the world)."},
   {"id": "act3_warmhouse", "group": "Pellmoor and the Seam", "label": "The Warm House at Yara's camp", "initial": "none",
    "options": [{"id": "none", "label": "Not built"}, {"id": "begun", "label": "Begun (walls and stove)"}, {"id": "raised", "label": "Raised (roof, beds for forty)"}],
    "help": "A hall the party builds at Yara's camp (not the party's Bastion, which is the Chapel-House in Pellmoor). Begun in S10, roofed in S13; in S15 the thawed Stilled have somewhere to sleep, and Glassreach has a safe house for Acts IV and V."},
@@ -20,12 +20,12 @@
    "help": "The Stilled judge the man whose tuning froze them (S15). Deferred if the Court took him: the Stilled will ask for him back."},
   {"id": "act3_orders", "group": "People", "label": "The envoy's sealed orders", "initial": "none",
    "options": [{"id": "none", "label": "Still in the envoy's satchel"}, {"id": "stolen", "label": "Stolen by the party"}],
-   "help": "Maudrin's own order that the thawed Stilled be counted to the Tithe as unclaimed persons. Lifted from the envoy's camp in S15 (p727-act3-s15-envoys-satchel). Proof for the summit."},
+   "help": "Maudrin's own order that the thawed Stilled be counted to the Tithe as unclaimed persons. Lifted from the envoy's camp in S15 (Lift the envoy's orders (heist on the south camp)). Proof for the summit."},
   {"id": "act3_deserter", "group": "People", "label": "Hushman Osk Merrow, who heard the bell", "initial": "none",
    "options": [{"id": "none", "label": "Still in the escort"}, {"id": "joined", "label": "Deserted to the party"}, {"id": "home", "label": "Deserted and went home"}],
-   "help": "One of Isolde's escort heard Hieme ring from the road and hasn't spoken since (S15, p727-act3-s15-hushman-who-heard)."},
+   "help": "One of Isolde's escort heard Hieme ring from the road and hasn't spoken since (S15, The Hushman who heard the bell)."},
   {"id": "act3_alarm", "group": "Clocks", "label": "Envoy's camp alarm (heist)", "initial": 0, "max": 4,
-   "help": "Ticks once for each failed check during the heist on the envoy's camp (p727-act3-s15-envoys-satchel). It's only for that night.",
+   "help": "Ticks once for each failed check during the heist on the envoy's camp (Lift the envoy's orders (heist on the south camp)). It's only for that night.",
    "thresholds": [{"at": 2, "text": "The Heart-Hound is let off its chain and starts quartering the camp."}, {"at": 4, "text": "The camp wakes: The envoy's camp, roused (Combat tab)."}]}
  ]
 }

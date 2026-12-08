@@ -6,7 +6,7 @@
 
 ### Before you start (Session 3)
 
-**Level:** four characters at level 3. No level-up tonight, even after the big choice. Level 4 comes after the Hallowmere investigation (Session 6). **New pages for tonight (7.27):** Ondra's Pearl · Landing House strongroom · Tam's line · The Chapel-House (Bastion) · Ringers' Heirlooms.
+**Level:** four characters at level 3. No level-up tonight, even after the big choice. Level 4 comes after the Hallowmere investigation (Session 6). **New pages for tonight (7.27):** Ondra's Pearl · Landing House strongroom · Tam's line · The Chapel-House (Bastion) · Ringers' Heirlooms. **Growth:** Act I ends tonight: each character names their Want, the first step on Growing Your Characters.
 
 **Check the world state first.** Open Foresight and look at four facts. They decide which scenes run:
 - **Ossa's Heart:** with Ila or the party (the full choice in Scene 5), with the Court (the choice is how to get it back), at the bell already (they rang Ossa in Session 2: skip Scenes 5 and 6), or sold to Venn (Scene 5 becomes the Gilded Heron).
@@ -248,7 +248,7 @@ Most tables won't fight tonight. These are here if they do. Both are written for
 | 2:30 to 3:15 | Scene 6: the bell, or the *Gilded Heron* |
 | 3:15 to 3:30 | Scene 7: the letter, and the closing question |
 
-- **Running long:** cut Scene 4. If they choose to return the Heart late in the evening, stop at the top of the ferry-stair and start Session 4 with the descent.
+- **Running long:** cut Scene 4. If they choose to return the Heart late in the evening, stop at the top of the ferry-stair and start Session 4 with the descent. **Core tonight:** [They search Brother Eld's desk](play:s03-search-eld) · [They tell Ila the truth about her name on the list](play:s03-comfort-ila) · [They work out how Tam Harrow died](play:s03-tam-solved) · [They return the Heart to the Mere](play:s03-return-tongue) · [They ring Ossa](play:s03-ring-ossa) · [They accept the Chancellor's invitation](play:s03-accept-invitation). Everything else on the play list is a drop-in: run it only if the table goes there.
 - **Running short:** let Brother Eld come to them and ask for help warning the other families on the list. Add a farewell at the Shuttered Bell, where Dorra Pell names every ship that brought each character ([the farewell supper](play:p727-act1-s03-farewell-supper): one moment and one Old Shore favour per character). Run both Scene 4 knocks.
 - **If you need to stop early:** stop right after the choice in Scene 5. Ask "What will you carry to Hallowmere?" Next session opens with the bell or the road, and then the letter.
 
@@ -282,5 +282,5 @@ Most tables won't fight tonight. These are here if they do. Both are written for
 - **The letter:** a true writ of passage for everyone it names.
 - **Evidence:** the page, the Court forms and the patrol entry. Keep them; the Dawn Order will want them in Session 6.
 - **Coin:** 600 to 900 gp if they sold the Heart. Nothing if they didn't.
-- **Gifts:** if they returned the Heart, Brannagh gives them a pilot-letter: any pilot of the Hall will carry them anywhere on the Mere, free, for as long as she runs it. If Ossa rang, Mother Sallow gives the Ringer one of Davin's net-needles, carved bone, and says, "So you remember what you paid for."
+- **Gifts:** if they returned the Heart, Brannagh gives them a pilot-letter: any pilot of the Hall will carry them anywhere on the Mere, free, for as long as she runs it; if they earned [her Weather-Coat](play:p727-dnd-s03-weather-coat), it comes in the same goodbye. If Ossa rang, Mother Sallow gives the Ringer one of Davin's net-needles, carved bone, and says, "So you remember what you paid for." If the Choir is at rest, [her pitch-pipe](play:p727-dnd-s03-pitch-pipe) goes to a caster in that same goodbye: one goodbye each, not two.
 - **Heroic Inspiration:** to the Ringer who paid the Toll, to whoever told Ila the truth gently, and to anyone who protected Eld or Ila when it cost them something.

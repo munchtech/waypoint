@@ -6,7 +6,7 @@
 
 ### Before you start (Session 11)
 
-**Level:** four characters at level 5. **New pages for tonight (7.27):** The Warm House · Sefa Lorne · Act III Treasures with Stories.
+**Level:** four characters at level 5. **New pages for tonight (7.27):** The Warm House · Sefa Lorne · Act III Treasures with Stories. **Growth:** Tonight's personal beat is the Turn step on Growing Your Characters.
 
 **Check the world state first.** Four facts change tonight:
 - **Yara's map:** do they have it? It gives advantage on Stealth here and Survival everywhere in the glass.
@@ -199,7 +199,7 @@ Choose who sees it before you start: the character whose story is most tied to t
 | 3:00 to 3:30 | Scene 4: the second stream, and the question |
 
 - **Where to break:** after Wyn takes Maren's hand.
-- **Running long:** if Maren takes more than an hour, skip the wolves. Let them sneak through at advantage and end on the bank.
+- **Running long:** if Maren takes more than an hour, skip the wolves. Let them sneak through at advantage and end on the bank. **Core tonight:** [A character sees themselves in the glass](play:s11-winter-moment) · [They wake a Stilled adult slowly and kindly](play:s11-wake-gently) · [Learn the second verse (Maren's thaw song)](play:p727-act3-s11-second-verse) · [They damage the glass around a Stilled adult](play:s11-crack-adult) · [They talk the waking Stilled down](play:s11-ambush-calm) · [The ringing stones (the second stream puzzle)](play:p727-act3-s11-ringing-stones). Everything else on the play list is a drop-in: run it only if the table goes there.
 - **Running short:** let them wake a second person, by a ribbon they choose. Or cross the stream.
 - **If you need to stop early:** stop after Maren's song.
 

@@ -244,7 +244,7 @@
 | 3:00 to 3:10 | The question |
 
 - **Where to break:** when the birds go up along the ridge.
-- **Running long:** let a friend break the line. One good description, and Rushe folds the paper up.
+- **Running long:** let a friend break the line. One good description, and Rushe folds the paper up. **Core tonight:** [They ring Thrane as their second bell](play:s21-ring-thrane-second) · [They ring Mirel as their second bell](play:s21-ring-mirel-second) · [They return Thrane's Heart to Kessa](play:s21-return-tongue) · [A Court patrol arrives as the bell sounds](play:s21-court-patrol-arrives) · [Rushe can’t go back](play:p727-act4-s21-rushe-cant-go-back). Everything else on the play list is a drop-in: run it only if the table goes there.
 - **Running short:** spend longer in Scene 3, and let them answer the bronze bead.
 - **If you need to stop early:** stop on the ridge, with the grey line on it. Open next time with Rushe reading.
 

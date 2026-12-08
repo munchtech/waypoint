@@ -209,7 +209,7 @@ Ask each player what's hanging on their nail. Write it down.
 | 3:10 to 3:20 | The question |
 
 - **Where to break:** at dusk, when Pip won't go to sleep.
-- **Running long:** two visits in Scene 2, not four.
+- **Running long:** two visits in Scene 2, not four. **Core tonight:** [They tell the Cult its rest is killing the Hush](play:s17b-talk-cult) · [The Cult is not convinced](play:s17b-cult-unconvinced) · [They accept the Hush Cult's rest](play:s17b-accept-rest) · [They slip past the circle to the stairs](play:s17b-sneak-past-cult) · [They refuse the Cult and fight](play:s17b-refuse-cult). Everything else on the play list is a drop-in: run it only if the table goes there.
 - **Running short:** wake bed two hundred and twelve.
 - **If you need to stop early:** stop after Lumen's read the price. Send them home to think about it.
 

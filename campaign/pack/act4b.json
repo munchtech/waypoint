@@ -61,7 +61,7 @@
    "sessionId": "sb-742e25b3e3af8fbf",
    "title": "The Key leaves the palace vault",
    "style": "Exploration",
-   "likelihood": "Likely",
+   "likelihood": "Possible",
    "why": "Only when Maudrin was marked as marching but the Key was never recorded as leaving.",
    "tells": "Maudrin has marched and the Key still shows the palace.",
    "readAloud": "The palace vault stands open and empty. Ansel Quay is dusting the shelf where the case used to sit.",
@@ -114,7 +114,7 @@
    "sessionId": "sb-742e25b3e3af8fbf",
    "title": "They tell Kessa the Key can't cure him",
    "style": "Roleplay",
-   "likelihood": "Possible",
+   "likelihood": "Likely",
    "why": "Kessa believes the Key will heal his lightning-sickness (H-21), and he deserves the truth.",
    "tells": "Kessa is alive and asks about the Key.",
    "readAloud": "Kessa laughs, and then stops laughing, and looks at his blackened hands for a long time. \"Well. Then I'd better die somewhere with weather.\"",
@@ -239,7 +239,7 @@
    "sessionId": "sb-742e25b3e3af8fbf",
    "title": "Old Patient and the Wardens guard the fresh stones",
    "style": "Combat",
-   "likelihood": "Likely",
+   "likelihood": "Possible",
    "why": "The first cutters carved a golem to haul their blocks. The Court kept it, and taught it to guard them.",
    "tells": "They reach the cutting floor (area 7), by the bucket-crane or the galleries.",
    "readAloud": "The grey giant by the lead cases lifts its head, slowly, like an old man who has heard his name. Dust runs off its shoulders. The two Wardens beside it reach for their mauls.",
@@ -557,7 +557,7 @@
    "id": "s22-ally-dawn-order",
    "title": "Rook and the Dawn Order stand with the party",
    "style": "Roleplay",
-   "likelihood": "Likely",
+   "likelihood": "Possible",
    "why": "Rook won the duel, and her knights owe the party.",
    "tells": "Players list who owes them.",
    "readAloud": "Captain Dessa Rook arrives at dusk with forty knights, mud to the thigh.",
@@ -593,11 +593,11 @@
    "id": "s22-ally-ironhorn",
    "title": "The Ironhorn ride for the party",
    "style": "Roleplay",
-   "likelihood": "Likely",
+   "likelihood": "Possible",
    "why": "The oath was kept; Kessa remembers.",
    "tells": "The oath is kept and Kessa lives.",
    "readAloud": "The earth shakes before you see them: Kessa on a brown horse, bronze wire glinting, a thousand riders behind.",
-   "response": "Kessa and Yenna's riders cut the Hushmen's retreat and charge the rear. Objective: cut the retreat. +1 on the allies clock.",
+   "response": "Kessa and Yenna's riders cut the Hushmen's retreat and charge the rear. Objective: cut the retreat. +1 on the allies clock. (If the moot voted to ride, the riders come as in The Ironhorn ride instead.)",
    "rules": "",
    "consequence": "The Ironhorn stand with the party.",
    "later": "S23: the retreat is cut. S28: Kessa's last storm.",
@@ -617,6 +617,13 @@
       "alive",
       "eased"
      ]
+    },
+    {
+     "flag": "act4_moot",
+     "not": [
+      "ride",
+      "split"
+     ]
     }
    ],
    "effects": [
@@ -634,7 +641,7 @@
    "why": "The lamp reached Yenna, but Kessa is dead or the oath is not kept.",
    "tells": "Yenna is the party's friend.",
    "readAloud": "Yenna rides in at the head of fifty riders, her father's lamp tied to her saddle, humming.",
-   "response": "Half the clan, Yenna's, cut the Hushmen's retreat. Fewer riders, same objective. +1 on the allies clock.",
+   "response": "Half the clan, Yenna's, cut the Hushmen's retreat. Fewer riders, same objective. +1 on the allies clock. (If the moot voted to ride, Yenna rides in The Ironhorn ride instead.)",
    "rules": "",
    "consequence": "Yenna's riders stand with the party.",
    "later": "S23: the retreat is cut. S28: the lamp is set on her tent.",
@@ -653,6 +660,13 @@
      "not": [
       "kept"
      ]
+    },
+    {
+     "flag": "act4_moot",
+     "not": [
+      "ride",
+      "split"
+     ]
     }
    ],
    "effects": [
@@ -666,7 +680,7 @@
    "id": "s22-ally-bellwrights",
    "title": "The Bellwrights bring their hounds",
    "style": "Roleplay",
-   "likelihood": "Likely",
+   "likelihood": "Possible",
    "why": "Corin trusts the party.",
    "tells": "Corin is an ally.",
    "readAloud": "Corin comes up the road with a cart of half-finished bells and four Tongue-Hounds that heel to him.",
@@ -959,7 +973,7 @@
    "id": "s22-rook-returns-the-tongues",
    "title": "Rook returns the armory Tongues",
    "style": "Roleplay",
-   "likelihood": "Likely",
+   "likelihood": "Possible",
    "why": "Rook won the duel and holds the armory.",
    "tells": "Rook arrives with her knights.",
    "readAloud": "Rook unwraps a bundle of oilcloth. “These were never the Order's to keep.”",
@@ -1370,7 +1384,7 @@
    "id": "s23-pc-drops",
    "title": "A character drops at the Strike",
    "style": "Combat",
-   "likelihood": "Likely",
+   "likelihood": "Possible",
    "why": "High damage hits.",
    "tells": "A character falls.",
    "readAloud": "Your friend lies in the grass, and the Hushmen's gloves are still raised.",
@@ -1843,7 +1857,7 @@
    "sessionId": "sb-007cc9c6ed7fecff",
    "title": "They march inside Maudrin's column",
    "style": "Roleplay",
-   "likelihood": "Likely",
+   "likelihood": "Possible",
    "why": "Court agents are not outside the Strike; they are part of it.",
    "tells": "The party still works for the Court when the Court marches on the Tor.",
    "readAloud": "Maudrin rides beside them under the grey banner. \"Stay close,\" she says. \"If this goes badly I want someone I trust near the Key.\"",
@@ -1903,7 +1917,7 @@
    "sessionId": "sb-742e25b3e3af8fbf",
    "title": "The Charter fleets send marines to the Tor",
    "style": "Combat",
-   "likelihood": "Likely",
+   "likelihood": "Possible",
    "why": "A Landing that holds under the party's Charter owes them.",
    "tells": "The Seam is held when the party counts who comes.",
    "readAloud": "They come up the Tor road in red coats and blue, out of step, singing a song nobody in Corvane knows.",
@@ -1933,7 +1947,7 @@
    "sessionId": "sb-007cc9c6ed7fecff",
    "title": "Foreign marines march with the Court",
    "style": "Combat",
-   "likelihood": "Likely",
+   "likelihood": "Possible",
    "why": "The Court bought soldiers at the Landing.",
    "tells": "The Seam is lost when the Court marches.",
    "readAloud": "Among the grey coats there are red ones, and a sergeant shouting orders in Common with a Waterdeep accent.",
@@ -1958,7 +1972,7 @@
    "sessionId": "sb-742e25b3e3af8fbf",
    "title": "The sleepers of the Sleeping Hall walk to the Tor",
    "style": "Roleplay",
-   "likelihood": "Likely",
+   "likelihood": "Possible",
    "why": "Four hundred years of listeners, and the Hush has asked them to get up for its sworn.",
    "tells": "The party is sworn to the Sleeping Hall when it counts who comes.",
    "readAloud": "They come down the road in nightgowns and old-fashioned coats, barefoot, holding hands, perfectly calm. Brother Lull is at the back with the blankets.",
@@ -1988,7 +2002,7 @@
    "sessionId": "sb-742e25b3e3af8fbf",
    "title": "The Court isn't ready for them",
    "style": "Combat",
-   "likelihood": "Likely",
+   "likelihood": "Possible",
    "why": "They came early, and it shows.",
    "tells": "They skipped the second road (s20-march-short-handed).",
    "readAloud": "The Tor's new wall stops at waist height. Masons drop their trowels and run. Somewhere above, someone is ringing an alarm bell, badly.",
@@ -2013,7 +2027,7 @@
    "sessionId": "sb-007cc9c6ed7fecff",
    "title": "Treasure: the Court's lead-lined trunks",
    "style": "Exploration",
-   "likelihood": "Likely",
+   "likelihood": "Possible",
    "why": "Nine wagons and nobody guarding them. The Court carried its best things in lead, so nothing would hum on the road.",
    "tells": "The Strike is over and they open the wagons.",
    "readAloud": "The last trunk is heavier than the rest. Under the lead lid, wrapped in grey felt: a round shield of dull black stone, two bottles that glow faintly red, and a purse that has not been opened since Hallowmere.",

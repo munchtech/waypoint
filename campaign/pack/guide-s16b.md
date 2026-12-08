@@ -218,7 +218,7 @@
 | 3:15 to 3:25 | The question |
 
 - **Where to break:** when they've chosen where to sleep, before anyone rolls.
-- **Running long:** use two Sleepless.
+- **Running long:** use two Sleepless. **Core tonight:** [Bed sixty and the grey socks](play:p727-act4-s16b-bed-sixty) · [They ring Mirel as soon as they reach the bell](play:s16b-ring-mirel-now) · [They bargain with the Librarian's courier for Mirel's Heart](play:s16b-courier-bargain) · [They take a long rest on Vael Tor](play:s16b-rest-on-tor) · [They fight the Sleepless](play:s16b-fight-sleepless). Everything else on the play list is a drop-in: run it only if the table goes there.
 - **Running short:** explore the foundry. The seven moulds are still there. One's much bigger than the rest, and it's been cleaned.
 - **If you need to stop early:** stop on the read-aloud with the thing at the edge of the firelight.
 

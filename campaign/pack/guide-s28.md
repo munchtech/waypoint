@@ -6,7 +6,7 @@
 
 ### Before you start (Session 28)
 
-**Level:** four characters at level 11. Nobody'll check. **New pages for tonight (7.27):** Finale Ledger: Who Comes Back · The Grey Vault, Area by Area · The Chapel-House (Bastion) · Games, Wagers and Jobs.
+**Level:** four characters at level 11. Nobody'll check. **New pages for tonight (7.27):** Finale Ledger: Who Comes Back · The Grey Vault, Area by Area · The Chapel-House (Bastion) · Games, Wagers and Jobs. **Growth:** Ask everyone the Become question from Growing Your Characters before the epilogue.
 
 **First, which ending was it?** It changes what you run.
 - **The Concord or the Second Dawn:** all five scenes, as they're written.
@@ -273,7 +273,7 @@
 | 2:30 to 2:45 | The closing question |
 
 - **Where to break:** between the two people, while everybody's still smiling.
-- **Running long:** "And what happened to…?" Answer in a sentence.
+- **Running long:** "And what happened to…?" Answer in a sentence. **Core tonight:** [They return the Tithed memories](play:s28-return-jars) · [They return to Pellmoor](play:s28-ledger) · [They decide who rules the Ninefold Shore](play:s28-who-rules) · [They see the Stormwall open](play:s28-new-world) · [Rebuild around what survived](play:s28-remake-rebuild) · [The last night](play:s28-last-night). Everything else on the play list is a drop-in: run it only if the table goes there.
 - **Running short:** ask who they haven't seen. There's always somebody.
 - **If you need to stop early:** ask the closing question anyway.
 

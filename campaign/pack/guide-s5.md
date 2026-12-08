@@ -173,7 +173,7 @@
 | 3:10 to 3:30 | Out, or the alarm; the closing question |
 
 - **Where to break:** after the Librarian, before they decide how to get into the vault, so they can plan the heist over the break.
-- **Running long:** let Lysse find the label by morning and skip the Librarian; Mirel's Heart waits for a second visit (Session 9).
+- **Running long:** let Lysse find the label by morning and skip the Librarian; Mirel's Heart waits for a second visit (Session 9). **Core tonight:** [Casing the vault: legwork and flashbacks](play:p727-act2-s05-heist-legwork) · [They pay the Librarian for the diary's label](play:s05-ask-the-label) · [They take Edda Thorne's diary](play:s05-take-diary) · [They open a memory jar of their own](play:s05-open-own-jar) · [They take Calla's Heart from HARVEST, WITHHELD](play:s05-take-calla) · [They take the Tithe-Ledger or Ansel's copy](play:s05-take-ledger). Everything else on the play list is a drop-in: run it only if the table goes there.
 - **Running short:** let them read the diary to Lysse at Bet's bakery afterwards, and play her face as she hears it. Or run [Lysse opens her own jars](play:p727-act2-s05-lysse-inquiries).
 - **If you need to stop early:** stop at the vault door, as it closes. Next session opens inside.
 

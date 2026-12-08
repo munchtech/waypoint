@@ -221,7 +221,7 @@ Let him fuss at them for a minute. He checks their boots. He asks who's in charg
 | 3:20 to 3:30 | The question |
 
 - **Where to break:** at the wide door, when the metal starts to sing.
-- **Running long:** skip the riders, and ask the question from the ridge.
+- **Running long:** skip the riders, and ask the question from the ridge. **Core tonight:** [The Remembrancer’s wagon on the Brass Road](play:p727-act4-s16a-tithe-wagon) · [They carry Old Garrow's lamp](play:s16a-carry-lamp) · [They loot the storm-stone vault](play:s16a-storm-vault) · [The golems stand aside for the lamp](play:s16a-golem-stands-aside) · [An Ironhorn patrol challenges them on the Brass Road](play:s16a-ironhorn-patrol). Everything else on the play list is a drop-in: run it only if the table goes there.
 - **Running short:** let them dig Garrow out and bury him. Ask who says something. Or, on their first night in Ironhorn country, play [a lullaby on the west wind](play:p727-act4-s16a-the-other-road): the road they didn't take, getting worse.
 - **If you need to stop early:** stop at the mouth of the mine, with the lamp in somebody's hand. The riders open next session.
 

@@ -288,7 +288,7 @@ Insight DC 15 off him or Isolde, or let a player guess: the Key's hum used to ho
 | 3:05 to 3:15 | The question |
 
 - **Where to break:** when Linnet says "several somebodies".
-- **Running long:** no ambush. They watch the column go by, and that's enough. Or open Session 23 with the Quiet Quarry.
+- **Running long:** no ambush. They watch the column go by, and that's enough. Or open Session 23 with the Quiet Quarry. **Core tonight:** [They read Edda Thorne's account of the Quiet Night](play:s22-read-notes) · [They tell Kessa the Key can't cure him](play:s22-tell-kessa) · [Why Maudrin leaves Hallowmere now](play:s22-why-maudrin-marches) · [They call in their allies](play:s22-gather-allies) · [The Quiet Quarry: spoil the Wardens' stones](play:s22-quiet-quarry). Everything else on the play list is a drop-in: run it only if the table goes there.
 - **Running short:** the long way through the Quiet Quarry, or soup. Put two allies next to each other who've never met, and let the players listen. (Tolla and a Stilled. Rook and Isolde. Corin and the Librarian.)
 - **If you need to stop early:** stop with the barn full.
 

@@ -212,7 +212,7 @@ Then, unless she's their informant or Tristan came instead, she says the plan's 
 | 3:20 to 3:30 | The question |
 
 - **Where to break:** when somebody says "There are horses on the track."
-- **Running long:** fold the request into the thaw. Never cut the road.
+- **Running long:** fold the request into the thaw. Never cut the road. **Core tonight:** [They help the waking Stilled](play:s15-help-stilled) · [The Thaw Tribunal (the Stilled judge Imber)](play:p727-act3-s15-the-tribunal) · [They refuse Isolde's demand](play:s15-refuse-isolde) · [They head east for Brassfall](play:s15-road-brassfall) · [They head for Vael Tor](play:s15-road-vael-tor). Everything else on the play list is a drop-in: run it only if the table goes there.
 - **Running short:** let each player say one thing to a person they've helped, on the way out.
 - **If you need to stop early:** stop when Isolde leaves. Ask the road question by message, between sessions.
 

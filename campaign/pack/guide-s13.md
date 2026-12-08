@@ -179,7 +179,7 @@
 | 3:20 to 3:30 | The warning, and who carries it |
 
 - **Where to break:** after "It was quiet."
-- **Running long:** let Yara's saw free him while they talk about the Key.
+- **Running long:** let Yara's saw free him while they talk about the Key. **Core tonight:** [They listen to the whole confession](play:s13-listen-confession) · [They ask him about the Key](play:s13-ask-about-key) · [They break the glass and free Imber](play:s13-free-sexton) · [They take care of the freed Imber](play:s13-escort-imber) · [Imber's tuning fork (for the one who answered him)](play:p727-act3-s13-imbers-fork). Everything else on the play list is a drop-in: run it only if the table goes there.
 - **Running short:** let Imber ask each character one question on the walk.
 - **If you need to stop early:** stop when he lifts the crown.
 

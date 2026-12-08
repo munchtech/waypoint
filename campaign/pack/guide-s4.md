@@ -200,7 +200,7 @@ Most tables won't fight tonight. All three are written for four level-3 characte
 | 2:50 to 3:30 | The first night in the city; the closing question |
 
 - **Where to break:** after Maudrin has spoken to every character and before she asks them out to the terrace. Never during Haldric's escort.
-- **Running long:** cut the first night. End on the terrace, with her offer answered, and ask the closing question there.
+- **Running long:** cut the first night. End on the terrace, with her offer answered, and ask the closing question there. **Core tonight:** [They give the courtesy memory at the gate](play:s04-give-courtesy-memory) · [Maudrin learns their names](play:p727-act2-s04-maudrin-asks-names) · [Maudrin quotes Quill's report back to them](play:p727-act2-s04-maudrin-quotes-report) · [They accept Maudrin's bargain for Ossa's Heart](play:s04-bargain-accept) · [They refuse Maudrin's bargain](play:s04-bargain-refuse) · [Ossa's Heart went back to the Mere](play:s04-assembly-after-ossa). Everything else on the play list is a drop-in: run it only if the table goes there.
 - **Running short:** let Isolde invite one character to her carriage afterwards and trade one secret for one secret. Or let Rook's messenger find them at their inn. 7.27: run that as [the game of three secrets](play:p727-act2-s04-isolde-game).
 - **If you need to stop early:** stop when Maudrin arrives at the masque. Next session opens with her going round the room.
 

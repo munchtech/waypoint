@@ -247,7 +247,7 @@
 | 3:15 to 3:30 | Scene 7: the sermon, and the question |
 
 - **Where to break:** after Wyn, before the path.
-- **Running long:** skip the sailor; he'll keep. Cut the path to its box.
+- **Running long:** skip the sailor; he'll keep. Cut the path to its box. **Core tonight:** [They push into the glass without proper gear](play:s10-extreme-cold) · [Crossing the Rime Pan (thin ice)](play:p727-act3-s10-singing-pan) · [They befriend Yara Thenn](play:s10-befriend-yara) · [They meet Wyn Talla at Yara's camp](play:s10-meet-wyn) · [They free the Stilled child](play:s10-wake-the-child). Everything else on the play list is a drop-in: run it only if the table goes there.
 - **Running short:** let them cut a glass-flower for Yara. Sleight of Hand DC 14, and whoever does it sees the moment inside: you make it up, something small and happy.
 - **If you need to stop early:** stop the moment the child asks "Is it still winter out there?"
 

@@ -213,7 +213,7 @@ Influence, Persuasion DC 15, and only with a real alternative: he'll agree not t
 | 3:15 to 3:25 | The question |
 
 - **Where to break:** when he unties the string.
-- **Running long:** cut the tavern to its read-aloud and the hatch.
+- **Running long:** cut the tavern to its read-aloud and the hatch. **Core tonight:** [They study Corin's workshop](play:s18a-explore-workshop) · [They copy or steal Edda's Notes](play:s18a-copy-notes) · [They argue with Corin about the price](play:s18a-argue-with-corin) · [They agree to help Corin](play:s18a-meet-corin) · [They refuse Corin](play:s18a-refuse-corin). Everything else on the play list is a drop-in: run it only if the table goes there.
 - **Running short:** cast a bell together. Ask what it'll be used for. Or let [Corin hear the Tor go flat](play:p727-act4-s18a-the-tor-sings-flat): the road they didn't take, getting worse.
 - **If you need to stop early:** stop at "the whole name." Put the spoon down.
 

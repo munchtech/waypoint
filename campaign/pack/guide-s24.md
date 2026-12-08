@@ -6,7 +6,7 @@
 
 ### Before you start (Session 24)
 
-**Level:** four characters at level 10. They go up to **level 11** when the summit's settled. **New pages for tonight (7.27):** The Road Up and the Hush Shrine, as Lairs · Finale Ledger: Who Comes Back · Boss Fights.
+**Level:** four characters at level 10. They go up to **level 11** when the summit's settled. **New pages for tonight (7.27):** The Road Up and the Hush Shrine, as Lairs · Finale Ledger: Who Comes Back · Boss Fights. **Growth:** Anyone who has not had the Cost step on Growing Your Characters gets it tonight.
 
 **Check the world state first.** It decides who's standing in the ring.
 - **The Key.** With Maudrin: she's **the Keeper of the Seventh,** and she'll fight. With the party: she'll talk. Run Scene 2, and you may never need Scene 4.
@@ -325,7 +325,7 @@ Read out half a line of one, if they open it. *"You came fourth in the tilting t
 | 3:05 to 3:15 | The question |
 
 - **Where to break:** when the Final Offer's on the table and nobody's answered.
-- **Running long:** Maudrin goes down at the start of round three, whatever her Hit Points are.
+- **Running long:** Maudrin goes down at the start of round three, whatever her Hit Points are. **Core tonight:** [The allies hold the stones](play:s24-allies-hold-the-stones) · [They talk with Maudrin instead of fighting](play:s24-negotiate) · [They fight Maudrin at the summit](play:s24-fight-maudrin) · [Maudrin goes down the stairs](play:s24-maudrin-flees-down) · [The Court remnant holds the stones](play:s24-remnant). Everything else on the play list is a drop-in: run it only if the table goes there.
 - **Running short:** more of Scene 2. Let each player ask her one thing. She'll answer.
 - **If you need to stop early:** stop on "Shall we begin?"
 

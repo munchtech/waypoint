@@ -35,7 +35,7 @@
    "response": "Roll 6d6 (d8s with an Armory; fewer dice with walls, per 2024): each 1 is a defender lost (lower the defenders clock by 1 for every two lost). With no defenders, one facility is shut until next turn. If the party is home, run it instead as the fight The Court comes for the Chapel-House (enc-s20-p727-dnd-bastion-attack; its scale line covers levels 5 to 9).",
    "rules": "2024 Bastion Attack event; Chapel-House defenders clock.",
    "consequence": "The house is hurt, or holds.",
-   "later": "If the house falls (no defenders twice running, or three facilities burn in the fight), mark it with p727-dnd-any-bastion-falls; rebuilding is a level-9 project.",
+   "later": "If the house falls (no defenders twice running, or three facilities burn in the fight), mark it with The Chapel-House falls; rebuilding is a level-9 project.",
    "fallback": "If the party wants to ride home and fight, let them arrive for the second night.",
    "keywords": "attack, raid, Bastion, defend, Chapel-House, Court, siege, defenders",
    "when": [
@@ -437,10 +437,10 @@
    "tells": "Three facilities burned in the fight, or the house had no defenders two Attack events running.",
    "readAloud": "The chapel roof is gone. The bell Brother Eld never rang lies cracked in the yard, and someone has set a candle in it. The steward is sitting on the step with the house keys in her lap. “I kept the crypt,” she says. “I couldn't keep the rest.”",
    "response": "Ask each player what their character goes looking for in the ashes, and give it to them, scorched. Name who was hurt and who is safe. The Old Shore brings food without being asked. The steward offers the keys back; whoever takes them is choosing to rebuild.",
-   "rules": "Sets the Bastion to Burned or seized: no Bastion turns until it is rebuilt (p727-dnd-any-bastion-burned). Hirelings and defenders scatter to the Old Shore and come back when it is rebuilt.",
+   "rules": "Sets the Bastion to Burned or seized: no Bastion turns until it is rebuilt (They rebuild the Chapel-House). Hirelings and defenders scatter to the Old Shore and come back when it is rebuilt.",
    "consequence": "The party has lost their home to the Court, and the Old Shore saw it.",
    "later": "S28: the homecoming is to the burned chapel, and the first thing anyone does is ring the cracked bell.",
-   "fallback": "If the table hates losing it, the steward saved the deeds and the Court only took the yard: run p727-dnd-any-bastion-burned at once, half price.",
+   "fallback": "If the table hates losing it, the steward saved the deeds and the Court only took the yard: run They rebuild the Chapel-House at once, half price.",
    "keywords": "bastion, chapel-house, burned, lost, ashes, seized, steward, rebuild, home, grief",
    "when": [
     {
@@ -457,6 +457,77 @@
      "set": "burned"
     }
    ]
+  },
+  {
+   "id": "p728-dnd-any-arc-price",
+   "title": "A charm from the road behind them (Act II beat: Price)",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "The second step of a character's arc: their want now has a price, and someone from their old life comes to collect, or to help.",
+   "tells": "It's Act II, a character hasn't had their beat this act, or a player talks about who they were before Pellmoor.",
+   "readAloud": "The parcel is wrapped in a page torn from a ledger you'd know anywhere. Inside is something small and old, and a note in a hand you haven't seen since before: “I heard what you're doing. Don't make me sorry I sent this.”",
+   "response": "Someone from the character's road (their session-zero answers) sends or brings a keepsake with a Charm in it, and a question: what would they trade for what they want, now they can see it? Play the scene, ask the Price question from Growing Your Characters, and write the answer as a beat on their thread.",
+   "rules": "The keepsake holds a Charm (2024 DMG): Heroism, Restoration, Vitality or the Slayer. The character also gains Heroic Inspiration as for any personal beat.",
+   "consequence": "The character's want has a price on it, said out loud, and someone from home is watching.",
+   "later": "Act III: the Turn (A room of their own at the Chapel-House (Act III beat: Turn)). The sender can come back in the epilogue (Finale Ledger: Who Comes Back).",
+   "fallback": "If the player has no road to draw on, the Charm comes from Bet Ostrow, in a loaf, with the same question.",
+   "keywords": "arc, personal beat, charm, gift, keepsake, price, growth, character, road, session zero"
+  },
+  {
+   "id": "p728-dnd-any-arc-room",
+   "title": "A room of their own at the Chapel-House (Act III beat: Turn)",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "The third step: Corvane and the want pull apart, and the choice is built into the house the party owns.",
+   "tells": "It's Act III, the party takes a Bastion turn, or a character has to choose between their want and the party.",
+   "readAloud": "The steward has left one door unpainted. “That one's yours,” she says. “I didn't know what to put on it. I thought you'd better tell me.”",
+   "response": "Ask the Turn question from Growing Your Characters. Whatever the answer, one of that character's special facilities is named for it (a chapel to a lost brother, a workshop with the old forge-mark, a library for one book), and the steward paints the door. Write the answer as a beat.",
+   "rules": "One of the character's special facilities gains a story name and one flavour order: once per Bastion turn it can produce a lead or a visitor tied to their want instead of its usual order. Heroic Inspiration as for any personal beat. With no Bastion, the room is in the Warm House instead, and gives the lead only.",
+   "consequence": "The house carries one more story, and the character has chosen a direction out loud.",
+   "later": "Act IV: the Cost (A blessing for what they gave up (Act IV beat: Cost)). S28: the painted door is the first thing they see when they come home.",
+   "fallback": "If the player can't choose, the steward paints the door half one colour and half another, and says it can wait.",
+   "keywords": "arc, personal beat, bastion, facility, room, door, turn, choice, growth, chapel-house",
+   "when": [
+    {
+     "flag": "dnd_bastion",
+     "in": [
+      "foothold",
+      "open",
+      "grown",
+      "burned"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p728-dnd-any-arc-blessing",
+   "title": "A blessing for what they gave up (Act IV beat: Cost)",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "The fourth step: the war has cost the character something real, and the world answers with a gift that stays.",
+   "tells": "It's Act IV, a character has just lost something (a person, a place, a Tongue's favour), or they ask what all this was for.",
+   "readAloud": "It is quiet in a way the war hasn't been for weeks. Then the thing you lost is in front of you, for one breath, and you understand that it chose to come back long enough to give you something.",
+   "response": "Ask the Cost question from Growing Your Characters: what did it cost you, and who paid it with you? Then whoever or whatever the character chose (a Tongue, a dead friend's memory, a faction, the Old Shore) gives them a Blessing. Write the answer as a beat.",
+   "rules": "One Blessing (2024 DMG) per character for the whole campaign: Protection, Wound Closure, Health or Understanding fit best. Heroic Inspiration as for any personal beat.",
+   "consequence": "The character carries the cost for good, and so does the gift.",
+   "later": "Act V: Become (Who they became (the last beat)).",
+   "fallback": "If the moment won't come, give the Blessing at the next long rest, in a dream, from whoever they lost.",
+   "keywords": "arc, personal beat, blessing, cost, loss, grief, gift, growth, act iv"
+  },
+  {
+   "id": "p728-dnd-any-arc-become",
+   "title": "Who they became (the last beat)",
+   "style": "Roleplay",
+   "likelihood": "Likely",
+   "why": "The last step of every arc: the player says who their character is now, and Corvane gives them a name for it.",
+   "tells": "The Aftermath, the eve of the last fight, or any quiet moment in Act V.",
+   "readAloud": "“They'll want a name for you,” says the clerk with the new ledger, pen ready. “Not the one your mother gave you. The one they'll use.”",
+   "response": "Ask each player the Become question from Growing Your Characters (who are you now, in one line?) and write it down word for word. Offer three Titles built from that character's beats, and let them choose. Read the line aloud in the epilogue, after their name.",
+   "rules": "A Title: Advantage on Charisma checks with anyone who knows the story, and once per long rest the character can name it to make a crowd of commoners stop and listen.",
+   "consequence": "Every character ends the campaign as someone, in their own words.",
+   "later": "Epilogue: the lines go into the Finale Ledger: Who Comes Back, in the order the characters met in Session 1.",
+   "fallback": "If a player freezes, read them their first beat (their Want) and ask if it is still true.",
+   "keywords": "arc, personal beat, title, become, epilogue, ending, growth, name, aftermath"
   }
  ],
  "encounters": []

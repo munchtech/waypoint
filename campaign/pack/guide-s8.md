@@ -6,7 +6,7 @@
 
 ### Before you start (Session 8)
 
-**Level:** four characters at level 4. **New pages for tonight (7.27):** Chases in Hallowmere · Bellcraft · Downtime in Corvane.
+**Level:** four characters at level 4. **New pages for tonight (7.27):** Chases in Hallowmere · Bellcraft · Downtime in Corvane. **Growth:** Tonight's personal beat is the Price step on Growing Your Characters.
 
 **Check the world state first.** Four facts in Foresight:
 - **Lady Isolde:** still in Hallowmere, with orders to follow them if they leave. If they've already turned or captured her, Scene 2 changes.
@@ -144,7 +144,7 @@ Read Maudrin's message from the plan above. Isolde reads it from a grey card, th
 | 2:45 to 3:30 | Scene 3: goodbyes, and the jars handed over |
 
 - **Where to break:** after Isolde's carriage leaves, before the goodbyes, or in the Tithe-works' porters' bothy (area 4).
-- **Running long:** take the Tithe-works' short way (areas 1, 2, the porters' lift, 8 and 9), cut the goodbyes to three people, and open Session 9 with the rest.
+- **Running long:** take the Tithe-works' short way (areas 1, 2, the porters' lift, 8 and 9), cut the goodbyes to three people, and open Session 9 with the rest. **Core tonight:** [They trace the courier](play:s08-trace-courier) · [They question Isolde about Maudrin's last word](play:s08-question-isolde) · [The Tithe-works: the dungeon under the palace](play:s08-tithe-works) · [The First Tallyman weighs what they carry](play:s08-first-tallyman) · [They bring the jars home for the goodbyes](play:s08-bring-the-jars-home) · [Personal beat (Act II): the goodbye letters](play:s08-personal-beat). Everything else on the play list is a drop-in: run it only if the table goes there.
 - **Running short:** take the long way through the Tithe-works, then go straight on into Session 9.
 - **If you need to stop early:** stop when the carriage leaves, on the closing question.
 

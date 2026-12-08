@@ -150,7 +150,7 @@ Read Ilam's box from the plan above, if the party is close enough to hear.
 | 3:15 to 3:30 | The closing question |
 
 - **Where to break:** after Ilam steps out of the line (or doesn't), before they run. Never mid-fight.
-- **Running long:** end on the reunion and ask the closing question there. Scene 3 opens Session 8.
+- **Running long:** end on the reunion and ask the closing question there. Scene 3 opens Session 8. **Core tonight:** [They calm the crowd (it works)](play:s07-calm-crowd) · [Parley with Sergeant Gaunt](play:p727-act2-s07-gaunt-parley) · [They fight the Hushmen line](play:s07-fight-the-line) · [They reunite Jonah and Ilam Bray](play:s07-reunite). Everything else on the play list is a drop-in: run it only if the table goes there.
 - **Running short:** let Mara find them in the cellar, and let a player decide whether to tell her. Or run [the Court's offer to the Blanks](play:p727-act2-s07-blanks-take-offer).
 - **If you need to stop early:** stop when Ilam sees the bird.
 

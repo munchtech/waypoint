@@ -6,7 +6,7 @@
 
 ### Before you start (Session 20)
 
-**Level:** four characters at level 8. **New pages for tonight (7.27):** Cinder Ford · Commander Rushe · Osk Merrow · Act IV Battles and Set Pieces · The Chapel-House (Bastion).
+**Level:** four characters at level 8. **New pages for tonight (7.27):** Cinder Ford · Commander Rushe · Osk Merrow · Act IV Battles and Set Pieces · The Chapel-House (Bastion). **Growth:** Tonight's personal beat is the Cost step on Growing Your Characters.
 
 **Check the world state first.** Five facts decide the night:
 - **Act IV road:** if they went to **Brassfall first (A)**, tonight's **Vael Tor**. If they went to **Vael Tor first (B)**, tonight's **Brassfall**. Cross out the half of each scene you don't need. That's most of your preparation.
@@ -245,7 +245,7 @@ You may not need either. They're here if somebody reaches for a weapon.
 | 2:55 to 3:05 | The question |
 
 - **Where to break:** after they've agreed the price, before they've paid it.
-- **Running long:** cut Scene 1 to its read-aloud, and give Garrow's lamp one line each way.
+- **Running long:** cut Scene 1 to its read-aloud, and give Garrow's lamp one line each way. **Core tonight:** [Three days across the plain](play:p727-act4-s20-crossing-the-plain) · [The heist at Cinder Ford](play:p727-act4-s20-cinder-ford) · [They arrive at Brassfall second](play:s20-brassfall-second) · [They arrive at Vael Tor second](play:s20-vael-tor-second) · [They accept Kessa's loan quickly](play:s20-accept-kessa-quick) · [They buy Mirel's Heart from the courier](play:s20-courier-bargain-quick). Everything else on the play list is a drop-in: run it only if the table goes there.
 - **Running short:** run the [steppe contest](play:s17a-contest) at Brassfall, or the watch on the Tor.
 - **If you need to stop early:** stop with the Heart in somebody's hands. Corin can come in the morning.
 

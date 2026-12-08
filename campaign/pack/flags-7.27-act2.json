@@ -10,7 +10,7 @@
         { "id": "won", "label": "Won: Isolde owes them a secret" },
         { "id": "lost", "label": "Lost: Isolde holds a secret of theirs" }
       ],
-      "help": "Set in S4 by Isolde's game of three secrets (p727-act2-s04-isolde-game / -isolde-game-lost). Read in S8 and S9. Won: once, Isolde must answer one question truthfully. Lost: she knows the thing a character cares about most, and the Court will use it."
+      "help": "Set in S4 by Isolde's game of three secrets (either outcome: they win, or she wins). Read in S8 and S9. Won: once, Isolde must answer one question truthfully. Lost: she knows the thing a character cares about most, and the Court will use it."
     },
     {
       "id": "a2_cole",

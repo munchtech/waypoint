@@ -242,7 +242,7 @@ Either take away two Hushmen and one Warden, or leave the fight as it is and let
 | 3:15 to 3:25 | The question |
 
 - **Where to break:** when the rider shouts "Grey coats."
-- **Running long:** use the lighter force, and bring the horses in on round 2.
+- **Running long:** use the lighter force, and bring the horses in on round 2. **Core tonight:** [They ring Thrane](play:s19a-ring-thrane) · [Rain in the forty pairs of boots](play:p727-act4-s19a-rain-in-the-boots) · [The Long Tables: the Ironhorn moot](play:p727-act4-s19a-long-tables) · [They face the Court's strike force](play:s19a-strike-force) · [They return Thrane's Heart to Kessa](play:s19a-return-tongue). Everything else on the play list is a drop-in: run it only if the table goes there.
 - **Running short:** stay in the rain. Ask Yenna's sister to ride through it, very far off, on a bronze horse. Or run [the Long Tables](play:p727-act4-s19a-long-tables) at full length.
 - **If you need to stop early:** stop after the first rain. The strike force and the Hall make a good short session by themselves.
 

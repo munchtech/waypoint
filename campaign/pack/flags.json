@@ -600,7 +600,7 @@
   "id": "tessa",
   "group": "People",
   "label": "Tessa Caddock (Wren's daughter)",
-  "help": "Wren Caddock's daughter, held by the Court to keep Wren spying. Rescued in Session 6. If your table has no child in peril, run Tessa as Wren's adult sister, or drop the thread with p727-act2-s06-no-tessa (Not used): the Court holds Wren's signed confession instead.",
+  "help": "Wren Caddock's daughter, held by the Court to keep Wren spying. Rescued in Session 6. If your table has no child in peril, run Tessa as Wren's adult sister, or drop the thread with No Tessa at this table: they steal Wren's confession (Not used): the Court holds Wren's signed confession instead.",
   "initial": "held",
   "options": [
    {

@@ -246,7 +246,7 @@ All of these are written for four level-3 characters. Foresight shows the diffic
 | 2:10 to 3:10 | Scenes 4 and 5: the Tidewarden, the dive and the Cantor |
 | 3:10 to 3:30 | Scene 6: the torn ledger and the closing question |
 
-- **Running long:** skip Hadrik. Skip Scene 4; the Tidewarden appears in Session 3 instead. If they don't dive tonight, the dive happens in Session 3 when they return the Heart.
+- **Running long:** skip Hadrik. Skip Scene 4; the Tidewarden appears in Session 3 instead. If they don't dive tonight, the dive happens in Session 3 when they return the Heart. **Core tonight:** [They sing the response to the Night Song](play:s02-sing-response) · [They ask the Pilots' Hall about Tam Harrow](play:s02-ask-brannagh) · [They row out to find the missing ferry](play:s02-row-to-ferry) · [They fight the memory-eels](play:s02-fight-eels) · [They answer the Cantor truthfully](play:s02-truth-to-cantor). Everything else on the play list is a drop-in: run it only if the table goes there.
 - **Running short:** add a night on the shore (the Mere Memory save); let them take the ferryman home to the cold-house; run Hadrik; have a ferry-folk widow ask them to speak her husband's name at the stones; or let them [case the Landing House](play:p727-act1-s02-case-the-landing-house) while the Court still doesn't know their faces.
 - **If you need to stop early:** stop when the eels flee and the fog lifts off the sandbank. Ask "Who was on the ferry?" anyway; it works just as well.
 

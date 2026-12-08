@@ -213,8 +213,8 @@
 | 3:10 to 3:20 | The question |
 
 - **Where to break:** when Pip says "soldiers."
-- **Running long:** let Thale go to bed sixty, and give them until sunset. No fight.
-- **Running short:** write three of Lull's letters home. Who are they to?
+- **Running long:** let Thale go to bed sixty, and give them until sunset. No fight. **Core tonight:** [They ring Mirel](play:s19b-ring-mirel) · [The Cult weeps when Mirel rings](play:s19b-cult-after-mirel) · [Carrying Brother Lull’s letters home](play:p727-act4-s19b-letters-home) · [Court Hushmen reach the Tor](play:s19b-hushmen-arrive) · [Bed sixty: turning Warden Thale](play:p727-act4-s19b-bed-sixty-contest). Everything else on the play list is a drop-in: run it only if the table goes there.
+- **Running short:** write three of Lull's letters home. Who are they to? Or let them all lie down in the grass for [A dream of somebody from the road behind you](play:p727-act4-s19b-a-dream-of-your-own), one dream per player.
 - **If you need to stop early:** stop on the first good morning, and let the riders be next week's opening.
 
 ### If you get stuck (Session 19B)

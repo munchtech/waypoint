@@ -27,6 +27,45 @@ After 7.23, every row was at 8 by the authors' own estimate. For 7.27, two indep
 - **Reviewer 1's penalty was partly our mistake.** It counted 168 empty "()" pointers and 39 cut-off "enc-sNN-" ids as broken references. These were an artifact of the anonymising export, which stripped revision-tagged ids out of the text. In the real pack, every play and encounter reference resolves.
 - **Reviewer 2 read less than asked:** three sessions in full rather than nine. Weigh its scores accordingly.
 
+## Revision 7.28: pacing pass and ways to grow
+
+7.28 is the pacing pass the blind reviewers asked for, plus a light pass on ways to grow. As before, two independent reviewers scored it blind: Opus as R1, Sonnet as R2. Each got the 7.27 and 7.28 packs as anonymous drafts, with the same rubric. Their reports are [blind-7.28-reviewer-1.md](campaign-audit-7.27/blind-7.28-reviewer-1.md) and [blind-7.28-reviewer-2.md](campaign-audit-7.27/blind-7.28-reviewer-2.md). R2's own file write failed, so its file records the table and notes from its final message.
+
+| Row | 7.27 blind: R1 / R2 | 7.27 (avg) | 7.28 blind: R1 / R2 | 7.28 (avg) |
+|---|---|---|---|---|
+| 1. Fun | 8.0 / 7.5 | 7.75 | 8.0 / 7.5 | **7.75** |
+| 2. Proper D&D things to do | 8.5 / 8.0 | 8.25 | 8.5 / 8.0 | **8.25** |
+| 3. Room for improv | 9.0 / 8.5 | 8.75 | 9.0 / 8.5 | **8.75** |
+| 4. Ways to grow | 8.0 / 6.5 | 7.25 | 8.5 / 8.0 | **8.25** |
+| 5. Can it change completely | 8.5 / 8.0 | 8.25 | 8.5 / 8.0 | **8.25** |
+| 6. Pacing | 7.0 / 7.0 | 7.0 | 7.5 / 8.0 | **7.75** |
+| *Emotional impact* | 9.0 / 7.5 | 8.25 | 9.0 / 8.0 | **8.5** |
+| *Callbacks and tie-ins* | 9.0 / 8.0 | 8.5 | 9.0 / 8.5 | **8.75** |
+| *Choices that matter* | 8.5 / 8.0 | 8.25 | 9.0 / 8.5 | **8.75** |
+
+**The read:**
+- **Growth and pacing gained the most.** Ways to grow rose a full point and pacing three quarters of a point. Nothing went down.
+- **Choices and callbacks are close to 9,** and R1 already gives choices, callbacks, emotional impact and room for improv a 9.
+- **Pacing is still the lowest row.** Both reviewers said the files are as long as before; the triage helps, but there is still a lot to read.
+- **Both reviewers scored 7.28 before two fixes.** Each marked 7.28 down for the same two slips, and both are now fixed:
+  - **Blank cross-references.** About 72 references showed as blanks, such as "that's : one dice game" and "Forged writ: .". These were raw play ids written into play text, which the anonymising export removed. All 297 raw 7.2x ids in play, flag and wiki text now show the play's title instead, and that also fixes the 53 older ones in 7.27.
+  - **"Tongue" link text.** Ten Core tonight links said "Tongue" where the guides say "Heart". The links worked, because they resolve by id, but they now say Heart.
+
+**What changed in 7.28:**
+- **Core tonight, in every guide.** Each Running line now names the 4–6 plays a session can't do without, and says everything else is a drop-in.
+- **Likelihood discipline.** Likely tags fell from 322 to 205 across the 963 plays, so every session now has 4–11 Likely plays. The rest became Possible.
+- **One procedure for each job.** Duplicate beats and conflicting rules were merged:
+  - S5 has one heist procedure, and S4, S6, S7, S8 and S9 each have one chase or procedure.
+  - S10 has a single Rime-Mother chase, and the rose is called "heartkeep" everywhere.
+  - S13 has a single set of lair actions.
+  - In S22, Ironhorn arrives once.
+  - In S24, the Tristan fights are split by where the Key is.
+  - S26 has one strike DC (17).
+  - S27 has a single sealing-minute rule, and the boss page agrees with it.
+  - The Aftermath goodbyes are deduped.
+  - Plays that could fire twice are now gated by state.
+- **Growing Your Characters.** A new wiki page sets a five-step ladder for each character: Want, Price, Turn, Cost, Become. Each step has a reward: Heroic Inspiration, a Charm, a named Bastion room, a Blessing and a Title. Four anytime plays run the rewards from the second step to the last: *A charm from the road behind them*, *A room of their own at the Chapel-House* (needs a Bastion), *A blessing for what they gave up* and *Who they became*. The existing personal-beat play points to the ladder, and six guides (S3, S8, S11, S20, S24, S28) name the step that fits on their Level line.
+
 ## What 7.27 adds
 
 | Scope | Plays | Encounters | Flags | Stat blocks | Wiki pages | Guide lines |
@@ -118,10 +157,7 @@ All files are in `campaign/pack/`:
 
 ## Still open
 
-- **Pacing is the weak row.** The largest sessions (S3 50, S19A, S22 57, the Aftermath 53) need a short "core tonight" triage in each guide, and overlapping plays should be merged. Known overlaps:
-  - S5 has two heist procedures.
-  - S10 has two Rime-Mother entries, and the rose is called both a keep and a heartkeep.
-  - Several sessions have duplicate goodbye beats.
+- **Pacing:** addressed in 7.28 (see above). It is still the lowest row because the session files are long.
 - **Flags set only by hand:** `ila=tithed` and `t_vaer/t_calla=court` (from before 7.27), and Marr bought or beaten, as their plays say.
 - **No Bastion-attack map.** The fight card exists; the Chapel-House has no Dungeon Alchemist map yet. The new encounters aren't listed in the session briefs (the app shows them by session anyway).
 

@@ -352,7 +352,7 @@ She goes up. Nobody can catch her: she steps from one place to another, and then
 | 3:05 to 3:15 | The question |
 
 - **Where to break:** when Maudrin puts her gloves together and says she's sorry.
-- **Running long:** Maudrin leaves at two Wardens down instead of 55. The line gives up.
+- **Running long:** Maudrin leaves at two Wardens down instead of 55. The line gives up. **Core tonight:** [The allies take their objectives](play:s23-allies-take-objectives) · [Maudrin calls in the Session 4 favor](play:s23-favor-called) · [Ilam Bray holds the southern road](play:s23-ilam-holds) · [They fight the Strike](play:s23-fight) · [They fight Tristan's column](play:s23-tristan-strike). Everything else on the play list is a drop-in: run it only if the table goes there.
 - **Running short:** the prisoners. Let one Hushman ask a player what they remember about being eight.
 - **If you need to stop early:** stop after "I believe you have something that belongs to me." It'll keep for a week.
 

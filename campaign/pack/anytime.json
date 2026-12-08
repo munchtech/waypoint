@@ -2388,7 +2388,7 @@
    "response": "Look up the character's session-zero answers in the Roster notes and pick one: the road they came by (someone from it turns up), the thing they lost (a lead to it), or the person they know in Pellmoor (that person needs them, or writes). Give it one scene of ten minutes and let the player steer, then add it as a beat under Party & preferences → Roster → Personal threads (write what they want there too); Prep names anyone five played sessions without one. Each act from II on has a ready version: Session 8, Session 11, Session 20 and Session 24. In Act I, use this play.",
    "rules": "When the beat lands, that character gains Heroic Inspiration.",
    "consequence": "One character's story moved, and it's theirs.",
-   "later": "Five beats per character across the campaign. The last pays off in the epilogue.",
+   "later": "Five beats per character across the campaign. The last pays off in the epilogue. Each act's beat is also a step on Growing Your Characters (Want, Price, Turn, Cost, Become), with a reward at each step.",
    "fallback": "If a player has no answers, ask the three questions now, at the table, in a minute.",
    "keywords": "personal, backstory, session zero, character arc, beat, growth, lost thing, roster, spotlight, inspiration",
    "effects": []

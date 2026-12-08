@@ -227,7 +227,7 @@ Then the last question: **"Which unfinished promise do you carry north?"** Write
 | 3:05 to 3:30 | Scene 5: the Hallowmere Ledger |
 
 - **Where to break:** after the bell rings, or after they're through the gate if it didn't.
-- **Running long:** cut Scene 3 to the box and one check, and move Kell's Crossing to the start of Session 10. Never cut the Ledger.
+- **Running long:** cut Scene 3 to the box and one check, and move Kell's Crossing to the start of Session 10. Never cut the Ledger. **Core tonight:** [They ring Vaer](play:s09-ring-vaer) · [They smuggle a Heart or a wanted Ringer past the gate](play:s09-smuggle-out) · [Isolde follows them north](play:s09-isolde-follows) · [They ring Calla at Kell's Crossing](play:s09-ring-calla) · [They settle accounts before the road](play:s09-hallowmere-ledger). Everything else on the play list is a drop-in: run it only if the table goes there.
 - **Running short:** let them choose a detour: the jars, Jonah, or Pellmoor.
 - **If you need to stop early:** stop outside the gate, on the road. Run the Ledger in the last ten minutes.
 

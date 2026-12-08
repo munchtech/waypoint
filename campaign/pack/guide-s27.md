@@ -284,7 +284,7 @@ Ask each player: **"What of?"** Ten words.
 | 2:40 to 2:55 | The question |
 
 - **Where to break:** straight after the last note. Nobody'll want to talk for a bit anyway.
-- **Running long:** let it. Skip the verse; it's in Session 28.
+- **Running long:** let it. Skip the verse; it's in Session 28. **Core tonight:** [They perform the Concord](play:s27-concord) · [They seal the Key](play:s27-second-dawn) · [They strike the Seventh](play:s27-unbound) · [The Last Fear at the seal](play:p727-act5-s27-last-fear) · [Holding the sealing minute](play:p727-dnd-s27-sealing-minute) · [Coming back up the stairs](play:p727-act5-s27-climbing-up). Everything else on the play list is a drop-in: run it only if the table goes there.
 - **Running short:** start Session 28 tonight, with the ferry-dock.
 - **If you need to stop early:** stop on the last note.
 

@@ -240,7 +240,7 @@ Ask: **"What did you promise the Thane?"** Have each of them answer out loud, in
 | 3:20 to 3:30 | The question |
 
 - **Where to break:** when the drums stop, as Kessa tips his head at the small tent.
-- **Running long:** make the contest one event each, and count the successes.
+- **Running long:** make the contest one event each, and count the successes. **Core tonight:** [Ilin unstops his mother’s jar](play:p727-act4-s17a-jar-comes-home) · [Ilin asks what the sparks said](play:p727-act4-s17a-sparks-on-the-wind) · [They bring the lamp to Yenna Garrow](play:s17a-lamp-to-yenna) · [They take Kessa's steppe contest](play:s17a-contest) · [They accept Kessa's bargain](play:s17a-accept-kessa) · [They steal or smuggle Thrane's Heart](play:s17a-take-thrane). Everything else on the play list is a drop-in: run it only if the table goes there.
 - **Running short:** let the council talk about peace, and let the party speak to them.
 - **If you need to stop early:** stop at the end of the real offer, before anyone answers.
 
