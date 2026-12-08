@@ -51,8 +51,8 @@ const chainEdits=(name,texts)=>{const last=texts[texts.length-1];return texts.sl
  return rs.map(([a,b])=>{const find=old.slice(a,b).join('\n'),replace=now.slice(a,b).join('\n'),fin=last.slice(a,b).join('\n');if(early(a,b))throw new Error(name+' line '+(a+1)+' still reads as applied');if(old.join('\n').split(find).length!==2)throw new Error(name+' line '+(a+1)+' is not unique');return {find,replace,...(fin!==replace?{unless:fin}:{}),guide:true}})})};
 const versions=(file,list)=>list.map(v=>read(file.replace('.md',v?'-'+v+'.md':'.md')).split('\n'));
 // Revision 7.7 rewords one line of Session 3 (Quill's Influence DC follows the 2024 rule), so its 7.5 to 7.6 text is kept as guide-s3-7.6.md.
-// Revision 7.27 freezes a guide's 7.24-7.26 text as guide-sN-7.26.md (or table-card-sN-7.26.md) before rewording it; late() adds it to the chain.
-const late=(file,list)=>[...list.slice(0,-1),...['7.26'].filter(v=>fs.existsSync(path.join(__dirname,file+'-'+v+'.md'))),''];
+// Revision 7.27 freezes a guide's 7.24-7.26 text as guide-sN-7.26.md (or table-card-sN-7.26.md) before rewording it; late() adds it to the chain. Revision 7.28 does the same with the 7.27 text (guide-sN-7.27.md).
+const late=(file,list)=>[...list.slice(0,-1),...['7.26','7.27'].filter(v=>fs.existsSync(path.join(__dirname,file+'-'+v+'.md'))),''];
 const links=n=>chainEdits('guide-s'+n,versions('guide-s'+n+'.md',late('guide-s'+n,n===3?['7.1','7.2','7.3','7.4','7.6','7.16','']:n===1?['7.1','7.2','7.3','7.4','7.10','7.16','7.17','']:guideVersions)));
 const s1Guide=guide(1,`**Session 1 end:** The Hushmen raid Ila's house that night, or the party hears the Drowned Choir for the first time. Either way, end on the question: "Who was singing?"`);
 const s2Guide=guide(2,`**Session 2 end:** End on the question: "Who was on the ferry?" Mother Sallow's ledger is missing a page, which opens Session 3.`);
