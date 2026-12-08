@@ -6,7 +6,7 @@
 
 ### Before you start (Session 28)
 
-**Level:** four characters at level 11. Nobody'll check.
+**Level:** four characters at level 11. Nobody'll check. **New pages for tonight (7.27):** Finale Ledger: Who Comes Back · The Grey Vault, Area by Area · The Chapel-House (Bastion) · Games, Wagers and Jobs.
 
 **First, which ending was it?** It changes what you run.
 - **The Concord or the Second Dawn:** all five scenes, as they're written.

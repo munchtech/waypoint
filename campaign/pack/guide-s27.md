@@ -6,7 +6,7 @@
 
 ### Before you start (Session 27)
 
-**Level:** four characters at level 11.
+**Level:** four characters at level 11. **New pages for tonight (7.27):** The Grey Vault, Area by Area · Finale Ledger: Who Comes Back · Boss Fights.
 
 **Check the world state first.**
 - **Ysh.** Unstruck, or struck last time? **Struck:** go from the recap straight to Scene 4, at Oum's question.

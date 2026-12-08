@@ -6,7 +6,7 @@
 
 ### Before you start (Session 16B)
 
-**Level:** four characters at level 7.
+**Level:** four characters at level 7. **New pages for tonight (7.27):** Bree Garrow · Warden Thale · Act IV Battles and Set Pieces.
 
 **Check the world state first.** Five facts change tonight:
 - **The route.** Mark **Vael Tor first** (B). You'll run 16B, 17B, 18B and 19B; Brassfall comes later, shorter, in Sessions 20 and 21.

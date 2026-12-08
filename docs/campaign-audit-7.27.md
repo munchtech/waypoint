@@ -122,6 +122,12 @@ All files are in `campaign/pack/`:
   - S5 has two heist procedures.
   - S10 has two Rime-Mother entries, and the rose is called both a keep and a heartkeep.
   - Several sessions have duplicate goodbye beats.
-- **The crossing debt.** Act I's Pilots' Hall crossing debt can now be spent in S7. Act IV meant to save it for Act V. It's a one-time debt, so whichever comes first uses it. Drop the S7 play to keep it for later.
-- **Flags never set:** `tessa=unused` is set by no play. `ila=tithed` and `t_vaer/t_calla=court` are set only by hand (that predates 7.27). A few new outcomes are also set by hand, as their plays say: Marr bought or beaten, the Bastion burned.
-- **No Bastion-attack fight card or map.** The guides don't point to the new procedure and Bastion pages, and the new encounters aren't listed in the session briefs (the app shows them by session anyway).
+- **Flags set only by hand:** `ila=tithed` and `t_vaer/t_calla=court` (from before 7.27), and Marr bought or beaten, as their plays say.
+- **No Bastion-attack map.** The fight card exists; the Chapel-House has no Dungeon Alchemist map yet. The new encounters aren't listed in the session briefs (the app shows them by session anyway).
+
+## Closed after the first merge
+
+- **The crossing debt is one crossing, spent whenever the players call it.** S2, S7 and S22 each offer it, and the first one used spends it. The S2 and S7 plays now warn that spending it early means it's gone for Act V. A new S22 play, *Pim Rowe comes anyway* (`p727-act5-s22-pim-unpaid`), runs when it was spent. Pim brings his own boat out of friendship: the party's own move is unseen, but no ally is added.
+- **`tessa=unused` is now set by a play.** *No Tessa at this table* (`p727-act2-s06-no-tessa`, S6) is for tables that drop the child-hostage thread. The Court holds Wren's signed confession instead, and the party steals it by the same three routes as the rescue. The Tessa flag gained help text.
+- **A Bastion-attack fight card.** *The Court comes for the Chapel-House* (`enc-s20-p727-dnd-bastion-attack`) is a 6,700 XP fight, Moderate for four level-8 characters, with scaling for levels 5–6 and 9. Its objective is to stop three fires and hold the yard while the defenders fight. Two plays go with it: the S20 play `p727-dnd-s20-bastion-raid` and the anytime play *The Chapel-House falls* (`p727-dnd-any-bastion-falls`), which sets the Bastion to Burned. The anytime Bastion Attack play now points to the card.
+- **The guides point to the new pages.** The Level line of each guide, Sessions 1–28, now ends with "New pages for tonight (7.27)", which names 2–5 pages. Each name links to its 7.27 page; all 128 links were checked. Line counts are unchanged, so the guide diffs still apply.

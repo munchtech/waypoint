@@ -6,7 +6,7 @@
 
 ### Before you start (Session 21)
 
-**Level:** four characters at level 8.
+**Level:** four characters at level 8. **New pages for tonight (7.27):** Commander Rushe · Warden Thale · Act IV Battles and Set Pieces.
 
 **Check the world state first.** Six facts decide the night:
 - **Act IV road:** **A** rings **Mirel** tonight, on Vael Tor. **B** rings **Thrane** tonight, in the Lightning Shafts.

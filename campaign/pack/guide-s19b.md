@@ -6,7 +6,7 @@
 
 ### Before you start (Session 19B)
 
-**Level:** four characters at level 7.
+**Level:** four characters at level 7. **New pages for tonight (7.27):** Warden Thale · Commander Rushe · Act IV Battles and Set Pieces.
 
 **Check the world state first.** Five facts change tonight:
 - **Mirel's Heart:** do they have it? If it's still with the courier, the first scene is [the bargain](play:s16b-courier-bargain), again.

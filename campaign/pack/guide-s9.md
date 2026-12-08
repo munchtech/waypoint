@@ -6,7 +6,7 @@
 
 ### Before you start (Session 9)
 
-**Level:** four characters at level 4. They reach level 5 at the end, once Hallowmere is settled.
+**Level:** four characters at level 4. They reach level 5 at the end, once Hallowmere is settled. **New pages for tonight (7.27):** Kell's Crossing under Raid · Vaer's Belfry, Floor by Floor · Journeys and Weather.
 
 **Check the world state first.** Seven facts in Foresight decide which scenes you run:
 - **The duel:** did Rook or Haldric win? It decides who guards the Belfry and whether the Dawn Order helps or hunts.

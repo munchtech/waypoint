@@ -2444,6 +2444,30 @@
     }
    ],
    "effects": []
+  },
+  {
+   "id": "p727-act5-s22-pim-unpaid",
+   "sessionId": "sb-742e25b3e3af8fbf",
+   "title": "Pim Rowe comes anyway",
+   "style": "Roleplay",
+   "likelihood": "Likely",
+   "why": "The party spent the Pilots' Hall's one crossing early. A debt paid in full is the moment a favour turns into a friendship, and Pim is the proof.",
+   "tells": "The party musters allies, or needs a boat on the eve of the Strike.",
+   "readAloud": "A boy at the jetty is talking before the boat has touched, and then you see he isn't a boy any more. Pim Rowe, taller, sunburnt, a pilot's cord on his belt. “Hall says we're square with you. Brannagh says so too, very loud.” He throws you the bow line. “So this isn't the Hall's. This one's mine.”",
+   "response": "Pim brings no promise and no fleet, only himself and the Hall's smallest boat, against the Hall's orders. He will carry the party (not a company) one night on the water, anywhere, and he will not take money. If they ask why, he shows them the scar on his shin from the drowned weathervane: 'You didn't owe me either.'",
+   "rules": "The party's own move to the Strike is unseen (no Court tick for it). No ally is added: Pim is one boy with one boat. If anyone gives him something to keep for them (a letter, a jar, a Tongue's word), he has it at the homecoming (S28).",
+   "consequence": "Pim has defied the Hall for them, with nothing owed. Whatever the party paid for in Act I or Act II, they bought a friend.",
+   "later": "S28: Pim at the tiller when they come home (p727-act5-s28-ila-pilot), and he still won't take their money.",
+   "fallback": "If they never come to the water, a note in pilot's knots reaches them: \"Not owed. Ask anyway. Pim.\"",
+   "keywords": "pim rowe, pilots hall, crossing, debt, friend, boat, ferry, strike, act i callback, a1_crossing",
+   "when": [
+    {
+     "flag": "a1_crossing",
+     "in": [
+      "spent"
+     ]
+    }
+   ]
   }
  ],
  "encounters": [

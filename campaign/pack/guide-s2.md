@@ -6,7 +6,7 @@
 
 ### Before you start (Session 2)
 
-**Level:** four characters at level 3. No level-up tonight.
+**Level:** four characters at level 3. No level-up tonight. **New pages for tonight (7.27):** Tam's knot-cord · Pim Rowe · Chases, Heists and Contests · Hazards and Traps of Corvane.
 
 **First, check Ila.** Open Foresight and look at Ila Harrow. If the raid took her (Arrested), start tonight with [the Mere road cart](#if-ila-was-taken-the-mere-road-cart) at dawn, then pick up the rest. If she's free or hidden, start with the Night Song. **Then check what Session 1 left behind (7.27):** if Quill died, start at dawn with [Sergeant Hollin's inquest](play:p727-act1-s02-quill-inquest) closing the Old Shore; if Quill recorded their faces, [their sketches are on the Landing House board](play:p727-act1-s02-faces-on-the-board); and Hushman Cobb Stillwell comes back tonight as [a warning at the back door](play:p727-act1-s02-cobbs-warning), [a tossed room](play:p727-act1-s02-cobbs-grudge) or [a name on the Memory Shore](play:p727-act1-s02-cobbs-name).
 

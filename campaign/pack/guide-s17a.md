@@ -6,7 +6,7 @@
 
 ### Before you start (Session 17A)
 
-**Level:** four characters at level 7.
+**Level:** four characters at level 7. **New pages for tonight (7.27):** Act IV Battles and Set Pieces · Downtime in Corvane · Games, Wagers and Jobs · Boss Fights.
 
 **Check the world state first.** Five facts change tonight:
 - **The lamp.** Carried: Kessa sees it first, and wants it. Refused: Yenna has no message and is cooler. Freed by Dispel Magic: they've got a message and no lamp; run the cooler Yenna with Advantage.

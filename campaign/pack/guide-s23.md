@@ -6,7 +6,7 @@
 
 ### Before you start (Session 23)
 
-**Level:** four characters at level 9. They go up to **level 10** when it's over.
+**Level:** four characters at level 9. They go up to **level 10** when it's over. **New pages for tonight (7.27):** Finale Ledger: Who Comes Back · Boss Fights · Journeys and Weather.
 
 **Check the world state first.** These five answers pick tonight's version.
 - **The oath-duel.** Rook won: no Haldric on the line, and Rook's knights are yours. Haldric won, or it failed: he's here, with two Knights.

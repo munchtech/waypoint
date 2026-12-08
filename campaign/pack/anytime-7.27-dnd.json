@@ -32,10 +32,10 @@
    "why": "A Bastion Attack event, or the Court finding out where the party sleeps, puts the house in danger.",
    "tells": "An Attack event comes up, or the Court Clock is 12 or more and the party has a Bastion.",
    "readAloud": "\"The letter is in a hand you don't know. 'The steward asked me to write. They came at night. We held the crypt. Some of us didn't.'\"",
-   "response": "Roll 6d6 (d8s with an Armory; fewer dice with walls, per 2024): each 1 is a defender lost (lower the defenders clock by 1 for every two lost). With no defenders, one facility is shut until next turn. If the party is home, run it instead as a fight with Court Hushmen (Siege patrol on the Old Shore works at any level: add Wardens).",
+   "response": "Roll 6d6 (d8s with an Armory; fewer dice with walls, per 2024): each 1 is a defender lost (lower the defenders clock by 1 for every two lost). With no defenders, one facility is shut until next turn. If the party is home, run it instead as the fight The Court comes for the Chapel-House (enc-s20-p727-dnd-bastion-attack; its scale line covers levels 5 to 9).",
    "rules": "2024 Bastion Attack event; Chapel-House defenders clock.",
    "consequence": "The house is hurt, or holds.",
-   "later": "If the house falls (no defenders twice running), it is Burned or seized; rebuilding is a level-9 project.",
+   "later": "If the house falls (no defenders twice running, or three facilities burn in the fight), mark it with p727-dnd-any-bastion-falls; rebuilding is a level-9 project.",
    "fallback": "If the party wants to ride home and fight, let them arrive for the second night.",
    "keywords": "attack, raid, Bastion, defend, Chapel-House, Court, siege, defenders",
    "when": [
@@ -425,6 +425,36 @@
      "in": [
       "dead"
      ]
+    }
+   ]
+  },
+  {
+   "id": "p727-dnd-any-bastion-falls",
+   "title": "The Chapel-House falls",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "A home that can be lost is a home that matters. The loss should land, and leave something to come back to.",
+   "tells": "Three facilities burned in the fight, or the house had no defenders two Attack events running.",
+   "readAloud": "The chapel roof is gone. The bell Brother Eld never rang lies cracked in the yard, and someone has set a candle in it. The steward is sitting on the step with the house keys in her lap. “I kept the crypt,” she says. “I couldn't keep the rest.”",
+   "response": "Ask each player what their character goes looking for in the ashes, and give it to them, scorched. Name who was hurt and who is safe. The Old Shore brings food without being asked. The steward offers the keys back; whoever takes them is choosing to rebuild.",
+   "rules": "Sets the Bastion to Burned or seized: no Bastion turns until it is rebuilt (p727-dnd-any-bastion-burned). Hirelings and defenders scatter to the Old Shore and come back when it is rebuilt.",
+   "consequence": "The party has lost their home to the Court, and the Old Shore saw it.",
+   "later": "S28: the homecoming is to the burned chapel, and the first thing anyone does is ring the cracked bell.",
+   "fallback": "If the table hates losing it, the steward saved the deeds and the Court only took the yard: run p727-dnd-any-bastion-burned at once, half price.",
+   "keywords": "bastion, chapel-house, burned, lost, ashes, seized, steward, rebuild, home, grief",
+   "when": [
+    {
+     "flag": "dnd_bastion",
+     "in": [
+      "open",
+      "grown"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "dnd_bastion",
+     "set": "burned"
     }
    ]
   }

@@ -6,7 +6,7 @@
 
 ### Before you start (Session 6)
 
-**Level:** four characters at level 3. They reach **level 4 at the end of tonight**, after the city investigation.
+**Level:** four characters at level 3. They reach **level 4 at the end of tonight**, after the city investigation. **New pages for tonight (7.27):** Social Contests in Hallowmere · Chases in Hallowmere · Ringers' Heirlooms · Bastion Events.
 
 **Check the world state first.** Five facts in Foresight:
 - **The Ledger:** do they hold the original, Ansel's copy, or neither? That decides whether Rook can win.

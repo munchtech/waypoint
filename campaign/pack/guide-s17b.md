@@ -6,7 +6,7 @@
 
 ### Before you start (Session 17B)
 
-**Level:** four characters at level 7.
+**Level:** four characters at level 7. **New pages for tonight (7.27):** Boss Fights · Hazards and Traps of Corvane.
 
 **Check the world state first.** Four facts change tonight:
 - **The Cult:** feeding, or ceased? It's nearly always feeding.

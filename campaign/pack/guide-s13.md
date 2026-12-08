@@ -6,7 +6,7 @@
 
 ### Before you start (Session 13)
 
-**Level:** four characters at level 5. They reach level 6 at the end, once the Sexton is resolved, however that goes.
+**Level:** four characters at level 5. They reach level 6 at the end, once the Sexton is resolved, however that goes. **New pages for tonight (7.27):** Act III Treasures with Stories · The Thaw Tribunal · Bastion Events · Boss Fights.
 
 **Check the world state first.** Five facts change tonight:
 - **Is he Friendly?** If they gave him a patient hour, the confession starts with no roll. If he's Hostile, start with an apology (Influence DC 15).

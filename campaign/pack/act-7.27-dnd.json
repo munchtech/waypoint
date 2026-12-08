@@ -2033,6 +2033,37 @@
      ]
     }
    ]
+  },
+  {
+   "id": "p727-dnd-s20-bastion-raid",
+   "sessionId": "sb-5a3ec12d1d59e95c",
+   "title": "The Court comes for the Chapel-House",
+   "style": "Combat",
+   "likelihood": "Possible",
+   "why": "The Court has learned where the party sleeps. A home the players built over half a campaign is the one thing they'll ride hard to save.",
+   "tells": "The Court Clock is 12 or more, a Bastion turn rolls Attack, or the party has made Rushe angry.",
+   "readAloud": "The steward's boy is soaked to the waist and can't stop shaking. “Grey coats on the Old Shore. Two lines of them, with oil. They read your names out at the gate.” Behind him, over the Mere, the sky is orange in one place.",
+   "response": "If they ride home tonight, run the fight (enc-s20-p727-dnd-bastion-attack): defend the yard, keep three fires from taking, and protect the people inside. If they don't, resolve it as the 2024 Bastion Attack event (p727-dnd-any-bastion-attack).",
+   "rules": "Fight card: The Court comes for the Chapel-House (enc-s20-p727-dnd-bastion-attack). Three burning facilities lose the house. Saving it costs the Court face: Court Clock -1.",
+   "consequence": "The house holds and the Old Shore saw the party come home for it, or the house is lost (p727-dnd-any-bastion-falls).",
+   "later": "S22: a house that held grows with pride (the Old Shore sends volunteers: defenders +1). S28: the homecoming is to a scorched door or a rebuilt one.",
+   "fallback": "If the party is too far away, the steward holds the crypt and the letter reaches them a day later: use the Bastion Attack event.",
+   "keywords": "bastion, chapel-house, attack, raid, defend, fire, court, siege, home, defenders, warrant",
+   "when": [
+    {
+     "flag": "dnd_bastion",
+     "in": [
+      "open",
+      "grown"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "clock_court",
+     "add": -1
+    }
+   ]
   }
  ],
  "encounters": [
@@ -2207,6 +2238,44 @@
    "tactics": "The squall comes from the Stormwall side and moves through whichever side is nearest. It has no allies: it Whirlwinds Hushmen as gladly as heroes.",
    "exit": "A bell rung within 60 feet turns it (DC 13 Wisdom, failure: moves away). It blows out after 5 rounds whatever happens.",
    "scale": "An add-on to another fight: one squall (1,800 XP). For a harder storm, two."
+  },
+  {
+   "id": "enc-s20-p727-dnd-bastion-attack",
+   "sessionId": "sb-5a3ec12d1d59e95c",
+   "title": "The Court comes for the Chapel-House",
+   "creatures": [
+    {
+     "name": "Hushman Line",
+     "statblock": "sb_hushman_line",
+     "base": "Swarm (troop of ten Toughs)",
+     "cr": "5",
+     "count": 2
+    },
+    {
+     "name": "Hushman Warden",
+     "statblock": "sb_hushman_warden",
+     "base": "Tough Boss",
+     "cr": "4",
+     "count": 1
+    },
+    {
+     "name": "Court Remembrancer",
+     "statblock": "sb_remembrancer",
+     "base": "Priest",
+     "cr": "4",
+     "count": 1
+    },
+    {
+     "name": "Hushman Snarewright",
+     "statblock": "sb_hush_snarewright",
+     "base": "Bandit Captain",
+     "cr": "2",
+     "count": 2
+    }
+   ],
+   "tactics": "They come at night with oil and a warrant. One Line holds the chapel door while the other forces the yard; the Snarewrights set silence-snares on the crypt stair so the defenders can't call for help; the Remembrancer walks to the facility the party loves most and starts reading the warrant aloud. Each round the Court holds the yard, one facility catches fire (3 fires and the house is lost). The Bastion's defenders fight beside the party: each defender adds 1d6 damage to one Line at the end of the round, and the defenders clock loses 1 each time a Line hits a defender's post.",
+   "exit": "The Warden calls the retreat when both Lines are broken or the Remembrancer falls. A fire can be put out with an action and a DC 13 Strength (Athletics) check, or by any spell that makes water or ice. If three facilities burn, the Court withdraws in good order: the house is lost (The Chapel-House falls).",
+   "scale": "Written for four level-8 characters (6,700 XP, Moderate) on the eve of the Strike. Act III (level 5-6): one Line, two Snarewrights and a Hushman Sergeant (3,150 XP). Level 9 or a Grown house: add a second Hushman Warden (7,800 XP). For three characters, remove one Line."
   }
  ]
 }

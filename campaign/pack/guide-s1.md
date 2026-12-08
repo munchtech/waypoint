@@ -6,7 +6,7 @@
 
 ### Before you start (Session 1)
 
-**Level:** four characters at level 3. Nobody levels up tonight. The party reaches level 4 after the Hallowmere investigation (Session 6).
+**Level:** four characters at level 3. Nobody levels up tonight. The party reaches level 4 after the Hallowmere investigation (Session 6). **New pages for tonight (7.27):** Pim Rowe · Cobb Stillwell · Games, Wagers and Jobs · Bellcraft.
 
 **What this session is about.** The characters arrive at Pellmoor Landing, a loud foreign port built over a drowned town, and find the quiet old ferry village at its edge. A grieving fourteen-year-old girl, Ila Harrow, is holding a bronze bell-Heart that hums. Her father drowned six weeks ago. Mother Sallow, the village's old reed-witch, asks the party to keep the Heart from the Court for three days. Then the Court arrives, politely, in grey gloves. The session is about meeting people, earning trust, and making the first real choice: what do you tell the man from the Court?
 

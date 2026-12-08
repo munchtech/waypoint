@@ -6,7 +6,7 @@
 
 ### Before you start (Session 18A)
 
-**Level:** four characters at level 7.
+**Level:** four characters at level 7. **New pages for tonight (7.27):** Boss Fights · Bellcraft.
 
 **Check the world state first.** Five facts change tonight:
 - **Corin:** unmet. He makes his offer **once in the whole campaign.** If they've met him already, skip the speech and start from where they left it.

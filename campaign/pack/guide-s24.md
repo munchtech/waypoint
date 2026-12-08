@@ -6,7 +6,7 @@
 
 ### Before you start (Session 24)
 
-**Level:** four characters at level 10. They go up to **level 11** when the summit's settled.
+**Level:** four characters at level 10. They go up to **level 11** when the summit's settled. **New pages for tonight (7.27):** The Road Up and the Hush Shrine, as Lairs · Finale Ledger: Who Comes Back · Boss Fights.
 
 **Check the world state first.** It decides who's standing in the ring.
 - **The Key.** With Maudrin: she's **the Keeper of the Seventh,** and she'll fight. With the party: she'll talk. Run Scene 2, and you may never need Scene 4.

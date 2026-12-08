@@ -6,7 +6,7 @@
 
 ### Before you start (Session 5)
 
-**Level:** four characters at level 3.
+**Level:** four characters at level 3. **New pages for tonight (7.27):** The Tithe-Ledger Vault, Shelf by Shelf · Chases, Heists and Contests · Downtime in Corvane.
 
 **Check the world state first.** Four facts in Foresight:
 - **Courtesy memories:** who gave one at the gate. Each has a jar on the vault's newest shelf, near their own oldest jar.

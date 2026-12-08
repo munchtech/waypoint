@@ -1022,7 +1022,7 @@
    "tells": "The party needs to move people out of Hallowmere (the Blanks, Jonah, Mara, Tessa), or asks how anyone leaves the city by water.",
    "readAloud": "The boy at the tiller has grown a beard since Pellmoor, or tried to. Pim Rowe ties up under the water-gate arch, where the Court's iron chain hangs across the river at the height of a man's neck. “Hall said one crossing,” he says. “Didn't say which. I reckon this one's the one.” He lifts a lamp, and you see the chain has been filed halfway through.",
    "response": "Pim has filed the river chain at the water-gate for three nights. One push in the right place drops it, and one boat (twelve people) gets through before the gate-watch wakes. Dropping it quietly is Strength (Athletics) DC 12 in the dark, cold water; a failure drops it loudly, and the boat goes out under crossbow fire (two bolts at the nearest character, +3 to hit, 1d8 Piercing each) but still goes. Whoever is in the boat is out of the Court's reach. The Pilots' Hall debt is paid, and Pim says so as he pushes off: 'Square now. Tell my mother I was brave.'",
-   "rules": "Athletics DC 12 to drop the chain quietly. One boat, twelve people. Spending it marks the crossing as Spent. If this play runs, the Court doubles the water-gate watch for the rest of Act II.",
+   "rules": "Athletics DC 12 to drop the chain quietly. One boat, twelve people. Spending it marks the crossing as Spent. If this play runs, the Court doubles the water-gate watch for the rest of Act II. This is the Hall's only crossing: spent here, it is gone for Act V, though Pim Rowe still comes in Session 22 as a friend.",
    "consequence": "Twelve people are out, the Pilots' Hall is square, and the water-gate is shut for good.",
    "later": "S9: whoever Pim carried is waiting at Kell's Crossing when the party arrives. S28: Pim Rowe runs the Pellmoor ferry and won't take the party's money.",
    "fallback": "If the party has nobody to move, Pim offers to carry a letter or a jar out instead, and the debt is still paid.",
@@ -1818,6 +1818,51 @@
      "in": [
       "rung"
      ]
+    }
+   ]
+  },
+  {
+   "id": "p727-act2-s06-no-tessa",
+   "sessionId": "sb-173cd869f38cc637",
+   "title": "No Tessa at this table: they steal Wren's confession",
+   "style": "Mischief",
+   "likelihood": "Possible",
+   "why": "Some tables don't want a child held hostage, and some have no room left in Session 6. Wren still needs a chain to break, and the party still gets to break it.",
+   "tells": "Session zero ruled out children in peril, or the party never learned of Tessa, or the night has no time for a second rescue.",
+   "readAloud": "Wren turns her cup round and round. “It isn't a person they hold. It's a page. My name, my hand, everything I told them about the Bellwrights since the spring. While that page is in the Hall of Tithes, I'm theirs.”",
+   "response": "The Court's hold on Wren is her signed confession, filed in the clerks' records room on the same corridor as the dormitory. Use the same three routes as the rescue: a forged records request (DC 16 Charisma (Deception) on the clerk, or DC 16 Intelligence with a Forgery Kit), Ansel 'misfiling' it for 25 gp, or a kitchen fire that empties the corridor. Failure starts a chase through the lanes with the page in someone's coat. Wren burns it herself, in Bet Ostrow's oven, and watches until it's ash.",
+   "rules": "Deception DC 16, or Forgery Kit DC 16; Stealth DC 15 in the corridor. One night in the city: Tithe Clock +1. Sets Tessa to Not used, so the later Tessa plays never come up.",
+   "consequence": "Wren is free of the Court and becomes the party's ally. Tessa is not part of this campaign.",
+   "later": "S9: Wren's Bellwright route can carry a Tongue past the cart searches. S18A: Corin trusts the party because the Bellwrights trust Wren. S29: 'Wren burns her own name.'",
+   "fallback": "If the plan collapses, Ilam Bray, on the corridor shift, hands them the page through the service door and says he never saw it.",
+   "keywords": "wren, confession, page, records, hall of tithes, forgery, no tessa, unused, kitchen fire, ansel",
+   "when": [
+    {
+     "flag": "tessa",
+     "in": [
+      "held"
+     ]
+    },
+    {
+     "flag": "wren",
+     "in": [
+      "confessed",
+      "ally"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "tessa",
+     "set": "unused"
+    },
+    {
+     "flag": "wren",
+     "set": "ally"
+    },
+    {
+     "flag": "tithe_clock",
+     "add": 1
     }
    ]
   }

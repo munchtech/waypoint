@@ -6,7 +6,7 @@
 
 ### Before you start (Session 19A)
 
-**Level:** four characters at level 7.
+**Level:** four characters at level 7. **New pages for tonight (7.27):** Act IV Battles and Set Pieces · Bree Garrow · Journeys and Weather.
 
 **Check the world state first.** Five facts change tonight:
 - **Thrane's Heart:** do they have it? If not, the first scene is getting it. Go back to [Yenna](play:s17a-yenna-smuggles) or [the duel](play:s17a-duel-kessa).

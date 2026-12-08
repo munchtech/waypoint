@@ -6,7 +6,7 @@
 
 ### Before you start (Session 8)
 
-**Level:** four characters at level 4.
+**Level:** four characters at level 4. **New pages for tonight (7.27):** Chases in Hallowmere · Bellcraft · Downtime in Corvane.
 
 **Check the world state first.** Four facts in Foresight:
 - **Lady Isolde:** still in Hallowmere, with orders to follow them if they leave. If they've already turned or captured her, Scene 2 changes.

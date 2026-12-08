@@ -6,7 +6,7 @@
 
 ### Before you start (Session 12)
 
-**Level:** four characters at level 5.
+**Level:** four characters at level 5. **New pages for tonight (7.27):** The Warm House · Boss Fights · Chases, Heists and Contests.
 
 **Check the world state first.** Four facts change tonight:
 - **Is Maren awake?** If so, they have one free warning before the glass cracks.

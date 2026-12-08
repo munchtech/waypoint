@@ -6,7 +6,7 @@
 
 ### Before you start (Session 11)
 
-**Level:** four characters at level 5.
+**Level:** four characters at level 5. **New pages for tonight (7.27):** The Warm House · Sefa Lorne · Act III Treasures with Stories.
 
 **Check the world state first.** Four facts change tonight:
 - **Yara's map:** do they have it? It gives advantage on Stealth here and Survival everywhere in the glass.

@@ -6,7 +6,7 @@
 
 ### Before you start (Session 4)
 
-**Level:** four characters at level 3. No level-up tonight. Level 4 comes after the oath-duel (Session 6).
+**Level:** four characters at level 3. No level-up tonight. Level 4 comes after the oath-duel (Session 6). **New pages for tonight (7.27):** Vaer's Belfry, Floor by Floor · Social Contests in Hallowmere · Chases in Hallowmere · Journeys and Weather.
 
 **Check the world state first.** Open Foresight and look at five facts. They decide which scenes run:
 - **Ossa's Heart:** with the party (Maudrin bargains for it in Scene 3), with Ila (she asks where it is), at the Ossa Belfry (rung or returned: no bargain for it), with the Court (she offers an exemption for Ila instead), or sold to Venn (she knows, and asks what they were paid).

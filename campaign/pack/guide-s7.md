@@ -6,7 +6,7 @@
 
 ### Before you start (Session 7)
 
-**Level:** four characters at level 4.
+**Level:** four characters at level 4. **New pages for tonight (7.27):** Social Contests in Hallowmere · Pim Rowe · The Chapel-House (Bastion).
 
 **Check the world state first.** Four facts in Foresight:
 - **The oath-duel:** if Rook won, she can send knights to stand between the line and the crowd (once). If Haldric won, the Dawn Order stands with the Hushmen.

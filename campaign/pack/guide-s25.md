@@ -6,7 +6,7 @@
 
 ### Before you start (Session 25)
 
-**Level:** four characters at level 11.
+**Level:** four characters at level 11. **New pages for tonight (7.27):** Finale Ledger: Who Comes Back · Journeys and Weather.
 
 **Check the world state first.**
 - **Where's Maudrin?** Gone down with the Key: her sealers are on the landing. Coming as a witness: she's beside them. Captured, dead or exiled: nobody's sealed anything.

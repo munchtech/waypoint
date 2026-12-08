@@ -6,7 +6,7 @@
 
 ### Before you start (Session 3)
 
-**Level:** four characters at level 3. No level-up tonight, even after the big choice. Level 4 comes after the Hallowmere investigation (Session 6).
+**Level:** four characters at level 3. No level-up tonight, even after the big choice. Level 4 comes after the Hallowmere investigation (Session 6). **New pages for tonight (7.27):** Ondra's Pearl · Landing House strongroom · Tam's line · The Chapel-House (Bastion) · Ringers' Heirlooms.
 
 **Check the world state first.** Open Foresight and look at four facts. They decide which scenes run:
 - **Ossa's Heart:** with Ila or the party (the full choice in Scene 5), with the Court (the choice is how to get it back), at the bell already (they rang Ossa in Session 2: skip Scenes 5 and 6), or sold to Venn (Scene 5 becomes the Gilded Heron).

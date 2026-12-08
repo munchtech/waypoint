@@ -6,7 +6,7 @@
 
 ### Before you start (Session 18B)
 
-**Level:** four characters at level 7.
+**Level:** four characters at level 7. **New pages for tonight (7.27):** Act IV Battles and Set Pieces · Boss Fights.
 
 **Check the world state first.** Five facts change tonight:
 - **The Cult:** ceased or feeding? It decides who's sitting on the top step.

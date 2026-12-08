@@ -6,7 +6,7 @@
 
 ### Before you start (Session 15)
 
-**Level:** four characters at level 6. They reach level 7 at the end, once Glassreach is settled.
+**Level:** four characters at level 6. They reach level 7 at the end, once Glassreach is settled. **New pages for tonight (7.27):** The Thaw Tribunal · Sefa Lorne · Osk Merrow · The Warm House · Downtime in Corvane.
 
 **Check the world state first.** Six facts change tonight:
 - **Did Hieme ring?** If nobody rang it, there's no thaw: the Stilled who are awake are the only ones, Scene 1 is a few people by one fire, and Isolde still comes.

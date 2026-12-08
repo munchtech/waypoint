@@ -6,7 +6,7 @@
 
 ### Before you start (Session 26)
 
-**Level:** four characters at level 11.
+**Level:** four characters at level 11. **New pages for tonight (7.27):** The Road Up and the Hush Shrine, as Lairs · Boss Fights · Finale Ledger: Who Comes Back.
 
 **Check the world state first.**
 - **Who's got the Key?** This is the whole night. **Maudrin:** run Scenes 1, 2, 4 and 5. **The party:** Scene 2 is a page long. **The Court, sealed away:** they're not here; run [the rescue chapter](play:s27-rescue-chapter) instead.

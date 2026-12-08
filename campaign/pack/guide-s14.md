@@ -6,7 +6,7 @@
 
 ### Before you start (Session 14)
 
-**Level:** four characters at level 6. If anyone hasn't levelled up yet, do it first.
+**Level:** four characters at level 6. If anyone hasn't levelled up yet, do it first. **New pages for tonight (7.27):** Glassreach Set Pieces · Hazards and Traps of Corvane · Boss Fights · Journeys and Weather.
 
 **Check the world state first.** Five facts change tonight:
 - **Who carries the Frost Heart?** Ask now, so nobody argues about it at the top.

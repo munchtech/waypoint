@@ -6,7 +6,7 @@
 
 ### Before you start (Session 10)
 
-**Level:** four characters at level 5.
+**Level:** four characters at level 5. **New pages for tonight (7.27):** The Chapel-House (Bastion) · Glassreach Set Pieces · Act III Treasures with Stories · Journeys and Weather.
 
 **Check the world state first.** Five facts in Foresight change tonight:
 - **Isolde:** is she following them, working for them, captured, or never sent? If she's following, she's days behind and stays offstage tonight.

@@ -6,7 +6,7 @@
 
 ### Before you start (Session 22)
 
-**Level:** four characters at level 9.
+**Level:** four characters at level 9. **New pages for tonight (7.27):** Finale Ledger: Who Comes Back · The Chapel-House (Bastion) · Journeys and Weather.
 
 **Check the world state first.** It's the longest check of the campaign. Take ten minutes over it.
 - **Who's marching?** Maudrin, with the Key (the usual). **If the party holds the Key,** she marches to take it back. **If she's dead,** Tristan marches in her place.

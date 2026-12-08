@@ -6,7 +6,7 @@
 
 ### Before you start (Session 16A)
 
-**Level:** four characters at level 7.
+**Level:** four characters at level 7. **New pages for tonight (7.27):** Act IV Battles and Set Pieces · Bellcraft.
 
 **Check the world state first.** Five facts change tonight:
 - **The Act IV route.** [They chose Brassfall](play:s16a-brassfall-first): mark the route as A. Vael Tor comes later, shorter, in Sessions 20 and 21. If the party really does split, use [the split card](play:s16a-split-the-party): run the road most of them walk, and give the others one decision each.
