@@ -18,7 +18,7 @@
 **What this session is about.** The thing that's holding the world together is tired, and it would like them to be quiet. It's the first person in the campaign to ask for nothing but rest, and they can't give it any.
 
 **Your goals tonight:**
-- **State the price of the stairs before anyone takes a step.** Then count.
+- **State the price of the stairs before anyone takes a step.** Then count. New in 7.27: you can run the descent as [the forgetting stairs](play:p727-act4-s18b-forgetting-stairs), a skill challenge with a counter for every step, and halfway down [the stone shivers with dry thunder](play:p727-act4-s18b-thunder-in-the-stone) from the mountain they didn't go to.
 - Let each player hear the Hush in their own voice, and answer it.
 - Have Corin's whole offer, if they haven't had it: his plan, and the part that frightens him.
 - End on the question: **"What did the Hush ask of you?"** Then stop.

@@ -332,6 +332,8 @@ run(async (args) => {
     'live-mode markers take one row',
     !!(await s.run('document.querySelector(".table-markers.compact")')),
   );
+  // Earlier steps may already have recorded a play (Quick record on the guide's first link), so count from here.
+  const logBefore = s.state.snapshot.campaigns.find((c) => c.memory?.playbook).memory.playbook.log.length;
   await s.setValue('.live-lookup input', 'bribe quill');
   await s.settle(400);
   check('live lookup answers', (await text('.live-lookup')).includes('They bribe Quill'));
@@ -347,7 +349,8 @@ run(async (args) => {
   const after = s.state.snapshot.campaigns.find((c) => c.memory?.playbook);
   check(
     'the change is recorded in world state',
-    after.memory.playbook.state.quill === 'bribed' && after.memory.playbook.log.length === 1,
+    after.memory.playbook.state.quill === 'bribed' &&
+      after.memory.playbook.log.length === logBefore + 1,
   );
   await s.clickText('Exit live mode');
   await s.settle(300);

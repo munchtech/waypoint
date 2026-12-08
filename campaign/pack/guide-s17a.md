@@ -94,7 +94,7 @@
 - **[Refuse him:](play:s17a-lamp-to-yenna)** he nods, and he means it. "Good. I'd have thought less of you. She's by the horses. Come back after. We'll eat."
 - **Lie to him,** and he catches it: the drums stop. "You lied to me in my own tent." He makes it the price of the contest: a bigger stake.
 - **Offer a storm-stone from the vault:** he'll take it, and it counts as one success in the contest.
-- **Ask about Isolde:** "The lady in grey. She sold us back our own dead, a jar at a time. One of the jars talked about a Key."
+- **Ask about Isolde:** "The lady in grey. She sold us back our own dead, a jar at a time. One of the jars talked about a Key." If the party brought the tithe-wagon's jars, [Ilin unstops his mother's jar](play:p727-act4-s17a-jar-comes-home); if the wagon burned, [Ilin asks what the sparks said](play:p727-act4-s17a-sparks-on-the-wind); if the Court's jars were destroyed, [Kessa hears his grandmother's songs are free](play:p727-act4-s17a-grandmothers-songs).
 
 **Bring it back.** He throws somebody a bread roll without looking. See if they catch it.
 
@@ -119,7 +119,7 @@
 - **[Have no lamp:](play:s17a-meet-yenna-without-lamp)** "Garrow sent you? Then where is he?" She's hurt. Influence, Persuasion DC 15, with Advantage if they repeat one of his jokes, or tell her about the boots. She'll lend a horse; she won't risk the Heart. The lamp's a day away, and it's still there.
 - **Set him free with Dispel Magic:** tell her that. She thinks. "Lighter. He'd have hated that. He'd have wanted to finish the shift." Run her as DC 15 with Advantage.
 - **Gave it to Kessa:** she's already heard the drums stop. "He'd rather be somewhere he's useful." She means it, and she cries anyway. She won't ride for them unless they make amends.
-- **Ask about her sister:** "She's fine. She's fast." She looks at the sky.
+- **Ask about her sister:** "She's fine. She's fast." She looks at the sky. If nobody's met her yet, she's on the skyline at dusk: [chase the girl on the bronze horse](play:p727-act4-s17a-catch-the-bronze-horse).
 
 **Bring it back.** A horse puts its whole head on somebody's shoulder and sighs.
 

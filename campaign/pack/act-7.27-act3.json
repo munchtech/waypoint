@@ -1,0 +1,1493 @@
+{
+ "plays": [
+  {
+   "id": "p727-act3-s10-singing-pan",
+   "sessionId": "sb-578cbd5020d97b1f",
+   "title": "Crossing the Rime Pan (thin ice)",
+   "style": "Exploration",
+   "likelihood": "Likely",
+   "why": "Between the edge of the glass and Yara's camp lies a frozen lake that rings when it is walked on, and the Glass-Wolves hunt by sound. It is Glassreach's first hazard, and it teaches the rule of the place: quiet feet.",
+   "tells": "Yara stops at the edge of a white plain as flat as a table and says, \"Single file. Step where I step. Don't talk.\"",
+   "readAloud": "The lake is glass from shore to shore, and under it, a hand's depth down, black water is still moving. Every step makes a note: a long, thin ping that runs away across the ice and comes back changed. Somewhere off to the left, something answers it.",
+   "response": "Run it as a skill challenge: four successes before three failures, each character making one check in turn. Good checks, all DC 13: Wisdom (Survival) to read the ice by its colour, Dexterity (Stealth) to step without a note, Intelligence (Nature) to find the pressure ridges; a clever idea (weight spread on a pole, Yara's sled, Pass without Trace) is an automatic success. On each failure the ice under that character cracks: DC 13 Dexterity save or they drop into black water (2d6 Cold damage and a DC 10 Constitution save at once or 1 Exhaustion), climbing out with DC 12 Strength (Athletics) or a friend's hand. The third failure means the pack heard: The Rime-Mother's chase.",
+   "rules": "Extreme Cold still applies. A shout or any Thunder damage on the pan is an automatic failure; Silence or Pass without Trace on the party counts as two successes.",
+   "consequence": "Four successes: they cross unheard and reach the camp with an hour of light to spare. Three failures: the Rime-Mother comes.",
+   "later": "Session 14: the Spire's lower stair is the same singing ice, and a character who crossed the pan without a failure has Advantage on the first climbing check.",
+   "fallback": "If the table doesn't want a skill challenge, one group Dexterity (Stealth) check DC 13 decides it: success crosses quietly, failure starts the chase.",
+   "keywords": "rime pan, thin ice, frozen lake, skill challenge, hazard, crossing, singing ice, glass-wolves, cold water",
+   "effects": []
+  },
+  {
+   "id": "p727-act3-s10-sled-chase",
+   "sessionId": "sb-578cbd5020d97b1f",
+   "title": "The Rime-Mother's chase (sled run to the trees)",
+   "style": "Combat",
+   "likelihood": "Possible",
+   "why": "A chase shows how Glassreach's hunters work: they hunt by sound, they hate a high note, and they would rather run you down than stand and fight. It also introduces the pack's mother, who waits at the top of the Spire.",
+   "tells": "The pan rang too loudly, someone cast a Thunder spell, or they were still on the open glass after dark.",
+   "readAloud": "White shapes come up out of the white ground, one after another, until you can't count them. The biggest stays behind the rest, and when she lifts her head and howls, every wolf turns toward you at once. Yara is already untying the sled. \"Get on. Get on!\"",
+   "response": "Run a five-round chase to the treeline. Yara's sled carries three; the rest run (a runner who Dashes three rounds in a row makes a DC 10 Constitution save or gains 1 Exhaustion). Each round roll a d6 for an obstacle: 1–2 a pressure ridge (DC 12 Dexterity (Acrobatics) or fall Prone and drop 20 feet behind), 3–4 thin ice (DC 13 Dexterity save or 2d6 Cold damage and drop behind), 5 a wolf alongside (one Glass-Wolf attacks the slowest character), 6 a clear run (everyone gains 30 feet). The pack starts 120 feet back and closes 20 feet a round unless something slows it: a held high note, something thrown down behind, or damage; if it catches them, it's the fight, The Rime-Mother's chase in the Combat tab.",
+   "rules": "Glass-Wolves have Speed 50 feet and take extra damage from Thunder; the Rime-Mother flees when Bloodied and the pack goes with her. Yara's whistle, held as an action, counts as a high note for every wolf within 30 feet of her.",
+   "consequence": "If they reach the treeline first, the pack stops at the first tree: it never goes under the branches. If they drove the Rime-Mother off, she's wounded and she remembers them.",
+   "later": "Session 14: the Rime-Mother (or her eldest daughter, if she died here) holds the Spire crown. Each Glass-Wolf killed here is one fewer at the foot of the Spire.",
+   "fallback": "If the chase drags, the treeline comes up out of the dark early and Yara whoops.",
+   "keywords": "chase, sled, rime-mother, glass-wolves, pack, run, treeline, whistle, high note",
+   "effects": []
+  },
+  {
+   "id": "p727-act3-s10-teos-rose",
+   "sessionId": "sb-578cbd5020d97b1f",
+   "title": "Teo's rose (Yara's brother's laugh)",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "Yara is all money and dry jokes, and she has carried the same glass rose for nine years without opening it. Trusting the party with it is the moment she stops being a hired guide.",
+   "tells": "Someone asks Yara why she does this work, sits a watch with her, or notices that she touches her breast pocket whenever the wind changes.",
+   "readAloud": "Yara takes a glass rose out of her coat, no longer than a finger, and turns it in the firelight. Inside it, something moves like a bubble in honey. \"My brother Teo. He laughed at everything. The glass took the laugh off him the winter he went in after a fox, and the rest of him never came out.\" She doesn't look at you. \"I've never opened it. I'm afraid it won't sound like him.\"",
+   "response": "Insight DC 12 shows she wants to be asked. If a character offers to carry it to the top of the Spire, where the winter started, she thinks about it all night, and in the morning puts it in their hand: \"Don't drop it. Don't sell it. Don't open it without me.\" If anyone offers to buy it, she laughs, and her prices for everything else go up by half. A Reckoner would call it a heartkeep, red wax, worth more than the sled.",
+   "rules": "The rose is a keep (one whole memory): it can be opened once, and everyone nearby hears it. The character who gives Yara an honest answer about why they'll carry it gains Heroic Inspiration.",
+   "consequence": "Yara trusts them with the one thing she has never trusted anyone with. Her Influence DC drops to 10 for the rest of Act III.",
+   "later": "Session 14: she climbs the Spire and asks for it on the crown (Teo's laugh at the top of the world). If it's still unopened in Act IV, it's the most valuable thing they own.",
+   "fallback": "If nobody asks, she shows it anyway on the second night, then puts it away without a word.",
+   "keywords": "yara, teo, glass rose, laugh, brother, keep, heartkeep, trust, memory",
+   "effects": [
+    {
+     "flag": "act3_rose",
+     "set": "kept"
+    }
+   ]
+  },
+  {
+   "id": "p727-act3-s10-dawn-in-the-glass",
+   "sessionId": "sb-578cbd5020d97b1f",
+   "title": "Dawn in the glass (the Stilled remember Vaer)",
+   "style": "Exploration",
+   "likelihood": "Likely",
+   "why": "The party rang Vaer, the dawn bell. Glassreach froze before the Quiet Night was even old, and its people haven't seen a true dawn in four hundred years; Vaer's ringing reached even here.",
+   "tells": "The first sunrise they see in Glassreach.",
+   "readAloud": "The sun comes up through the trees and doesn't stop at the glass. It pours into it, gold all the way down, and every Stilled person in the clearing is lit from the inside like a lamp. Yara has gone very still. \"They've turned,\" she says. \"Look at their faces. They've all turned to the east. They've never moved. Not in my whole life.\"",
+   "response": "Since Vaer rang, every Stilled in Glassreach has turned its face a hair toward the dawn. Let it sit. Yara asks, carefully, whether the party had anything to do with the bells, and believes whatever they say. The child in the clearing, if she's woken, says: \"Someone rang the morning. I heard it in my sleep.\"",
+   "rules": "Until the end of Session 11, the first Influence check each character makes to calm or wake a Stilled person has Advantage: the Stilled remember a dawn, and they are listening for the next bell.",
+   "consequence": "The party learns that their ringing reaches places they have never been. The Stilled are listening for bells.",
+   "later": "Session 14: when Hieme rings, every Stilled face that turned east turns north, toward the Spire, before the glass lets go.",
+   "fallback": "If they arrive and leave in the dark, Yara mentions it instead: \"Their faces moved, this spring. The traders say a bell rang in the south.\"",
+   "keywords": "dawn, vaer, sunrise, stilled turned, faces, bell, callback, glass light",
+   "when": [
+    {
+     "flag": "bell_vaer",
+     "in": [
+      "rung"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act3-s10-raise-the-warm-house",
+   "sessionId": "sb-578cbd5020d97b1f",
+   "title": "Raise the Warm House (a hall at Yara's camp)",
+   "style": "Exploration",
+   "likelihood": "Possible",
+   "why": "Ninety-odd Stilled will wake when Hieme rings, into a land with three tents and one fire. Building a hall now turns the party's foresight into a place they can stand in at the thaw.",
+   "tells": "Someone asks what happens to the Stilled after the thaw, or Yara grumbles that her camp sleeps eight and she'll have ninety.",
+   "readAloud": "Yara walks you round the back of her camp to a ring of fallen pines and a stack of salvaged glass panes. \"My father meant to build here. A long house, a stove at each end, a roof that sheds snow. Then he went into the glass.\" She kicks a log. \"Wood's free. Nails aren't. Backs aren't.\"",
+   "response": "The party can spend a day, or the working hours around a Long Rest, building. Each character makes one DC 12 check: Strength (Athletics), carpenter's, mason's or smith's tools, or a spell that does the work (Mold Earth, Shape Water on ice, Unseen Servant, Fabricate), and the party pays 25 gp or a keep for nails and glass from Yara's stores. Three successes raise the walls and the first stove: the Warm House is begun. A success with tools lets that character name one feature (a loft, a long table, a smokehouse, a belfry with no bell).",
+   "rules": "Inside the walls, nobody makes Constitution saves against Extreme Cold, and a Long Rest there removes 1 extra Exhaustion level. This is a hall at the edge of the glass, not the party's Bastion.",
+   "consequence": "Yara stops charging them for camp. The walls stand in the snow, waiting for a roof.",
+   "later": "Session 13: back at camp after the confession, they can roof it (The Warm House gets its roof). Session 15: if it's raised, the thawed Stilled sleep warm on their first night in four hundred years.",
+   "fallback": "If they won't spend the time, Yara and Wyn start it alone, and it's still only half-walls in Session 15.",
+   "keywords": "warm house, hall, build, downtime, camp, yara, shelter, crafting, stove",
+   "effects": [
+    {
+     "flag": "act3_warmhouse",
+     "set": "begun"
+    }
+   ]
+  },
+  {
+   "id": "p727-act3-s10-aurelie-candle",
+   "sessionId": "sb-578cbd5020d97b1f",
+   "title": "Aurelie's dawn-candle (sent north)",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "Sister Aurelie Dawnmantle became a devoted ally in Session 9 and knows who rang Vaer. She can't come north yet, but she can send the Morninglord's light after them.",
+   "tells": "The first night at Yara's camp, when Edrin Moss unpacks, or a trapper comes in off the south road.",
+   "readAloud": "The bundle is oiled cloth, tied with yellow ribbon: a fat candle of yellow wax stamped with a rising sun, and a note in a big, cheerful hand. \"For the Ringer and friends, in case it is dark where you are going. Light it when you need a morning. With love, A.\"",
+   "response": "Aurelie's dawn-candle is a gift with a story. Lit (a Utilize action), it burns for 1 hour and sheds Bright Light in a 30-foot radius, as the Daylight spell. Creatures in its light automatically succeed on saves against Extreme Cold and have Advantage on saving throws against the Glass Sexton's Sermon. Yara squints at the sun stamp: \"Loud gods. Well. It's cold enough for any god.\"",
+   "rules": "One use; it hums like any Tonework. A cleric or paladin of Lathander who lights it also regains one expended spell slot of level 2 or lower.",
+   "consequence": "They carry a morning in their pack, and Aurelie's friendship has reached the north.",
+   "later": "Session 12: lit in the Chapel of Winter, it holds the Sermon off. Session 14: the Dawn Mission itself catches up with the party at the foot of the Spire.",
+   "fallback": "If no courier fits, Edrin Moss had it all along: \"A priestess in Pellmoor gave me this for you. I'm sorry. I've been carrying it for weeks.\"",
+   "keywords": "aurelie, dawn-candle, lathander, morninglord, candle, daylight, dawn mission, gift, magic item",
+   "when": [
+    {
+     "flag": "aurelie",
+     "in": [
+      "ally"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act3-s11-second-verse",
+   "sessionId": "sb-0c7fc8fe12e71ad5",
+   "title": "Learn the second verse (Maren's thaw song)",
+   "style": "Roleplay",
+   "likelihood": "Likely",
+   "why": "Maren sings the verse of the thaw song that her family lost three hundred years ago. If the party learns it, the song becomes something they carry to the Spire and beyond: a song that ends rising wakes people instead of lulling them.",
+   "tells": "Maren sings it once she's awake (Scene 2), or someone asks her to sing it again.",
+   "readAloud": "Maren sings it again for you, slower, beating time on Wyn's knee. Four notes falling, like snow sliding off a roof, and then the last note goes up, on the word \"home\", and holds. Wyn is crying without any sound. \"We always sang that one down,\" she says. \"Four hundred years we've been singing it down.\"",
+   "response": "Anyone can learn it with an hour of practice and a DC 12 Charisma (Performance) check; a bard, or anyone proficient in Performance or a musical instrument, learns it with no check. Maren is a delighted teacher and strict about the last note: \"Up. Up! It's a door, not a lid.\" Once any character has it, the party has learned it.",
+   "rules": "Sung as an action within 30 feet of a Stilled person being warmed, it halves the waking time. It also helps against the Glass Sexton's Sermon in Session 12, and it changes the thaw in Session 14.",
+   "consequence": "The party carries a song nobody else alive knows whole, and Wyn's family has its verse back.",
+   "later": "Session 12: sung at the chapel door, it holds the Sermon off. Session 14: sung as Hieme rings, it wakes the Stilled whole (Sing it whole). Acts IV and V: a song that ends rising can answer a lullaby.",
+   "fallback": "If nobody tries, Maren hums it all the way to the chapel; a character who listens learns it by Session 12 on the same check.",
+   "keywords": "second verse, thaw song, maren, wyn, song, learn, performance, rising note, lullaby",
+   "effects": [
+    {
+     "flag": "act3_second_verse",
+     "set": "learned"
+    }
+   ]
+  },
+  {
+   "id": "p727-act3-s11-roll-of-names",
+   "sessionId": "sb-0c7fc8fe12e71ad5",
+   "title": "The Roll of the Stilled (the ribbons in the wood)",
+   "style": "Exploration",
+   "likelihood": "Possible",
+   "why": "Every sleeper in the wood wears a ribbon with a name on it, tied by Wyn's family over four centuries. Copying them down turns ninety-four strangers into ninety-four people, and gives the thaw its biggest scene.",
+   "tells": "Yara counts the sleepers (ninety-four), or someone reads a ribbon aloud.",
+   "readAloud": "The ribbons are every colour that ever faded. Some are stitched, some inked, some burned in with a hot nail by a hand that couldn't spell. Tilda Rusk. Holl Brannon, aged nine. Benet, who kept bees. Somebody's Mam. One just says: I'm sorry I didn't wait.",
+   "response": "Copying the Roll takes two hours and a DC 13 Intelligence (Investigation) check to match faded ribbons to faces; Wyn's help (she knows the old spellings) or Yara's gives Advantage. On a failure they get most of them, and six names are lost to the frost: Maren can supply four. Let them read three or four ribbons aloud, choosing ones that land. The last ribbon in the wood is blank, tied on a Stilled woman with a basket, Sefa Lorne: Wyn's family never found out who she was.",
+   "rules": "Two hours in the wood means two Extreme Cold saves. The Roll is a book: a character carrying it can read a Stilled person's name to them as an action, which counts as a success on any check to calm or wake that person.",
+   "consequence": "They carry ninety-four names, and the Stilled will be called by them when they wake.",
+   "later": "Session 15: read aloud at the thaw (Reading the Roll), it's the scene the table will remember. Sefa Lorne, nameless on her ribbon, speaks first at the tribunal.",
+   "fallback": "If they hurry through, Wyn hands them her grandmother's copy, half the names, and says, \"Finish it, if you've the time.\"",
+   "keywords": "ribbons, names, roll, list, sleepers' wood, stilled, wyn, yara, sefa lorne, ninety-four",
+   "effects": [
+    {
+     "flag": "act3_roll",
+     "set": "kept"
+    },
+    {
+     "flag": "clock_stilled",
+     "add": 1
+    }
+   ]
+  },
+  {
+   "id": "p727-act3-s11-ringing-stones",
+   "sessionId": "sb-0c7fc8fe12e71ad5",
+   "title": "The ringing stones (the second stream puzzle)",
+   "style": "Exploration",
+   "likelihood": "Likely",
+   "why": "The second stream is the last gate before the chapel: eleven flat stones that ring like bells when they're stepped on. It's a true puzzle, and the answer is a song the party has already heard tonight.",
+   "tells": "They reach the second stream (Scene 4): fast black water under thin ice, and a line of stones across it.",
+   "readAloud": "Eleven flat stones cross the stream, each one capped with glass, each a different grey. When Yara taps the first with her saw it rings, a clear low note, and something in the trees on the far bank lifts its head. Cut into a rock on the near bank, old and nearly worn away, is a row of marks: four short strokes slanting down, and one slanting up.",
+   "response": "Each stone rings one note, and a wrong one is loud. The safe path is the thaw song: of the eleven, five ring its tune, and they must be crossed in order, four falling in pitch and then one rising; the other six are harsher and wrong. A character who knows the song and taps the stones to listen can work it out with no roll; otherwise Intelligence (Investigation) DC 14 reads the carving as a tune and Wisdom (Perception) DC 12 hears which stones fall. Each wrong stone stepped on rings out: the first two bring nothing, the third brings two Glass-Wolves from the far bank.",
+   "rules": "Wading is possible but awful: DC 14 Strength (Athletics), 2d6 Cold damage, and a DC 10 Constitution save against 1 Exhaustion. Flight or Misty Step crosses safely, but anything heavier than a bird that lands on a stone rings it.",
+   "consequence": "If they solve it, they cross in silence and nothing waits at the chapel door. If they learned the second verse, Maren laughs: \"That's the rising note. Pell carved that.\"",
+   "later": "Session 14: the same marks are cut into the first step of the Spire's stair; whoever solved this has Advantage on the first climbing check.",
+   "fallback": "If the table is stuck, Wyn starts humming the thaw song without thinking, tapping her foot four times down and once up.",
+   "keywords": "puzzle, stepping stones, ringing stones, stream, thaw song, notes, crossing, carving, pell",
+   "effects": []
+  },
+  {
+   "id": "p727-act3-s11-silence-snare",
+   "sessionId": "sb-0c7fc8fe12e71ad5",
+   "title": "The silence-snare (the Court's trappers)",
+   "style": "Combat",
+   "likelihood": "Possible",
+   "why": "Isolde has followed them north, and the Court doesn't chase: it lays lines. Her snarewright has gone round the party and strung the sleepers' wood with silence-snares.",
+   "tells": "In the sleepers' wood, a Stilled whose ribbon has been cut, or fresh boot-prints that make no sound when Yara presses one.",
+   "readAloud": "Across the path at ankle height runs a waxed grey thread strung with beads of grey stone, so fine you'd miss it if the frost would settle on it. It won't. Ten yards on, there's another. Somewhere ahead, a lantern is moving between the trees, and you can see it swing but you can't hear it.",
+   "response": "Spotting a line takes Wisdom (Perception) DC 14 (DC 10 if anyone asked about the cut ribbon), and lifting one takes Dexterity (Sleight of Hand) DC 13 with tools or a blade. A snapped bead drops a 20-foot bubble of total silence for a minute: no sound, no Verbal spells, no shouting for help. The snarewright then signals two Hushmen to collect whoever is in it, and the noise of the scuffle brings two Glass-Wolves on round 3: The silence-snare in the Combat tab.",
+   "rules": "The Hushman Snarewright surrenders if its lines are cut and it's allowed to keep its kit. Questioned (Influence DC 13, or Intimidation DC 15), it says the envoy wants the Heart, not the party, and is two days behind.",
+   "consequence": "The party learns the Court is ahead of them as well as behind. Cut lines and a captured snarewright cost Isolde a day.",
+   "later": "Session 15: a snarewright they let go is in the envoy's camp and remembers the mercy (Advantage on one check in the heist). One they killed is missed: the envoy opens the parley coldly.",
+   "fallback": "If the party is careful and quiet, they find the lines first and Yara cuts them: \"Court thread. You can tell. It doesn't even fray loud.\"",
+   "keywords": "trap, snare, silence-snare, silence-stone, hushman, snarewright, isolde, court, ambush, lantern",
+   "when": [
+    {
+     "flag": "isolde",
+     "in": [
+      "following"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act3-s11-cantors-verse",
+   "sessionId": "sb-0c7fc8fe12e71ad5",
+   "title": "The Cantor's verse in the glass",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "In Act I the party learned, and maybe sang, the Drowned Choir's release verse. It's a letting-go song, and so is the thaw song: Maren knows the kind.",
+   "tells": "Someone hums or sings the Cantor's verse while warming a Stilled, or tells Maren about the Choir.",
+   "readAloud": "Maren stops you halfway through. \"Where did you get that? That's a water-song. A going-song. We sang those at the river when someone didn't come home.\" She sings the end of it back to you, a little differently, the way her mother had it. \"You sang it to the drowned? Did they go?\"",
+   "response": "If they sang it in Session 3 and the Choir rested or went free, tell her so: she weeps, holds the singer's hands, and says the drowned and the frozen are cousins. Sung to a Stilled being warmed, the Cantor's verse eases them: the waking takes half as long, and they wake without the moment of shock (never Hostile). With the thaw song's second verse as well, the waking takes ten minutes.",
+   "rules": "No check for a character who learned the verse in Session 2 or 3; anyone else can pick it up in an hour (DC 12 Charisma (Performance)). The singer gains Heroic Inspiration the first time a Stilled wakes to it.",
+   "consequence": "The campaign's two songs meet: the Mere's song for letting go and the north's song for coming home.",
+   "later": "Session 14: sung on the Spire stair, it calms a panicking Stilled with no check.",
+   "fallback": "If nobody thinks to sing it, Maren asks what songs they know, and someone remembers.",
+   "keywords": "cantor, release verse, drowned choir, song, maren, callback, verse, sing, wake",
+   "when": [
+    {
+     "flag": "verse",
+     "in": [
+      "learned",
+      "sung"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act3-s12-disputation",
+   "sessionId": "sb-8a9134f39dcce6b4",
+   "title": "The disputation (answer the Sexton by his own rules)",
+   "style": "Roleplay",
+   "likelihood": "Likely",
+   "why": "The Sexton can't bear to be argued with, and \"Do you wish me to go on?\" is a cliff edge. A formal disputation turns that danger into a proper contest: three rounds, real stakes, and every character gets a turn to speak.",
+   "tells": "Someone wants to answer the sermon but the table is wary of cracking him, or a character with Religion, History or a debating past says they'd like to answer him properly.",
+   "readAloud": "\"You wish to dispute,\" the Sexton says, and the glass of the pulpit brightens with something like pleasure. \"Then we shall do it properly, as we did at Hallowmere. Three questions. I sing, you answer. If you answer well, I shall stop singing. If you do not...\" The frost on the pews creeps an inch toward you. \"I shall go on.\"",
+   "response": "He sings three theses, one per round: \"Silence is mercy: a quiet world cannot grieve.\" \"Memory is a weight, and the Tithe only lifts it.\" \"The bells were wounds, and I closed them.\" Each round a different character answers, describing the argument, and makes a DC 15 check of their choice: Religion, History, Insight, Persuasion or Performance. Evidence gives Advantage: Edda's diary or its words, a Blank they met, a Toll they paid, Hobb's hand in theirs, Maren at the door, the Roll of names. Two successes: The disputation is won. Two failures: The sermon deepens.",
+   "rules": "Answering inside the disputation is not the \"argue\" that cracks him, because he invited it. Anyone who shouts, mocks or attacks during it breaks the rules, and the warning line comes at once.",
+   "consequence": "Won, the patient hour isn't needed and he owes them his attention. Lost, he goes on, and the cold comes into the room.",
+   "later": "Session 13: if they won, the confession needs no roll and he gives them his tuning fork. Session 15: the character who won the deciding round can speak for him at the tribunal with Advantage.",
+   "fallback": "If it stalls, Maren calls from the door: \"Imber! You forgave me for laughing in church. Forgive them for talking.\" He laughs despite himself: one automatic success.",
+   "keywords": "disputation, debate, argue, sermon, sexton, imber, social contest, religion, theses, contest",
+   "effects": []
+  },
+  {
+   "id": "p727-act3-s12-disputation-won",
+   "sessionId": "sb-8a9134f39dcce6b4",
+   "title": "The disputation is won (he stops singing)",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "They answered the Sexton by his own rules. For the first time in three hundred and eighty years, someone has argued with Imber Vesk and he has listened.",
+   "tells": "Two of the three rounds of the disputation succeed.",
+   "readAloud": "The singing stops. Not the way a song ends: the way a breath catches. The pulpit's glass clears, and behind it is an old man's face, thin and astonished. \"Yes,\" he says. \"Yes. That is what she said. I did not listen then.\" He looks at whoever answered last. \"Will you tell me your name? I should like to remember who it was.\"",
+   "response": "He's Friendly. The cold in the chapel eases: no more Wisdom saves against the Sermon tonight. Give the character who won the deciding round Heroic Inspiration. He asks one question back, sincerely, \"Who rules the Court now?\", and this time he has Advantage on Insight, because he is finally listening.",
+   "rules": "Session 13's confession then starts with no roll, and the Key scene opens if they tell him who holds it.",
+   "consequence": "Imber remembers the name of the person who argued him out of his sermon. It matters to him more than the Heart does.",
+   "later": "Session 13: he gives that character his tuning fork. Session 15: at the tribunal, he asks that character to speak for him.",
+   "fallback": "If the table rushes past, he simply says, \"Go on. I'm listening,\" and means it.",
+   "keywords": "disputation won, sexton listens, imber, sermon stops, friendly, name, debate",
+   "effects": [
+    {
+     "flag": "act3_sermon",
+     "set": "answered"
+    }
+   ]
+  },
+  {
+   "id": "p727-act3-s12-sermon-deepens",
+   "sessionId": "sb-8a9134f39dcce6b4",
+   "title": "The sermon deepens (the disputation is lost)",
+   "style": "Exploration",
+   "likelihood": "Possible",
+   "why": "Losing the disputation has to cost something real without ending the session. The Sexton isn't angry, he's vindicated, and the chapel gets colder.",
+   "tells": "Two of the three rounds fail, or someone breaks the disputation's rules.",
+   "readAloud": "\"There,\" says the Sexton, gently, as if to a child who has finally stopped crying. \"You see. Quiet.\" The singing comes back, softer than before and everywhere at once, and the frost runs up the pews like ivy. Your breath has stopped smoking. It's too cold to smoke.",
+   "response": "Every character in the chapel makes a DC 15 Wisdom save at once and then every half hour instead of every hour; on a failure they gain 1 Exhaustion and want, very much, to sit down in a pew. The Glassreach clock ticks once. The ways forward are still open: patience (start the hour again), the second verse at the door, Aurelie's candle, or leading people out.",
+   "rules": "Advantage on the save for anyone within 30 feet of the thaw song or the dawn-candle. A character who sits in a pew and fails a second save starts to frost over; a friend pulls them free with a DC 12 Strength check as an action.",
+   "consequence": "He isn't Hostile; he's sure. The confession next session needs the DC 15 Influence apology to start.",
+   "later": "Session 13: he remembers he won and is a little smug about it, until the confession takes the smugness away.",
+   "fallback": "If the table is suffering, Hobb stands up in his pew for the first time and says, \"Sir. It's cold,\" and the Sexton stops in surprise.",
+   "keywords": "sermon deepens, lost disputation, cold, wisdom save, exhaustion, pews, frost, sexton",
+   "effects": [
+    {
+     "flag": "act3_sermon",
+     "set": "drowned"
+    },
+    {
+     "flag": "clock_glass",
+     "add": 1
+    }
+   ]
+  },
+  {
+   "id": "p727-act3-s12-verse-at-the-door",
+   "sessionId": "sb-8a9134f39dcce6b4",
+   "title": "The second verse at the chapel door",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "Maren won't come in: she was in these pews on the first night, when he sang. But she can sing back at him from the door, and now the party knows the verse too.",
+   "tells": "The Sermon is wearing them down, or someone remembers that the thaw song ends rising.",
+   "readAloud": "From the door, thin and cracked and stubborn, comes Maren's voice: four notes falling, and the last one up. \"Home.\" The Sexton's singing falters, the way a man falters when someone says his mother's name. For a breath the chapel holds two songs, and neither of them is winning.",
+   "response": "If a character inside sings with her (an action, no check for someone who learned it), everyone within 30 feet of the singer has Advantage on saves against the Sermon while the song goes on, which takes Concentration as if it were a spell. The Sexton stops to listen, and asks where they learned it: \"That's a Talla song. A girl sang it the night the glass came. She sang it down.\" Maren, from the door: \"Not any more.\"",
+   "rules": "Singing is not arguing and never cracks him. A Stilled in the back pews whose name they read from the Roll while the song plays wakes without breaking.",
+   "consequence": "The Sexton learns that someone outlived his winter well enough to sing about it.",
+   "later": "Session 15: at the tribunal, Maren reminds him of this before anyone speaks.",
+   "fallback": "If nobody sings with her, Maren sings alone, and it helps only whoever stands nearest the door.",
+   "keywords": "second verse, maren, door, song, sermon, counter-song, thaw song, sing",
+   "when": [
+    {
+     "flag": "act3_second_verse",
+     "in": [
+      "learned"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act3-s13-chapel-lair",
+   "sessionId": "sb-f40bf272eb1b252f",
+   "title": "The chapel fights for him (lair actions)",
+   "style": "Combat",
+   "likelihood": "Possible",
+   "why": "The Chapel of Winter is the Sexton's lair, and a boss fight in his own church should feel like fighting the building. These lair actions turn The Glass Sexton into a terrain fight with an objective.",
+   "tells": "The fight with the Glass Sexton begins (fighting him, or his shell breaking).",
+   "readAloud": "The chapel answers him. The pipes of ice along the walls sing one long note, the frost on the floor runs toward your feet like water, and high above you the icicles of the vault ring together, every one of them pointing down.",
+   "response": "On initiative count 20 (losing ties), the chapel takes one lair action, never the same one twice in a row. Falling Choir: icicles drop in a 10-foot-radius Sphere he chooses (DC 13 Dexterity save, 2d10 Piercing damage, half on a success), leaving Difficult Terrain. Hymn of the Pews: each creature within 10 feet of a pew makes a DC 13 Wisdom save or has Speed 0 until the end of its next turn, as the cold asks it to sit. Glass Floor: a 20-foot square glazes over, and a creature that ends its turn there makes a DC 13 Dexterity save or falls Prone. The lair actions stop for good when the organ is silenced: four ice pipes, each AC 13, 10 HP, with Vulnerability to Fire and Thunder damage.",
+   "rules": "Shattering a pipe with Thunder damage is loud: it cracks one Stilled in the back pews awake in pain. The lair actions end when the Sexton is freed, beaten or yields.",
+   "consequence": "The fight becomes a choice between the man and the building: smash the organ (loud, and painful for the sleepers) or weather the lair and talk him down.",
+   "later": "Session 15: Stilled woken by a shattered pipe remember who broke it, and say so at the tribunal.",
+   "fallback": "If the fight runs long, the chapel tires before he does: lair actions every other round.",
+   "keywords": "lair actions, chapel, sexton fight, icicles, pews, organ, terrain, boss, glass floor, objective",
+   "when": [
+    {
+     "flag": "sexton",
+     "in": [
+      "frozen"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act3-s13-imbers-fork",
+   "sessionId": "sb-f40bf272eb1b252f",
+   "title": "Imber's tuning fork (for the one who answered him)",
+   "style": "Roleplay",
+   "likelihood": "Likely",
+   "why": "The party won the disputation. Imber remembers who argued him out of his sermon, and he has one thing left to give that isn't the Heart.",
+   "tells": "After the confession, or as they help him out of the glass.",
+   "readAloud": "He has something in his fist, and it takes him a long time to open it: a tuning fork of dark bronze, worn smooth where a thumb held it for forty years. \"I tuned the bells with this,\" he says. \"Before the Key. It always knew where the Key was. It hums when it's near. I should like it to be in the hands of someone who argues.\"",
+   "response": "He gives it to the character who won the disputation's deciding round. Imber's tuning fork is an uncommon wondrous item that needs no attunement: struck as a Utilize action, it hums louder the closer the Tuning Key is, and the holder knows the Key's direction while it's within 1 mile. Once per Long Rest, the holder can touch it to a bell, a Heart or a silence-stone and learn what it is and whether it's tuned to the Key, as if casting Identify.",
+   "rules": "The fork is bronze, which is bell-metal: in a Court city, carrying it openly is an offence. A Hushman's silence-glove deadens it.",
+   "consequence": "The party now carries a way to find the Key. Imber has given away the last thing of his old life.",
+   "later": "Act IV: the fork leads to the Key wherever Maudrin keeps or carries it, and hums angrily near silence-stones tuned to it.",
+   "fallback": "If the winner isn't there, he gives it to whoever helped him most, and asks them to pass it on.",
+   "keywords": "tuning fork, imber, key, magic item, bronze, tracker, identify, gift, wondrous item",
+   "when": [
+    {
+     "flag": "act3_sermon",
+     "in": [
+      "answered"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act3-s13-tell-him-of-the-blanks",
+   "sessionId": "sb-f40bf272eb1b252f",
+   "title": "Tell him about the Blanks",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "The party met the Blanks in Session 7: people the Tithe emptied. Imber began the quiet that the Tithe grew out of, and he has never heard what it became. The party are the only ones who can tell him.",
+   "tells": "During or after the confession, Imber asks what came after him (\"What did they build on it?\"), or a character brings it up.",
+   "readAloud": "\"Blanks,\" he repeats. He says the word twice, the way Edda said her warning twice. \"They take the memories... and the people go on? Walking? Without...\" His hand goes to his chest, to the place where a man keeps his daughter's name. \"We said we would only take the grief. We said only the grief.\"",
+   "response": "Let a character tell him about one Blank they met, by name if they know it. He asks whether the Blanks know what they've lost. If the Blanks marched with the party, he asks to be taken to them one day, to say sorry to people who won't remember him. If the Blanks turned on the party, he understands it better than they do: \"Of course they did. Someone hollowed them out and told them to be grateful.\"",
+   "rules": "Telling him counts as one piece of the confession: the Frost Heart comes free one piece sooner. If he was Hostile, it replaces the DC 15 apology.",
+   "consequence": "The man who began the silence learns what it cost from people who saw it. He won't ask for mercy at the tribunal.",
+   "later": "Session 15: at the tribunal he testifies against himself and says the word Blanks to the Stilled. Act IV: if the Blanks march, he walks at the back of their column.",
+   "fallback": "If nobody brings it up, he asks at the end of the confession: \"Is it still quiet? What did they build on it?\"",
+   "keywords": "blanks, tithe, imber, confession, grief, callback, emptied, memory",
+   "when": [
+    {
+     "flag": "blanks",
+     "in": [
+      "yes",
+      "turned"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act3-s13-diary-from-memory",
+   "sessionId": "sb-f40bf272eb1b252f",
+   "title": "Edda's diary, from memory",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "In Session 5 the party read Edda Thorne's diary and left it behind. The book isn't here, but what they read is, and saying her words to Imber lands as hard as reading them.",
+   "tells": "Imber says, \"She wrote it down so I could not say I did not know,\" or asks whether anyone has read her hand.",
+   "readAloud": "You don't have the book. You have the words. You say them slowly, the way they were written: a neat hand, a cold room, a warning written twice. Halfway through, the glass around his face fogs from the inside, and you realise he's mouthing along. He knew it by heart. He has always known it.",
+   "response": "A character recites a passage with a DC 12 Intelligence (History) check, with Advantage if anyone took notes in Session 5. On a success it's the same as reading the diary to him: he cries, the Frost Heart comes out into the Ringer's hand, and no more confession is needed. On a failure they get the gist, he finishes it for them, and one piece of the confession is done.",
+   "rules": "Only what they read in Session 5 counts; let the player say what they remember, and be generous. Detect Thoughts on him while they recite hears Cassia's name, over and over.",
+   "consequence": "Edda's warning, refused once, is finally heard, from memory rather than from paper.",
+   "later": "Act IV: the diary is still where they left it (or wherever the Court moved it), and Imber asks them to fetch it one day so he can read the last page himself.",
+   "fallback": "If nobody tries, Imber asks: \"Did she sign it? Tell me she signed it.\"",
+   "keywords": "edda thorne, diary, recite, memory, imber, warning, confession, frost heart, callback",
+   "when": [
+    {
+     "flag": "diary",
+     "in": [
+      "read"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "t_hieme",
+     "set": "party"
+    }
+   ]
+  },
+  {
+   "id": "p727-act3-s13-warm-house-roof",
+   "sessionId": "sb-f40bf272eb1b252f",
+   "title": "The Warm House gets its roof",
+   "style": "Exploration",
+   "likelihood": "Possible",
+   "why": "They raised the walls in Session 10. Back at camp after the confession, with Imber in somebody's cloak, there's a night to finish it, and ninety people are about to need it.",
+   "tells": "They come back to Yara's camp between the chapel and the Spire (Scene 3 or 4).",
+   "readAloud": "The walls you raised are still standing, snow drifted to the sills, and a fox asleep by the cold stove. Wyn has been at it while you were gone: there are shutters now, and a long table with nothing on it yet. Yara hands you a hammer without a word, which is how Yara says please.",
+   "response": "One more round of work: each character makes the same DC 12 check as before (Athletics, tools or a fitting spell), and Imber, if he's free, insists on helping, badly. Three successes raise the roof: beds for forty, two stoves, and the belfry if anyone named one. If Imber helps, he cuts a sign for the door in the old style, WARM HOUSE, and under it, smaller, a word nobody uses any more: Welcome.",
+   "rules": "With the roof on, a Long Rest in the Warm House removes 1 extra Exhaustion level and restores all Hit Point Dice. It counts as fire and shelter for the Glassreach clock.",
+   "consequence": "There is a house at the edge of the glass, built by the people who are about to end the winter.",
+   "later": "Session 15: the thawed Stilled sleep in it (The Warm House at the thaw). Acts IV and V: Glassreach has a safe house and a place to muster.",
+   "fallback": "If they don't stop at camp, Wyn and Yara finish it with Corran's help after the thaw, and it's only half ready.",
+   "keywords": "warm house, roof, build, camp, yara, wyn, imber, shelter, downtime, crafting",
+   "when": [
+    {
+     "flag": "act3_warmhouse",
+     "in": [
+      "begun"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "act3_warmhouse",
+     "set": "raised"
+    },
+    {
+     "flag": "clock_stilled",
+     "add": 1
+    }
+   ]
+  },
+  {
+   "id": "p727-act3-s13-a-laugh-for-imber",
+   "sessionId": "sb-f40bf272eb1b252f",
+   "title": "A laugh for Imber (Cassia's hour)",
+   "style": "Roleplay",
+   "likelihood": "Wildcard",
+   "why": "Imber says he'd give the Heart for an hour of his daughter's laugh. Nobody has Cassia's laugh. But a character has someone's, and the glass carries a memory that is freely given.",
+   "tells": "After he says \"I'd give you the Heart for an hour of it,\" a character offers a memory of someone laughing, or puts a hand on the glass.",
+   "readAloud": "You put your hand flat on the glass over his heart and think of someone laughing: really laughing, helpless, the way people only laugh with people who love them. The glass takes it. You feel it go, like a coin sliding out of a pocket. And inside, the old man's face does something it hasn't done in four hundred years. He laughs too.",
+   "response": "The character gives up the memory of one laugh: the player names whose it was and what they were to the character. It's gone for good; record it in the Memory ledger as a scene loss, not a Toll. Imber hears it as Cassia's, and maybe it is, a little: \"Oh. Oh, there she is.\" The Frost Heart comes out into the giver's hand. If the party carries Teo's rose, he begs them not to use it: \"Not that one. That one is somebody's whole brother.\"",
+   "rules": "It's a real loss and the player's choice; never suggest it to a player who doesn't offer. The giver gains Heroic Inspiration.",
+   "consequence": "A character traded a piece of their own past for an old man's peace. The table will remember who did it.",
+   "later": "Session 15: at the tribunal, Imber speaks of the laugh he was given, and the giver can't remember what it sounded like. Aftermath: if the person whose laugh it was is alive, laughing with them again makes a new memory where the old one was.",
+   "fallback": "If no player offers, Imber says the words to himself and lets them go.",
+   "keywords": "cassia, laugh, memory, sacrifice, imber, frost heart, gift, glass, daughter",
+   "when": [
+    {
+     "flag": "sexton",
+     "in": [
+      "frozen"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "t_hieme",
+     "set": "party"
+    }
+   ]
+  },
+  {
+   "id": "p727-act3-s14-crown-fight",
+   "sessionId": "sb-7b8acacf7aaa51b8",
+   "title": "The Rime-Mother holds the crown",
+   "style": "Combat",
+   "likelihood": "Possible",
+   "why": "The pack guards the Spire, and its mother sleeps where the cold is oldest, beside the bell. This is the climb's climax fight: wind, a drop on every side, a frightened bell-ringer, and a bell nobody must strike by accident.",
+   "tells": "They come up onto the crown (Scene 3) with the pack not yet broken, or after a loud climb.",
+   "readAloud": "The crown of the Spire is a ring of ice-bound bronze thirty feet across with nothing round it but sky. Hieme hangs in the middle, blue-white and silent. Curled around its foot like a drift of snow is a wolf the size of a horse, and when she lifts her head, the crack along her flank sings. On the last step below you, frozen with a hand-bell raised, stands a young man in a ringer's apron.",
+   "response": "Run The Rime-Mother holds the crown in the Combat tab. Anyone pushed or knocked Prone within 5 feet of the edge makes a DC 13 Dexterity save or goes over; a rope or a friend catches them with DC 12 Strength (Athletics), otherwise it's a 60-foot slide down the ice stair (6d6 Bludgeoning damage). The objective is the Stilled bell-ringer, Ansa Dorrel: Rime Breath or a Shatter burst that catches him cracks him awake in pain, and in his panic he climbs to the bell and hauls on it, ringing Hieme himself with no Heart in it (as when it is struck without the Heart). Keep him out of the fight, or wake him gently mid-fight (Influence DC 15 as an action, with Advantage from the Roll or a song).",
+   "rules": "Lair actions on initiative count 20 (losing ties), while the wind blows. Gust: each creature on the crown makes a DC 13 Strength save or is pushed 10 feet toward the edge. Bell Hum: creatures within 10 feet of Hieme have Disadvantage on Concentration saves. Rime Fog: a 20-foot Cube of freezing fog, Heavily Obscured, until the next lair action.",
+   "consequence": "If Ansa is kept whole, the first Stilled to see the thaw sees it from the top, and the right hands ring the bell. If he rings it in panic, he'll carry that guilt into Session 15.",
+   "later": "Session 15: Ansa, whole, rings his hand-bell to call the tribunal to order. A Rime-Mother who fled follows the Stilled south at a distance, harmless, for the rest of Act IV.",
+   "fallback": "If the fight turns bad, the wind drops and the Rime-Mother simply leaves, down the far side of the Spire like snow sliding off a roof. If they already fought the Bell-Warden, run her with one Glass-Wolf.",
+   "keywords": "rime-mother, crown, frost spire, bell, lair actions, wind, edge, bell-ringer, ansa dorrel, objective, boss",
+   "effects": []
+  },
+  {
+   "id": "p727-act3-s14-rimeslide",
+   "sessionId": "sb-7b8acacf7aaa51b8",
+   "title": "The rimeslide (avalanche on the climb)",
+   "style": "Exploration",
+   "likelihood": "Possible",
+   "why": "The Spire's lower face carries a shelf of old snow over glass. Loud fighting at the foot, or one Thunder spell, can bring it down on the climbers: a hazard that makes noise a real choice, and one the party can turn on the pack.",
+   "tells": "A Thunder spell, a shout, a fall, or the pack's howl while anyone is on the climb.",
+   "readAloud": "Above you something gives a long, low groan, like a ship's timbers. Then a crack, sharp as a whip. Yara screams one word, \"Shelf!\", and a hundred feet over your heads the white face of the Spire begins, very slowly, to move.",
+   "response": "They get one round of warning: each climber acts (Dash along the ledge, set a piton, cast a spell, grab a friend). Then the slide sweeps a 30-foot-wide strip: each creature in it makes a DC 14 Dexterity save, taking 22 (4d10) Bludgeoning damage and being carried 20 feet down and buried (Restrained) on a failure, or half damage on a success. A buried creature can't breathe (2024 suffocation rules) and digs out with DC 14 Strength (Athletics) as an action; a friend can dig them out with the same check.",
+   "rules": "A creature tied to a rope and piton has Advantage on the save. The party can start a slide on purpose from above to bury the pack: DC 14 Intelligence (Nature) shows which shelf will go, and one loud note sets it off; every Glass-Wolf caught in it is lost.",
+   "consequence": "The slide takes the easy route away: one more Athletics success is needed on the climb. If they used it on the pack, the foot of the Spire is clear.",
+   "later": "Session 15: the slide's path is the first ground the melt clears, and there are glass-flowers in it.",
+   "fallback": "If the table wants pace, it's a warning slide: it comes down the next face over and buries only wolves.",
+   "keywords": "rimeslide, avalanche, snow, hazard, trap, climb, frost spire, thunder, buried, suffocation",
+   "effects": []
+  },
+  {
+   "id": "p727-act3-s14-sing-it-whole",
+   "sessionId": "sb-7b8acacf7aaa51b8",
+   "title": "Sing it whole (the gentle thaw)",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "They learned Maren's second verse. Sung as Hieme rings, it tells the winter where to go: a song that ends rising wakes people instead of cracking them.",
+   "tells": "Hieme is about to be rung, and someone knows the second verse.",
+   "readAloud": "As the clapper swings you sing: four notes falling with the bell, like snow off a roof, and then the last one up, on \"home\", and you hold it. The bell's note bends to meet yours. Below you, all down the Spire and out across the forest, the glass doesn't shatter. It sighs. It runs. It lets go.",
+   "response": "The thaw is gentle: every Stilled in Glassreach wakes whole, as if warmed for an hour, with no shock and no pain. The six on the stair wake on their steps and hold on, and Maren, if she's at the foot, sings back up at them. Nobody is Hostile from shock in Session 15.",
+   "rules": "The Toll is unchanged: Hieme still takes its memory at the weight Part 2.7 sets (warn the kind and the weight, never the price). The singing is any character's action and needs no check from someone who learned the verse.",
+   "consequence": "Ninety-odd people wake into a song instead of a scream. For the rest of their lives, the Stilled will say they were sung home.",
+   "later": "Session 15: the Stilled trust the party from the first hour, and the tribunal's first charge has Advantage. Acts IV and V: the Stilled know the second verse now, and they'll sing it when it matters.",
+   "fallback": "If nobody sings, Maren sings from the foot, and the thaw is gentle only for the six on the stair.",
+   "keywords": "second verse, thaw, sing, gentle thaw, hieme, ringing, stilled wake, maren, song",
+   "when": [
+    {
+     "flag": "act3_second_verse",
+     "in": [
+      "learned"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "clock_stilled",
+     "add": 1
+    }
+   ]
+  },
+  {
+   "id": "p727-act3-s14-vaer-answers",
+   "sessionId": "sb-7b8acacf7aaa51b8",
+   "title": "Vaer answers from the south",
+   "style": "Exploration",
+   "likelihood": "Wildcard",
+   "why": "The party left Vaer's Heart in Vaer's bell in Session 9, so the dawn bell still has its voice. When Hieme rings, Vaer answers: the first time two bells have spoken to each other since the Quiet Night.",
+   "tells": "The first dawn after Hieme rings.",
+   "readAloud": "At dawn, in the after-silence, you hear it: very faint, from the south, so far away it could be your own blood in your ears. One note, warm and gold. Hieme hears it too. The great bell hums without anyone touching it, a note that fits.",
+   "response": "Let it be. Any character who rang Vaer, or is Bell-Touched, knows the sound at once. Imber, if he's there, sits down on the ice: \"They're talking. They haven't spoken since I... They're talking.\" The Ringer feels the Toll they paid at Vaer kept company, though not undone.",
+   "rules": "No check and no cost. Each character who heard Vaer ring in Session 9 gains Heroic Inspiration.",
+   "consequence": "The bells aren't only being rung: they're becoming a chord again, and the party can hear it.",
+   "later": "Acts IV and V: each later ringing can be answered the same way by every bell whose Heart was left in it.",
+   "fallback": "If nobody is awake at dawn, Yara hears it at camp, doesn't know what it is, and tells them.",
+   "keywords": "vaer, answer, bells talk, chord, dawn, callback, heart left, hieme, south",
+   "when": [
+    {
+     "flag": "t_vaer",
+     "in": [
+      "bell"
+     ]
+    },
+    {
+     "flag": "bell_hieme",
+     "in": [
+      "rung"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act3-s14-teos-laugh",
+   "sessionId": "sb-7b8acacf7aaa51b8",
+   "title": "Teo's laugh at the top of the world",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "They carried Yara's glass rose up the Spire, where her brother went in and where the winter started. She asked them not to open it without her.",
+   "tells": "On the crown, before or after the bell, Yara climbs up (for once she doesn't stop at the first Stilled) and holds out her hand.",
+   "readAloud": "Yara comes over the lip of the crown on her knees, white-faced, and stays on her knees. \"Didn't think I'd make it. Three times I stopped at the first one.\" She holds out her hand for the rose and turns it over and over. \"Open it with me. I can't do it on my own.\" And when you snap the stem, out of the glass, across the top of the world, comes a boy's laugh: helpless and delighted, at something you will never know.",
+   "response": "Give them the silence after. Yara laughs too, then cries, then laughs; then she says, \"It does sound like him,\" and that's all she ever says about it. Everyone who heard it gains Heroic Inspiration. If the bell has rung, the laugh rides the thaw down the mountain, and the first sound every waking Stilled hears is a child laughing.",
+   "rules": "Opening it is a Utilize action. Once opened, the keep is spent and there is nothing left to sell.",
+   "consequence": "Yara climbed the Spire for the first time in her life, and her brother's laugh is free. She is the party's for good.",
+   "later": "Session 15: Yara never charges them for anything again. Acts IV and V: she'll guide them anywhere, and if the Warm House has a belfry, she calls it Teo's.",
+   "fallback": "If Yara can't climb, they open it with her at the foot. It's quieter, and it still lands.",
+   "keywords": "teo, laugh, yara, glass rose, crown, keep, brother, emotional, thaw",
+   "when": [
+    {
+     "flag": "act3_rose",
+     "in": [
+      "kept"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "act3_rose",
+     "set": "opened"
+    }
+   ]
+  },
+  {
+   "id": "p727-act3-s14-melt-run",
+   "sessionId": "sb-7b8acacf7aaa51b8",
+   "title": "The melt-run (down before the Spire lets go)",
+   "style": "Exploration",
+   "likelihood": "Likely",
+   "why": "When Hieme rings, the Spire's ice starts to go. Getting down is a race against the thaw, with six waking strangers on the stair: the best chase in Act III, and a proper end to the climb.",
+   "tells": "Hieme rings, and the stair under their boots starts to drip.",
+   "readAloud": "The ice under your boots goes from white to grey to clear, and then you can see the stone beneath it, with water running between. A long crack opens in the crown wall with a sound like a door slamming in an empty house. Down the stair the six Stilled are waking, and every one of them is looking up at you.",
+   "response": "Run it as a chase down 140 feet of stair, four rounds to the foot. Each round, each character makes one DC 13 check: Strength (Athletics) to carry or lower someone, Dexterity (Acrobatics) to keep their feet, Wisdom (Survival) to pick the line, or a spell (Feather Fall, Levitate, Spider Climb) for an automatic success. On a failure roll a d6: 1–2 they slip 20 feet (2d6 Bludgeoning damage); 3–4 a sheet of ice falls (DC 13 Dexterity save, 3d6 Bludgeoning damage); 5–6 a waking Stilled grabs them in panic (Influence DC 13, or both are Restrained for a round). The six Stilled need bringing down too: each character can bring one.",
+   "rules": "Anyone still on the stair at the end of round 4 rides the last of the ice down: DC 14 Dexterity save, 4d6 Bludgeoning damage on a failure, half on a success. The inner stair, if they found it, stays dry: each round on it is an automatic success.",
+   "consequence": "Every Stilled carried down is a life saved by the party's own hands. Any left on the stair come down hurt and frightened.",
+   "later": "Session 15: Tilda, who's afraid of heights, kisses whoever carried her, on both cheeks, in front of everyone.",
+   "fallback": "If the table is out of time, the Spire melts slowly: one group Strength (Athletics) check, DC 13, and the Stilled walk down with them.",
+   "keywords": "melt-run, chase, descent, thaw, frost spire, ice stair, stilled rescue, escape, hazard",
+   "when": [
+    {
+     "flag": "bell_hieme",
+     "in": [
+      "rung"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act3-s14-dawn-mission",
+   "sessionId": "sb-7b8acacf7aaa51b8",
+   "title": "The Dawn Mission reaches the Spire",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "Sister Aurelie is a devoted ally who knows the party rang Vaer. When word reached Pellmoor that the Ringer had gone north, she sent who she could.",
+   "tells": "At the foot of the Spire on the morning of the climb, or in camp the night before.",
+   "readAloud": "Down the valley comes a little procession under a yellow banner: three people in travel-stained robes, two mules, and a hand-cart with a dented brass sun on the front. The woman in front shades her eyes at the Spire and says, in a Sword Coast accent, \"Sister Aurelie sends her love, and soup. A lot of soup. She says you'll need it for after.\"",
+   "response": "Sister Hesta Brin and two acolytes of Lathander came north with blankets, soup and healing. Tonight Hesta casts Prayer of Healing on the party (2d8 + 3 each, no slot from the party). In Session 15 they stay for the thaw: any waking Stilled who would be hurt is healed instead. They want nothing except to stand somewhere they can see the bell ring.",
+   "rules": "Their healing hums like any Tonework. In Session 15 the Dawn Mission is a Faerûnian temple the envoy must be careful with: their presence gives Advantage on one Influence check against her.",
+   "consequence": "The party's friends in the south have followed them north, and Lathander's people will see the thaw.",
+   "later": "Session 15: they see a sunrise four hundred years late, and Hesta writes it all down for Aurelie. Session 22: the Dawn Mission comes to the muster knowing the Stilled by name.",
+   "fallback": "If they missed the foot of the Spire, they're at Yara's camp when the party comes down.",
+   "keywords": "dawn mission, aurelie, lathander, healing, soup, allies, callback, priests, morninglord, hesta brin",
+   "when": [
+    {
+     "flag": "aurelie",
+     "in": [
+      "ally"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act3-s15-the-tribunal",
+   "sessionId": "sb-897e70317077e42d",
+   "title": "The Thaw Tribunal (the Stilled judge Imber)",
+   "style": "Roleplay",
+   "likelihood": "Likely",
+   "why": "Ninety-odd people woke to learn that the old man by the fire is the reason they lost four hundred years. They're weavers and sailors and bee-keepers, not a mob: they want a hearing. This is the session's social contest, and its verdict carries into Act V.",
+   "tells": "The morning after the thaw, word goes round the long table about who Imber Vesk is, and Sefa Lorne, the woman with the basket, stands up.",
+   "readAloud": "Sefa Lorne puts her basket on the table very carefully, as if there were still eggs in it. \"My children were four and six,\" she says. \"I went out for eggs. Somebody tell me how old they are now.\" Nobody does. She turns to the old man in the borrowed cloak. \"You. They say it was you. I'd like to hear you say it.\" Imber stands up.",
+   "response": "Maren calls the hearing at the long table, Corran Vell keeps order with his bosun's whistle, and Ansa Dorrel rings his hand-bell if he came down whole. There are three charges: the order (he wanted one bell), the warning (he ignored Edda), and the cost (four hundred years). For each, one character speaks, for him, against him or simply for the truth, and makes a DC 15 check of their choice (Persuasion, Insight, History, Religion or Performance); a speech that names something real has Advantage: the confession, Edda's diary, the Roll, the gentle thaw, the disputation, the laugh he was given. Imber testifies against himself each time and asks for nothing. Successes for him decide it: three, mercy; two, penance; one or none, condemned (if the party speaks against him, count their successes toward condemnation instead), and then use the verdict play that fits.",
+   "rules": "Sefa is the accuser: Hostile to Imber, Indifferent to the party, and she answers one question honestly. Anyone who proposes handing him to the Court ends the hearing: the Stilled turn their backs, and the party's next check with them has Disadvantage.",
+   "consequence": "The Stilled make their first decision in four hundred years, and it's about the man who froze them.",
+   "later": "Acts IV and V: the verdict decides where Imber is when the party needs a witness to the Key, and what the Stilled say of the party.",
+   "fallback": "If the party won't take part, Maren speaks for mercy and Sefa against him, and the Stilled choose penance.",
+   "keywords": "tribunal, trial, imber, judge, verdict, sefa lorne, stilled, social contest, maren, corran, hearing",
+   "when": [
+    {
+     "flag": "sexton",
+     "in": [
+      "freed"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act3-s15-verdict-mercy",
+   "sessionId": "sb-897e70317077e42d",
+   "title": "Verdict: mercy (he stays with the Stilled)",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "The party spoke well and the Stilled chose mercy: a victory made out of other people's forgiveness.",
+   "tells": "All three charges at the tribunal were answered for him.",
+   "readAloud": "Sefa Lorne looks at him a long time. Then she takes the ribbon off her own wrist, the blank one nobody ever wrote a name on, and ties it round his. \"You'll keep the ribbons,\" she says. \"All of them. You'll learn every name. And when you've learned them all, you'll learn mine.\"",
+   "response": "Imber stays in Glassreach as keeper of the ribbons and the Roll. He weeps without a sound and thanks each of the party by name. If the Warm House stands, he sleeps by its door. The Stilled trust the party now, whatever happened before.",
+   "rules": "Each character who spoke for him gains Heroic Inspiration.",
+   "consequence": "Imber has a home and a task, and the Stilled have decided they are people who forgive.",
+   "later": "Act IV: Imber is in Glassreach whenever the party needs a witness to the Key or the Quiet Night, and he'll come south once, for the summit, if asked. Session 22: if the Stilled march, he walks at the back.",
+   "fallback": "If time is short, read the read-aloud and go on to noon.",
+   "keywords": "verdict, mercy, imber, tribunal, ribbons, sefa lorne, forgiveness",
+   "when": [
+    {
+     "flag": "sexton",
+     "in": [
+      "freed"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "act3_imber_verdict",
+     "set": "mercy"
+    },
+    {
+     "flag": "stilled_trust",
+     "set": "yes"
+    },
+    {
+     "flag": "clock_stilled",
+     "add": 1
+    }
+   ]
+  },
+  {
+   "id": "p727-act3-s15-verdict-penance",
+   "sessionId": "sb-897e70317077e42d",
+   "title": "Verdict: penance (he walks with the Ringer)",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "The Stilled won't condemn him and can't yet forgive him. They give him the hardest sentence they can think of: to watch the world he broke being mended.",
+   "tells": "Two of the three charges at the tribunal were answered for him.",
+   "readAloud": "\"Not here,\" Maren says. \"He doesn't get to rest here among us, warm. Not yet.\" She turns to the Ringer. \"Take him with you. Let him see every bell he broke rung again. Then he can come home.\" Imber bows his head, and for the first time since he left the glass, he looks relieved.",
+   "response": "Imber travels with the party until the last bell is rung, or until he dies on the road: he is old and frail, a Commoner with 4 Hit Points. Once per session the party can ask him one question about a bell, a Heart or the Quiet Night and get a true answer. The envoy will see the Vesk ring on his finger.",
+   "rules": "He needs a cloak, a mount or a cart, and someone to watch him at night, as in Session 13.",
+   "consequence": "The party carries the man who began it all, by order of the people he hurt.",
+   "later": "Act IV: at Vael Tor and the summit he is a witness, and a target, because Maudrin's family would rather he were dead. If he lives to hear the last bell, he walks home to Glassreach alone.",
+   "fallback": "If time is short, read the read-aloud and go on to noon.",
+   "keywords": "verdict, penance, imber, tribunal, escort, travel, witness, maren",
+   "when": [
+    {
+     "flag": "sexton",
+     "in": [
+      "freed"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "act3_imber_verdict",
+     "set": "penance"
+    }
+   ]
+  },
+  {
+   "id": "p727-act3-s15-verdict-condemned",
+   "sessionId": "sb-897e70317077e42d",
+   "title": "Verdict: condemned (he walks north)",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "The Stilled chose justice. It is theirs to choose, and the party has to decide whether to let it stand.",
+   "tells": "One or none of the charges were answered for him, or the party spoke against him.",
+   "readAloud": "Nobody says it. Nobody has to. Imber looks round the table at ninety faces that turn away from him one by one, and nods. He takes off the borrowed cloak, folds it, and lays it on the bench. Then he walks out into the snow in his shirt, north, toward the glass.",
+   "response": "He's going back into the cold to die where he froze them. The party can let him go, or go after him: Influence DC 15 makes him take the cloak back, and he still goes, but warm, to a hermit's hut on the Spire's far side. If they let him go, Yara finds his ring on the path three days later and hands it to them without a word.",
+   "rules": "Sefa Lorne is satisfied, and sorry to be. If the party spoke against him honestly, the Stilled respect it: no penalty.",
+   "consequence": "The Stilled had their justice. Whether the party let an old man walk into the snow is between them and their consciences.",
+   "later": "Act IV: the Vesk ring opens doors in Hallowmere that only family can open, and Maudrin will know it on sight. If they warmed him, he's alive in the north and will talk to them once more, late.",
+   "fallback": "If time is short, read the read-aloud and go on to noon.",
+   "keywords": "verdict, condemned, imber, walk north, cold, vesk ring, sefa lorne, justice",
+   "when": [
+    {
+     "flag": "sexton",
+     "in": [
+      "freed"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "act3_imber_verdict",
+     "set": "condemned"
+    }
+   ]
+  },
+  {
+   "id": "p727-act3-s15-empty-chair",
+   "sessionId": "sb-897e70317077e42d",
+   "title": "The empty chair (the Court has Imber)",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "The Court took the Sexton. The Stilled still want their hearing, and they hold it without him.",
+   "tells": "Word goes round the long table about who froze them, and that the Court carried him off.",
+   "readAloud": "They put a chair at the end of the long table, and nobody sits in it. Sefa Lorne stands beside it with her basket. \"The man who did this,\" she says, \"is in a carriage going south with the people who did the rest of it.\" She looks at you. \"You let them take him. So you'll have to bring him back.\"",
+   "response": "The Stilled hold the hearing anyway, charge by charge, with Maren reading out the confession as the party reports it. Their verdict is deferred: Imber Vesk owes them an answer in person, and the party is charged with fetching him. It isn't a threat; it's a commission, and Sefa means it.",
+   "rules": "If the party agrees (Influence DC 12 to make it sound like a promise rather than an excuse), the Stilled's trust holds. If they refuse, their next check with the Stilled this session has Disadvantage.",
+   "consequence": "The Court holds a prisoner the Stilled want back, and the party has promised to bring him, or refused.",
+   "later": "Act IV: Imber is in Court custody in Hallowmere, and the Stilled will help rescue him: their grandparents' gossip about the Vesk family's back doors is four hundred years stale, and some of it is still true.",
+   "fallback": "If time is short, Sefa says only the last line, and sits down.",
+   "keywords": "empty chair, court custody, imber, tribunal, deferred, sefa lorne, rescue, promise",
+   "when": [
+    {
+     "flag": "sexton",
+     "in": [
+      "court"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "act3_imber_verdict",
+     "set": "deferred"
+    }
+   ]
+  },
+  {
+   "id": "p727-act3-s15-reading-the-roll",
+   "sessionId": "sb-897e70317077e42d",
+   "title": "Reading the Roll (every name answered)",
+   "style": "Roleplay",
+   "likelihood": "Likely",
+   "why": "They copied the ribbon names in Session 11. Now the people on the ribbons are awake, and reading the Roll is the emotional peak of the thaw.",
+   "tells": "The first night after the thaw, at the long table, or when a waking Stilled asks, \"Does anyone know who I am?\"",
+   "readAloud": "You open the book and read the first name. Tilda Rusk. Somewhere down the long table a woman says \"Here,\" in a small voice, the way you'd answer in school. Holl Brannon, aged nine. \"Here.\" Benet, who kept bees. \"Here. Are my bees...?\" You keep reading. It takes an hour. Nobody leaves.",
+   "response": "Read four or five names aloud, then summarise. Choose one name nobody answers, a ribbon for someone who was never in the wood, whose family tied it anyway, and let Wyn take that one. The ribbon that said \"I'm sorry I didn't wait\" belongs to someone in the room; let them find each other, or not. Everyone who reads gains Heroic Inspiration.",
+   "rules": "Once the Roll is read, Influence checks with the Stilled have Advantage for the rest of the session, and the tribunal's first charge has Advantage if it hasn't been heard yet.",
+   "consequence": "Ninety-four people have their names back. The Stilled are a people now, not a forest.",
+   "later": "Aftermath: the Roll can be read again, with the names added of everyone the party lost along the way.",
+   "fallback": "If the table is short of time, read three names and say: \"It takes an hour. Nobody leaves.\"",
+   "keywords": "roll, names, read aloud, ribbons, stilled, thaw, here, tilda, emotional",
+   "when": [
+    {
+     "flag": "act3_roll",
+     "in": [
+      "kept"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "act3_roll",
+     "set": "read"
+    },
+    {
+     "flag": "clock_stilled",
+     "add": 1
+    }
+   ]
+  },
+  {
+   "id": "p727-act3-s15-warm-house-thaw",
+   "sessionId": "sb-897e70317077e42d",
+   "title": "The Warm House at the thaw",
+   "style": "Roleplay",
+   "likelihood": "Likely",
+   "why": "They built a hall for people who weren't awake yet. Tonight it's full.",
+   "tells": "The first night after the thaw.",
+   "readAloud": "The Warm House holds forty, and tonight it holds ninety: on every bench and sill and on each other's knees, both stoves roaring and the door propped open for the ones outside. Someone has found a fiddle. Someone has found Yara's brandy. Corran Vell is counting heads and keeps losing count.",
+   "response": "Nobody sleeps in the cold, and no Stilled gains Exhaustion from the first night; the old and the children are safe. Maren comes to find the party and says only, \"You built a house for us before you'd met us.\" If there's a belfry, Ansa Dorrel hangs a cooking pot in it and rings it for supper.",
+   "rules": "The party's Long Rest here restores all Hit Point Dice. The Stilled who would have had no shelter don't need the envoy's charity, which takes a bargaining chip away from her at noon.",
+   "consequence": "The thaw ends in a party instead of a field hospital.",
+   "later": "Acts IV and V: the Warm House is the Stilled's town hall and the party's safe house in the north.",
+   "fallback": "If time is short, read the read-aloud and let Maren's one line close the night.",
+   "keywords": "warm house, thaw, shelter, party, feast, stilled, yara, maren, supper",
+   "when": [
+    {
+     "flag": "act3_warmhouse",
+     "in": [
+      "raised"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "clock_stilled",
+     "add": 1
+    }
+   ]
+  },
+  {
+   "id": "p727-act3-s15-envoys-satchel",
+   "sessionId": "sb-897e70317077e42d",
+   "title": "Lift the envoy's orders (heist on the south camp)",
+   "style": "Mischief",
+   "likelihood": "Possible",
+   "why": "The envoy camps a mile down the south track the night before the noon parley, and her satchel holds the Court's real plan for the Stilled. A night heist gives the party leverage at noon and the sneaky characters their best scene of the act.",
+   "tells": "Yara or a scout spots the camp's smoke the evening before, or a snarewright they spared says, \"She keeps her orders in a satchel under her pillow. She doesn't sleep much.\"",
+   "readAloud": "The camp is four tents inside a ring of horse-lines, a fire banked to embers, and a shuttered lantern that makes no sound when it swings. In the middle tent a lamp burns low behind silk. A big grey hound sleeps across its doorway, and a Hushman sits on a crate beside it, carving something, not looking up.",
+   "response": "Run it in three stages, ticking the Envoy's camp alarm clock on each failure. Get in: Dexterity (Stealth) DC 14 against the Hushmen, or a distraction (spooked horses with Wisdom (Animal Handling) DC 13, a false wolf-howl, an illusion). Pass the hound: the Heart-Hound smells the Frost Heart at 60 feet, so leave the Heart behind, wrap it in silence-stone, or feed the hound (Animal Handling DC 14). Lift the satchel: Dexterity (Sleight of Hand) DC 15, with Disadvantage if the envoy is awake (she is, one hour in three). At 2 the hound is let loose; at 4 the camp wakes, The envoy's camp, roused, in the Combat tab.",
+   "rules": "The satchel holds the envoy's letters home, 40 gp in Court scrip, and orders in Maudrin's own hand: \"The thawed persons of Glassreach are unclaimed and of no parish. Count them to the Tithe at the Hall of Tithes, in such numbers as the Ledger wants this year. M.V.\" If the alarm goes, the envoy's first move is to run south with the satchel, not to fight.",
+   "consequence": "With the orders, the party knows the Court came north for the Stilled as well as the Heart, and can prove it at noon.",
+   "later": "Noon: read to the Stilled or to the Hushmen, the orders change the parley (The Tithe is short). Act IV: Maudrin's own hand is proof at the summit.",
+   "fallback": "If the heist is too long for tonight, it's one group Dexterity (Stealth) check DC 14 and one Sleight of Hand DC 15: both succeed and they have it; anything else rouses the camp.",
+   "keywords": "heist, satchel, orders, envoy camp, isolde, tristan, hushmen, heart-hound, steal, night, mischief, tithe",
+   "effects": [
+    {
+     "flag": "act3_orders",
+     "set": "stolen"
+    }
+   ]
+  },
+  {
+   "id": "p727-act3-s15-tithe-is-short",
+   "sessionId": "sb-897e70317077e42d",
+   "title": "The Tithe is short (the envoy wants the Stilled)",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "The Tithe Clock is high: the Court is short of memories this year, and ninety people with four hundred years of unpaid Tithe just woke up. The envoy's courtesy comes with a price list.",
+   "tells": "At noon, once the envoy has finished her pleasantries.",
+   "readAloud": "\"Of course, they aren't citizens,\" the envoy says pleasantly, looking past you at the long table. \"Unregistered. Of no parish. Four hundred years in arrears, if anyone were cruel enough to do the sums, which the Hall of Tithes is.\" A small smile. \"The Ledger is short this year. I'm sure you've heard. I'm afraid someone will have to make it up.\"",
+   "response": "The envoy proposes that the Court adopt the Stilled: register them as Court subjects and take a single Tithe from each, a mote, \"barely a summer afternoon\". Insight DC 13 shows she knows it's a lie: the Ledger wants keeps, not motes. Maren goes white. The party can refuse (the Stilled will never forget it), bargain (Influence DC 17 to make it one mote each and no more, in writing), or produce the stolen orders, which say to take as many as the Ledger wants.",
+   "rules": "If the orders are read aloud, the Hushmen hear them: Osk Merrow walks out at once, and the Sergeant asks the envoy flatly whether it's true. Refusing outright is safe today: the envoy has six Hushmen and ninety witnesses.",
+   "consequence": "The Tithe has come north. Whatever the party says, the Stilled now know what the Court is.",
+   "later": "Act IV: if a bargain was signed, the Court collects in Session 22 and the Stilled are hollowed a little. If it was refused, Glassreach is marked \"no parish\" on the Court's maps and Hushmen patrol the north road.",
+   "fallback": "If the table is tired of the envoy, Maren answers for the Stilled: \"No.\" The envoy smiles, notes it down, and moves on.",
+   "keywords": "tithe, tithe clock, envoy, isolde, tristan, stilled, ledger, bargain, register, court",
+   "when": [
+    {
+     "flag": "tithe_clock",
+     "min": 6
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act3-s15-papers",
+   "sessionId": "sb-897e70317077e42d",
+   "title": "Papers, please (the writ at noon)",
+   "style": "Mischief",
+   "likelihood": "Possible",
+   "why": "In Session 1 or 3 the party got a writ of passage: a true one, a forgery, or a Court invitation. The envoy is the first Court officer in months to ask to see it, and how they got it matters now.",
+   "tells": "The envoy asks, as a formality, under what authority they travel in a Court province.",
+   "readAloud": "\"And your papers?\" The envoy holds out a gloved hand, smiling, as if it were the most natural thing in the world to ask at the top of the world, beside ninety people who have just woken up. \"Indulge me. I'm a creature of habit.\"",
+   "response": "A true writ binds her: they travel lawfully, she can't arrest them today without a Warrant, and she becomes careful and polite. A Court invitation: \"Invited. How lovely. Invitations can be withdrawn,\" and she tears it in half. A forged writ: she spots it at once (Insight DC 15 on her shows it) and says nothing but \"Beautiful hand. Nearly ours,\" and hands it back; now she owns them, and if they cross her today she'll expose it to Pellmoor's Landing House.",
+   "rules": "With a true writ, every Influence check against the envoy today has Advantage. With a forgery she has seen through, Intimidation against her has Disadvantage.",
+   "consequence": "The party's oldest paperwork comes back to them at the top of the world.",
+   "later": "Act IV: an exposed forgery means Hushmen look harder at the party in every Court city; a torn invitation means no Court door opens for them without a new one.",
+   "fallback": "If the table doesn't care, she glances at the papers, says \"Mm,\" and gives them back.",
+   "keywords": "writ, papers, forged writ, invitation, true writ, envoy, isolde, checkpoint, callback",
+   "when": [
+    {
+     "flag": "writ",
+     "not": [
+      "none"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act3-s15-faces-unknown",
+   "sessionId": "sb-897e70317077e42d",
+   "title": "She doesn't know your faces",
+   "style": "Mischief",
+   "likelihood": "Wildcard",
+   "why": "The Court has no record of the party's faces, and there's no Silence Warrant. The envoy came north for the Ringer and doesn't know which one of them it is.",
+   "tells": "The envoy asks, \"Which of you rang it?\", or speaks to the wrong character as the Ringer.",
+   "readAloud": "The envoy looks along your line the way a buyer looks over horses. Her eyes come to rest on the wrong one of you. \"You,\" she says, warmly. \"You have the look. Tell me, did it hurt?\"",
+   "response": "The party can play a shell game: someone else claims to be the Ringer (Deception DC 15, or a contest against her Insight +6 if she's suspicious), or a Stilled steps up and claims it; Corran Vell will, gladly, in his best Zazesspur bluster. If the bluff holds, her report names the wrong person, and the real Ringer leaves Glassreach unrecorded.",
+   "rules": "If she catches the lie, she records all their faces at once, and she's annoyed rather than angry.",
+   "consequence": "The Ringer's identity is a secret the party controls, or one they just gave away.",
+   "later": "Act IV: if the bluff held, the first Court document about \"the Ringer\" describes the decoy, and Hushmen at checkpoints stop the wrong person.",
+   "fallback": "If nobody bites, she shrugs: \"No matter. I'll know you next time.\"",
+   "keywords": "bluff, decoy, faces, deception, envoy, isolde, ringer, identity, warrant, court eye",
+   "when": [
+    {
+     "flag": "court_eye",
+     "in": [
+      "unknown"
+     ]
+    },
+    {
+     "flag": "warrant",
+     "in": [
+      "no"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act3-s15-hushman-who-heard",
+   "sessionId": "sb-897e70317077e42d",
+   "title": "The Hushman who heard the bell",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "One of the envoy's escort heard Hieme ring from the road and hasn't spoken since. He is the first Court soldier to hear a bell and be changed by it: proof that the bells can win people, not just places.",
+   "tells": "During the noon parley one Hushman isn't watching the party; he's watching the Spire. Insight DC 10 sees he's been crying.",
+   "readAloud": "He's young, with a raw red face and a silence-glove on each hand, and he is looking past all of you at the Spire, which is running with water in the noon sun. When you catch his eye, he takes off one glove, slowly, finger by finger, and holds his bare hand up to the air, as if to feel whether the note is still in it.",
+   "response": "His name is Osk Merrow, and if someone asks what he heard, he speaks for the first time in two days: \"It was... like being called in for supper.\" With Influence DC 13 (no check if anyone takes his bare hand), he drops the second glove in the snow and walks over to the party. The Sergeant lets him go, which surprises everyone, the Sergeant most. If the party would rather send him home to his mother's farm in the Pell valley, he goes, and the flag is Home instead.",
+   "rules": "He fights as a Hushman, without Silent Hands once the gloves are gone. He knows the north road's posts and the Hushmen's hand-signs: one automatic success on any check to slip past or bluff a Court patrol in Act IV.",
+   "consequence": "A Court soldier crossed over because of a bell, and the other Hushmen saw him do it.",
+   "later": "Session 22: if he joined, he brings two more deserters who heard the dawn bell. Act IV: the envoy reports him dead, to save face.",
+   "fallback": "If nobody notices him, he leaves the camp at night and is waiting at the Warm House door in the morning.",
+   "keywords": "hushman, deserter, osk merrow, defect, bell, glove, heard it, court soldier, envoy escort",
+   "effects": [
+    {
+     "flag": "act3_deserter",
+     "set": "joined"
+    }
+   ]
+  },
+  {
+   "id": "p727-act3-s15-ilams-name",
+   "sessionId": "sb-897e70317077e42d",
+   "title": "\"Remember Bray\" (Ilam's name at the parley)",
+   "style": "Roleplay",
+   "likelihood": "Wildcard",
+   "why": "Ilam Bray, the Hushman who chose his brother over his gloves, died in Session 7. The Hushmen remember, and to the young deserter today, Ilam's name is the reason he's afraid.",
+   "tells": "Osk Merrow hesitates halfway across the snow, or a Hushman mutters \"Remember Bray.\"",
+   "readAloud": "The Sergeant says it quietly, not as a threat: \"Remember Bray, Merrow.\" The boy stops halfway across the snow. You remember Ilam too: a Hushman who chose his brother over his gloves, and what it cost him. The boy looks back at the Sergeant, then at you. \"Was it... was it worth it? For him?\"",
+   "response": "The answer is the party's. If they tell him the truth about Ilam, kindly, he comes anyway: \"Then I'll do it for him as well.\" If they lie to make it easier, he believes them. Either way, the Sergeant stops saying Ilam's name and looks at the ground.",
+   "rules": "Telling the truth about Ilam makes Osk's desertion automatic: no check.",
+   "consequence": "Ilam Bray's death is remembered by the people he tried to leave, and it changes one of them.",
+   "later": "Act IV: Osk carries Ilam's story to the Hushmen who come after him, and deserters start saying \"for Bray\".",
+   "fallback": "If the moment passes, Osk asks it later, by the fire, and the party can answer then.",
+   "keywords": "ilam bray, hushman, deserter, osk merrow, remember bray, callback, death, brother",
+   "when": [
+    {
+     "flag": "ilam",
+     "in": [
+      "dead"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act3-s15-calla-cart",
+   "sessionId": "sb-897e70317077e42d",
+   "title": "Calla's harvest comes north (Hobb's cart)",
+   "style": "Roleplay",
+   "likelihood": "Wildcard",
+   "why": "The party left Calla's Heart at the Old Granary, so the harvest bell still sings over the farms, and this year the granaries are full. Ninety people woke up hungry, and someone in the south has more grain than they know what to do with.",
+   "tells": "The day after the thaw, when Yara counts the stores and says they'll run out in four days.",
+   "readAloud": "A cart comes up the south track with a big, slow man walking at the horse's head, hat in hand, and two big young men behind it pushing when the mud gets bad. It's piled with sacks. Hobb, the carter from the chapel pews, looks at the crowd round the long table and nods to you. \"Merrin said the granary's never been so full. Said take some north, to them that need it. Said you'd know who.\"",
+   "response": "If Hobb walked out of the chapel in Session 12, it's Hobb with Dann and Wil; if not, it's a stranger from Kell's Crossing who heard there'd been a thaw. Eight sacks of grain, two of apples and a wheel of cheese: a week's food for everyone. The Stilled eat the first apples they've seen since 2 SS, and the noise round the long table is the happiest of the campaign.",
+   "rules": "No checks. The camp's stores are full for the rest of Act III, so the Stilled need nothing from the envoy.",
+   "consequence": "Two bells the party rang are working together: Calla's harvest feeds the people Hieme thawed.",
+   "later": "Act IV: Kell's Crossing and Glassreach start to trade, and Hobb's road becomes the Stilled's road south.",
+   "fallback": "If the session is full, the cart arrives as they're leaving, and Hobb just waves.",
+   "keywords": "calla, harvest, hobb, cart, grain, apples, kell's crossing, food, callback, merrin",
+   "when": [
+    {
+     "flag": "t_calla",
+     "in": [
+      "bell"
+     ]
+    },
+    {
+     "flag": "bell_calla",
+     "in": [
+      "rung"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act3-s15-brightwater-passage",
+   "sessionId": "sb-897e70317077e42d",
+   "title": "Passage for the Brightwater (Pellmoor after the siege)",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "The twelve Brightwater sailors need a ship home, and Pellmoor is the only port. What happened to Pellmoor in Act I decides what kind of port it is now.",
+   "tells": "Corran Vell asks how his crew are to reach the sea, or the party promises them passage.",
+   "readAloud": "Corran unrolls a chart of the coast that's four hundred years out of date and puts his finger on the river mouth. \"There was a fishing town here. Pell's Moor. A dozen boats and a chapel.\" He looks up. \"Tell me it's still there.\"",
+   "response": "If the Old Shore was evacuated, Pellmoor has empty berths and empty houses: Brannagh Wick's pilots take the crew for nothing, and the Old Shore families are glad of twelve strong backs while the crew winter there and sail in spring. If Pellmoor was changed by the siege, the Landing is armed and suspicious of anyone from the north: passage costs a favour owed to the Pilots' Hall and an Influence check DC 15 with Brannagh, with Advantage if they show Vell's badge. Either way, Corran asks the party to be on the quay when the crew sail.",
+   "rules": "This sets up the existing promise of passage; it doesn't replace it.",
+   "consequence": "A choice the party made in Pellmoor months ago reaches the far north: twelve sailors' road home depends on it.",
+   "later": "Session 22: the crew sail from the Pellmoor the party left behind, and they owe the party for it.",
+   "fallback": "If nobody asks, Corran rolls the chart up again and says he'll ask in Pellmoor.",
+   "keywords": "brightwater, corran vell, passage, pellmoor, siege, evacuated, old shore, brannagh wick, crew, sea",
+   "when": [
+    {
+     "flag": "pellmoor",
+     "in": [
+      "changed",
+      "evacuated"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act3-s10-they-came-first",
+   "sessionId": "sb-578cbd5020d97b1f",
+   "title": "They came first (the stolen letter was read)",
+   "style": "Roleplay",
+   "likelihood": "Likely",
+   "why": "In Session 8 Isolde's agent took I.V.'s blue-wax letter. The Court has read Wyn Talla's name and the way to the glass, and it got to Yara's camp before the party did. Losing the letter should cost something the players can see.",
+   "tells": "The party reaches Yara's camp and asks for Wyn, or sees her hands wrapped in linen; a trapper by the fire is too clean for the work.",
+   "readAloud": "Wyn Talla keeps her hands in her lap. They're wrapped in clean linen, raw at the fingertips. \"Two days ago,\" she says. \"Men in grey, with a lady's seal. They had my letter. My own words, read back to me in a southern voice.\" She looks at the fire. \"I sat out by Maren's tree all night so they wouldn't find her. They took my vigil-book instead. Four hundred years of names.\" Across the fire, a trapper you haven't met is listening very hard to nothing.",
+   "response": "The Hushmen left one of their own behind: Hushman Pell Ashby, in a trapper's coat that still smells of the shop. Spotting him takes Insight DC 14 on the people round the fire, or Perception DC 13 (Court boots under the furs, and no frost scars on his hands). Wyn's vigil-book is in his pack, as evidence. Then the party chooses: expose him in front of the camp (Yara would put him out into the snow unless someone stops her), turn him (Influence DC 15: he's a Hallowmere boy in the wrong coat and would very much like to go home), or feed him a lie (Deception DC 14) and let him ride off with it.",
+   "rules": "If nobody finds him, he rides out at dawn, and in Session 11 the Hushman Snarewright has the party's descriptions: Advantage on its first Throw Snare. If he was fed a lie, the Court's trappers set their line in the wrong wood, and the party gets surprise on the snare line (or can skip it). He uses the Hushman stat block (sb_hushman).",
+   "consequence": "Wyn gets her vigil-book back, and she trusts the party completely: Scene 3 needs no persuading. If Ashby was turned, the Court has a man in its escort who owes the party his way home.",
+   "later": "Session 11: the snare line (Advantage for the Court, or surprise for the party). Session 15: a turned Ashby is in the envoy's escort, and gives Advantage on the first check of the satchel heist.",
+   "fallback": "If the table doesn't want a mole hunt, Ashby gives himself away: he asks about the Frost Heart by name, too loudly, before anyone has mentioned it.",
+   "keywords": "stolen letter, a2_letter, wyn talla, vigil-book, court spy, mole, watcher, pell ashby, hushman, yara's camp",
+   "when": [
+    {
+     "flag": "a2_letter",
+     "in": [
+      "taken"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act3-s10-tams-knots",
+   "sessionId": "sb-578cbd5020d97b1f",
+   "title": "Tam's knots on the Rime Pan",
+   "style": "Exploration",
+   "likelihood": "Possible",
+   "why": "Ila gave the party her father's knot-cord in Session 1. A pilot's homeward knot is tied so that someone in the water can find the line in the dark; the Rime Pan is that water with a lid on it.",
+   "tells": "The party carries Tam Harrow's knot-cord and comes to the Rime Pan, or someone goes through the ice.",
+   "readAloud": "The cord comes out of the pack stiff with cold, and the knots are still Tam's: tight and neat, a homeward knot at every arm's length, the way a pilot ties a line so a man in the water can find it in the dark. Yara looks at it for a long moment. \"Somebody loved whoever had to hold on to that.\"",
+   "response": "Rope the party together on the cord. While they're roped, a character who drops through the ice is hauled out at once by the others (no Strength check, and no Exhaustion save), and the first failure of the Rime Pan skill challenge doesn't count. A character holding the cord can't be lost in a whiteout or in the glass: they always know the way back to where they came in, because a homeward knot points home.",
+   "rules": "The cord ropes four, or five at a squeeze. If it's cut (a Glass-Wolf scores a 20 against a roped character, or a Shatter burst catches it), it can be retied, but tell the players it's no longer all Tam's knots.",
+   "consequence": "Whoever holds the cord at the far shore should be thanked by someone. If a player says something about Tam or Ila there, give them Heroic Inspiration.",
+   "later": "Session 14: on the Spire's ice stair, roped characters who go over the edge are caught on the cord (no 60-foot slide). Acts IV and V: any pilot recognises the knots.",
+   "fallback": "If nobody remembers they have it, Yara finds it while she sorts their kit, and asks whose it was.",
+   "keywords": "tam harrow, knot-cord, homeward knot, ila, rope, rime pan, a1_cord, pilot, thin ice",
+   "when": [
+    {
+     "flag": "a1_cord",
+     "in": [
+      "party"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act3-s10-kells-sends-north",
+   "sessionId": "sb-578cbd5020d97b1f",
+   "title": "Kell's Crossing sends you north",
+   "style": "Roleplay",
+   "likelihood": "Likely",
+   "why": "In Session 9 the party stood in the fields at Kell's Crossing while Calla rang. The Crossing remembers, and the North Road runs through it.",
+   "tells": "The party travels north by the North Road and passes Kell's Crossing, or the session opens on the road.",
+   "readAloud": "At the last farm before the snow, a woman you stood beside in the fields is waiting at the gate with a handcart: fleeces, mittens two sizes too big, a jar of goose fat for your faces, and a loaf wrapped in three cloths that is still, impossibly, warm. \"The whole Crossing knitted,\" she says. \"Badly. Don't tell them I said so.\"",
+   "response": "Every character gets cold-weather clothes from the Crossing (no need for Yara's 10 gp cloaks) and Advantage on Constitution saves against Extreme Cold for the rest of Act III. If Bet Ostrow came north (a2_bet is north), the loaf is hers, baked from the starter she carried out of the south, with a note in her hand: \"Eat it at the coldest place. B.\" If they share it at the Rime Pan or the top of the Spire, everyone who eats gains Temporary Hit Points equal to their level, and whoever suggested eating it there gains Heroic Inspiration.",
+   "rules": "The Advantage doesn't stack with Resistance to Cold. Seeing the mittens, Yara knocks 2 gp off everything else on her price card, \"for the knitting\".",
+   "consequence": "The party carries the Crossing's thanks north, and there's a town that will open its doors to the Stilled.",
+   "later": "Session 15: Kell's Crossing is the first town that takes the Stilled in (see Organise it); the carter Hobb in Session 12 is from the Crossing and knows their faces.",
+   "fallback": "If the party went north some other way, the handcart catches up with them at Yara's camp, pushed by Hobb the carter, who is going north to sell lamp oil anyway.",
+   "keywords": "kell's crossing, a2_kells, defended, bet ostrow, a2_bet, bread, warm clothes, cold-weather gear, extreme cold, north road, hobb",
+   "when": [
+    {
+     "flag": "a2_kells",
+     "in": [
+      "defended"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act3-s10-kells-raided",
+   "sessionId": "sb-578cbd5020d97b1f",
+   "title": "The Crossing shuts its doors",
+   "style": "Roleplay",
+   "likelihood": "Likely",
+   "why": "In Session 9 the Court's wagons took Kell's Crossing's harvest south. The North Road remembers that too.",
+   "tells": "The party passes Kell's Crossing on the way north.",
+   "readAloud": "The fields are stubble, and the barns stand open and empty. Doors close as you come up the road; a child is pulled in from a gate. At the last farm a man doesn't come out at all. He speaks through the shutter. \"We've nothing left to sell you. Please keep walking.\"",
+   "response": "No one at the Crossing will sell to them, shelter them, or be seen with them, and Yara's cloaks cost a keep each instead of 10 gp (\"the Crossing's sending no wool this year\"). The party can make some of it good: leave coin or food worth 25 gp or more at the last farm, spend an hour helping a family re-roof a barn the Hushmen burned (DC 12 Strength or a tool check), or just say sorry at the shutter and mean it. Any of those and the shutter opens: he hands out his dead father's sealskin mittens, and the warning that Court wagons went north as well.",
+   "rules": "No penalty beyond the prices: it's a story, not a punishment.",
+   "consequence": "If they made amends, the Crossing will take the Stilled in Session 15, grudgingly. If they didn't, it won't.",
+   "later": "Session 15: without amends, the Stilled can't go south by Kell's Crossing; they go to Yara's camp or the Hall instead.",
+   "fallback": "If the party hurries past, Yara mentions it at the camp: \"They took everything off the Crossing, I hear. Somebody let them.\"",
+   "keywords": "kell's crossing, a2_kells, raided, harvest, court wagons, amends, north road, shutter",
+   "when": [
+    {
+     "flag": "a2_kells",
+     "in": [
+      "raided"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act3-s11-cobb-looks-away",
+   "sessionId": "sb-0c7fc8fe12e71ad5",
+   "title": "Cobb Stillwell looks away (the man they pulled from the Mere)",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "The broad Hushman from Session 1, the chandler's son who can't swim, is on the Court's snare line in Glassreach. The party pulled him out of the Mere. He hasn't forgotten.",
+   "tells": "The silence-snare play starts, and one of the two Hushmen is broad, slow and plainly frightened of the ice.",
+   "readAloud": "One of the Hushmen is the broad one from the Mere, the chandler's son. He sees you over the silence-line, and his face goes through three expressions in a single breath. Then he takes his hand off the snare-cord, very carefully, and looks at the trees.",
+   "response": "Cobb won't fight the people who pulled him out of the water. On the first round he drops his snare-cord and does nothing else. If asked (no check), he tells them where the second line is (\"by the stream, the white beads\") and that the snarewright marks its trees with cut ribbon. If they take him prisoner he goes quietly, and asks only that nobody tells his mother he surrendered.",
+   "rules": "Without Cobb the encounter is about 950 XP. If the snarewright sees him drop the cord, it shoots him (one crossbow bolt; he goes down but lives), which shows the party exactly what the Court does to soft men.",
+   "consequence": "Cobb owes them twice now, and he knows he's no use to the Court as a spy.",
+   "later": "Session 15: if he's back with the envoy, he's the one who \"loses\" the satchel's strap-key (Advantage on the heist's first check). Act IV: a Hushman who owes a life opens a door or refuses one order.",
+   "fallback": "If the fight starts before anyone sees faces, he surrenders when he's first hit and says one of their names out loud by mistake.",
+   "keywords": "cobb stillwell, hushman, a1_cobb, mercy, snare line, silence-snare, chandler's son, debt, looks away",
+   "when": [
+    {
+     "flag": "a1_cobb",
+     "in": [
+      "mercy"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act3-s11-cobb-knows-your-names",
+   "sessionId": "sb-0c7fc8fe12e71ad5",
+   "title": "Cobb Stillwell knows your names (the man they left in the Mere)",
+   "style": "Combat",
+   "likelihood": "Possible",
+   "why": "The broad Hushman from Session 1 can't swim, and the party let him sink, or laughed. He climbed out anyway, asked for their file, and volunteered for the north.",
+   "tells": "The silence-snare play starts, and the Hushman leading the line is the broad one from the Mere.",
+   "readAloud": "\"That's them.\" The broad Hushman from the Mere doesn't whisper; outside the silence he doesn't need to. \"That's the ones who watched me go under.\" He's had the Court's file read to him so many times he knows every name in it, and he calls them out, one by one, across the snow.",
+   "response": "Cobb leads the snare line. He knows their habits from the file: the snarewright's first snare goes at whoever Cobb points to (the party's loudest spellcaster), and Cobb won't surrender while any Hushman is standing. He can be talked down only by an apology that costs something in front of the other Hushmen: Influence DC 16, or DC 12 if a character admits, in plain words, what they did. Then he walks off the line, and the other Hushman goes with him.",
+   "rules": "Cobb uses the Hushman stat block (sb_hushman) with 10 extra Hit Points. A character he names who answers him with the truth gains Heroic Inspiration.",
+   "consequence": "If he's talked down, set a1_cobb to mercy: he doesn't forgive them, but he stops hunting them. If he's beaten and left alive, the grudge gets worse. If he's killed, set a1_cobb to dead.",
+   "later": "Act IV: if the grudge stands, he's a Hushman Warden with their file in his coat. Session 15: if he got away, he's in the envoy's escort and says the same names across the snow at noon.",
+   "fallback": "If it doesn't fit tonight, he's in the envoy's escort in Session 15 instead.",
+   "keywords": "cobb stillwell, grudge, a1_cobb, hushman, names, the court's file, snare line, apology",
+   "when": [
+    {
+     "flag": "a1_cobb",
+     "in": [
+      "grudge"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act3-s13-for-lysses-history",
+   "sessionId": "sb-f40bf272eb1b252f",
+   "title": "Write it down for Lysse (the confession on paper)",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "Lysse Carrow, smuggled out of the Archive in Session 8, is writing the true history of the Quiet Night. The man who caused it is about to tell it. The party can be her witnesses.",
+   "tells": "Imber begins his confession and someone has paper, or someone mentions Lysse.",
+   "readAloud": "Imber watches the pencil move. \"You're writing it down.\" He doesn't sound afraid. He sounds relieved. \"Nobody ever wrote it down. Four hundred years, and nobody wrote it down. Put my name at the top. Not 'the Sexton'. Imber Vesk. I did it with my own hands, and I'd like them to be mine.\"",
+   "response": "The scribe makes a DC 12 Intelligence (History) check, or a calligrapher's supplies check, to take it down word for word; Imber is patient and says things twice. If the Vesk ring is on his finger he seals the page with it in candle wax. On a success the party carries a signed confession: the first true account of the Quiet Night the Court didn't write.",
+   "rules": "Writing doesn't slow the confession and doesn't count as interrupting him. If the envoy learns the page exists, she asks for it in Session 15 along with the Heart.",
+   "consequence": "Lysse gets the page by the next courier south, or the party carries it to her. Imber's name, not his title, goes into the history.",
+   "later": "Session 15, the Thaw Tribunal: the signed page is evidence, and gives Advantage on one argument either way (it convicts him, and it shows he gave it freely). Sessions 28 to 30: Lysse reads it aloud.",
+   "fallback": "If no one thinks to write, Imber asks: \"Has anyone a pencil? I'd like it written down by someone who isn't me.\"",
+   "keywords": "lysse carrow, a2_lysse, confession, true history, quiet night, imber vesk, witness, written record, vesk ring",
+   "when": [
+    {
+     "flag": "a2_lysse",
+     "in": [
+      "hidden"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act3-s14-the-fire-she-lit",
+   "sessionId": "sb-7b8acacf7aaa51b8",
+   "title": "The fire she lit (Isolde pays the masque)",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "At the masque in Session 4 the party won Isolde's game, and she owes them one true answer. Tomorrow at noon she has to be the Court's envoy. Tonight she can still be a woman who pays her debts.",
+   "tells": "The night after the Spire (or the night before), Isolde walks into the edge of Yara's firelight alone, with no Sergeant and a travelling cup in both hands. If she's their prisoner or their ally, she asks for a word by the fire instead.",
+   "readAloud": "She sits down on the other side of the fire without being asked. \"I lost a game at a party once, to people with much worse clothes than mine. I owe you a true answer. One.\" She looks up over the cup. \"Tomorrow I'll be the Court. Tonight I'm only cold. Ask quickly.\"",
+   "response": "The party asks one question, and she answers it truly and completely, then leaves. Ready answers: her son (\"He's in the Court's keeping. Every report I send home buys him a letter. If I go home without the Heart, the letters stop.\"); tomorrow (\"Give me a reason in front of the Sergeant and I'll arrest you. Don't, and I'll look very hard for a reason not to.\"); the Court's plan (what she knows: the Sexton left frozen, the Heart in the Chancellor's hand, and one thing she's never said aloud: \"The Chancellor is afraid of the Sexton. I didn't know he could be afraid.\"). Anything else, answer truly from the wiki; if you don't know, she doesn't either, and says so, which is also true.",
+   "rules": "The debt needs no check. Insight DC 10 shows she's telling the truth and that it costs her. If they use the night to threaten her, she stands, says \"Noon, then,\" and leaves with the debt still owed.",
+   "consequence": "The party goes into Session 15 knowing one true thing, and Isolde goes knowing whether they were kind about it.",
+   "later": "Session 15: if they asked about her son and were kind, the first Influence check against her at noon has Advantage, and her son's safety goes in the Bargain Log as something they could offer. If they saved the debt, it carries to Session 23 or Act V.",
+   "fallback": "If they'd rather save the debt, she nods. \"Sensible. I'll be in your debt a little longer. I find I don't mind.\"",
+   "keywords": "isolde, masque, a2_masque, true answer, debt, her son, parley, fire, night before noon",
+   "when": [
+    {
+     "flag": "a2_masque",
+     "in": [
+      "won"
+     ]
+    },
+    {
+     "flag": "isolde",
+     "in": [
+      "following",
+      "captured",
+      "ally"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act3-s14-letter-from-home",
+   "sessionId": "sb-7b8acacf7aaa51b8",
+   "title": "A letter from home (what Isolde learned at the masque)",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "Isolde won the masque game in Session 4 and learned what one character cares about most. The Court wastes nothing; on the eve of the Spire, it uses it.",
+   "tells": "The night before the climb a Hushman rider leaves a letter at Yara's camp, addressed to one character by name, and is gone before anyone reaches the horse.",
+   "readAloud": "The letter is in a hand you know: the right ink, the right way of crossing the t's, the right pet name at the top. It says they're frightened. It says the Court has been kind. It says: please come home, and bring what they want, and then everything will be all right.",
+   "response": "It goes to the character whose secret Isolde won at the masque, and it comes from that person or speaks of that thing. It's forged: Investigation or Insight DC 15 sees that the words are the Court's (the real person would never write \"the Court has been kind\"). Then the character chooses: burn it, keep it, or answer it. If they tell the others, out loud, what it's about and why it worked, they gain Heroic Inspiration and the letter has no more hold on them.",
+   "rules": "Until it's exposed or spoken about, Isolde has Advantage on Insight and Influence checks against that character in Session 15.",
+   "consequence": "If they speak about it, the party knows the Court's lever and can guard against it (record the person in the Bargain Log).",
+   "later": "Session 15: Isolde opens with it (\"How is your—? Oh, I'm so sorry, I'd heard.\"). If it was exposed, she sees it in their face and doesn't try. Act IV: the Court pulls the same lever for real, unless that person is somewhere safe.",
+   "fallback": "If the table doesn't want the drama tonight, Isolde reads one line of it aloud at noon in Session 15 instead.",
+   "keywords": "isolde, masque, a2_masque, lost, forged letter, threat, hostage, what they care about most, court lever",
+   "when": [
+    {
+     "flag": "a2_masque",
+     "in": [
+      "lost"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act3-s14-tidewarden-melt",
+   "sessionId": "sb-7b8acacf7aaa51b8",
+   "title": "The Tidewarden's crossing (the oath spent on the thaw)",
+   "style": "Exploration",
+   "likelihood": "Wildcard",
+   "why": "In Session 3 the Tidewarden swore to row the party once across any water that has drowned someone. When Hieme rings, the Rime Pan thaws, and four hundred years of trappers lie under it.",
+   "tells": "Hieme has rung, the ice is going, and the party (and the Stilled with them) must cross the thawing Rime Pan or the meltwater at the Spire's foot, or the Court is waiting on the near shore.",
+   "readAloud": "Out on the black water, where there was ice an hour ago, a boat comes without a sound. The oarsman is grey from cap to boots, and the water runs off his oars without dripping. He looks at the Stilled behind you, one by one, the way a ferryman counts fares. \"None of these are mine,\" he says. \"Not for a long while yet. Get in.\"",
+   "response": "The choice is the party's: the oath works once. If they take it, the Tidewarden rows the party, the Heart and every Stilled with them across the thaw, however many trips it takes. Nothing living follows the boat, and Hushmen on the shore can only watch. It replaces the melt-run, and every Stilled who got into the boat reaches Yara's camp alive.",
+   "rules": "The oath is spent for good (this play sets a1_tidewarden to spent). Don't use \"Rest your oar\" here: if someone sings it to him, he shakes his head. \"Not yet. Not for me. Not here.\"",
+   "consequence": "The Stilled who crossed in his boat call him the grey ferryman for the rest of their lives, and they are never afraid of water again.",
+   "later": "Session 15: the envoy hears that a grey boat carried them past her Hushmen, and the first Influence check against her at noon has Advantage. Act V: the oath is gone, but if someone sings \"Rest your oar\" to him at the end, it's the last grace note.",
+   "fallback": "If the party would rather keep the oath, he waits one breath, then rows away: \"When you need me.\"",
+   "keywords": "tidewarden, a1_tidewarden, oath, ferryman, crossing, thaw, rime pan, meltwater, the stilled, rest your oar",
+   "when": [
+    {
+     "flag": "a1_tidewarden",
+     "in": [
+      "sworn"
+     ]
+    },
+    {
+     "flag": "bell_hieme",
+     "in": [
+      "rung"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "a1_tidewarden",
+     "set": "spent"
+    }
+   ]
+  }
+ ],
+ "encounters": [
+  {
+   "id": "enc-s10-p727-act3-sled-chase",
+   "sessionId": "sb-578cbd5020d97b1f",
+   "title": "The Rime-Mother's chase",
+   "creatures": [
+    {
+     "name": "The Rime-Mother",
+     "statblock": "sb_rime_mother",
+     "base": "Winter Wolf",
+     "cr": "5",
+     "count": 1
+    },
+    {
+     "name": "Glass-Wolf",
+     "statblock": "sb_glass_wolf",
+     "base": "Dire Wolf",
+     "cr": "1",
+     "count": 3
+    }
+   ],
+   "tactics": "The wolves run alongside in a loose crescent and dart in at the slowest runner; the Rime-Mother stays 30 feet back and breathes on whoever is hauling the sled. A held high note (Yara's whistle, a sung note) makes them sheer off that character. They break off at the treeline.",
+   "exit": "The Rime-Mother flees when Bloodied and the pack goes with her. The treeline, fire on the ice, or killing two wolves also ends it.",
+   "scale": "Written for four level 5 characters: 2,400 XP, between Low (2,000) and Moderate (3,000), harder on open ice. Three characters: two Glass-Wolves. Five: five Glass-Wolves. Harder: the Rime-Mother fights on until she's down to a quarter of her Hit Points."
+  },
+  {
+   "id": "enc-s11-p727-act3-snare-line",
+   "sessionId": "sb-0c7fc8fe12e71ad5",
+   "title": "The silence-snare",
+   "creatures": [
+    {
+     "name": "Hushman Snarewright",
+     "statblock": "sb_hush_snarewright",
+     "base": "Bandit Captain",
+     "cr": "2",
+     "count": 1
+    },
+    {
+     "name": "Hushman",
+     "statblock": "sb_hushman",
+     "base": "Tough",
+     "cr": "1/2",
+     "count": 2
+    },
+    {
+     "name": "Glass-Wolf",
+     "statblock": "sb_glass_wolf",
+     "base": "Dire Wolf",
+     "cr": "1",
+     "count": 2
+    }
+   ],
+   "tactics": "The snarewright throws snares at spellcasters first, then shoots from the trees; the two Hushmen Arrest whoever is silenced. On round 3 the noise outside the silence brings two Glass-Wolves, who attack whoever is nearest, Hushman or not. If a1_cobb is mercy or grudge, one Hushman is Cobb Stillwell: see his play.",
+   "exit": "The Hushmen withdraw when the snarewright surrenders or both of them are Bloodied. The snarewright surrenders if its lines are cut and it may keep its kit. The wolves leave for a held high note.",
+   "scale": "Written for four level 5 characters: 1,050 XP, under the Low budget (2,000), because the silence does the work. Three characters: one Hushman. Five: add a Hushman and a Glass-Wolf. Harder: a second snarewright (1,500 XP)."
+  },
+  {
+   "id": "enc-s14-p727-act3-crown",
+   "sessionId": "sb-7b8acacf7aaa51b8",
+   "title": "The Rime-Mother holds the crown",
+   "creatures": [
+    {
+     "name": "The Rime-Mother",
+     "statblock": "sb_rime_mother",
+     "base": "Winter Wolf",
+     "cr": "5",
+     "count": 1
+    },
+    {
+     "name": "Glass-Wolf",
+     "statblock": "sb_glass_wolf",
+     "base": "Dire Wolf",
+     "cr": "1",
+     "count": 2
+    }
+   ],
+   "tactics": "The Rime-Mother circles the bell, keeping it between her and the strongest melee character, and breathes along the edge to drive people toward it; the wolves go for anyone near the drop. She never touches the bell. Ansa Dorrel, the Stilled bell-ringer on the last step (Stilled Person if he cracks), doesn't fight: he's the objective (play: The Rime-Mother holds the crown), and a crack wakes him in panic. Lair actions on initiative count 20: Gust, Bell Hum, Rime Fog.",
+   "exit": "Bloodied, she goes over the far side of the crown and the wolves go with her. Hieme rung ends the fight at once: every wolf on the Spire lies down in the snow.",
+   "scale": "Written for four level 6 characters: 2,200 XP counting the wolves only, under Low (2,400), but the wind, the edge and the lair actions push it toward Moderate (3,600). Three characters: one Glass-Wolf. Five: four. Harder: three Glass-Wolves, and Pack Howl recharges on a 5 or 6."
+  },
+  {
+   "id": "enc-s15-p727-act3-envoy-camp",
+   "sessionId": "sb-897e70317077e42d",
+   "title": "The envoy's camp, roused",
+   "creatures": [
+    {
+     "name": "Hushman Sergeant",
+     "statblock": "sb_hushman_sergeant",
+     "base": "Bandit Captain",
+     "cr": "2",
+     "count": 1
+    },
+    {
+     "name": "Hushman",
+     "statblock": "sb_hushman",
+     "base": "Tough",
+     "cr": "1/2",
+     "count": 3
+    },
+    {
+     "name": "Hushman Snarewright",
+     "statblock": "sb_hush_snarewright",
+     "base": "Bandit Captain",
+     "cr": "2",
+     "count": 1
+    },
+    {
+     "name": "Heart-Hound",
+     "statblock": "sb_tongue_hound",
+     "base": "Hell Hound",
+     "cr": "3",
+     "count": 1
+    }
+   ],
+   "tactics": "The envoy (Isolde, or Tristan Vesk) runs south with the satchel at once; she doesn't fight. The hound goes straight for whoever carries the Frost Heart. The Sergeant forms the Hushmen into a line between the party and the horses and tries to Arrest, not kill; the snarewright throws snares at spellcasters from the edge of the firelight. If a2_gaunt is shamed, the Sergeant is Orla Gaunt from the Hall of Tithes, and she doesn't withdraw while any of the party is in sight. If Cobb Stillwell holds a grudge and got away in Session 11, he's one of the Hushmen.",
+   "exit": "Anyone who drops the satchel and runs isn't chased past the horse-lines. The Hushmen withdraw when the Sergeant is Bloodied or the envoy is clear. Surrender means arrest and a long walk south, and the noon parley still happens, with the party as the envoy's guests.",
+   "scale": "Written for four level 6 characters: 1,900 XP, under Low (2,400), because the point is to get out, not to win. Three characters: two Hushmen. Five: add a Hushman and a second hound. Harder: the envoy fights too (Court Agent, 2,350 XP)."
+  }
+ ]
+}

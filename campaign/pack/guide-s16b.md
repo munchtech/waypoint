@@ -19,7 +19,7 @@
 
 **Your goals tonight:**
 - Make the players want to whisper.
-- Show them the Hall, and let them count the beds.
+- Show them the Hall, and let them count the beds. New in 7.27: at dusk [a rider on a bronze horse](play:p727-act4-s16b-girl-on-the-bronze-horse) brings a sleepless boy up the hill (the other road, come to them); if they learned Maren Talla's second verse, [the rising note](play:p727-act4-s16b-rising-note) wakes instead of lulls; and in the night fight the ring of stones takes lair actions (see the fight notes).
 - Let someone buy Mirel's Heart with a dream, or not.
 - End on the question: **"Whose fear walked out of the dark?"** Then stop.
 
@@ -100,7 +100,7 @@
 **Sister Nod.** Young, pale, exact. *Lines:* "I don't dream. It's very restful." · "You look so tired." (To whoever does.)
 
 **If they…**
-- **Deliver the socks to bed forty-one:** Lull nearly cries. It's the first time a visitor has. He'll answer anything, and he won't call the others.
+- **Deliver the socks to bed forty-one:** Lull nearly cries. It's the first time a visitor has. He'll answer anything, and he won't call the others. Two rows up, [bed sixty](play:p727-act4-s16b-bed-sixty) has grey socks too, darned badly, and a Court next-of-kin ribbon on the blanket: a Warden's sister. Remember her for Session 19B.
 - **Count the empty beds:** there are six, freshly made, and a little card on each with no name on it. (Then count the party and their friends.)
 - **[Try to wake someone:](play:s16b-wake-a-sleeper)** shouting, pinching and Lesser Restoration do nothing. Dispel Magic (DC 15) or Greater Restoration wakes one for a minute. She speaks, in a voice that isn't hers; she says a name; she goes back. Make the name one they know, somebody whose memory was Tithed or sold.
 

@@ -153,7 +153,7 @@
 
 ### Scene 3: Forty-one
 
-**Where and why.** One step past forty. It's where they look at what's under their feet.
+**Where and why.** One step past forty. It's where they look at what's under their feet. **The steps keep the dead's Tithed memories too:** if they're gone, [Haldric](play:p727-act5-s25-step-haldric), [Rook](play:p727-act5-s25-step-rook), [Ilam](play:p727-act5-s25-step-ilam) and [Quill](play:p727-act5-s25-step-quill) are here, one step each. Witnessing costs nothing. So is [Tam Harrow's route](play:p727-act5-s25-tams-step), if the Court kept it. If Hadrik was shamed in Session 2, [he climbs behind them with an Inquisitor](play:p727-act5-s25-hadrik-inquisitor).
 
 > **SAY:** "On the forty-first step is the face of a woman you have never met, laughing at a joke."
 

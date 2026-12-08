@@ -8,7 +8,7 @@
 
 **Level:** four characters at level 3. No level-up tonight.
 
-**First, check Ila.** Open Foresight and look at Ila Harrow. If the raid took her (Arrested), start tonight with [the Mere road cart](#if-ila-was-taken-the-mere-road-cart) at dawn, then pick up the rest. If she's free or hidden, start with the Night Song.
+**First, check Ila.** Open Foresight and look at Ila Harrow. If the raid took her (Arrested), start tonight with [the Mere road cart](#if-ila-was-taken-the-mere-road-cart) at dawn, then pick up the rest. If she's free or hidden, start with the Night Song. **Then check what Session 1 left behind (7.27):** if Quill died, start at dawn with [Sergeant Hollin's inquest](play:p727-act1-s02-quill-inquest) closing the Old Shore; if Quill recorded their faces, [their sketches are on the Landing House board](play:p727-act1-s02-faces-on-the-board); and Hushman Cobb Stillwell comes back tonight as [a warning at the back door](play:p727-act1-s02-cobbs-warning), [a tossed room](play:p727-act1-s02-cobbs-grudge) or [a name on the Memory Shore](play:p727-act1-s02-cobbs-name).
 
 **What this session is about.** The dead of the Mute Mere sing every night, and the Old Shore sings back. Tonight the party learns why. Mother Sallow asks them to find the eastern-marsh ferry, missing a week. They find it grounded on a sandbank in the middle of the Mere, its ferryman dead and peaceful, with memory-eels circling. If they're brave, they dive to the drowned bell, where the Cantor of the Drowned Choir asks each of them one question: who are you grieving? It's the first session where the danger is real.
 
@@ -57,7 +57,7 @@
 
 **Mother Sallow.** *Voice, mannerism:* as in Session 1 (dry, short, pipe between her teeth). *Wants:* the party to sing, and to say a dead person's name out loud. *First words:* "Lanterns down. They don't like being looked at." *Lines:* "Sing it back. That's all they want. Somebody to answer." · "You don't have to mean it the first time. You will by the third." · "There. Hear that? They've stopped. An hour, maybe."
 
-**Ila.** She stands beside whoever was kind to her in Session 1 and sings very quietly, counting the lanterns between verses. *Line:* "Dad always sang the answer too loud. Everyone laughed."
+**Ila.** She stands beside whoever was kind to her in Session 1 and sings very quietly, counting the lanterns between verses. *Line:* "Dad always sang the answer too loud. Everyone laughed." If someone learned [Tam's third line](play:p727-act1-s02-sing-tams-line) from her in Session 1 and sings it tonight ("Rest your oar. We'll carry you home."), the Choir is quiet till dawn, the old ferry-folk sing it back, and Ila stops counting.
 
 **What they can learn here:**
 - **Singing the response quiets the song for an hour.** Free. Anyone who sings it sincerely succeeds: a Charisma (Performance) roll only decides how good it sounds, never whether it works.
@@ -78,7 +78,7 @@
 - *Wants:* to bless the Mere and "lay the dead to rest," by force.
 - *First words:* "The Lord of the Dead does not permit the dead to linger. I will give them peace."
 - *Lines:* "These souls are owed judgment, not this endless keening." · "You would leave them singing in the cold forever?" · (if argued well) "...Judged. And remembered. Yes. The Doomguide says both."
-- **[Talking him down:](play:s02-stop-hadrik)** Influence, Charisma (Persuasion) DC 15. He's Indifferent. A Study check first, Intelligence (Religion) DC 12, about what Kelemvor actually teaches gives Advantage: Kelemvor's dead are owed judgment and remembrance, not erasure. Restraining him also works (the ferry-folk will thank you). Hold Person works too, but he's Hostile when it ends.
+- **[Talking him down:](play:s02-stop-hadrik)** Influence, Charisma (Persuasion) DC 15. He's Indifferent. A Study check first, Intelligence (Religion) DC 12, about what Kelemvor actually teaches gives Advantage: Kelemvor's dead are owed judgment and remembrance, not erasure. Restraining him also works (the ferry-folk will thank you). Hold Person works too, but he's Hostile when it ends. Talked down with respect, he may [join the hymn](play:p727-act1-s02-hadrik-sings) and write every name of the Mere's dead in his prayer book; made a fool of, he [leaves with a grudge and a pen](play:p727-act1-s02-hadrik-shamed).
 - **[If he pours the holy water:](play:s02-hadrik-pours)** the Choir rises angry and one Drowned Singer climbs out of the shallows for him. Singing the response hymn stops it at once. Mother Sallow steps between Hadrik and the Singer and takes 5 damage if nobody covers her. The Old Shore blames "the Loud Quarter."
 
 **How it ends.** The song fades, or stops for an hour, and the ferry-folk go home. Mother Sallow speaks to the party before she goes:
@@ -101,12 +101,12 @@
 - *Sample lines:* "The Mere's got two towns in it, lad. One you can see." · "Tam took her out with an empty hold. No pilot does that. No pilot." · "You bring my skiff back with everyone in it, or don't bring it back."
 
 **What they can learn here:**
-- **A skiff and a pilot are theirs for the asking** if Ila vouches for them or they helped the ferry-folk in Session 1 (filled the quota, defended the raid). Otherwise it's Influence, Charisma (Persuasion) DC 15, or 5 gp for a Quays skiff with no pilot.
-- **[Tam went out that night with no cargo,](play:s02-ask-brannagh)** and Brannagh thinks he was heading for the belfry. She tells them with the same conditions as the skiff; on a failed check she tells them anyway after the trip, if they bring her boat back. This is a source for how Tam died.
+- **A skiff and a pilot are theirs for the asking** if Ila vouches for them or they helped the ferry-folk in Session 1 (filled the quota, defended the raid). Otherwise it's Influence, Charisma (Persuasion) DC 15, or 5 gp for a Quays skiff with no pilot. If they pulled Pim Rowe out of the Mere in Session 1, [Pim insists on piloting them](play:p727-act1-s02-pim-pilots) for nothing, and the Hall's debt still stands: [calling it in](play:p727-act1-s02-call-in-the-crossing) buys one crossing against a Court order.
+- **[Tam went out that night with no cargo,](play:s02-ask-brannagh)** and Brannagh thinks he was heading for the belfry. She tells them with the same conditions as the skiff; on a failed check she tells them anyway after the trip, if they bring her boat back. This is a source for how Tam died. If they carry Tam's knot-cord, Brannagh [reads it with them by touch](play:p727-act1-s02-read-the-cord): a puzzle the players solve on the Hall's chart, whose last knot is a homeward knot. "He meant to come back, lass."
 - **The sandbank is in the middle of the Mere,** over the drowned town's old square.
 
 **If they…**
-- **[…go without a pilot:](play:s02-row-to-ferry)** the drowned rooftops just under the surface are a maze. A Wisdom (Survival) check, DC 12. On a failure they still get there, but the skiff scrapes a roof, ships water, and wakes the eels early: the eels get a free first round.
+- **[…go without a pilot:](play:s02-row-to-ferry)** the drowned rooftops just under the surface are a maze. A Wisdom (Survival) check, DC 12. On a failure they still get there, but the skiff scrapes a roof, ships water, and wakes the eels early: the eels get a free first round. For a fuller journey, pilot or no pilot, run [the crossing as a skill challenge](play:p727-act1-s02-crossing-the-drowned-town) instead: four stages, four successes before three failures, and the read knot-cord counts as two.
 - **[…want to swim or wade the whole way:](play:s02-swim-whole-way)** it's half a mile of cold water. Frigid Water applies. Talk them into a boat, or let them, and count minutes.
 - **[…ask Brannagh about the Court:](play:s02-brannagh-court)** "The Court can't cross this water without my people. They know it. I know it. We're very polite to each other."
 
@@ -247,7 +247,7 @@ All of these are written for four level-3 characters. Foresight shows the diffic
 | 3:10 to 3:30 | Scene 6: the torn ledger and the closing question |
 
 - **Running long:** skip Hadrik. Skip Scene 4; the Tidewarden appears in Session 3 instead. If they don't dive tonight, the dive happens in Session 3 when they return the Heart.
-- **Running short:** add a night on the shore (the Mere Memory save); let them take the ferryman home to the cold-house; run Hadrik; have a ferry-folk widow ask them to speak her husband's name at the stones.
+- **Running short:** add a night on the shore (the Mere Memory save); let them take the ferryman home to the cold-house; run Hadrik; have a ferry-folk widow ask them to speak her husband's name at the stones; or let them [case the Landing House](play:p727-act1-s02-case-the-landing-house) while the Court still doesn't know their faces.
 - **If you need to stop early:** stop when the eels flee and the fog lifts off the sandbank. Ask "Who was on the ferry?" anyway; it works just as well.
 
 ### If you get stuck (Session 2)
@@ -269,7 +269,7 @@ All of these are written for four level-3 characters. Foresight shows the diffic
 **The closing question:** "Who was on the ferry?" Then: "Before we wrap up, let's each say one thing we'll remember from tonight."
 
 **Record in Waypoint:**
-- **Plays that happened** (press **The party did this** on each card): "[They sing the response to the Night Song](play:s02-sing-response)," "[They row out to find the missing ferry](play:s02-row-to-ferry)," "[They fight the memory-eels](play:s02-fight-eels)" or "[They slip past the eels](play:s02-sneak-eels)," "[They dive to the drowned belfry](play:s02-dive-belfry)," "[They answer the Cantor truthfully](play:s02-truth-to-cantor)" or "[They lie to the Cantor](play:s02-lie-to-cantor)," "[They share a sincere memory of someone who has died](play:s02-grieve-to-cantor)," "[They take the dead ferryman home](play:s02-take-ferryman-home)," "[They speak with the hooded ferryman](play:s02-hooded-ferryman)," and any Hadrik or cart play.
+- **Plays that happened** (press **The party did this** on each card): "[They sing the response to the Night Song](play:s02-sing-response)," "[They row out to find the missing ferry](play:s02-row-to-ferry)," "[They fight the memory-eels](play:s02-fight-eels)" or "[They slip past the eels](play:s02-sneak-eels)," "[They dive to the drowned belfry](play:s02-dive-belfry)," "[They answer the Cantor truthfully](play:s02-truth-to-cantor)" or "[They lie to the Cantor](play:s02-lie-to-cantor)," "[They share a sincere memory of someone who has died](play:s02-grieve-to-cantor)," "[They take the dead ferryman home](play:s02-take-ferryman-home)," "[They speak with the hooded ferryman](play:s02-hooded-ferryman)," and any Hadrik or cart play. Carrying the ferryman home makes the Tidewarden owe them, which Session 3 turns into an oath, so record it.
 - **World-state facts to check:** the Cantor's release verse (Learned, if anyone shared a sincere memory), the Drowned Choir (still Hunting unless Ossa rang), the Choir's clock (up if they lied to the Cantor or Hadrik poured), Ossa's Heart and Ossa's bell (only if they rang it), and Ila Harrow (Free, if they saved her from the cart).
 - **Memory ledger:** eel losses as kind "Eel" (they come back after a long rest), Mere Memories as kind "Mere," and a Toll if Ossa rang.
 - **Player wiki, afterwards:** press **Finish**, then **Send to wiki** on Brannagh Wick, The Night Song, The Cantor and The Ossa Belfry (send the Belfry and the Cantor only if they dove or were told of them).

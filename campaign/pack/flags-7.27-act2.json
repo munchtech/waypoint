@@ -1,0 +1,113 @@
+{
+  "flags": [
+    {
+      "id": "a2_masque",
+      "group": "People",
+      "label": "Isolde's game at the masque",
+      "initial": "none",
+      "options": [
+        { "id": "none", "label": "Not played" },
+        { "id": "won", "label": "Won: Isolde owes them a secret" },
+        { "id": "lost", "label": "Lost: Isolde holds a secret of theirs" }
+      ],
+      "help": "Set in S4 by Isolde's game of three secrets (p727-act2-s04-isolde-game / -isolde-game-lost). Read in S8 and S9. Won: once, Isolde must answer one question truthfully. Lost: she knows the thing a character cares about most, and the Court will use it."
+    },
+    {
+      "id": "a2_cole",
+      "group": "People",
+      "label": "Sergeant Mabry Cole",
+      "initial": "gate",
+      "options": [
+        { "id": "gate", "label": "Just the man at the gate" },
+        { "id": "owes", "label": "Owes them (they covered for his clerk)" },
+        { "id": "grudge", "label": "Holds a grudge (Quill was his recruit)" }
+      ],
+      "help": "Set in S4 at the Gate Office. Read in S9 at the north gate: owes means he looks away once; grudge means every gate check against the party is 2 harder."
+    },
+    {
+      "id": "a2_lysse",
+      "group": "People",
+      "label": "Lysse Carrow",
+      "initial": "archive",
+      "options": [
+        { "id": "archive", "label": "Still at the Archive" },
+        { "id": "restored", "label": "Has her two lost inquiries back" },
+        { "id": "hidden", "label": "Hidden from the Court" },
+        { "id": "taken", "label": "Tithed a third time" }
+      ],
+      "help": "Set in S5 (she opens her own jars) and S8 (the Court comes for her). Restored or hidden: she lives to write the true history of the Quiet Night. Taken: she no longer knows Edda Thorne's name, and her desk is empty."
+    },
+    {
+      "id": "a2_harrow",
+      "group": "Pellmoor and the Seam",
+      "label": "The Harrow jars",
+      "initial": "vault",
+      "options": [
+        { "id": "vault", "label": "In the Tithe-Ledger Room" },
+        { "id": "party", "label": "Carried by the party" },
+        { "id": "given", "label": "Given to Nessa Harrow" }
+      ],
+      "help": "Tam Harrow's interrogation jar (labelled with Quill's name and 'information received: W.C.') and Nessa Harrow's heartkeep (the day Ila was born). Taken in S5, shown to Ila in S6, carried to Nessa at Kell's Crossing in S9."
+    },
+    {
+      "id": "a2_bet",
+      "group": "People",
+      "label": "Bet Ostrow",
+      "initial": "baker",
+      "options": [
+        { "id": "baker", "label": "The baker who cries at bells" },
+        { "id": "remembers", "label": "Remembers ringing Calla at nine" },
+        { "id": "north", "label": "Came north to Kell's Crossing" },
+        { "id": "rang", "label": "Rang Calla again" }
+      ],
+      "help": "Set in S6 (she opens her own jar) and S9 (she comes north, and may ring Calla herself and pay the Gift Toll in place of a character)."
+    },
+    {
+      "id": "a2_gaunt",
+      "group": "People",
+      "label": "Sergeant Orla Gaunt",
+      "initial": "line",
+      "options": [
+        { "id": "line", "label": "Holds the line" },
+        { "id": "stood_down", "label": "Stood her line down" },
+        { "id": "shamed", "label": "Shamed in front of her line" }
+      ],
+      "help": "Set in S7 at the Hall of Tithes. Read in S9 at the north gate. Stood down: she does not report what she saw. Shamed: she hunts the party personally."
+    },
+    {
+      "id": "a2_belfry",
+      "group": "People",
+      "label": "Vaer's Belfry cells",
+      "initial": "shut",
+      "options": [
+        { "id": "shut", "label": "Cells shut" },
+        { "id": "freed", "label": "Cells emptied by the party" }
+      ],
+      "help": "Set in S9 if the party empties the Belfry cells. The freed (refusers, debtors, a Bellwright, anyone the party lost to the Court in Act II) remember who opened the doors."
+    },
+    {
+      "id": "a2_kells",
+      "group": "People",
+      "label": "Kell's Crossing after Calla",
+      "initial": "quiet",
+      "options": [
+        { "id": "quiet", "label": "Untouched" },
+        { "id": "defended", "label": "Defended against the collectors" },
+        { "id": "raided", "label": "Raided by the collectors" }
+      ],
+      "help": "Set in S9 after Calla rings. Defended: the Crossing's green fields feed the north road and its people stand with the party. Raided: the harvest went south in Court wagons and the Crossing is afraid of them."
+    },
+    {
+      "id": "a2_letter",
+      "group": "People",
+      "label": "The blue-wax letter",
+      "initial": "kept",
+      "options": [
+        { "id": "kept", "label": "Kept from the Court" },
+        { "id": "taken", "label": "Snatched by Isolde's agent" }
+      ],
+      "help": "Set in S8 by the rooftop chase after the courier snatch. Taken: the Court reads I.V.'s letter and learns Wyn Talla's name and the way north."
+    }
+  ],
+  "addOptions": []
+}

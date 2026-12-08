@@ -1,0 +1,58 @@
+{
+  "flags": [
+    {
+      "id": "dnd_bastion",
+      "group": "Pellmoor and the Seam",
+      "label": "The Chapel-House (the party's Bastion)",
+      "initial": "none",
+      "options": [
+        { "id": "none", "label": "No Bastion yet" },
+        { "id": "foothold", "label": "Foothold: keys held (levels 3-4)" },
+        { "id": "open", "label": "Open: level 5 special facilities" },
+        { "id": "grown", "label": "Grown: level 9 special facilities" },
+        { "id": "burned", "label": "Burned or seized" }
+      ],
+      "help": "The party's 2024 Bastion is Brother Eld's old chapel on the Old Shore of Pellmoor (7.27). Keys in S3, full Bastion at level 5 (S10), more facilities at level 9 (S22). See the Chapel-House page."
+    },
+    {
+      "id": "dnd_heirloom",
+      "group": "Tongues and the Key",
+      "label": "Ringers' Heirlooms (tier)",
+      "initial": "none",
+      "options": [
+        { "id": "none", "label": "None given yet" },
+        { "id": "quiet", "label": "Quiet (Uncommon)" },
+        { "id": "ringing", "label": "Ringing (Rare)" },
+        { "id": "pealing", "label": "Pealing (Very Rare)" }
+      ],
+      "help": "The four growing items given by people the party helped (7.27): Sallow's Pitch-Pipe, the Dawn-Steel, Brannagh's Weather-Coat and Ila's Ferry-Bell. One tier for all of them; an heirloom given late starts at the current tier. See Ringers' Heirlooms."
+    },
+    {
+      "id": "dnd_marr",
+      "group": "People",
+      "label": "Kettle Marr, bounty-rider",
+      "initial": "unmet",
+      "options": [
+        { "id": "unmet", "label": "Not met" },
+        { "id": "hunting", "label": "Still hunting the party" },
+        { "id": "bought", "label": "Bought off (paid by the head)" },
+        { "id": "beaten", "label": "Beaten and sent home" },
+        { "id": "ally", "label": "Turned informant" },
+        { "id": "dead", "label": "Dead" }
+      ],
+      "help": "The bounty-rider from the North Road (S9) is the party's recurring rival (7.27). He comes back in S15 and S20 with a better crew unless he was bought or turned."
+    },
+    {
+      "id": "dnd_defenders",
+      "group": "Clocks",
+      "label": "Chapel-House defenders",
+      "initial": 0,
+      "max": 6,
+      "help": "Bastion Defenders at the Chapel-House (2024 Barrack rules, counted in tens of people only for the story). Add one for each group the party sends home: the Blanks, Ilam's deserters, Brannagh's pilots, the Mirabar dwarves, Stilled refugees, Marr's riders.",
+      "thresholds": [
+        { "at": 3, "text": "The Chapel-House holds against a Bastion Attack with no losses, and can send a company to the Strike (S22: Allies +1)." },
+        { "at": 6, "text": "The Old Shore is a fortress: Pellmoor never falls to the Court, whatever the siege did, and the house can hold refugees for the whole Aftermath." }
+      ]
+    }
+  ]
+}

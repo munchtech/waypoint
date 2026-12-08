@@ -69,7 +69,7 @@
 
 > **SAY:** "He takes a breath. You didn't know he breathed. 'I shall not preach it,' he says. 'I shall only say it.'"
 
-**What's really going on.** [He tells it plainly.](play:s13-listen-confession) He isn't bargaining. If they read Edda's diary to him, he'll cry.
+**What's really going on.** [He tells it plainly.](play:s13-listen-confession) He isn't bargaining. If they read Edda's diary to him, he'll cry. Someone with paper can [write it down for Lysse](play:p727-act3-s13-for-lysses-history); without the diary in hand, they can recite [Edda's diary from memory](play:p727-act3-s13-diary-from-memory); and when he asks what came after him, [tell him about the Blanks](play:p727-act3-s13-tell-him-of-the-blanks). If he says he'd give the Heart for an hour of laughing, [give him one](play:p727-act3-s13-a-laugh-for-imber).
 
 > **SAY:** "'I ordered her to tune them into one long spring. Edda refused, and she wrote it down for me, so that I could never say I did not know. I tuned them anyway. The Key sang against the bells, and the bells cracked on the discord. I have been sorry for four hundred years.'"
 
@@ -90,7 +90,7 @@
 
 **Bring it back.** In the pews, a Stilled woman who's been kneeling for four hundred years has turned her head towards him. Nobody saw it happen.
 
-**How it ends.** They have the Frost Heart, and he asks them for one more thing: "Take me with you. I should like to finish it somewhere there's an answer."
+**How it ends.** They have the Frost Heart, and he asks them for one more thing: "Take me with you. I should like to finish it somewhere there's an answer." Whoever answered him in the disputation gets [his tuning fork](play:p727-act3-s13-imbers-fork).
 
 ### Scene 2: The Key
 
@@ -127,11 +127,11 @@
 
 **Bring it back.** The candles, all of them, at once, begin to flicker.
 
-**How it ends.** He's free, or he isn't. Either way the Heart is theirs and the chapel is quieter than it has ever been.
+**How it ends.** He's free, or he isn't. Either way the Heart is theirs and the chapel is quieter than it has ever been. If it comes to a fight, [the chapel fights for him](play:p727-act3-s13-chapel-lair).
 
 ### Scene 4: The old man in the cloak
 
-**Where and why.** The walk back, or the camp. Only if he's free.
+**Where and why.** The walk back, or the camp. Only if he's free. Free or not, if they began the Warm House, [it gets its roof](play:p727-act3-s13-warm-house-roof) when they're back at camp.
 
 > **SAY:** "'It is cold,' Imber says again, wonderingly, as if the word were new. 'I had forgotten it was a thing a person could feel.'"
 

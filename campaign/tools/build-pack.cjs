@@ -1,4 +1,4 @@
-// Assembles the Seventh Bell update pack (revision 7.26) from the authored files and checks every edit anchor against the live campaign.
+// Assembles the Seventh Bell update pack (revision 7.27) from the authored files and checks every edit anchor against the live campaign.
 // node tools/build-pack.cjs  →  waypoint/desktop/data/packs/seventh-bell-v7.json and outputs/The-Seventh-Bell-v7.waypoint-pack.json
 const fs = require('fs'),
   path = require('path');
@@ -19,7 +19,8 @@ const lore = require(pack('lore.cjs')),
 const files = fs
   .readdirSync(path.join(root, 'pack'))
   .filter((f) => /^(act.*|anytime.*)\.json$/.test(f))
-  .sort();
+  // Revision files (act-7.27-*.json) come after the originals, so each session lists its first-written plays and fights first.
+  .sort((a, b) => a.includes('-7.27-') - b.includes('-7.27-') || (a < b ? -1 : a > b ? 1 : 0));
 const plays = [],
   briefs = [],
   encounters = [];
@@ -193,9 +194,10 @@ const result = {
   kind: 'waypoint-update-pack',
   version: 1,
   id: 'seventh-bell-v7',
-  title: 'The Seventh Bell · revision 7.26',
-  summary: `Revision 7.26 of The Seventh Bell, for Waypoint 1.48. It installs over revisions 7.25 to 7, revision 6 or the original campaign, and keeps your world state, notes and the wiki entries you have sent.
+  title: 'The Seventh Bell · revision 7.27',
+  summary: `Revision 7.27 of The Seventh Bell, for Waypoint 1.48. It installs over revisions 7.26 to 7, revision 6 or the original campaign, and keeps your world state, notes and the wiki entries you have sent.
 
+- **Choices come home (7.27).** About 440 new plays: what the table chose in each act returns later, and the finale and every ending's route answer it; a 2024 Bastion, downtime, crafting, growing heirlooms, chases, heists, social contests and hazards; lair and legendary actions for the bosses.
 - **Polish and audit (7.24 to 7.26).** If it stalls lines on every play; read-alouds and epilogues; High options for big-dungeon bosses, three Very Rare items in Act V, places and factions filed by kind.
 - **Shapes and threads (7.23).** Skip Glassreach, or run Sessions 10 and 11 in one evening; a Shapes of the campaign page; personal threads on the Roster; Prep names who is due a beat.
 - **Dungeons, roads and markets (7.21 to 7.23).** Seven side dungeons and big dungeons in Sessions 8, 14 and 22; road tables, random magic, wayshrines, a peddler, puzzles and every trader's stock.
@@ -205,16 +207,14 @@ const result = {
 - **Pop-outs (7.16).** Wiki pages for the seven bells, the endings, the campaign's own words (Ringer, Tithe…), the Mere and seventeen people; names in plans open their pages; Encounter Lists match the Combat tab.
 - **Run Acts II to V from the page (7.9 to 7.15).** Sessions 4 to 30 gain the full new-DM guide and table card; their plans match the play cards.
 - **Silly and serious (7.8).** **Bring it back** lines for jokes that run on, **Where to break**, recaps that name what was lost, session zero's **Silly and serious**, and an **Epilogue round**.
-- **Know who is in the room (7.7).** Sessions 1 to 3 gain **Key people tonight**, **Places at a glance** and a d6 rumour table; session zero gains optional **Table jobs**.
-- **Tolls that cost (7.5).** Before a ringing the DM warns of the kind and the weight, never exactly what. Tolls last and escalate: Heavy, then Grievous, then Ruinous. Vaer's dawn lasts a year, Calla's harvest a season.
+- **Know who is in the room (7.7).** **Key people tonight**, **Places at a glance**, a rumour table and **Table jobs**.
+- **Tolls that cost (7.5).** Before a ringing the DM warns of the kind and the weight, never exactly what. Tolls last and escalate: Heavy, then Grievous, then Ruinous.
 - **Run Act I from the page (7.1 to 7.6).** Sessions 1 to 3 each gain **Running this session (new DM guide)** and a table card; every "If they…" option is a button that opens its play; session zero becomes a full guide.
-- **Tongues are now Hearts** (Ossa's Heart, the Heart-Hound). One review item renames the word in your wiki pages, notes and saved cards.
+- **Tongues are now Hearts** (Ossa's Heart, the Heart-Hound). One review item renames it in your notes and cards.
 - **Built for your table: four characters starting at level 3.** Every encounter is rebudgeted with the 2024 XP rules for the level each chapter expects.
 - **The finale.** Acts IV and V have full sets of prepared plays, and every ending can be reached and recorded. Maudrin as Keeper of the Seventh (CR 12, legendary actions).
 - **Nothing gets stranded.** Every place a Tongue, the Key or a person can end up has a play that moves it on, and "Down the line" notes point at the sessions that deliver them.
-- **Fixes from a full audit:** timeline, state, spell rulings and stat blocks.
 - **A player site.** The handouts, the painted map and a player wiki in one site.html you upload. Prepared wiki entries wait in Waypoint until you press **Send to wiki**.
-- **Corvane in the Realms,** as in revision 6: the Stormwall and the Seam, memory as money.
 - **Foresight playbook.** ${playCount} prepared plays across ${sessionCount} chapters and ${anytime.length} anytime plays; ${flags.length} tracked world-state facts; ${briefOut.length} session prep briefs; ${encounters.length} encounters; ${statblocks.length} Corvane stat blocks built on the 2024 Monster Manual; and an ending forecast.
 
 Your notes, chronicle and any world state you have recorded are kept. Replaced wiki text moves to each page's revision history.`,
@@ -229,7 +229,7 @@ Your notes, chronicle and any world state you have recorded are kept. Replaced w
   playbook: {
     id: 'seventh-bell',
     title: 'The Seventh Bell playbook',
-    version: '7.26',
+    version: '7.27',
     flags,
     anytime,
     encounters,

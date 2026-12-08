@@ -1,0 +1,2685 @@
+{
+ "plays": [
+  {
+   "id": "p727-act5-s22-kessa-owes-nothing",
+   "sessionId": "sb-742e25b3e3af8fbf",
+   "title": "Kessa owes them nothing, and comes if they ask",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "They never swore Kessa an oath, so nothing brings the Ironhorn south but an argument made to his face.",
+   "tells": "The party sends north for riders, or asks who else might come.",
+   "readAloud": "Kessa's answer comes back with a rider who won't get off his horse. “The Thane says you never swore him anything, and he never swore you anything, and he likes it that way. He says if you want a thousand riders, come and ask him to his face, in the rain. He'll laugh at you. Then he'll listen.”",
+   "response": "It's a social contest, not a debt. Someone rides two days north (or casts Sending and then rides) and argues in front of the clans: three Influence checks, one for each thing Kessa asks: what the Key really is, who he'd ride beside, and what the steppe gets after. Two successes and he comes with half his riders. Three and he brings all of them, laughing the whole way.",
+   "rules": "Influence DC 15 (2024): Charisma (Persuasion), or (Intimidation) only if they bring up the Court's Tithe on the steppe. A speech that makes the clans laugh earns Heroic Inspiration.",
+   "consequence": "Two or three successes: Allies for the Strike +1. One or none: he stays, and sends Yenna Garrow with a war-horn instead: blown once at the Tor, the Ironhorn arrive for one round of the summit fight.",
+   "later": "S28: an unsworn Kessa came anyway, and says so in the rain (s28-kessa-storm).",
+   "fallback": "If nobody will ride north, the horn arrives anyway, with a note in Yenna's hand: “In case.”",
+   "keywords": "kessa, ironhorn, oath, unsworn, riders, allies, persuade, steppe, horn",
+   "when": [
+    {
+     "flag": "kessa_oath",
+     "in": [
+      "none"
+     ]
+    },
+    {
+     "flag": "kessa",
+     "in": [
+      "alive",
+      "eased"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "allies",
+     "add": 1
+    }
+   ]
+  },
+  {
+   "id": "p727-act5-s22-order-without-rook",
+   "sessionId": "sb-742e25b3e3af8fbf",
+   "title": "Rook's knights come without her",
+   "style": "Roleplay",
+   "likelihood": "Likely",
+   "why": "Rook died, and the Order passed to Haldric, but not every knight followed him.",
+   "tells": "The party counts its allies, or asks after the Dawn Order.",
+   "readAloud": "Twelve riders come up the road at dusk with their shields turned to the wall side, which is how the Dawn Order mourns. The one in front carries a sword across her saddle that isn't hers. “Ser Aldis. This was Captain Rook's. We don't ride with Haldric. We'd like to ride with whoever she would have ridden with. If that's you.”",
+   "response": "Ser Aldis brings Rook's sword and twelve knights who left the Order when Rook died. They ask one thing: that someone tells them how she died, truthfully. Tell it straight and they swear on the sword. Lie and Aldis knows: the knights still come, but she doesn't, and she takes the sword home.",
+   "rules": "No roll for the truth. A lie is Charisma (Deception) against Ser Aldis's Insight (+4).",
+   "consequence": "Allies for the Strike +1. Rook's sword (a +1 Longsword; while its wielder fights beside a Dawn Order knight they can't be Frightened) goes to whoever Aldis chooses.",
+   "later": "S25: Rook's step on the stairs (p727-act5-s25-step-rook). S28: the sword lies across the empty chair.",
+   "fallback": "If the scene stalls, Aldis lays the sword on the table and lets them look at it.",
+   "keywords": "rook, dead, dawn order, knights, aldis, sword, allies, mourning, oath",
+   "when": [
+    {
+     "flag": "rook",
+     "in": [
+      "dead"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "allies",
+     "add": 1
+    }
+   ]
+  },
+  {
+   "id": "p727-act5-s22-wren-and-tessa",
+   "sessionId": "sb-742e25b3e3af8fbf",
+   "title": "Wren comes, and brings Tessa",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "They got Tessa Caddock out in Session 6, and her mother Wren has been their ally since.",
+   "tells": "The party counts allies, or asks after Wren.",
+   "readAloud": "Wren Caddock is at the back of the column with a satchel of forged Court papers and a girl of eleven who won't let go of her sleeve. “She wanted to see you,” Wren says. “She's been practising what to say for a month.” Tessa says nothing at all. Then she hands you a drawing of yourselves, very badly done, with the sun out.",
+   "response": "Wren brings the papers she can still forge, and Tessa, who must not come to the Tor. Somebody has to tell her she's staying behind. Let a player do it, in their own words.",
+   "rules": "Wren's papers: Advantage on one Charisma (Deception) check to pass a Court checkpoint before the Strike. Children never ring and never fight: Tessa stays at the camp with Bet or the cook.",
+   "consequence": "Allies for the Strike +1. The drawing is a keepsake: whoever carries it to the bell has Advantage on one save against the Lullaby Swells (sb_keeper_at_ysh).",
+   "later": "S28: Tessa's sleeve, sewn back on in red thread (p727-act5-s28-tessa).",
+   "fallback": "If nobody can say no to Tessa, Wren does it, gently, and looks at them as if they should have.",
+   "keywords": "wren, tessa, rescued, papers, forgery, drawing, allies, child, caddock",
+   "when": [
+    {
+     "flag": "tessa",
+     "in": [
+      "rescued"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "allies",
+     "add": 1
+    }
+   ]
+  },
+  {
+   "id": "p727-act5-s22-ansel-route-book",
+   "sessionId": "sb-742e25b3e3af8fbf",
+   "title": "Ansel's route-book comes instead of Ansel",
+   "style": "Exploration",
+   "likelihood": "Likely",
+   "why": "Ansel Quay died in Session 5. This session leans on what he knew.",
+   "tells": "Wherever the guide has Ansel speak about roads, columns or the vault.",
+   "readAloud": "A clerk from the palace vault finds you with a parcel in brown paper and string. “He kept it under the shelf. It has your names in it, from the day you came into the vault. He wrote that you were polite.” Inside is a book of roads in tiny handwriting: every column the Court has marched in thirty-eight years, and where each one stopped to water the horses.",
+   "response": "Use the route-book wherever Ansel would talk about roads, the column or the vault. It doesn't count, or wipe its spectacles, or apologise. On the last page is a list of things he meant to say sorry for; the party is on it, crossed out.",
+   "rules": "Study (Intelligence (Investigation) DC 13, an hour): Advantage on the group Stealth check for the ambush, or the goat-path to the Quiet Quarry with no roll.",
+   "consequence": "The ambush and the Quiet Quarry stay open without him.",
+   "later": "S28: somebody dusts his shelf every morning (p727-act5-s28-ansel-shelf).",
+   "fallback": "If nobody opens it, the clerk reads out the bookmark: “Where the road narrows: here.”",
+   "keywords": "ansel, dead, route-book, roads, ambush, vault, clerk, book, goat-path",
+   "when": [
+    {
+     "flag": "ansel",
+     "in": [
+      "dead"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s22-blanks-informed",
+   "sessionId": "sb-742e25b3e3af8fbf",
+   "title": "The Blanks have told the Court",
+   "style": "Mischief",
+   "likelihood": "Likely",
+   "why": "They attacked Ilam, and the Blanks decided the party were the villains.",
+   "tells": "The party waits for the Blanks, or plans the ambush.",
+   "readAloud": "The scout comes back white. “The Blanks were on the road. Hundreds of them, in grey coats, not talking. They walked straight past us to the Court's pickets and stood there till somebody wrote down what they had to say. Then they pointed this way.”",
+   "response": "Maudrin knows where the party is. The ambush loses Surprise and the vanguard is ready. One Blank stayed behind on the road, the one they call Monday. He'll talk if someone sits with him: they saw what was done to Ilam. Real regret, said aloud, and a DC 18 Influence check makes him understand (not forgive); he walks back to tell the others.",
+   "rules": "Influence DC 18 (Charisma (Persuasion)); no roll at all if nobody says sorry.",
+   "consequence": "Court clock +1. On a success the Blanks inform no further and stay out of the Strike.",
+   "later": "S23: the Blanks march as Maudrin's porters (p727-act5-s23-blanks-in-column).",
+   "fallback": "If the party ignores Monday, he follows them at a distance for a day, then turns back.",
+   "keywords": "blanks, informed, turned, monday, ilam, court, ambush, regret",
+   "when": [
+    {
+     "flag": "blanks",
+     "in": [
+      "turned"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "clock_court",
+     "add": 1
+    }
+   ]
+  },
+  {
+   "id": "p727-act5-s22-nobody-from-the-vault",
+   "sessionId": "sb-742e25b3e3af8fbf",
+   "title": "Nobody comes from the vault",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "The Blanks were never helped, so they owe the party nothing.",
+   "tells": "The party waits for the Blanks, or counts allies.",
+   "readAloud": "You wait for the Blanks. You'd told yourselves they would come. At noon one grey coat comes up the road, a man the others call Monday, and stands at the edge of the camp. “Nobody helped us,” he says, not unkindly. “So nobody's coming. I came to see why.”",
+   "response": "Monday wants to know, in plain words, what the party is fighting for. If someone gives him a real answer, he stays as a scout: nobody looks twice at a Blank, so he can walk past Hushmen. If not, he nods, shares his bread and goes.",
+   "rules": "No roll; the answer is the check. Monday as a scout gives Advantage on one Stealth or Perception check at the Strike.",
+   "consequence": "No allies from the Blanks either way. Monday stays or goes.",
+   "later": "S28: if Monday stayed, he sits on the Blanks' bench at the empty chair.",
+   "fallback": "If nobody has an answer, Monday leaves half his loaf on a stone for them.",
+   "keywords": "blanks, monday, nobody, vault, scout, why, allies",
+   "when": [
+    {
+     "flag": "blanks",
+     "in": [
+      "no"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s22-word-from-pellmoor",
+   "sessionId": "sb-742e25b3e3af8fbf",
+   "title": "Word from Pellmoor",
+   "style": "Roleplay",
+   "likelihood": "Likely",
+   "why": "Pellmoor is where the story started; what happened there in Session 4 decides what it can send.",
+   "tells": "The party counts allies, or someone asks about home.",
+   "readAloud": "A ferry-coat comes up the road with mud to the knees and a letter in Mother Sallow's big round hand. It begins: “To the ones who came in on the Heron, from the ones who stayed.”",
+   "response": "Read the letter for Pellmoor's state. *Whole:* six boats and Brannagh's best pilot hold the Mere road at the party's back. *Changed (the siege held):* “The chapel's still nailed shut. We took the rope off the bell and sent it.” *Evacuated:* “We're on the Old Shore. Brannagh's pilots took us out, and they'll take you out too, if it comes to that.”",
+   "rules": "Whole: add 1 to Allies for the Strike by hand. Changed: the chapel bell-rope; once, a character holding it can't be moved against their will. Evacuated: the pilots stand ready, so the Far Shore needs only the Seam.",
+   "consequence": "Pellmoor answers in the way it was left.",
+   "later": "S28: the homecoming, by the same state (p727-act5-s28-pellmoor).",
+   "fallback": "If nobody reads the letter out, the postscript does it: “Come home after.”",
+   "keywords": "pellmoor, sallow, letter, ferry, pilots, bell-rope, siege, evacuated, whole, home",
+   "when": [
+    {
+     "flag": "pellmoor",
+     "in": [
+      "whole",
+      "changed",
+      "evacuated"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s22-warm-house-muster",
+   "sessionId": "sb-742e25b3e3af8fbf",
+   "title": "The Warm House sends the north",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "They built the Warm House at Yara's camp in Act III; Glassreach has a roof because of them.",
+   "tells": "The party counts allies, or the north road comes up.",
+   "readAloud": "Smoke on the north road, and under it a line of people walking south in coats too big for them: the thawed of Glassreach, from the Warm House you roofed. Yara Thenn walks in front. “You gave us a roof,” she says. “We've come to stand under yours.”",
+   "response": "Thirty of the thawed Stilled. They aren't soldiers. They hold the camp, carry water and the wounded, and they're the only people in Corvane who aren't afraid of cold or silence. Yara asks one thing: that the Roll of the Stilled is read at the end, whatever happens. If the party still carries Teo's rose, she asks whether they've opened it. Don't push.",
+   "rules": "The Stilled can carry a fallen character out of any fight in Act V: a non-lethal exit the players can call once per fight.",
+   "consequence": "Allies for the Strike +1.",
+   "later": "S28: the Roll beside the Tithe-Ledger (p727-act5-s28-roll-and-ledger).",
+   "fallback": "If the party has no time for them, Yara sets up the soup and waits.",
+   "keywords": "warm house, glassreach, yara, stilled, north, allies, thawed, roof",
+   "when": [
+    {
+     "flag": "act3_warmhouse",
+     "in": [
+      "raised"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "allies",
+     "add": 1
+    }
+   ]
+  },
+  {
+   "id": "p727-act5-s22-osk-brings-two",
+   "sessionId": "sb-742e25b3e3af8fbf",
+   "title": "Osk Merrow brings two more",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "Osk Merrow deserted Isolde's escort in Session 15 when he heard Hieme ring.",
+   "tells": "The party counts allies, or plans how to read the column.",
+   "readAloud": "Osk Merrow hasn't spoken since Hieme rang. He comes into camp at dawn with two Hushmen behind him, gloves off, hands shaking. He signs something with his bare fingers, and one of them translates. “He says these two heard it too.”",
+   "response": "Two more deserters, terrified of being sent back. They know the column's glove-signs and which Warden carries which silence-stone.",
+   "rules": "Anyone travelling with them can read Hushman glove-signs at the Strike: Advantage on one Initiative roll and one Insight check. A character who goes for a Warden's stone knows exactly where it hangs.",
+   "consequence": "Allies for the Strike +1.",
+   "later": "S24: Osk signs “stand down” at the summit; each Hushman who sees it hesitates (no attack on its first turn).",
+   "fallback": "If nobody trusts them, Osk lays his gloves on the ground and walks off; the other two follow.",
+   "keywords": "osk merrow, deserters, hushmen, glove-signs, silence-stone, allies",
+   "when": [
+    {
+     "flag": "act3_deserter",
+     "in": [
+      "joined"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "allies",
+     "add": 1
+    }
+   ]
+  },
+  {
+   "id": "p727-act5-s23-faces-on-the-board",
+   "sessionId": "sb-007cc9c6ed7fecff",
+   "title": "They steal the board of faces",
+   "style": "Mischief",
+   "likelihood": "Possible",
+   "why": "The Court has recorded the party; every Hushman in the column knows them.",
+   "tells": "The party tries to get into the column, or reaches the command tent.",
+   "readAloud": "In the command tent there's a board of slate with chalk faces on it, very good ones. Yours are in the middle row. Someone has drawn a little bell beside each of you, and beside one of you, a question mark.",
+   "response": "While the board stands, passing as Court in the column is Deception DC 18, not 13, and the first Sergeant to see them calls the column to order. The board is a target: a group Stealth check (DC 16) into the tent, then an action to wipe it or carry it off. Ask who the question mark is, and let the player decide what it means.",
+   "rules": "Group Stealth DC 16; one failure wakes the vanguard (the Strike starts with it alert).",
+   "consequence": "Wiped or taken: the Court no longer knows their faces (set to Unknown). A taken board is proof of how close the Court came.",
+   "later": "S27: the grey vault's Watch Stair holds the only copy (p727-act5-s27-grey-vault-heist).",
+   "fallback": "If they don't go for it, Isolde or Tristan mentions the question mark at the parley, to unsettle them.",
+   "keywords": "court eye, recorded, faces, board, command tent, stealth, heist",
+   "when": [
+    {
+     "flag": "court_eye",
+     "in": [
+      "recorded"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "court_eye",
+     "set": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "p727-act5-s23-nobody-knows-your-faces",
+   "sessionId": "sb-007cc9c6ed7fecff",
+   "title": "Nobody knows their faces",
+   "style": "Mischief",
+   "likelihood": "Possible",
+   "why": "No warrant was ever sworn and the Court never recorded them: they can walk in.",
+   "tells": "The party watches the column pass, or talks about getting close to Maudrin.",
+   "readAloud": "The column goes past you for an hour: carts, Hushmen, a cook singing under his breath until a Sergeant looks at him. Nobody looks at you. You're just people on a road. Maudrin has spent thirty-eight years learning every face in Corvane, and she doesn't know yours.",
+   "response": "They can join the column as teamsters, cooks or penitents and be near Maudrin's carriage by dusk. It's the best chance at the Key before the Tor: lifting the silence-stone case from the rack while she sleeps.",
+   "rules": "Group Deception DC 13 to join the baggage train. One failure: a Sergeant asks questions (Influence DC 15). Two: they're spotted; run the Strike. Lifting the case: Dexterity (Sleight of Hand) DC 16.",
+   "consequence": "In the column, unseen. Getting caught sets the Court's knowledge to Recorded.",
+   "later": "S24: Maudrin, at the summit: “I never knew your faces. I should have asked someone.”",
+   "fallback": "If they hesitate, the cook hands one of them a ladle and tells them to look busy.",
+   "keywords": "warrant, court eye, unknown, infiltrate, column, disguise, key, baggage",
+   "when": [
+    {
+     "flag": "court_eye",
+     "in": [
+      "unknown"
+     ]
+    },
+    {
+     "flag": "warrant",
+     "in": [
+      "no"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s23-grey-paper",
+   "sessionId": "sb-007cc9c6ed7fecff",
+   "title": "The grey paper from Session 1",
+   "style": "Mischief",
+   "likelihood": "Possible",
+   "why": "The writ they landed with (bought, forged or given) is still in someone's pack.",
+   "tells": "The party tries the baggage train, or someone asks for papers.",
+   "readAloud": "At the baggage carts a clerk with ink to the elbows holds out his hand for papers. You still have the grey one from the day you landed, soft as cloth now, folded so many times the seal has cracked.",
+   "response": "By the writ. *True writ (Quill's):* the clerk stamps it, sighs, and waves them into the train for a day. *The Chancellor's invitation:* worse and better. The clerk sends for Isolde or Tristan, who escorts “the Chancellor's guests” to her carriage in person: a parley with Maudrin before the Strike, on her ground. *Forged (Strangers' Row):* he holds it to the light. “This is Harl's hand. Harl's been dead a year.”",
+   "rules": "Forged: Charisma (Deception) DC 16, or Dexterity (Sleight of Hand) DC 14 to swap it for a clean paper off his own desk; a failure alerts the column.",
+   "consequence": "True writ: Advantage on the Key theft. Invitation: a private audience with Maudrin. Forged: the column is alerted on a failure.",
+   "later": "S28: if the Charter falls, the clerk keeps it as the last writ ever stamped.",
+   "fallback": "If nobody remembers the paper, the clerk asks for it by name.",
+   "keywords": "writ, papers, clerk, forged, invitation, quill, baggage, session 1",
+   "when": [
+    {
+     "flag": "writ",
+     "in": [
+      "invited",
+      "forged",
+      "writ"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s23-blanks-in-column",
+   "sessionId": "sb-007cc9c6ed7fecff",
+   "title": "The Blanks march as Maudrin's porters",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "The Blanks who informed on the party are carrying the Court's baggage.",
+   "tells": "The party gets near the back of the column.",
+   "readAloud": "The porters at the back of the column wear grey coats and walk without talking, and every one of them looks at you as if trying to remember your name. Then one of them does.",
+   "response": "He lifts an arm to point. A character within reach can stop him: Influence DC 18, or Intimidation DC 15 and he obeys but never forgives. Saying sorry for Ilam, aloud, in front of all of them, works without a roll: they set the baggage down and walk off the road.",
+   "rules": "Influence DC 18, Intimidation DC 15, or the apology. If he points, the Strike begins with the column alert.",
+   "consequence": "The apology strips the column of tents and water: at the summit every Hushman starts with 10 fewer Hit Points.",
+   "later": "S28: the Blanks' bench at the empty chair remembers who said sorry.",
+   "fallback": "If the party freezes, Monday (if he's with them) steps forward and does it for them, badly.",
+   "keywords": "blanks, porters, column, apology, ilam, turned, baggage",
+   "when": [
+    {
+     "flag": "blanks",
+     "in": [
+      "turned"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s23-you-were-ours",
+   "sessionId": "sb-007cc9c6ed7fecff",
+   "title": "“You were ours”",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "They took Maudrin's commission and then used her writ against her.",
+   "tells": "A Court Sergeant recognises the party.",
+   "readAloud": "A Sergeant in the column sees you and stops dead. You know him: he stamped your Court writ once, shook your hand, and asked after your health. “You were ours,” he says. Not angry. Tired. “She trusted you. Did you know that? She doesn't trust anyone.”",
+   "response": "The column knows its traitors. At the Strike, the Hushmen go for the party's Court contacts first. But Corporal Sabel also knows they had their reasons, and he'll listen. Intimidation fails outright: he's been more frightened of Maudrin for years.",
+   "rules": "Influence DC 15: he lets them pass and says nothing. DC 20: he tells them which cart carries the Key's case.",
+   "consequence": "Success: passage, or the Key's cart. Failure: the column is alerted, and Maudrin names them traitors at the summit.",
+   "later": "S24: Maudrin reads them their account (p727-act5-s24-her-ledger).",
+   "fallback": "If they won't talk, Sabel says “I hope it was worth it,” and walks on without raising the alarm.",
+   "keywords": "court path, turned, traitor, sergeant, sabel, writ, commission",
+   "when": [
+    {
+     "flag": "court_path",
+     "in": [
+      "turned"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s23-orders-read-aloud",
+   "sessionId": "sb-007cc9c6ed7fecff",
+   "title": "Maudrin's own orders, read to her column",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "In Session 15 they lifted the envoy's orders: the thawed Stilled to be Tithed as unclaimed persons.",
+   "tells": "The Strike begins, or the party faces the column in the open.",
+   "readAloud": "The envoy's orders are still in your pack, in Maudrin's neat hand: the thawed of Glassreach to be “counted to the Tithe as unclaimed persons.” Every Hushman in this column has a mother, or a brother who froze.",
+   "response": "Read out to the column (an action, in the open), the orders split it. Maudrin doesn't deny the hand. “It was the only arithmetic left.”",
+   "rules": "Each Hushman and Sergeant that hears makes a DC 13 Wisdom save; on a failure it lowers its weapon and stays out of this fight. Wardens are unaffected. Once per fight.",
+   "consequence": "Fewer Hushmen fight at the Strike, and the summit's Court has lost heart.",
+   "later": "S24: Haldric asks to see the orders before he fights (Advantage on telling him the truth).",
+   "fallback": "If nobody thinks of it, Osk Merrow (if he's with them) taps the pack where they keep it.",
+   "keywords": "orders, envoy, stolen, proof, stilled, tithe, column, hushmen",
+   "when": [
+    {
+     "flag": "act3_orders",
+     "in": [
+      "stolen"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s24-third-bend",
+   "sessionId": "sb-dce15a8ce35d16ab",
+   "title": "Haldric holds the third bend",
+   "style": "Combat",
+   "likelihood": "Likely",
+   "why": "Haldric still serves the Court, and the road to the summit is one cart wide.",
+   "tells": "The party climbs the Tor road behind Maudrin.",
+   "readAloud": "At the third bend the path is the width of a cart, with the mountain on one side and forty feet of nothing on the other. Ser Haldric stands in the middle of it with his shield polished like a mirror; in it you can see yourselves, very small, coming up the road. “The Chancellor is at the top,” he says. “I'll be keeping this bend. I'd much rather you went home.”",
+   "response": "Run enc-s24-p727-third-bend with sb_haldric_commander: a named duel on a ledge. Every round past the fifth, Maudrin gains a round at the stones (she starts the summit fight inside the ring). At Bloodied he looks up the mountain: tell him now that she is his mother, and he must save or yield.",
+   "rules": "Over the edge: a DC 13 Dexterity save catches the old bell-rope rail 10 feet down (climb back, Athletics DC 13), or a 40-foot fall (14 (4d6) Bludgeoning). Dashing on the outer scree: Acrobatics DC 12 or fall Prone. The goat-path round the bend: three hours, no fight, Maudrin reaches the stones first.",
+   "consequence": "Haldric yields (and knows, if they told him), falls (dead only if they choose it), or is bypassed.",
+   "later": "S26: a yielded Haldric stands at the bell. S28: Haldric and Rook (s28-haldric-rook).",
+   "fallback": "If the duel drags, his knights refuse to fight people who rang a bell, and lower their spears.",
+   "keywords": "haldric, duel, third bend, cliff, ledge, road, knight-commander, boss, legendary",
+   "when": [
+    {
+     "flag": "haldric",
+     "in": [
+      "knight",
+      "disgraced"
+     ]
+    },
+    {
+     "flag": "maudrin",
+     "in": [
+      "summit"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s24-tristan-stand",
+   "sessionId": "sb-dce15a8ce35d16ab",
+   "title": "Tristan holds the ring of stones",
+   "style": "Combat",
+   "likelihood": "Likely",
+   "why": "Maudrin is captured or dead, and her cousin has her seal.",
+   "tells": "The party reaches the summit without Maudrin there.",
+   "readAloud": "Tristan Vesk stands at the stones with the Chancellor's seal on a chain round his neck, and it looks heavy on him. “I've made a list,” he says, very politely, “of the people who were kind to me. Before we start, I'd like to know whether any of you are on it.”",
+   "response": "Run enc-s24-p727-tristan-stand in place of the remnant crowd for a legendary version: Tristan (sb_tristan_acting) with Wardens on the stones. The Court means to seal the stairs: each round two Wardens stand on stones is one tick; at four ticks the stairs close. Taking his seal breaks the Hushmen. At Bloodied he bargains.",
+   "rules": "A Warden's socket-stone: AC 17, 30 HP, or Strength DC 16 to lever it out. Sealed stairs: the party goes down the foundry chute instead (s25-foundry-chute).",
+   "consequence": "Tristan surrenders, flees or is taken; the seal goes to whoever took it.",
+   "later": "S28: Tristan at the empty chair (s28-tristan-chair) remembers whether they were kind.",
+   "fallback": "If the fight stalls, Tristan offers terms on his own, before he's even Bloodied.",
+   "keywords": "tristan, remnant, ring of stones, seal, chancellor, boss, legendary, stairs",
+   "when": [
+    {
+     "flag": "maudrin",
+     "in": [
+      "captured",
+      "dead"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s24-her-ledger",
+   "sessionId": "sb-dce15a8ce35d16ab",
+   "title": "Maudrin reads them their account",
+   "style": "Roleplay",
+   "likelihood": "Likely",
+   "why": "They never took Maudrin's bargain, or they broke it.",
+   "tells": "Maudrin and the party face each other at the summit.",
+   "readAloud": "Maudrin takes a small book from her coat and opens it at a page with your names. “I keep accounts,” she says. “Everyone in Corvane owes the Court something, or the Court owes them. You are the only line I could never close.”",
+   "response": "By the bargain. *Never taken:* “You never took anything from me. Not a coin, not a writ, not a kindness. I have nothing to call in. I find I'm frightened of you.” She offers the Key's case unopened for a promise. *Broken:* “I would have given you more than that.” She tears the page out. Her first Hush Bolt each round goes at whoever broke it.",
+   "rules": "Never taken: Influence against her is DC 15 here, not her Intelligence. Broken: no parley unless they apologise in front of her Wardens, then DC 20.",
+   "consequence": "The summit opens as a talk, or as a grudge.",
+   "later": "S26: the torn page is folded inside the Key's case. She kept it.",
+   "fallback": "If nobody answers, she closes the book and says, “Then we'll do it the other way.”",
+   "keywords": "maudrin, favor, bargain, broken, ledger, account, summit, parley",
+   "when": [
+    {
+     "flag": "maudrin_favor",
+     "in": [
+      "none",
+      "broken"
+     ]
+    },
+    {
+     "flag": "maudrin",
+     "in": [
+      "summit"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s24-how-did-he-die",
+   "sessionId": "sb-dce15a8ce35d16ab",
+   "title": "She asks how her son died",
+   "style": "Roleplay",
+   "likelihood": "Likely",
+   "why": "Haldric is dead. Maudrin never told him he was her son.",
+   "tells": "Maudrin and the party meet at the summit or after her capture.",
+   "readAloud": "Maudrin doesn't look at the Key, or at the bell, or at her Wardens. She looks at you. “Ser Haldric,” she says. “You were there. How did he die? Was he frightened? He was always frightened of the dark, and he never let anyone see it.”",
+   "response": "She still doesn't say he was her son. Insight DC 10: it's the only thing she has asked anyone in thirty-eight years that wasn't about the Key. Told straight, she sits on a stone and is quiet for a full round. Lied to well, she thanks them, knows, and fights the harder.",
+   "rules": "A truthful answer costs her one round (no actions). A lie is Deception against her Insight (+7). Mockery ends all parley for the rest of the campaign.",
+   "consequence": "Grief, at the top of the world.",
+   "later": "S25: his memory on the stairs (p727-act5-s25-step-haldric). S28: his letters.",
+   "fallback": "If nobody can answer, she says, “No. Of course. You wouldn't have been looking.”",
+   "keywords": "haldric, dead, maudrin, son, grief, summit, mother",
+   "when": [
+    {
+     "flag": "haldric",
+     "in": [
+      "dead"
+     ]
+    },
+    {
+     "flag": "maudrin",
+     "in": [
+      "summit",
+      "captured"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s24-imber-speaks",
+   "sessionId": "sb-dce15a8ce35d16ab",
+   "title": "Imber Vesk speaks for them",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "They argued the Glass Sexton out of his sermon in Session 12, and he lives.",
+   "tells": "The summit parley, or Maudrin refuses to listen.",
+   "readAloud": "An old man in a Stilled coat comes up the last stretch of the road on Yara's arm, very slowly. Maudrin sees his face and goes white. “Imber,” she says. He was frozen for three hundred and eighty years and he is still, somehow, a Vesk. “These are the ones who argued me out of my winter,” he says. “Listen to them, child. I didn't, once. Look what it cost.”",
+   "response": "Imber's word is a lever on Maudrin. He asks her about Cassia, his daughter, the first Keeper, whose name Maudrin has carried for thirty-eight years. It's the one argument she has no answer for.",
+   "rules": "Advantage on Influence checks against Maudrin while Imber speaks, and he can make one himself (+6). If it comes to a fight he stands between her and the party, and no one in the Court will strike him.",
+   "consequence": "The summit can end in talk.",
+   "later": "S26: at the bell Maudrin says Cassia's name, and looks for Imber.",
+   "fallback": "If the party doesn't use him, Imber speaks anyway, once, and sits down.",
+   "keywords": "imber, glass sexton, sermon, cassia, vesk, summit, parley, stilled",
+   "when": [
+    {
+     "flag": "act3_sermon",
+     "in": [
+      "answered"
+     ]
+    },
+    {
+     "flag": "sexton",
+     "in": [
+      "freed"
+     ]
+    },
+    {
+     "flag": "maudrin",
+     "in": [
+      "summit"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s25-step-haldric",
+   "sessionId": "sb-8272ccffe0002037",
+   "title": "Haldric's step",
+   "style": "Exploration",
+   "likelihood": "Likely",
+   "why": "Haldric is dead; the Court Tithed a memory from him as a boy, and the stairs keep every Tithed memory.",
+   "tells": "The party reads the steps (Study DC 13), or Maudrin is with them.",
+   "readAloud": "On the ninety-ninth step there's a carving you can walk into: a long hall in the early morning, a boy of seven learning to fence with a wooden sword, and across the hall a woman in grey who isn't supposed to be watching. She's watching.",
+   "response": "It's the memory the Court took from Haldric as a child: his mother, watching. If Maudrin is with them, she stops here and can't be moved for a minute; nobody needs a check, and nobody should rush her. If she's ahead of them, her second glove lies on this step.",
+   "rules": "No roll, no Toll: witnessing a carving costs nothing. The glove: whoever wears it has Advantage on saves against the Hum Drops (sb_keeper_at_ysh).",
+   "consequence": "The party knows what Maudrin lost, and so, now, does she.",
+   "later": "S28: Haldric's letters, read aloud (s28-haldric-rook).",
+   "fallback": "If nobody steps in, the carving plays anyway as they pass, quietly.",
+   "keywords": "haldric, dead, stairs, step, carving, memory, maudrin, son, glove",
+   "when": [
+    {
+     "flag": "haldric",
+     "in": [
+      "dead"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s25-step-rook",
+   "sessionId": "sb-8272ccffe0002037",
+   "title": "Rook's step",
+   "style": "Exploration",
+   "likelihood": "Possible",
+   "why": "Rook is dead; she was Court-raised, so the stairs keep her Tithed memory.",
+   "tells": "The party reads the steps.",
+   "readAloud": "A step where it's raining, though it isn't. A girl in a tabard too big for her is shouting the Dawn Order oath at a hillside of sheep, to practise. She gets the words wrong, and starts again, and gets them right.",
+   "response": "Dessa Rook, before she was anybody. Anyone carrying her sword feels it get lighter. Ask: does anyone say the oath with her?",
+   "rules": "A character who says the oath aloud with the carving gains Heroic Inspiration.",
+   "consequence": "A goodbye they didn't get to say.",
+   "later": "S28: her sword across the empty chair.",
+   "fallback": "If nobody joins in, the girl finishes, bows to the sheep, and the carving goes still.",
+   "keywords": "rook, dead, stairs, step, oath, dawn order, memory, sword",
+   "when": [
+    {
+     "flag": "rook",
+     "in": [
+      "dead"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s25-step-ilam",
+   "sessionId": "sb-8272ccffe0002037",
+   "title": "Ilam's step",
+   "style": "Exploration",
+   "likelihood": "Possible",
+   "why": "The party killed Ilam Bray in Session 7. The Court Tithed memories from its Hushmen too.",
+   "tells": "The party reads the steps.",
+   "readAloud": "A Hushman's step: a small room, and a man with his gloves off doing a little boy's buttons up wrong, laughing at himself. The boy is Jonah. The man is Ilam Bray, who you killed.",
+   "response": "Let it sit. Nobody has to say anything. If someone apologises aloud, on the stairs, the Hush hears it.",
+   "rules": "No roll. An apology here gives the speaker Advantage on their next save against the Lullaby Swells at the bell.",
+   "consequence": "Grief, and a little grace.",
+   "later": "S28: Jonah in the jar queue, alone (p727-act5-s28-jonah).",
+   "fallback": "If the table goes quiet, let it, then describe the next step down.",
+   "keywords": "ilam, dead, jonah, hushman, stairs, step, regret, memory",
+   "when": [
+    {
+     "flag": "ilam",
+     "in": [
+      "dead"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s25-step-quill",
+   "sessionId": "sb-8272ccffe0002037",
+   "title": "Quill's step",
+   "style": "Exploration",
+   "likelihood": "Possible",
+   "why": "Tobias Quill died in Session 1; he was a Tithe clerk, and the office Tithes its own.",
+   "tells": "The party reads the steps.",
+   "readAloud": "A step that smells of ink and wet wool. A young clerk on his first day at the Tithe office, hands shaking, stamping his first form. The woman across the desk is crying. He stamps it anyway, goes outside and is sick in the gutter, and goes back in.",
+   "response": "The man they killed in Session 1, given back to them as a person. Nothing more is needed.",
+   "rules": "No roll.",
+   "consequence": "They know who Quill was before the desk.",
+   "later": "S28: his jar is on the vault shelf, and nobody comes for it unless the party does.",
+   "fallback": "If anyone asks, the woman's name is on the form: Ada Quill. His mother.",
+   "keywords": "quill, dead, tithe, clerk, stairs, step, memory, session 1",
+   "when": [
+    {
+     "flag": "quill",
+     "in": [
+      "dead"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s26-ysh-lair",
+   "sessionId": "sb-2fce596a41a06436",
+   "title": "Maudrin at the Seventh Bell (the legendary fight)",
+   "style": "Combat",
+   "likelihood": "Likely",
+   "why": "Maudrin carries the Key to Ysh, and this is the last fight of the campaign.",
+   "tells": "The party reaches the Hush chamber while Maudrin holds the Key.",
+   "readAloud": "The chamber is round and the bell fills it, vast and blank. Round its foot a groove is worn into the stone, a hand deep: thirty-eight years of one woman walking in a circle. Maudrin is walking it now, the Key in her bare hand, one glove off. She doesn't stop. “I counted,” she says. “Every step. Would you like to know how many?”",
+   "response": "Run enc-s26-p727-ysh-lair with sb_keeper_at_ysh in place of the standard bell fight. Before initiative, say the three ways to win: stop the strike, take the Key, or talk her down. Killing her is never needed. Lair actions come on count 20; the bells they rang answer on count 10 (the Six Answer). At Bloodied she pulls off the second glove; say so. The room is on the Hush Shrine page.",
+   "rules": "Strike clock: her third turn beside the bell with the Key out. Taking the Key: Strength (Athletics) or Dexterity (Sleight of Hand) DC 18 as a Utilize action. Each rung bell answers once per fight.",
+   "consequence": "She yields when the Key leaves her hand (record the Key with the party). Otherwise follow s26-maudrin-strikes or s26-maudrin-leaves-with-key.",
+   "later": "S27: the ending they choose. S28: Maudrin's trial, exile, or voice.",
+   "fallback": "If it runs past round 8, she stops on her third turn with her hand raised and asks them for one reason. Let them give it.",
+   "keywords": "maudrin, ysh, seventh bell, lair, legendary, boss, final fight, strike, key, phases",
+   "when": [
+    {
+     "flag": "key",
+     "in": [
+      "maudrin"
+     ]
+    },
+    {
+     "flag": "ysh",
+     "in": [
+      "unstruck"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s26-corins-hammer",
+   "sessionId": "sb-2fce596a41a06436",
+   "title": "Corin's hammer, and nobody racing",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "Corin Aldeth is dead. Nobody races them to the bell.",
+   "tells": "The party reaches the bottom of the stairs.",
+   "readAloud": "Nobody races you to the bell. You'd half expected it: Corin, apron flapping, shouting about tolerances. Instead, in your pack, the tuning hammer you took from him hums against your back, very softly, a note it has never made before.",
+   "response": "The hammer knows Ysh. Someone should say something about Corin. If nobody does, the hammer stops humming.",
+   "rules": "Whoever carries the hammer has Advantage on any check to seat, seal or tune the Key at the bell, and a Second Dawn sealer holding it has Advantage on their first save to keep the seal. If nobody took it, it lies on the first landing (Perception DC 10).",
+   "consequence": "The bellwright's last help is his tool.",
+   "later": "S28: his workshop, empty (p727-act5-s28-corin-workshop).",
+   "fallback": "If nobody speaks for him, the hammer's note fades and the party feels it go.",
+   "keywords": "corin, dead, hammer, tuning, bellwright, seal, seat, grief",
+   "when": [
+    {
+     "flag": "corin",
+     "in": [
+      "dead"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s26-edda-notes",
+   "sessionId": "sb-2fce596a41a06436",
+   "title": "Edda Thorne's Notes at the bell",
+   "style": "Exploration",
+   "likelihood": "Likely",
+   "why": "The party carries Edda Thorne's Notes, the bellwrights' book.",
+   "tells": "The party reaches the bell with the Notes.",
+   "readAloud": "Edda Thorne's Notes fall open by themselves at a page you have never been able to find, as if the book had been waiting to be close enough. A drawing of this bell, exactly. Under it, in a hand that shakes: “If you are reading this here, I was right, and I am sorry.”",
+   "response": "The Notes give the seating angle for the Key, written four hundred years ago. Read the rest of the page aloud: Edda knew what the Great Toll would cost, and wrote down the name of the Ringer she wished she had been.",
+   "rules": "With the Notes, seating the Key (Concord) or sealing it (Second Dawn) needs no check, and the sealer's minute starts without spending an action. Study (Intelligence (History) DC 15) finds a line about Oum: asleep, not dead.",
+   "consequence": "The rite goes cleanly; the price doesn't change.",
+   "later": "S28: Corin, or his apprentice, gets the Notes back.",
+   "fallback": "If nobody opens them, the page turns in the draught from the stairs.",
+   "keywords": "edda, notes, bellwrights, seat, seal, key, ritual, oum",
+   "when": [
+    {
+     "flag": "notes",
+     "in": [
+      "party"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s26-the-ribbon-had-moved",
+   "sessionId": "sb-2fce596a41a06436",
+   "title": "“You read it. The ribbon had moved.”",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "They read Edda Thorne's diary in the vault in Session 5 and put it back.",
+   "tells": "Maudrin and the party talk at the bell.",
+   "readAloud": "Maudrin looks at you across the bell, and for a moment she isn't the Chancellor at all. “You read Edda's diary,” she says. “In the vault, years ago. The ribbon had moved. I never said anything. I wanted to see what you'd do, and you put it back, and did nothing, and I thought: they're like me.”",
+   "response": "A reproach and a plea. They read Edda's warning and left it; so did she, for thirty-eight years. Ask them why.",
+   "rules": "An honest answer puts her strike clock back one turn, once. A lie: she smiles. “There. Like me.”",
+   "consequence": "The fight becomes, for a moment, a conversation.",
+   "later": "S28: at her trial, Maudrin asks the party to read the diary aloud.",
+   "fallback": "If they won't answer, she answers for them: “Because it was easier.”",
+   "keywords": "diary, edda, read, vault, maudrin, ribbon, bell, reproach",
+   "when": [
+    {
+     "flag": "diary",
+     "in": [
+      "read"
+     ]
+    },
+    {
+     "flag": "key",
+     "in": [
+      "maudrin"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s26-rising-note",
+   "sessionId": "sb-2fce596a41a06436",
+   "title": "The rising note",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "They learned Maren Talla's lost second verse in Session 11: a song that ends rising wakes instead of lulling.",
+   "tells": "The lullaby swells at the bell, or someone is lulled.",
+   "readAloud": "The lullaby is everywhere at the bottom of the stairs: four notes falling, falling. And in your head, unasked, comes Maren Talla's second verse: four notes falling, and one rising, on the word “home.”",
+   "response": "The second verse answers the lullaby. At the Dreamer's Sleep, singing it in place of the lullaby's last line wakes the Hall's sleepers instead of lulling Oum: tell the table before they choose.",
+   "rules": "Any character who learned it can sing it as a Bonus Action: every ally who hears ends the Incapacitated condition from the Lullaby Swells and is immune to it until the next initiative count 20. Once per character per fight.",
+   "consequence": "The thaw song saves the people at the bell.",
+   "later": "S28: the verse is sung at the first morning, and the Stilled know it.",
+   "fallback": "If nobody remembers it, Yara (if she's with them) hums the rising note.",
+   "keywords": "second verse, maren, thaw song, lullaby, rising, home, wake",
+   "when": [
+    {
+     "flag": "act3_second_verse",
+     "in": [
+      "learned"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s27-vaer-answers",
+   "sessionId": "sb-b2b43775bb66b9c5",
+   "title": "Vaer answers from Hallowmere",
+   "style": "Exploration",
+   "likelihood": "Possible",
+   "why": "They left Vaer's Tongue in her bell, so she can ring again.",
+   "tells": "The rite begins: Concord, Second Dawn, Unbound or the lullaby.",
+   "readAloud": "Far above you, through four hundred feet of rock, so faint you could be imagining it: a bell. Vaer, in Hallowmere, where you left her Tongue, ringing by herself at the wrong hour, because it is dawn somewhere inside her.",
+   "response": "A bell that kept its Tongue answers the Seventh. Vaer gives first light.",
+   "rules": "At the start of the rite (or round 1 of the sealing minute) every ally gains 10 Temporary Hit Points. In S28, Hallowmere has its first true dawn.",
+   "consequence": "Dawn is in the room.",
+   "later": "S28: the dawn on the terraces (p727-act5-s28-aurelie-dawn).",
+   "fallback": "If the table misses it, the Ringer hears it in their teeth.",
+   "keywords": "vaer, tongue, bell, dawn, answer, rite, concord",
+   "when": [
+    {
+     "flag": "t_vaer",
+     "in": [
+      "bell"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s27-calla-answers",
+   "sessionId": "sb-b2b43775bb66b9c5",
+   "title": "Calla answers from Kell's Crossing",
+   "style": "Exploration",
+   "likelihood": "Possible",
+   "why": "They left Calla's Tongue in the Old Granary's bell.",
+   "tells": "The rite begins.",
+   "readAloud": "You smell bread. Down here, four hundred feet under a mountain: warm bread, and dust off threshed grain, and someone's grandmother. Far away, at Kell's Crossing, the Old Granary bell is ringing for the harvest.",
+   "response": "Calla gives plenty.",
+   "rules": "Once, during the rite, each character may spend Hit Point Dice as if on a Short Rest, without resting.",
+   "consequence": "Strength for the last minute.",
+   "later": "S28: Bet Ostrow brings rolls to the grey vault, and they're the best she's ever made.",
+   "fallback": "If nobody remarks on it, one player's stomach rumbles.",
+   "keywords": "calla, tongue, bell, harvest, bread, answer, rite",
+   "when": [
+    {
+     "flag": "t_calla",
+     "in": [
+      "bell"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s27-mirel-answers",
+   "sessionId": "sb-b2b43775bb66b9c5",
+   "title": "Mirel answers from the Sleeping Hall",
+   "style": "Exploration",
+   "likelihood": "Possible",
+   "why": "They left Mirel's Tongue in the Sleeping Hall's bell.",
+   "tells": "The rite begins.",
+   "readAloud": "For a moment everyone in the chamber is somewhere else: a dream each of you had as a child, the one you'd forgotten, exactly as it was. Then you're back. Mirel, on Vael Tor, is ringing.",
+   "response": "Mirel gives dreams back their shape.",
+   "rules": "Each character ends the Frightened condition and has Advantage on Wisdom saves until the rite ends. Anyone who lost a dream at the Hush gets it back tonight, not next week.",
+   "consequence": "Nobody down here is afraid.",
+   "later": "S28: what they dream now (p727-act5-s28-dreams).",
+   "fallback": "If nobody asks, describe one player's childhood dream back to them, gently.",
+   "keywords": "mirel, tongue, bell, dreams, answer, fear, rite",
+   "when": [
+    {
+     "flag": "t_mirel",
+     "in": [
+      "bell"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s27-thrane-answers",
+   "sessionId": "sb-b2b43775bb66b9c5",
+   "title": "Thrane answers from Brassfall",
+   "style": "Combat",
+   "likelihood": "Possible",
+   "why": "They left Thrane's Tongue in the Lightning Shafts.",
+   "tells": "The rite begins, or a fight breaks out during it.",
+   "readAloud": "The air goes heavy and the hair stands up on your arms. Somewhere very far off, in the shafts at Brassfall, Thrane is ringing, and the storm she holds comes down through the mountain to see who called.",
+   "response": "Thrane gives the storm a direction.",
+   "rules": "Once during the rite, the players choose one enemy: it takes 27 (6d8) Lightning damage, no save. At the Far Shore, the fleets get a fair wind through the Seam.",
+   "consequence": "A thunderbolt on their side.",
+   "later": "S28: the Stormwall (s28-new-world, or p727-act5-s28-stormwall-stands).",
+   "fallback": "If nobody uses it, the lightning grounds harmlessly into the bell, and Ysh hums.",
+   "keywords": "thrane, tongue, bell, storm, lightning, answer, rite, far shore",
+   "when": [
+    {
+     "flag": "t_thrane",
+     "in": [
+      "bell"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s27-oath-breakers",
+   "sessionId": "sb-b2b43775bb66b9c5",
+   "title": "The Hush won't sing for them",
+   "style": "Roleplay",
+   "likelihood": "Likely",
+   "why": "They broke their oath to the Hush at the bell.",
+   "tells": "The rite begins, or someone tries the lullaby.",
+   "readAloud": "You broke your word at the bell, and the Hush heard. The lullaby that's been in your ears since the Sleeping Hall stops mid-note, the way a mother stops singing when she realises the child isn't asleep, and was never going to be.",
+   "response": "The Dreamer's Sleep is closed to this party for good: tell the table, and the forecast will show it. Mother Lumen, if she's there, doesn't curse them. She asks, “Was it worth it?” and waits for an answer.",
+   "rules": "From now on, oath-breakers are immune to lullaby effects in the shrine: nothing down here is trying to lull them any more.",
+   "consequence": "One ending gone, for an honest reason.",
+   "later": "S28: the Sleeping Hall, unsung (p727-act5-s28-hall-unsung).",
+   "fallback": "If nobody answers Lumen, she nods as if they had.",
+   "keywords": "hush, oath, broken, lullaby, dreamer's sleep, lumen, consequence",
+   "when": [
+    {
+     "flag": "hush_side",
+     "in": [
+      "broken"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s27-grey-vault-heist",
+   "sessionId": "sb-b2b43775bb66b9c5",
+   "title": "The grey vault heist",
+   "style": "Mischief",
+   "likelihood": "Likely",
+   "why": "The Court holds the Key, and the resistance isn't over.",
+   "tells": "The party learns where the Key went, or plans a rescue.",
+   "readAloud": "The Court has carried the Key down to the grey vault under Hallowmere, where it keeps every memory it ever Tithed: forty thousand small jars on grey shelves, in the dark, in silence. There is one door, one stair, one river grate, and one chute where the full jars come down. Somewhere past the Ledger Hall is a room with a single shelf, and on it a silence-stone case.",
+   "response": "Run the heist from the grey vault page (wiki page: The Grey Vault, Area by Area): each player picks a way in and a job, the alarm clock runs (act5_vault_alarm), seven areas, and the Quiet Engine (enc-s27-p727-grey-vault). Allies help by name: Ansel's pass-word (or his route-book's shift times), Wren's papers, a Blank walking in unseen, Osk Merrow's glove-signs, Imber's tuning fork humming near the Key.",
+   "rules": "Planning: each player names one prepared edge (a disguise, a bribe, a tool, a map); each edge cancels one alarm tick, once. Failed checks inside tick the alarm; at 6, Tristan comes down. Jars carried out go home to their owners.",
+   "consequence": "Success: the Key is with the party, and the Concord, the Second Dawn and the Unbound reopen.",
+   "later": "S27: the chosen ending, now possible. S28: the jar queue (s28-return-jars).",
+   "fallback": "If the plan stalls, the shift times turn up: the watch changes at the sixth bell, and for one minute nobody's on the Watch Stair.",
+   "keywords": "heist, grey vault, key, rescue, theft, court, jars, alarm, tristan, engine",
+   "when": [
+    {
+     "flag": "key",
+     "in": [
+      "court",
+      "tristan"
+     ]
+    },
+    {
+     "flag": "resistance",
+     "in": [
+      "active"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "key",
+     "set": "party"
+    }
+   ]
+  },
+  {
+   "id": "p727-act5-s27-imber-in-the-cells",
+   "sessionId": "sb-b2b43775bb66b9c5",
+   "title": "Imber Vesk in the vault cells",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "Isolde took the Glass Sexton to Hallowmere; he has been in the vault cells since.",
+   "tells": "The heist reaches the cells behind the Ledger Hall.",
+   "readAloud": "Behind the Ledger Hall there are cells, and in the last one an old man sits very straight on a bench, as if he were still frozen and had to hold the pose. He has been counting jars by their sound. “Four hundred and six new ones since spring,” he says. “Is it you? The Stilled said you'd come.”",
+   "response": "Imber can be freed. He knows the vault by ear. If the Stilled's verdict on him was deferred, they're waiting at the river grate to take him home for it.",
+   "rules": "Cell lock: Thieves' Tools DC 15 (a failure ticks the alarm). With Imber: Advantage on finding the Key Room and on the Quiet Engine's pass-word (he heard it said at his door). He walks at half Speed unless someone helps.",
+   "consequence": "The Glass Sexton goes free, or to the Stilled's judgment.",
+   "later": "S28: Imber at the Stilled's fire, keeper of the ribbons, or walking north alone.",
+   "fallback": "If the party passes the cells, he calls the pass-word after them, and it's right.",
+   "keywords": "imber, glass sexton, cells, vault, rescue, stilled, verdict",
+   "when": [
+    {
+     "flag": "sexton",
+     "in": [
+      "court"
+     ]
+    },
+    {
+     "flag": "key",
+     "in": [
+      "court",
+      "tristan"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s27-last-fear",
+   "sessionId": "sb-b2b43775bb66b9c5",
+   "title": "The Last Fear at the seal",
+   "style": "Combat",
+   "likelihood": "Likely",
+   "why": "Mirel was never rung, so every fear the Sleeping Hall never took is still loose under the mountain.",
+   "tells": "Someone begins to seal the Key (the Second Dawn).",
+   "readAloud": "The moment the Key touches the recess, the dark at the edge of the chamber stands up. It's very large, and it has your face, and then someone else's, and then the face of the thing you were most afraid of when you were six.",
+   "response": "Run enc-s27-p727-last-fear (sb_last_fear) in place of the Sleepless alone. It can't be killed, only outlasted: ten uninterrupted rounds of the seal end it. When it's Bloodied it wears the sealer's own face; the others can answer it by telling the sealer one true thing the party did together. Make them name it.",
+   "rules": "The seal is held as if Concentrating; the Fear's damage forces the save. A broken seal restarts the minute. Nobody dies: a character it drops is Stable, and wakes with a fear they'll keep.",
+   "consequence": "The minute is sealed, or the sealer stops and the table picks another ending.",
+   "later": "S28: what they dream now (p727-act5-s28-dreams).",
+   "fallback": "If the minute keeps breaking, let the third restart begin with every ally beside the sealer, hands on the Key.",
+   "keywords": "last fear, mirel, unrung, seal, second dawn, sleepless, boss, legendary, minute",
+   "when": [
+    {
+     "flag": "bell_mirel",
+     "in": [
+      "unrung"
+     ]
+    },
+    {
+     "flag": "key",
+     "in": [
+      "party"
+     ]
+    },
+    {
+     "flag": "ysh",
+     "in": [
+      "unstruck"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s27-climbing-up",
+   "sessionId": "sb-b2b43775bb66b9c5",
+   "title": "Coming back up the stairs",
+   "style": "Exploration",
+   "likelihood": "Likely",
+   "why": "Someone came down the Stairs of the Hush, and now they have to climb back out.",
+   "tells": "The ending is done (any but the Far Shore).",
+   "readAloud": "Going up is different. The carvings on the steps are the same, but they face the other way now, and for the first time you can see the ones that were behind you on the way down: the backs of people's heads, walking away from you, home.",
+   "response": "The stairs cost nothing going up. On each landing, each character finds the step that holds a memory they paid on the way down. Tolls never come back, but they can read it once and know what it was. Let each player choose whether to look.",
+   "rules": "No Toll and no roll. Reading a carved memory tells the character what it was; it doesn't return it.",
+   "consequence": "They know what they paid.",
+   "later": "S28: the last round.",
+   "fallback": "If anyone hesitates, the party can climb past with their eyes shut, holding hands. That's allowed too.",
+   "keywords": "stairs, hush, climb, up, memories, carvings, toll, shrine reached",
+   "when": [
+    {
+     "flag": "shrine",
+     "in": [
+      "reached"
+     ]
+    },
+    {
+     "flag": "ysh",
+     "in": [
+      "concord",
+      "sealed",
+      "struck"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s27-teos-laugh",
+   "sessionId": "sb-b2b43775bb66b9c5",
+   "title": "Teo's laugh, at the end",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "They still carry Yara's glass rose, unopened, with her dead brother's laugh inside.",
+   "tells": "Fear at the bell, or the first morning.",
+   "readAloud": "In the bottom of your pack, wrapped in a sock, the glass rose Yara gave you is warm. Teo Thenn's laugh is inside it: a boy who has been dead longer than he lived.",
+   "response": "A kept rose opens once, anywhere. Opened at the bell, the laugh fills the shrine. Opened later at Yara's fire, it's hers. Either is right; ask the table.",
+   "rules": "Opened at the bell: every creature that hears it ends the Frightened condition, and the Last Fear can't wear anyone's fear for a round, because nobody can be afraid while a boy laughs like that.",
+   "consequence": "Teo's laugh is spent where they choose.",
+   "later": "S28: Yara asks, “Did you open it?”, and listens to the answer.",
+   "fallback": "If nobody opens it, Yara opens it herself at the first morning and thanks them for keeping it.",
+   "keywords": "rose, teo, yara, laugh, glass, fear, keepsake",
+   "when": [
+    {
+     "flag": "act3_rose",
+     "in": [
+      "kept"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s28-eld-page",
+   "sessionId": "sb-5c4fc37d597122e9",
+   "title": "Brother Eld's page, without Eld",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "Brother Eld fled to the ash fields at Kell's Crossing, or died.",
+   "tells": "Someone asks after Eld at the oldest dock.",
+   "readAloud": "There's a letter for you at the chapel, from the ash fields at Kell's Crossing. It isn't really a letter. It's the missing page, and under it a list in a hand that shakes: every name he ever sold to the Court, and beside each one, where they are now.",
+   "response": "If Eld is *gone*: the list is his confession, sent instead of himself; the last line is “I am still too much of a coward to bring this.” If Eld is *dead*: there's no letter; Mother Sallow has written him into her book of names in the same ink as everyone else. “He's a name like anyone.”",
+   "rules": "No roll. Reading the list aloud at the dock counts as Eld's confession for anyone keeping score.",
+   "consequence": "Act I's first betrayal closes.",
+   "later": "The end of Eld's thread.",
+   "fallback": "If nobody asks for Eld, Sallow brings it up herself.",
+   "keywords": "eld, brother eld, page, confession, kell's crossing, ash fields, dead, gone",
+   "when": [
+    {
+     "flag": "eld",
+     "in": [
+      "gone",
+      "dead"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s28-tessa",
+   "sessionId": "sb-5c4fc37d597122e9",
+   "title": "Tessa's sleeve",
+   "style": "Roleplay",
+   "likelihood": "Likely",
+   "why": "They got Tessa Caddock out, and she's grown.",
+   "tells": "The jar queue at the grey vault.",
+   "readAloud": "Tessa Caddock is twelve now and taller than her mother, and in the jar queue she holds Wren's hand without seeming to notice. Her sleeve, the one torn on the night you got her out, has been sewn back on in bright red thread, so everyone can see where it was.",
+   "response": "The Court Tithed a memory from her in custody, and her jar is on the shelf. Only she can open it. Ask the table whether she does. Wren asks the party to stand with them while she decides.",
+   "rules": "No roll: nobody can open a jar for somebody else.",
+   "consequence": "A rescued child, choosing for herself.",
+   "later": "The end of Tessa's thread.",
+   "fallback": "If the table can't decide, Tessa puts the jar in her pocket for later.",
+   "keywords": "tessa, wren, caddock, jar, sleeve, rescued, child",
+   "when": [
+    {
+     "flag": "tessa",
+     "in": [
+      "rescued"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s28-jonah",
+   "sessionId": "sb-5c4fc37d597122e9",
+   "title": "Jonah's birds",
+   "style": "Roleplay",
+   "likelihood": "Likely",
+   "why": "They brought Jonah Bray home in Act II.",
+   "tells": "The jar queue, or the oldest dock.",
+   "readAloud": "Jonah Bray has carved a wooden bird for each of you. They are terrible birds. He's very proud of them.",
+   "response": "If Ilam lives, his father carved the eyes, and they're much better. If Ilam is dead, Jonah says his father would have done the eyes better, and lets the party decide whether to say anything. If his mother's face was found on the stairs, he asks them to describe her.",
+   "rules": "No roll. A bird is a keepsake; a character who keeps one has Advantage on their first save in the next campaign, if there is one.",
+   "consequence": "A family, or what's left of one.",
+   "later": "The end of Jonah's thread.",
+   "fallback": "If nobody takes a bird, he leaves them on the dock in a row.",
+   "keywords": "jonah, bray, ilam, birds, reunited, carving, keepsake",
+   "when": [
+    {
+     "flag": "jonah",
+     "in": [
+      "reunited"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s28-corin-workshop",
+   "sessionId": "sb-5c4fc37d597122e9",
+   "title": "Corin's workshop, empty",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "Corin Aldeth died before the end.",
+   "tells": "Scene 4, or someone asks about the bellwrights.",
+   "readAloud": "Corin's workshop is quiet, and nobody has swept it. Every bell he ever hung on the wall rings a little when the door opens, all of them, out of tune. Then, all together, in tune.",
+   "response": "Someone has to decide what happens to the workshop and the Notes: an apprentice, the Bellwrights' guild, a fire. If the party carried his hammer to the bell, they can hang it on the empty hook.",
+   "rules": "No roll.",
+   "consequence": "The last bellwright is remembered by what he made.",
+   "later": "The end of Corin's thread.",
+   "fallback": "If nobody decides, the guild locks the door and leaves the bells ringing.",
+   "keywords": "corin, dead, workshop, bells, hammer, notes, apprentice",
+   "when": [
+    {
+     "flag": "corin",
+     "in": [
+      "dead"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s28-pellmoor",
+   "sessionId": "sb-5c4fc37d597122e9",
+   "title": "Pellmoor, home",
+   "style": "Roleplay",
+   "likelihood": "Likely",
+   "why": "Pellmoor is where they came in, and Session 4 decided what it is now.",
+   "tells": "Scene 2, at the oldest dock.",
+   "readAloud": "The Mere is so still the ships look painted on it. Pellmoor is where you left it, and not quite the same.",
+   "response": "By Pellmoor's state. *Whole:* nothing has changed, and the party has, and Sallow notices. *Changed:* the chapel boards come down today; whoever holds the bell-rope ties it back on, and the bell rings for the first time since the siege. *Evacuated:* the Old Shore people are coming home in Brannagh's boats, and the party is asked to carry the first box up the dock.",
+   "rules": "No roll.",
+   "consequence": "Home, as they left it.",
+   "later": "The end of Pellmoor's thread.",
+   "fallback": "If the scene drags, Ila asks the closing question early.",
+   "keywords": "pellmoor, home, dock, chapel, siege, evacuated, old shore, whole",
+   "when": [
+    {
+     "flag": "pellmoor",
+     "in": [
+      "whole",
+      "changed",
+      "evacuated"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s28-stormwall-stands",
+   "sessionId": "sb-5c4fc37d597122e9",
+   "title": "The wall still stands",
+   "style": "Exploration",
+   "likelihood": "Possible",
+   "why": "Thrane didn't ring, or the ending didn't steady the storms.",
+   "tells": "Players ask about the sea, the ships, or the world outside.",
+   "readAloud": "From the Pellmouth the Stormwall is where it has always been: a grey cliff of weather on the edge of the world, close enough to hear.",
+   "response": "If it's *holding*: Corvane stays hidden; the Landing Charter goes on; anyone from Faerûn is staying for good, and should say how they feel about it. If it's *loosened*: there's one gap, a season wide; one ship a year can make it. Ask the table who sails it, and what they carry.",
+   "rules": "No roll.",
+   "consequence": "Corvane stays apart, or keeps one door.",
+   "later": "A hook for a next campaign: the one ship.",
+   "fallback": "If nobody asks, a Stormborn sailor stands on the quay looking at it for an hour.",
+   "keywords": "stormwall, holding, loosened, sea, ships, faerun, home, hidden",
+   "when": [
+    {
+     "flag": "stormwall",
+     "in": [
+      "holding",
+      "loosened"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s28-dreams",
+   "sessionId": "sb-5c4fc37d597122e9",
+   "title": "What they dream now",
+   "style": "Roleplay",
+   "likelihood": "Likely",
+   "why": "The first night after the end, everyone dreams.",
+   "tells": "Scene 5, or any quiet night.",
+   "readAloud": "The first night after, everyone dreams. Not of the bell. Of ordinary things: an exam you didn't study for, a house with one room too many, someone you loved, alive and annoyed with you.",
+   "response": "If their dreams were *returned*, the dream they lost at the Hush comes back tonight, and this time it finishes. If they *kept* them, ask each player what their character dreamed. Don't interpret it.",
+   "rules": "No roll.",
+   "consequence": "Sleep, at last.",
+   "later": "The end.",
+   "fallback": "If a player has nothing, the character dreams of the table they're sitting at.",
+   "keywords": "dreams, sleep, returned, kept, hush, first night, epilogue",
+   "when": [
+    {
+     "flag": "dreams",
+     "in": [
+      "kept",
+      "returned"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s28-key-remnant",
+   "sessionId": "sb-5c4fc37d597122e9",
+   "title": "What's left of the Key",
+   "style": "Exploration",
+   "likelihood": "Possible",
+   "why": "The Key was sealed in the recess, or spent in the striking.",
+   "tells": "Someone asks where the Key is now.",
+   "readAloud": "If it was sealed: four hundred feet down, in a recess the size of a hand, something hums all night. If it was spent: it's on the table in front of you, just brass, cold, a little bent.",
+   "response": "*Sealed:* someone has to decide whether anyone guards the stairs: an order, the Stilled, the party's own heirs. *Spent:* the bellfounders want to melt it into a small bell; Corin's heir, or the party, may keep it instead.",
+   "rules": "No roll. A guarded seal can become a party Bastion (see p727-act5-s28-empty-shelves for the rules).",
+   "consequence": "The last loose end is a choice.",
+   "later": "A hook: who guards the seal in a hundred years.",
+   "fallback": "If nobody wants it, Ila writes it in the ledger: “Key: kept.”",
+   "keywords": "key, sealed, spent, recess, guard, brass, bell, bastion",
+   "when": [
+    {
+     "flag": "key",
+     "in": [
+      "sealed",
+      "spent"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s28-empty-shelves",
+   "sessionId": "sb-5c4fc37d597122e9",
+   "title": "The grey vault, empty (a Bastion)",
+   "style": "Exploration",
+   "likelihood": "Possible",
+   "why": "The jars went home, and the Court's biggest room is empty.",
+   "tells": "After the jar queue, or in downtime between the epilogue evenings.",
+   "readAloud": "When the last jar has gone home, the grey vault is just a very large room with forty thousand empty shelves in it, and a chair propping the door, and Lysse Carrow sitting in the chair asking what it's for now.",
+   "response": "Offer it to the party as a Bastion (2024 rules): the grey vault under Hallowmere. They choose its special facilities at the number their level allows; good fits are an Archive, a Library, a Sanctuary or a Storehouse. Lysse, Bet or a freed Hushman can be its first hireling.",
+   "rules": "2024 Bastion rules: Bastion turns every 7 days of downtime; one order per facility per turn.",
+   "consequence": "The Court's vault becomes something of the party's.",
+   "later": "A hook for a next campaign: what the party does with a building full of empty shelves.",
+   "fallback": "If nobody wants it, Lysse turns it into a school and sends them the bill.",
+   "keywords": "jars, returned, grey vault, bastion, downtime, lysse, shelves, library",
+   "when": [
+    {
+     "flag": "jars",
+     "in": [
+      "returned"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s28-kessa-lamp",
+   "sessionId": "sb-5c4fc37d597122e9",
+   "title": "Old Garrow's lamp in the Tongue-Hall",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "Garrow's lamp went to Kessa's Tongue-Hall when its tether burned away.",
+   "tells": "Kessa's scene, or someone asks after Yenna.",
+   "readAloud": "Kessa has hung Old Garrow's lamp in the Tongue-Hall, and when the wind comes through, it laughs: an old man's laugh, every time. Yenna won't come inside. Kessa says that's all right. He says he and the lamp are getting on fine.",
+   "response": "The party can carry the lamp out to Yenna. She decides whether to let it burn out. Don't decide for her.",
+   "rules": "No roll.",
+   "consequence": "Garrow is let go, or kept a little longer.",
+   "later": "The end of Garrow's thread.",
+   "fallback": "If nobody moves, Kessa takes it out to her himself.",
+   "keywords": "lamp, garrow, kessa, yenna, tongue-hall, laugh",
+   "when": [
+    {
+     "flag": "lamp",
+     "in": [
+      "kessa"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s28-ondra-name",
+   "sessionId": "sb-5c4fc37d597122e9",
+   "title": "The Choir's names, read at the dock",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "They sang the Cantor's release verse, and the Drowned Choir rests.",
+   "tells": "Scene 2 at the oldest dock, at evening.",
+   "readAloud": "At the oldest dock Mother Sallow reads the Drowned Choir's names into the evening, one by one. The last name on the list is Ondra Sallow, the Cantor, and Mother Sallow's voice doesn't shake on it. Quite.",
+   "response": "The Mere is quiet because of the verse. Anyone who sang it may read a name.",
+   "rules": "No roll.",
+   "consequence": "The first ghosts of the campaign are named and laid down.",
+   "later": "The end of the Choir's thread.",
+   "fallback": "If nobody joins in, Ila does.",
+   "keywords": "choir, verse, ondra, sallow, cantor, names, mere, drowned",
+   "when": [
+    {
+     "flag": "verse",
+     "in": [
+      "sung"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s28-hall-unsung",
+   "sessionId": "sb-5c4fc37d597122e9",
+   "title": "The Sleeping Hall, unsung",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "They swore to the Hush (or listened to it), and nobody sang the lullaby.",
+   "tells": "Scene 3 or 5, or someone asks about the Cult.",
+   "readAloud": "Mother Lumen's sleepers are still asleep in the Hall on Vael Tor. With nothing pulling at them, they sleep lightly now. They turn over. One or two talk in their sleep, and the Cult sits beside them and writes down every word.",
+   "response": "The oath is still owed. A sworn party gets a letter from Lumen: not a reproach, an invitation to come and sing it one day. Ask who goes.",
+   "rules": "No roll.",
+   "consequence": "A promise left open.",
+   "later": "A hook: the lullaby nobody sang.",
+   "fallback": "If nobody answers the letter, Lumen writes again in a year.",
+   "keywords": "hush, lullaby, unsung, sleeping hall, lumen, cult, oath, sworn",
+   "when": [
+    {
+     "flag": "lullaby",
+     "in": [
+      "unsung"
+     ]
+    },
+    {
+     "flag": "hush_side",
+     "in": [
+      "sworn",
+      "listening"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s28-roll-and-ledger",
+   "sessionId": "sb-5c4fc37d597122e9",
+   "title": "The Roll of the Stilled beside the Tithe-Ledger",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "They copied the Roll of the Stilled in Act III; the grey vault holds the Tithe-Ledger.",
+   "tells": "Scene 1 in the grey vault.",
+   "readAloud": "Lysse Carrow has the Tithe-Ledger open on the vault table: every name the Court ever took from. Yara Thenn puts the Roll of the Stilled down beside it: every name the cold kept. Both books are very long. Nobody says anything for a while.",
+   "response": "If the Roll was *kept* but never read, the party reads it now, aloud, in the vault: every name answered by someone, even if only by Yara. If it was *read*, the Stilled read it themselves. Names in both books are people who lost twice; there are eleven.",
+   "rules": "No roll. Reading the Roll takes an hour of game time and a minute of table time per player.",
+   "consequence": "Two lists of names, set side by side.",
+   "later": "The end of the Stilled's thread.",
+   "fallback": "If the table wants it short, read three names and the number.",
+   "keywords": "roll, stilled, ledger, tithe, names, yara, lysse, glassreach",
+   "when": [
+    {
+     "flag": "act3_roll",
+     "in": [
+      "kept",
+      "read"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s28-ansel-shelf",
+   "sessionId": "sb-5c4fc37d597122e9",
+   "title": "Ansel's shelf",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "Ansel Quay died in Session 5.",
+   "tells": "Scene 1, in the palace vault.",
+   "readAloud": "In the palace vault someone has been dusting Ansel Quay's shelf every morning. Nobody will say who. There's a pair of spectacles on it, folded, and a card in careful handwriting: “Counted.”",
+   "response": "If the party carried his route-book, they can put it back on the shelf.",
+   "rules": "No roll.",
+   "consequence": "The steward is counted too.",
+   "later": "The end of Ansel's thread.",
+   "fallback": "If nobody stops, the spectacles are still there next year.",
+   "keywords": "ansel, dead, shelf, vault, spectacles, counted, route-book",
+   "when": [
+    {
+     "flag": "ansel",
+     "in": [
+      "dead"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s28-aurelie-dawn",
+   "sessionId": "sb-5c4fc37d597122e9",
+   "title": "Aurelie sings up the first dawn",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "Sister Aurelie came to Corvane for the Morninglord, and Vaer rang.",
+   "tells": "Scene 3 on Hallowmere's steps, at first light.",
+   "readAloud": "Sister Aurelie is on the terraces before anyone else is awake, singing to Lathander, and for the first time since she came to Corvane, the sun comes up while she's singing, gold and on time.",
+   "response": "She asks one of the party to hold her dawn-candle while she sings. If they never burned it, it lights itself.",
+   "rules": "No roll.",
+   "consequence": "A foreign priest gets the dawn she came for.",
+   "later": "The end of Aurelie's thread.",
+   "fallback": "If nobody comes out, she sings it anyway.",
+   "keywords": "aurelie, dawn, lathander, morninglord, vaer, candle, terraces",
+   "when": [
+    {
+     "flag": "aurelie",
+     "in": [
+      "ally"
+     ]
+    },
+    {
+     "flag": "bell_vaer",
+     "in": [
+      "rung"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s22-pim-at-the-tiller",
+   "sessionId": "sb-742e25b3e3af8fbf",
+   "title": "Pim Rowe brings the Pilots' Hall's crossing",
+   "style": "Roleplay",
+   "likelihood": "Likely",
+   "why": "The Pilots' Hall still owes the party one crossing against a Court order, for pulling Pim Rowe out of the Mere in Session 1.",
+   "tells": "The party musters allies, or needs to move people the Court has forbidden to move.",
+   "readAloud": "A boy at the jetty is talking before the boat has touched, and then you see he isn't a boy any more. Pim Rowe, taller, sunburnt, with a pilot's cord on his belt knotted like a string of sausages. “The Hall says we owe you one crossing. One. Against the Court. I said I'd bring it myself, because I talk the most and they wanted rid of me.”",
+   "response": "Pim brings the Hall's promise, not a fleet: one night crossing anywhere on the water, past any Court chain or order. Ask the party what they spend it on now (carrying an allied company to the Strike, the Old Shore's children out of reach, the party themselves), or whether they keep it.",
+   "rules": "Spent now: the crossing carries one allied company to the Strike unseen (+1 ally, no Court tick for the move). Kept: they can call it once at any later water; set it spent when they do. If they ask Pim about Tam Harrow's knots, he ties one properly for the first time and goes quiet.",
+   "consequence": "The Hall pays its debt. The Court never learns how the company got there.",
+   "later": "S28: Pim at the tiller when they come home (p727-act5-s28-ila-pilot).",
+   "fallback": "If they don't meet him, a note in pilot's knots reaches them: one crossing, any night, ask for Pim.",
+   "keywords": "pim rowe, pilots hall, crossing, debt, boat, blockade, ferry, mere, tam harrow",
+   "when": [
+    {
+     "flag": "a1_crossing",
+     "in": [
+      "owed"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "a1_crossing",
+     "set": "spent"
+    },
+    {
+     "flag": "allies",
+     "add": 1
+    }
+   ]
+  },
+  {
+   "id": "p727-act5-s22-old-shore-doors",
+   "sessionId": "sb-742e25b3e3af8fbf",
+   "title": "The Old Shore opens its doors",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "In Session 2 the party sheltered the Old Shore households (Crane, Fenn, Weir and the Lowes) from Quill's quota.",
+   "tells": "The party asks who will stand with them, or passes through the Old Shore.",
+   "readAloud": "Old Joss Weir stands in his doorway with his cap in both hands, the way he stood when Quill came for his quota. Behind him there are four households, the Cranes, the Fenns and the Lowes as well as his own, in their good coats. “You paid for us when nobody would,” he says. “We're not fighters. We've got boats, cellars and long memories. Tell us where.”",
+   "response": "The Old Shore gives quiet help: cellars, boats, and people who notice Hushmen. Corwin Lowe was on Eld's list; he knows which Court clerks in Hallowmere drink with whom.",
+   "rules": "Count them as an ally (+1). Once in S23 or S24 the party can say “the Old Shore saw it”: they learn one Court movement a round early (no check). If a1_families is exposed instead, this play doesn't appear: those doors stay shut and Joss Weir won't look at them.",
+   "consequence": "The smallest kindness in Act I becomes an ally in Act V.",
+   "later": "S28: Joss Weir's boat is the first one out to meet them.",
+   "fallback": "If the party doesn't go there, Joss sends his grandson with a lantern and the same message.",
+   "keywords": "old shore, joss weir, lowe, crane, fenn, families, sheltered, quota, allies",
+   "when": [
+    {
+     "flag": "a1_families",
+     "in": [
+      "sheltered"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "allies",
+     "add": 1
+    }
+   ]
+  },
+  {
+   "id": "p727-act5-s22-hadrik-comes",
+   "sessionId": "sb-742e25b3e3af8fbf",
+   "title": "Brother Hadrik Voss brings his prayer book",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "In Session 2 the party persuaded Brother Hadrik Voss, the Kelemvorite priest, to sing the hymn. Since then he has written the names of the Mere's dead in his prayer book.",
+   "tells": "The party is mustering allies.",
+   "readAloud": "A priest in Kelemvor's grey stops at the edge of the camp, out of breath, with his prayer book under his arm. It has swollen to three times its size with pages sewn in. “Every name the Mere gave back,” Brother Hadrik says. “I've read them aloud at every shrine between here and the coast. Two temples are coming. They'd like to know who they're dying for, and I told them.”",
+   "response": "Hadrik brings Kelemvor's temples as witnesses, not soldiers: they tend the wounded, bury the dead by name, and make the Court's claim that the Old Shore keeps a necromancy hard to believe.",
+   "rules": "Ally +1 (the temples hold the wounded line at the Strike). Before S23, Hadrik blesses one Ringer: that character gains Heroic Inspiration. If a PC dies in Act V, Hadrik buries them by name and sings the third line (see a1_line).",
+   "consequence": "The god of the dead stands with the people trying to save the living.",
+   "later": "S28: Hadrik's book has one more page (p727-act5-s28-hadrik-names). S25: if he was shamed instead, see p727-act5-s25-hadrik-inquisitor.",
+   "fallback": "If they miss him, his book arrives with a pressed lily marking the last page. It is blank and waiting.",
+   "keywords": "hadrik voss, kelemvor, priest, prayer book, names, temples, blessing, heroic inspiration",
+   "when": [
+    {
+     "flag": "a1_hadrik",
+     "in": [
+      "persuaded"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "allies",
+     "add": 1
+    }
+   ]
+  },
+  {
+   "id": "p727-act5-s22-ironhorn-ride",
+   "sessionId": "sb-742e25b3e3af8fbf",
+   "title": "The Ironhorn ride",
+   "style": "Roleplay",
+   "likelihood": "Likely",
+   "why": "At the Long Tables in Act IV the Ironhorn moot voted to ride with the party (all of them, or half).",
+   "tells": "The party is mustering allies.",
+   "readAloud": "You hear them before you see them. Bronze-shod hooves on the North Road make a noise like a smithy falling downstairs. The Ironhorn come over the rise in a column with Kessa's colours at the head. They don't cheer or wave. The first rider swings down, plants a spear in the turf beside your fire, and says: “The tables voted. Where do you want us?”",
+   "response": "If the moot voted ride, all of them came. If it voted split, half came and half stayed at Brassfall with Kessa, and the riders say so plainly. Either way they want an objective, not a speech: a gate to hold, a road to close, a signal to carry.",
+   "rules": "Ally +1. Horsemen give the party one objective at the Strike that takes no round to reach: a Court reinforcement column is held at the ford for the whole fight. If the vote was split, the riders also need an answer about Brassfall: who covers it if the Court turns north? (Insight DC 14 shows it's their real worry.)",
+   "consequence": "A promise the Ironhorn made at their own tables, kept.",
+   "later": "S23: Bree Garrow rides with them (p727-act5-s23-bree-signal).",
+   "fallback": "If they don't come to the camp, the spear is found planted outside the party's door at dawn with a strip of Ironhorn red tied round it.",
+   "keywords": "ironhorn, moot, long tables, kessa, riders, horses, brassfall, allies, cavalry",
+   "when": [
+    {
+     "flag": "act4_moot",
+     "in": [
+      "ride",
+      "split"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "allies",
+     "add": 1
+    }
+   ]
+  },
+  {
+   "id": "p727-act5-s22-kells-crossing-wagons",
+   "sessionId": "sb-742e25b3e3af8fbf",
+   "title": "Kell's Crossing sends the harvest south",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "The party defended Kell's Crossing after Calla rang. Its fields are green and the North Road runs through it.",
+   "tells": "The party is short of supplies, or musters on the North Road.",
+   "readAloud": "Three wagons come down the North Road loaded so high with sacks and crates that the drivers walk beside them. On the lead wagon, on top of the flour, sits a very old woman with her arms folded, as if she's guarding it from the whole world. Bet Ostrow, if she came north; otherwise a farmer's daughter with Bet's starter jar in her lap. “Kell's Crossing remembers who stood in its fields,” she says. “Eat.”",
+   "response": "Supplies, not soldiers: food for every allied company, plus a crate from the Crossing's healers.",
+   "rules": "Each character gets 2 Potions of Healing (Greater) from the crate. No allied company leaves the muster for hunger. If a2_bet is rang, Bet asks one character to carry a loaf up to the Tor afterwards and will not explain why until S28.",
+   "consequence": "Green fields feed the people who saved them.",
+   "later": "S28: Bet's bread at the table (p727-act5-s28-bets-bread).",
+   "fallback": "If they don't meet the wagons, the potions turn up in their packs, wrapped in a flour sack.",
+   "keywords": "kells crossing, bet ostrow, wagons, harvest, supplies, potions, healing, north road",
+   "when": [
+    {
+     "flag": "a2_kells",
+     "in": [
+      "defended"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s22-arrest-list",
+   "sessionId": "sb-742e25b3e3af8fbf",
+   "title": "Rushe's arrest list",
+   "style": "Exploration",
+   "likelihood": "Possible",
+   "why": "At Cinder Ford in Act IV the party stole Commander Rushe's arrest list. It also names the Court's informers in Hallowmere, the people who would have pointed the Hushmen at the arrests.",
+   "tells": "The party plans the Strike, or wonders how the Court always knows.",
+   "readAloud": "The list is still stiff with the depot's sealing wax. Past the names to be arrested, on the back, is a shorter column in a clerk's neat hand: “Sources (Hallowmere).” Eleven names. You know four of them. One sold you bread last week.",
+   "response": "Each informer is a choice: expose them, feed them false news, or leave them alone and know what they'll say. Feeding them is the clever play.",
+   "rules": "Feeding false news through the informers (Charisma (Deception) DC 15, one check for the party) sends one Court company to the wrong place at the Strike: the party removes one Warden and two Hushmen from enc-s23 (any version). If they expose them instead, Court tick +1 (the Court notices) but the informers are gone for Act V.",
+   "consequence": "Information stolen in Act IV changes the shape of the battle in Act V.",
+   "later": "S27: if the Court holds the Key, the list names the grey vault's night clerk.",
+   "fallback": "If nobody reads the back, someone in the coalition does, and points at the name they know.",
+   "keywords": "arrest list, rushe, cinder ford, informers, hallowmere, deception, false news, spies",
+   "when": [
+    {
+     "flag": "act4_depot",
+     "in": [
+      "raided"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s23-isolde-pays",
+   "sessionId": "sb-007cc9c6ed7fecff",
+   "title": "Isolde pays her one true answer",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "The party beat Isolde at her game of three secrets at the masque in Session 4. She owes them one true answer.",
+   "tells": "Before the Strike, or any time they ask for it.",
+   "readAloud": "The note is on good paper and smells of the masque, lilies and candle smoke. No signature. “You won fairly, which I resent. One question. Ask it aloud tonight, anywhere you like. I will hear it, and I will answer it truly, once. Choose well, darlings: I'd hate to waste the only honest thing I'll ever give you.”",
+   "response": "Let them argue about the question; that's the scene. Answer it truly and completely: Maudrin's plan at the summit, where the Key sleeps, what Tristan wants, who in the coalition is the Court's. Isolde doesn't lie here, even if the truth hurts her.",
+   "rules": "The answer is true. If it's about the summit or the Key, the party has Advantage on the first check that uses it in S24 or S27. If it's about her, she answers that too, and the table learns something no other play reveals (the DM decides what; make it cost her).",
+   "consequence": "Winning a party game in Act I pays off at the end of the war.",
+   "later": "S28: Isolde's fate, whatever it is, comes with the memory that she paid.",
+   "fallback": "If they never ask, the note burns itself at dawn after S24 and the debt is gone.",
+   "keywords": "isolde, masque, three secrets, true answer, question, note, debt, court",
+   "when": [
+    {
+     "flag": "a2_masque",
+     "in": [
+      "won"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s23-isolde-knows",
+   "sessionId": "sb-007cc9c6ed7fecff",
+   "title": "What Isolde knows",
+   "style": "Combat",
+   "likelihood": "Possible",
+   "why": "The party lost Isolde's game at the masque, so the Court knows what one character cares about most.",
+   "tells": "The Strike begins.",
+   "readAloud": "Across the field, at the back of the Court's line, is the thing you care about most in the world: a face, a letter, an heirloom, a flag. Isolde's note in your pocket says only: “I did warn you I play to win.” A Hushman Warden stands beside it with his hand on it, looking straight at you.",
+   "response": "Ask the character's player what it is (they told Isolde at the masque). It is real, and it is on the far side of the fight, held by a Hushman Warden. The trap is the choice, not the fight.",
+   "rules": "Reaching it: two rounds of movement through the Court line, and a Warden who uses his reaction to threaten it (Wisdom save DC 15 for the character, or they're Frightened of the Warden until the end of their next turn). Going for it costs the party one Strike objective round. Leaving it: the Court keeps it until S28, where it is returned, or not, as the ending decides.",
+   "consequence": "The Court's cruellest weapon is what it learned at a party.",
+   "later": "S24: Maudrin knows it too, and mentions it once at the negotiation.",
+   "fallback": "If the character refuses to name it, the Warden holds up a sealed envelope with their name on it instead.",
+   "keywords": "isolde, masque, lost, hostage, threat, warden, choice, strike, frightened",
+   "when": [
+    {
+     "flag": "a2_masque",
+     "in": [
+      "lost"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s23-gaunt-hunts",
+   "sessionId": "sb-007cc9c6ed7fecff",
+   "title": "Orla Gaunt comes for them by name",
+   "style": "Combat",
+   "likelihood": "Possible",
+   "why": "The party shamed Sergeant Orla Gaunt in front of her line at the Hall of Tithes. She asked for the Warden's stone and their file.",
+   "tells": "The Strike begins; the party commits to an objective.",
+   "readAloud": "A Warden in a scorched grey cloak walks out of the Court line alone and plants her feet. You knew her as a sergeant. She has a Warden's stone at her throat now, and the file under her arm has your names on the cover. “The Hall of Tithes,” Orla Gaunt says. “My people watched. Do you know how long it took me to make them stop watching?”",
+   "response": "Gaunt is a Hushman Warden (sb_hushman_warden) with two Hushmen. She targets whoever shamed her and ignores the objective.",
+   "rules": "She has +2 to hit against the character she names. Shaming her again ends it: Charisma (Intimidation or Persuasion) DC 17 in front of her Hushmen and they lower their stones and she has to fight alone. Beaten and spared, she surrenders the file: every place the Court has watched the party since Session 7.",
+   "consequence": "A grudge from Act II walks onto the battlefield with a name and a file.",
+   "later": "S28: if she lives, she is the one who asks to see the Ledger first.",
+   "fallback": "If the party avoids her, she reaches their flank on round 4.",
+   "keywords": "orla gaunt, warden, grudge, shamed, hall of tithes, file, hushmen, strike, named enemy",
+   "when": [
+    {
+     "flag": "a2_gaunt",
+     "in": [
+      "shamed"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s23-gaunt-deserts",
+   "sessionId": "sb-007cc9c6ed7fecff",
+   "title": "Orla Gaunt opens the line",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "The party talked Sergeant Orla Gaunt into standing down at the Hall of Tithes. She never reported them.",
+   "tells": "The Strike begins.",
+   "readAloud": "On the Court's left one company of Hushmen doesn't move when the horns go. Their sergeant, a square woman with her stone still on its chain, walks her line back three paces and turns them to face the Court's flank. She catches your eye across the field and raises two fingers to her brow: the Hall of Tithes, the day nobody fought.",
+   "response": "Gaunt's company won't attack the Court, but it won't fight the party either, and its gap is a door.",
+   "rules": "The party can reach one Strike objective through her gap with no opposed check and no attacks of opportunity. After the battle she asks for one thing: that the Ledger records her company stood down, not that they ran.",
+   "consequence": "Mercy at the Hall of Tithes becomes a hole in the Court's line.",
+   "later": "S28: her name is in the Ledger as she asked, or it isn't.",
+   "fallback": "If the party doesn't use the gap by round 3, the Court notices, and her company is driven off the field.",
+   "keywords": "orla gaunt, stood down, mercy, hushmen, gap, line, ally, strike",
+   "when": [
+    {
+     "flag": "a2_gaunt",
+     "in": [
+      "stood_down"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s23-cobb-hunts",
+   "sessionId": "sb-007cc9c6ed7fecff",
+   "title": "Warden Cobb Stillwell asked for your file",
+   "style": "Combat",
+   "likelihood": "Possible",
+   "why": "In Session 1 the party let Hushman Cobb Stillwell sink in the Mere, or laughed while he struggled. He can't swim. He has never forgotten.",
+   "tells": "The Strike begins, or the party fights near water.",
+   "readAloud": "He is broad, broader than before, and he wears a Warden's stone now. He is soaked to the knee, as if he waded the ford to reach you rather than use the bridge. Cobb Stillwell. “Still can't swim,” he says. “Learned to hate water, though. Learned it properly.”",
+   "response": "Cobb is a Hushman Warden (sb_hushman_warden) who knows the party's file by heart. He fights for the characters who left him in the water.",
+   "rules": "He knows their habits: the first attack against each character he hunts has Advantage. Ending it without killing him: someone pulls him out of water or danger during the fight (an action), and he stops, and the grudge breaks. Then Wisdom (Insight) DC 15 shows he has wanted an excuse for a long time.",
+   "consequence": "A cruelty from the first night comes back armoured.",
+   "later": "S28: if the grudge broke, he is on the Quays helping his mother at the chandlery.",
+   "fallback": "If they avoid him, he finds them at the end of the battle, too late to fight, and only says their names.",
+   "keywords": "cobb stillwell, warden, grudge, mere, drowned, swim, file, hunter, strike",
+   "when": [
+    {
+     "flag": "a1_cobb",
+     "in": [
+      "grudge"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s23-bree-signal",
+   "sessionId": "sb-007cc9c6ed7fecff",
+   "title": "Bree Garrow carries the signal",
+   "style": "Exploration",
+   "likelihood": "Possible",
+   "why": "Bree Garrow, Yenna's sister, trusts the party. She rides a bronze-shod horse along the storm line, and no Hushman has caught her.",
+   "tells": "The party needs to coordinate allies across the battlefield; the Hush silences horns and bells.",
+   "readAloud": "The Hush comes down over the field like snow, and the horns stop mid-note. Across the noise of hooves a girl on a bronze-shod horse comes out of the storm line at a full gallop, standing in the stirrups, a red rag in her teeth. Bree Garrow skids to a stop beside you and spits it out. “Silence doesn't stop horses. Tell me who and where.”",
+   "response": "Bree carries one signal no Hush can stop: any message, to any ally, delivered at the end of the round.",
+   "rules": "Once during the Strike, the party may call every allied company into one coordinated action. All allies resolve their objectives in the same round, and the Court can't reinforce that round. If act4_sister is father, Bree also carries a word from Garrow, which only she can deliver.",
+   "consequence": "A girl the Court never caught carries the order that wins the day.",
+   "later": "S28: Bree rides the storm line for the last time, or for fun.",
+   "fallback": "If they don't use her, she uses herself: on round 5 she carries whatever she thinks is needed, and she's usually right.",
+   "keywords": "bree garrow, sister, horse, messenger, signal, hush, silence, allies, coordination",
+   "when": [
+    {
+     "flag": "act4_sister",
+     "in": [
+      "friend",
+      "father"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s23-thale-company",
+   "sessionId": "sb-007cc9c6ed7fecff",
+   "title": "Warden Thale's company",
+   "style": "Combat",
+   "likelihood": "Possible",
+   "why": "Warden Thale defected with his company of Hushmen in Act IV. His sister sleeps in bed sixty of the Sleeping Hall.",
+   "tells": "The Strike begins.",
+   "readAloud": "Thale's company wears its grey turned inside out. It's the only way to tell them from the Court's, so they have done it carefully, with a stripe of white chalk across every stone. Thale walks the line with his hands behind his back. “I know the Court's posts,” he says. “I posted half of them. Point me.”",
+   "response": "Thale knows the Court's order of battle and its stones. His company can face a Court company without the Hush working on either side.",
+   "rules": "One Court Hushman unit hears Thale's voice and his old pass-word: Charisma (Intimidation) DC 15 by Thale or a character he's given the word to, and 2 Hushmen and a Warden stand down for the fight. After the battle he testifies, by name, to what the Court did at the Sleeping Hall.",
+   "consequence": "A Warden who changed sides changes the battle.",
+   "later": "S28: Thale at bed sixty (p727-act5-s28-bed-sixty).",
+   "fallback": "If the party doesn't direct him, his company holds the wounded line, and nobody there is Tithed.",
+   "keywords": "thale, warden, defected, hushmen, company, pass-word, sleeping hall, testify, strike",
+   "when": [
+    {
+     "flag": "act4_thale",
+     "in": [
+      "defected"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s24-rushe-witness",
+   "sessionId": "sb-dce15a8ce35d16ab",
+   "title": "Commander Rushe saw both bells",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "Commander Rushe was told not to come back after Cinder Ford. He has either joined the party or carried their message to the Court.",
+   "tells": "The negotiation with Maudrin begins.",
+   "readAloud": "At the edge of the ring of stones stands a man in a Court officer's coat with the insignia cut off. Commander Rushe has never looked comfortable in his life, and he doesn't now. “I'll say it to her face,” he says. “I was there when both bells rang. Somebody from our side should say it.”",
+   "response": "Rushe is the Court's own witness. If he joined the party, he speaks for them. If he carried their message, he delivered it to Maudrin a week ago, and she has had a week to think.",
+   "rules": "Joined: once in the negotiation the party may use Rushe's testimony; they get Advantage on that Charisma check, because Maudrin can't call him a liar. Message: Maudrin opens with the party's own words read back to them, and the first check of the negotiation is at DC 2 lower if the message was an offer, or 2 higher if it was a threat.",
+   "consequence": "A defeated commander becomes the most important person at the table.",
+   "later": "S28: Rushe's court-martial, or his pension.",
+   "fallback": "If they don't bring him forward, Maudrin sees him anyway and says: “Commander. You're late.”",
+   "keywords": "rushe, commander, witness, testimony, message, negotiation, summit, maudrin, cinder ford",
+   "when": [
+    {
+     "flag": "act4_rushe",
+     "in": [
+      "joined",
+      "message"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s24-wagon-widow",
+   "sessionId": "sb-dce15a8ce35d16ab",
+   "title": "The widow who heard her husband",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "In Act IV the party stopped the Court's tithe-wagon on the Brass Road and gave the memory jars back. A widow heard her husband's voice again.",
+   "tells": "The negotiation, or the climb to the summit.",
+   "readAloud": "She came all the way up on foot, in her Sunday shawl, holding a small empty jar the way you'd hold a candle. She doesn't look at you. She looks at Maudrin. “He used to sing while he shaved,” she says. “Badly. Your people put it on a wagon. These ones gave it back. That's all I came to say.”",
+   "response": "One person's small, true story. Maudrin has heard every argument; she has never heard this.",
+   "rules": "The widow's words count as evidence in the negotiation. The party's next Charisma check gets a +2, and Maudrin answers with something true (Insight DC 15: she is thinking of Haldric).",
+   "consequence": "One returned jar outweighs the Court's whole Ledger, for one moment.",
+   "later": "S28: the widow at the feast, singing badly.",
+   "fallback": "If the party didn't bring her, she arrives anyway as the talking stops.",
+   "keywords": "wagon, brass road, jars, widow, memory, returned, negotiation, summit, evidence",
+   "when": [
+    {
+     "flag": "act4_wagon",
+     "in": [
+      "returned"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s25-hadrik-inquisitor",
+   "sessionId": "sb-8272ccffe0002037",
+   "title": "Hadrik Voss brings the Inquisitor",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "In Session 2 the party shamed Brother Hadrik Voss. He wrote that the Old Shore keeps “an unquiet necromancy”. Now the dead are at stake, and he has come back with a Kelemvorite inquisitor.",
+   "tells": "The party is on the steps of the dead.",
+   "readAloud": "Two priests in Kelemvor's grey are climbing behind you, one step at a time. The older one is Hadrik, thinner and angrier than you remember. The other is a woman with a scale on her chest and no expression. “Inquisitor Maeve Arden,” Hadrik says. “I told her what you are. She asked to see for herself.”",
+   "response": "The Inquisitor judges whether the steps, the Tithe and the party's use of the dead are a necromancy. She can be persuaded by what's actually here.",
+   "rules": "Showing her a step (any of the memories the party has witnessed): Intelligence (Religion) or Charisma (Persuasion) DC 16. On a success she declares it is not necromancy but theft, names the Court as the thief, and Kelemvor's temples withdraw their support from the Court (Court tick does not advance this session). On a failure she leaves, and Hadrik stays behind, unsure, to watch.",
+   "consequence": "A grudge from Act I turns into a judgement in Act V.",
+   "later": "S28: the Inquisitor's ruling is read at the feast, or not.",
+   "fallback": "If they ignore them, Hadrik stops on step forty and reads a name aloud, and it's someone they know.",
+   "keywords": "hadrik voss, inquisitor, kelemvor, necromancy, judgement, steps, dead, religion, shamed",
+   "when": [
+    {
+     "flag": "a1_hadrik",
+     "in": [
+      "shamed"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s25-tams-step",
+   "sessionId": "sb-8272ccffe0002037",
+   "title": "Tam Harrow's route, on a step",
+   "style": "Exploration",
+   "likelihood": "Possible",
+   "why": "The Court took Tam Harrow's route to Ossa from his head and kept it as evidence. The steps hold every Tithed memory of the dead.",
+   "tells": "The party climbs the steps.",
+   "readAloud": "One step is wet. The others are dry stone, but this one shines as if a wave has just left it, and when you lean close you hear an oar dip and lift. On the step, in the water, a map moves: a river mouth, a marker, a bend, a knot. Tam Harrow's route, the one the Court sealed in blue wax and never gave back.",
+   "response": "This is the original of what the Court sealed. Anyone carrying Tam's cord (a1_cord party) feels it pull toward the step.",
+   "rules": "Witnessing costs nothing. Reading the whole route takes a minute (Wisdom (Survival) DC 13 to fix it in memory). If they do, Ila can be given her father's road in S28 even though the Court kept the wax copy.",
+   "consequence": "The father's last route survives the Court's theft.",
+   "later": "S28: Ila at the tiller (p727-act5-s28-ila-pilot).",
+   "fallback": "If nobody stops, the sound of the oar follows them three steps up and then lets them go.",
+   "keywords": "tam harrow, route, pilot, step, memory, ossa, ila, cord, river",
+   "when": [
+    {
+     "flag": "a1_keep",
+     "in": [
+      "court"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s27-cobb-looks-away",
+   "sessionId": "sb-b2b43775bb66b9c5",
+   "title": "Cobb Stillwell is on the vault door",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "In Session 1 the party pulled Hushman Cobb Stillwell out of the Mere. He owes them a life.",
+   "tells": "The party enters the grey vault.",
+   "readAloud": "The Hushman on the door is broad and bored, and then he isn't bored. Cobb Stillwell looks at you for a long time. Then he takes off his stone, puts it in his pocket, and turns round to face the wall. “I counted to a hundred once,” he says to the wall. “In the Mere. Waiting for someone. I'll do it again.”",
+   "response": "Cobb gives them one door and one hundred seconds, and he won't say a word against them.",
+   "rules": "The party passes the vault's outer post with no check and no alarm. If the alarm later reaches 4, Cobb puts himself between the party and the Wardens for one round (a Hushman with full hit points).",
+   "consequence": "One life saved on the first night saves the heist on the last.",
+   "later": "S28: Cobb is at the chandlery on the Quays.",
+   "fallback": "If they don't recognise him, he coughs and says, “I still can't swim.”",
+   "keywords": "cobb stillwell, mercy, debt, door, vault, heist, hushman, alarm",
+   "when": [
+    {
+     "flag": "a1_cobb",
+     "in": [
+      "mercy"
+     ]
+    },
+    {
+     "flag": "key",
+     "in": [
+      "court",
+      "tristan"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s27-cole-opens-the-gate",
+   "sessionId": "sb-b2b43775bb66b9c5",
+   "title": "Sergeant Cole looks away again",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "Sergeant Mabry Cole of the Hallowmere gate owes the party since Session 4.",
+   "tells": "The party returns to Hallowmere for the grey vault.",
+   "readAloud": "Sergeant Cole is still on the gate, greyer and more tired. He looks at you, then at the gate, then at the sky. “Lovely night,” he says. “I'm going to look at it for a while. Back in five minutes.” He walks off and leaves the wicket unbarred.",
+   "response": "Cole opens the gate once and warns them about something: who's on the vault tonight, or that Tristan is in the building.",
+   "rules": "The party enters Hallowmere with no check, and the vault alarm starts at 0 whatever their plan. Ask Cole one question and he answers truthfully.",
+   "consequence": "A small debt paid at the last gate.",
+   "later": "S28: Cole retires, or takes the gate for the new order.",
+   "fallback": "If they come a different way, Cole sends a boy to say which way to avoid.",
+   "keywords": "mabry cole, gate, hallowmere, sergeant, owes, vault, heist, warning",
+   "when": [
+    {
+     "flag": "a2_cole",
+     "in": [
+      "owes"
+     ]
+    },
+    {
+     "flag": "key",
+     "in": [
+      "court",
+      "tristan"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s27-cole-remembers-quill",
+   "sessionId": "sb-b2b43775bb66b9c5",
+   "title": "Sergeant Cole remembers Quill",
+   "style": "Combat",
+   "likelihood": "Possible",
+   "why": "Sergeant Mabry Cole trained Quill as a recruit. He blames the party for Quill's death.",
+   "tells": "The party returns to Hallowmere for the grey vault.",
+   "readAloud": "Sergeant Cole is on the gate. He doesn't raise his voice. He picks up a lantern, holds it to each of your faces, slowly, one at a time, and says Quill's full name like a charge.",
+   "response": "Cole will raise the alarm unless someone gives him something true about Quill's death.",
+   "rules": "Gate checks are 2 harder tonight, and the vault alarm starts at 1. Telling him truly how Quill died (Charisma (Persuasion) DC 17, or no check if a character who was there says it plainly) and he lets them through without a word, and the alarm resets to 0.",
+   "consequence": "A grudge from Act II stands at the last gate.",
+   "later": "S28: Cole testifies, against them or for them.",
+   "fallback": "If they take another way in, he is waiting at the vault's outer post instead.",
+   "keywords": "mabry cole, quill, grudge, gate, hallowmere, alarm, vault, heist",
+   "when": [
+    {
+     "flag": "a2_cole",
+     "in": [
+      "grudge"
+     ]
+    },
+    {
+     "flag": "key",
+     "in": [
+      "court",
+      "tristan"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "act5_vault_alarm",
+     "add": 1
+    }
+   ]
+  },
+  {
+   "id": "p727-act5-s27-lysse-jar",
+   "sessionId": "sb-b2b43775bb66b9c5",
+   "title": "Lysse Carrow's jar, on the third shelf",
+   "style": "Exploration",
+   "likelihood": "Possible",
+   "why": "The Court Tithed Lysse Carrow, the Archive clerk, a third time. She no longer knows Edda Thorne's name. Her jar is in the grey vault.",
+   "tells": "The party is in the grey vault's shelves.",
+   "readAloud": "Third shelf, end of the row, a small jar labelled in a clerk's hand: “CARROW, L. (Archive). Third tithe. Subject: E. Thorne.” It hums very faintly, the way a person hums when they're reading and don't know it.",
+   "response": "Taking it costs time and is a choice in the middle of the heist.",
+   "rules": "Taking the jar is an action and adds 1 to the vault alarm (the shelf is weighed). Returned to Lysse, it gives her back Edda Thorne, and in S28 she can read the true history aloud (p727-act5-s28-lysse-reads).",
+   "consequence": "A clerk's lost memory is worth a risk in the last heist.",
+   "later": "S28: Lysse reads.",
+   "fallback": "If they leave it, the hum follows them to the door and stops.",
+   "keywords": "lysse carrow, jar, archive, edda thorne, tithe, vault, shelf, heist, memory",
+   "when": [
+    {
+     "flag": "a2_lysse",
+     "in": [
+      "taken"
+     ]
+    },
+    {
+     "flag": "key",
+     "in": [
+      "court",
+      "tristan"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s27-belfry-bellwright",
+   "sessionId": "sb-b2b43775bb66b9c5",
+   "title": "The Bellwright from Vaer's cells",
+   "style": "Exploration",
+   "likelihood": "Possible",
+   "why": "The party emptied Vaer's Belfry cells in Session 9. One of the people freed was a Bellwright who built the Court's bell-locks.",
+   "tells": "The party plans the grey vault heist.",
+   "readAloud": "The Bellwright has gone grey in the cells, and her hands shake until they're holding a pencil. Then they don't shake at all. She draws the vault's inner door from memory, every tooth and tongue of it, and taps the drawing. “I built this one,” she says. “I built it to be opened by someone who was sorry.”",
+   "response": "The Bellwright gives the Quiet Engine's pass-word and the vault's bell-lock.",
+   "rules": "The party has Advantage on every check to open bell-locks in the grey vault and knows the Quiet Engine's pass-word before they go in. Speaking it costs the Engine its first turn.",
+   "consequence": "Freed prisoners in Act II become the heist crew in Act V.",
+   "later": "S28: the Bellwright makes a bell for whoever asks.",
+   "fallback": "If they don't ask, she leaves the drawing under the door of their lodging.",
+   "keywords": "bellwright, belfry, vaer, freed, cells, bell-lock, quiet engine, pass-word, heist",
+   "when": [
+    {
+     "flag": "a2_belfry",
+     "in": [
+      "freed"
+     ]
+    },
+    {
+     "flag": "key",
+     "in": [
+      "court",
+      "tristan"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s27-ossa-knot",
+   "sessionId": "sb-b2b43775bb66b9c5",
+   "title": "A homeward knot on Ossa",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "In Session 3 the party tied Tam Harrow's pilot's cord to Ossa's headstock.",
+   "tells": "Ossa sounds again, at the rite or from far away.",
+   "readAloud": "Far away, under everything, Ossa sounds, and you see it the way you see things in dreams: the cord on its headstock, knotted the night Tam died, swinging in the bell's breath. One knot has come loose. The homeward knot. It falls into the water and the water carries it.",
+   "response": "The Choir knows Tam's name now. In any ending where the bells sound, this is a grace note: Tam is home.",
+   "rules": "Whoever tied the cord gains Heroic Inspiration. If the Choir is still in the world (verse sung), one voice in it is Tam's, singing the third line.",
+   "consequence": "An Act I object closes the circle at the end.",
+   "later": "S28: Ila hears it too, wherever she is.",
+   "fallback": "If nobody remembers the cord, the sound alone is enough.",
+   "keywords": "tam harrow, cord, ossa, knot, homeward, choir, bell, pilot",
+   "when": [
+    {
+     "flag": "a1_cord",
+     "in": [
+      "bell"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s28-rest-your-oar",
+   "sessionId": "sb-5c4fc37d597122e9",
+   "title": "Rest your oar",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "The party knows the hymn's third line, “Rest your oar. We'll carry you home,” and the Tidewarden knows them.",
+   "tells": "The Aftermath, at the water.",
+   "readAloud": "The Tidewarden's boat is waiting at the jetty in daylight. You've never seen it in daylight. The old ferryman sits at the oars with his hood back, and he looks very tired, the way someone looks after a job nobody was meant to do for this long. He doesn't ask for a fare. He looks at you, and waits for somebody to say it.",
+   "response": "Somebody has to sing it to him: “Rest your oar. We'll carry you home.”",
+   "rules": "If a character sings the third line, the Tidewarden sets his oar down across the thwarts and is gone: the Mere has no ferryman any more and needs none. If his oath was never spent, he spends it now, on himself. If nobody sings it, he rows away and will row forever.",
+   "consequence": "The first song of the campaign is the last thing they give.",
+   "later": "This is an ending beat. Write it into the epilogue.",
+   "fallback": "If the party doesn't go to the water, Ila sings it, and they hear it from the hill.",
+   "keywords": "tidewarden, ferryman, rest your oar, third line, hymn, song, release, mere, aftermath",
+   "when": [
+    {
+     "flag": "a1_tidewarden",
+     "in": [
+      "owed",
+      "sworn",
+      "spent"
+     ]
+    },
+    {
+     "flag": "a1_line",
+     "in": [
+      "learned",
+      "sung"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "a1_tidewarden",
+     "set": "spent"
+    }
+   ]
+  },
+  {
+   "id": "p727-act5-s28-ila-pilot",
+   "sessionId": "sb-5c4fc37d597122e9",
+   "title": "Ila at the tiller",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "Ila has her father's route back. She has become Brannagh's apprentice pilot.",
+   "tells": "The party comes home by water.",
+   "readAloud": "The boat that comes for you is small and fast, and the pilot is too short to see over the bow without standing on a crate. Ila Harrow, older than when you met her and furious that she still needs the crate, with Brannagh's whistle round her neck. She takes you home by her father's road, knot by knot, and doesn't look at the chart once.",
+   "response": "Ila pilots now. She is Tam's daughter and the campaign's first promise kept.",
+   "rules": "If they still have Tam's cord (a1_cord party), they can give it to her now; she ties it to her tiller. If Pim Rowe is alive, he sits in the bow and talks the whole way.",
+   "consequence": "The first person they met takes them home.",
+   "later": "Write it into the epilogue: Ila Harrow, pilot.",
+   "fallback": "If they aren't travelling by water, she rows past the jetty anyway, waving.",
+   "keywords": "ila harrow, pilot, tiller, brannagh, tam, route, cord, pim rowe, home",
+   "when": [
+    {
+     "flag": "a1_keep",
+     "in": [
+      "ila",
+      "party"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s28-ila-goes-north",
+   "sessionId": "sb-5c4fc37d597122e9",
+   "title": "Ila goes north",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "Nessa Harrow has her memory of the day Ila was born, and Tam's jar hums Ossa's hymn on her mantel at Kell's Crossing. Ila said “Not yet.”",
+   "tells": "The Aftermath, when the party asks what happens to Ila.",
+   "readAloud": "“Not yet,” Ila said, all those months ago. She has her bag packed now, and she has packed it three times. “Will you come with me? Just to the door. I know the way. I want somebody there who knew Dad.”",
+   "response": "This is the promise made to Ila in Session 1 (a1_promise mother), paid in full.",
+   "rules": "If someone walks her to the door at Kell's Crossing, play the meeting (no checks): Nessa knows her at once, because her memory is back. If the promise was broken (a1_promise broken), Ila asks a different character, not the one who broke it, and doesn't explain.",
+   "consequence": "The campaign's first promise comes home.",
+   "later": "Write it into the epilogue.",
+   "fallback": "If nobody goes, she goes anyway, and writes.",
+   "keywords": "ila, nessa harrow, kells crossing, promise, mother, tam jar, hymn, reunion",
+   "when": [
+    {
+     "flag": "a2_harrow",
+     "in": [
+      "given"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s28-ila-remembers",
+   "sessionId": "sb-5c4fc37d597122e9",
+   "title": "Ila remembers a broken promise",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "The party broke the promise one character made to Ila, with a hand on her palm, in Session 1.",
+   "tells": "The Aftermath, when Ila is near.",
+   "readAloud": "Ila is polite to everyone. She thanks each of you by name, and she means it. When she comes to the one who promised her, she holds out her hand, palm up, the way she did on the first night, and looks at it, and doesn't say anything, and takes it back.",
+   "response": "Nothing to fix here, only to sit with. The character can say something; she will listen.",
+   "rules": "A sincere apology (no check) gets one sentence back: “I know you tried.” She still won't take that character's word again in the epilogue.",
+   "consequence": "The smallest broken promise lands hardest at the end.",
+   "later": "Write it into the epilogue.",
+   "fallback": "If the character isn't there, Ila asks about them and doesn't wait for the answer.",
+   "keywords": "ila, promise, broken, palm, apology, grief, aftermath",
+   "when": [
+    {
+     "flag": "a1_promise",
+     "in": [
+      "broken"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s28-cobb-mother",
+   "sessionId": "sb-5c4fc37d597122e9",
+   "title": "Cobb Stillwell's mother",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "The party killed Hushman Cobb Stillwell in Session 1. His name is on the Memory Shore, and his mother runs a chandlery on the Quays.",
+   "tells": "The Aftermath, on the Quays.",
+   "readAloud": "The chandlery smells of tar and rope. Behind the counter is a broad woman with a kind face. She is folding sailcloth, and the sailcloth is too big for one person. She looks up and smiles at you, because she doesn't know who you are. “My Cobb used to fold these,” she says. “Couldn't swim. Never stopped him working the boats.”",
+   "response": "She doesn't know. They can tell her or not.",
+   "rules": "Telling her the truth: no check. She asks one question and they answer it. Whatever they say, she gives them a coil of rope, because that's what she has. Not telling her: nothing happens, and that's the point.",
+   "consequence": "A Hushman from the first night was somebody's son.",
+   "later": "Write it into the epilogue if they tell her.",
+   "fallback": "If they never go to the Quays, the coil of rope is left at their door with no note.",
+   "keywords": "cobb stillwell, mother, chandlery, quays, memory shore, dead, grief, truth",
+   "when": [
+    {
+     "flag": "a1_cobb",
+     "in": [
+      "dead"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s28-hadrik-names",
+   "sessionId": "sb-5c4fc37d597122e9",
+   "title": "Hadrik's book has one more page",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "Brother Hadrik Voss has written the names of the Mere's dead since the party persuaded him to sing.",
+   "tells": "The Aftermath feast, or a funeral.",
+   "readAloud": "Brother Hadrik stands up at the end of the table without being asked. He opens his swollen prayer book at the back, where there is a new page, and reads the names on it slowly: everyone who died in Act V, on both sides. When he reaches the end there is one blank line, and he looks at you to see if you know a name to add.",
+   "response": "Ask the table if there's a name to add: a fallen character, an NPC, an enemy.",
+   "rules": "Anyone can add a name. Hadrik reads it and closes the book. A fallen PC is buried by name and sung home with the third line (a1_line).",
+   "consequence": "The dead are counted by name, as they were never counted by the Court.",
+   "later": "Write it into the epilogue.",
+   "fallback": "If no-one adds a name, Hadrik writes one himself: Maudrin's, Tristan's, or Haldric's, whoever is dead.",
+   "keywords": "hadrik voss, names, prayer book, funeral, kelemvor, dead, feast, memorial",
+   "when": [
+    {
+     "flag": "a1_hadrik",
+     "in": [
+      "persuaded"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s28-lysse-reads",
+   "sessionId": "sb-5c4fc37d597122e9",
+   "title": "Lysse Carrow reads the true history",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "Lysse Carrow, the Archive clerk, remembers. She has been writing the true history of the Quiet Night.",
+   "tells": "The Aftermath, when the new order or the Ledger is discussed.",
+   "readAloud": "Lysse Carrow stands at the front with a stack of paper tied in string. Her hands shake, then don't. “I have been writing down what happened,” she says. “The Court Tithed it from me twice. Then I hid. So this is the third draft, and I would like to read the first page aloud before anybody votes on anything.”",
+   "response": "Let her read. A page of history the party made, from someone who was there for the parts they weren't.",
+   "rules": "She reads one paragraph about each PC (the DM writes them from the session log). Anyone the party wronged gets a line too. After this the Ledger can't be rewritten quietly: the new order starts with a public history.",
+   "consequence": "The person the Court erased three times writes the last word.",
+   "later": "Write it into the epilogue.",
+   "fallback": "If she can't be there, she sends the pages and someone else reads them.",
+   "keywords": "lysse carrow, archive, true history, quiet night, edda thorne, read aloud, ledger, record",
+   "when": [
+    {
+     "flag": "a2_lysse",
+     "in": [
+      "restored",
+      "hidden"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s28-bets-bread",
+   "sessionId": "sb-5c4fc37d597122e9",
+   "title": "Bet Ostrow's bread",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "Bet Ostrow, eighty, a baker, rang Calla at nine years old, or remembers it now, or came north with her ovens' starter.",
+   "tells": "The Aftermath feast.",
+   "readAloud": "The bread arrives last, still hot, in a basket bigger than the woman carrying it. Bet Ostrow puts it down in the middle of the table, tears the first loaf herself, and gives the heel to you. “For the ringers,” she says. “Always the heel. My mother's rule.”",
+   "response": "Bread at the feast, from the oldest ringer in the campaign.",
+   "rules": "If a2_bet is rang, her name is carved on the Granary frame beside the party's, and the Empty Sheaf's children serve the bread. If north, she bakes in Kell's Crossing now and the bread tastes of it. If remembers, she tells the story of the nine-year-old who rang Calla.",
+   "consequence": "The baker who paid a Toll gets to feed the people who finished the job.",
+   "later": "Write it into the epilogue.",
+   "fallback": "If the party isn't at a feast, the loaf finds them anyway.",
+   "keywords": "bet ostrow, baker, bread, feast, calla, granary, empty sheaf, aftermath",
+   "when": [
+    {
+     "flag": "a2_bet",
+     "in": [
+      "remembers",
+      "north",
+      "rang"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s28-letters-families",
+   "sessionId": "sb-5c4fc37d597122e9",
+   "title": "The families come up to the Tor",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "The party carried Brother Lull's letters from the Sleeping Hall to the sleepers' families.",
+   "tells": "The Aftermath.",
+   "readAloud": "They come up the hill to the Tor in ones and twos, then in a crowd, each holding a letter. Brother Lull's hand is on every envelope. Some of them are smiling and some of them aren't, and none of them knows yet what you did up there. They wait for someone to come down the path and tell them.",
+   "response": "What the families hear depends on the ending: whether the sleepers wake (lullaby unsung) or not.",
+   "rules": "If the sleepers woke, play one family's reunion. If not, one family asks the party to sit with them at the bedside, and someone has to say why. Either way, the letters were the first word they had in years.",
+   "consequence": "A bag of letters carried across a war comes back as a crowd.",
+   "later": "Write it into the epilogue.",
+   "fallback": "If the party is elsewhere, Brother Lull meets the families, and sends the party one letter: from the families, to them.",
+   "keywords": "letters, brother lull, families, sleepers, sleeping hall, tor, aftermath",
+   "when": [
+    {
+     "flag": "act4_letters",
+     "in": [
+      "carried"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s28-bed-sixty",
+   "sessionId": "sb-5c4fc37d597122e9",
+   "title": "Thale at bed sixty",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "Warden Thale's sister sleeps in bed sixty of the Sleeping Hall.",
+   "tells": "The Aftermath.",
+   "readAloud": "Bed sixty is by the window. Thale sits on a stool that's too small for him, in a coat that's no longer the Court's, holding his sister's hand. He doesn't look up when you come in. “She used to sing,” he says. “Before. I wanted you to know what she sounded like, so I've been trying to remember the tune.”",
+   "response": "What happens depends on the ending: the sleepers woke, or they still sleep.",
+   "rules": "If they woke: she opens her eyes and asks who the strangers are, and Thale says your names. If not: Thale asks the party to help him remember the tune (any character with a musical instrument or the verse, no check), and he hums it at her bedside every day of the epilogue.",
+   "consequence": "A Hushman who changed sides gets the only reward he wanted.",
+   "later": "Write it into the epilogue.",
+   "fallback": "If Thale died, the party finds his stool by bed sixty and his coat folded on it.",
+   "keywords": "thale, sister, bed sixty, sleeping hall, warden, sleepers, wake, song",
+   "when": [
+    {
+     "flag": "act4_thale",
+     "in": [
+      "defected",
+      "stood_down"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s28-strange-ships",
+   "sessionId": "sb-5c4fc37d597122e9",
+   "title": "The three strange ships",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "The storm wall loosened, and three ships came in to Pellmoor from over the sea. The party told Brannagh what to do about them.",
+   "tells": "The Aftermath, at Pellmoor, or when someone asks what comes next.",
+   "readAloud": "There are three ships in Pellmoor harbour, and they are wrong in a way it takes a moment to see: the sails are cut for a different wind. Brannagh stands at the end of the mole with her arms folded. “You decided,” she says. “I did what you said. Now come and see what it got us.”",
+   "response": "The answer they gave decides who is on the quay.",
+   "rules": "Open: the strangers are trading on the quay. Their envoy has a question about bells, because they have bells too. That is the next campaign. Pilots: Brannagh's pilots bring one stranger ashore, a scholar who has a map of the Seam from the other side. Bar: the chain is still up, the ships are waiting offshore, and they have started signalling every night at the same hour.",
+   "consequence": "A choice in Act IV becomes the world after the campaign.",
+   "later": "Next campaign hook. Write it into the epilogue.",
+   "fallback": "If the party isn't at Pellmoor, Brannagh writes: one line, and the line is about the sails.",
+   "keywords": "brannagh, pellmoor, ships, strangers, storm wall, fleet, harbour, next campaign",
+   "when": [
+    {
+     "flag": "act4_brannagh",
+     "in": [
+      "open",
+      "pilots",
+      "bar"
+     ]
+    }
+   ],
+   "effects": []
+  }
+ ],
+ "encounters": [
+  {
+   "id": "enc-s24-p727-third-bend",
+   "sessionId": "sb-dce15a8ce35d16ab",
+   "title": "Haldric holds the third bend (legendary)",
+   "creatures": [
+    {
+     "name": "Ser Haldric Mose, Knight-Commander",
+     "statblock": "sb_haldric_commander",
+     "base": "Knight",
+     "cr": "8",
+     "count": 1
+    },
+    {
+     "name": "Dawn Order Knight",
+     "base": "Knight",
+     "cr": "3",
+     "count": 2
+    },
+    {
+     "name": "Hushman Warden",
+     "statblock": "sb_hushman_warden",
+     "base": "Tough Boss",
+     "cr": "4",
+     "count": 2
+    },
+    {
+     "name": "Hushman",
+     "statblock": "sb_hushman",
+     "base": "Tough",
+     "cr": "1/2",
+     "count": 4
+    }
+   ],
+   "tactics": "Terrain: a 15-foot-wide shelf, the mountain on one side (climb DC 15 Athletics), a 40-foot drop on the other with scree on the outer 5 feet and the old bell-rope rail 10 feet down. Haldric names the strongest melee character and duels them in the middle; the knights hold the uphill end shield to shield; the Wardens stand back with stones out. Objective: get past. Every round after the fifth, Maudrin gains a round at the stones.",
+   "exit": "Haldric yields at Bloodied if he hears the truth and fails the save, when he sees the Key in the party's hands, or at 0 HP (alive unless the party chooses otherwise); the knights stand down when he does and the Wardens fall back up the road. Anyone pushed over catches the rail on a DC 13 Dexterity save.",
+   "scale": "Written for four level-10 characters as the road fight before the summit. Leave out the knights if Rook won the oath-duel; add two Wardens for a longer fight.",
+   "when": [
+    {
+     "flag": "haldric",
+     "in": [
+      "knight",
+      "disgraced"
+     ]
+    },
+    {
+     "flag": "maudrin",
+     "in": [
+      "summit"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "enc-s24-p727-tristan-stand",
+   "sessionId": "sb-dce15a8ce35d16ab",
+   "title": "Tristan holds the ring of stones (legendary)",
+   "creatures": [
+    {
+     "name": "Tristan Vesk, Acting Chancellor",
+     "statblock": "sb_tristan_acting",
+     "base": "Spy",
+     "cr": "9",
+     "count": 1
+    },
+    {
+     "name": "Hushman Warden",
+     "statblock": "sb_hushman_warden",
+     "base": "Tough Boss",
+     "cr": "4",
+     "count": 3
+    },
+    {
+     "name": "Hushman Sergeant",
+     "statblock": "sb_hushman_sergeant",
+     "base": "Bandit Captain",
+     "cr": "2",
+     "count": 2
+    },
+    {
+     "name": "Hushman",
+     "statblock": "sb_hushman",
+     "base": "Tough",
+     "cr": "1/2",
+     "count": 6
+    }
+   ],
+   "tactics": "Tristan stays behind the Wardens and spends legendary actions on Under Seal. Two Wardens step onto socket-stones to seal the stairs (one tick per round both stand; four ticks closes them); the Sergeants guard those two; the Hushmen screen the stair mouth. Socket-stones: AC 17, 30 HP, or Strength DC 16 to lever one out.",
+   "exit": "Taking his seal breaks the Hushmen (DC 13 Wisdom or they fall back). Tristan bargains at Bloodied and surrenders when alone. If the stairs seal, the fight ends and the party goes down the foundry chute.",
+   "scale": "Written for four level-10 characters. Remove the Sergeants for a lighter fight; add a Warden for five.",
+   "when": [
+    {
+     "flag": "maudrin",
+     "in": [
+      "captured",
+      "dead"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "enc-s26-p727-ysh-lair",
+   "sessionId": "sb-2fce596a41a06436",
+   "title": "Maudrin at the Seventh Bell (lair and phases)",
+   "creatures": [
+    {
+     "name": "Maudrin Vesk at the Seventh Bell",
+     "statblock": "sb_keeper_at_ysh",
+     "base": "Archmage",
+     "cr": "14",
+     "count": 1
+    },
+    {
+     "name": "Hushman Warden",
+     "statblock": "sb_hushman_warden",
+     "base": "Tough Boss",
+     "cr": "4",
+     "count": 3
+    },
+    {
+     "name": "Hushman",
+     "statblock": "sb_hushman",
+     "base": "Tough",
+     "cr": "1/2",
+     "count": 4
+    }
+   ],
+   "tactics": "Maudrin walks the worn ring (20 feet round the bell) toward Ysh, talking; she needs three turns beside the bell with the Key out to strike. The Wardens screen her and hold their stones near casters; the Hushmen try to drag fallen characters to the last landing (Maudrin's orders: no killing). Lair actions on count 20 (the Hum Drops, the Worn Ring, the Lullaby Swells); the party's rung bells answer on count 10. Bloodied: the second glove comes off. Terrain: the worn ring, the recess on the bell's far side, the last landing 30 feet from the bell, and the winter-moment figure (harmless; a character who touches it gains Heroic Inspiration, once).",
+   "exit": "She yields when the Key leaves her hand. She never retreats from the shrine. If every character falls, they wake on the last landing and she has struck (s26-maudrin-strikes) or gone with the Key (s26-maudrin-leaves-with-key).",
+   "scale": "Written for four level-11 characters with lair actions in play. Drop the Wardens for three characters or a tired party; add two Wardens for five.",
+   "when": [
+    {
+     "flag": "key",
+     "in": [
+      "maudrin"
+     ]
+    },
+    {
+     "flag": "ysh",
+     "in": [
+      "unstruck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "enc-s27-p727-last-fear",
+   "sessionId": "sb-b2b43775bb66b9c5",
+   "title": "The Last Fear at the seal (hold one minute)",
+   "creatures": [
+    {
+     "name": "The Last Fear",
+     "statblock": "sb_last_fear",
+     "base": "Wraith",
+     "cr": "11",
+     "count": 1
+    },
+    {
+     "name": "Sleepless",
+     "statblock": "sb_sleepless",
+     "base": "Wraith",
+     "cr": "5",
+     "count": 3
+    }
+   ],
+   "tactics": "Objective: the sealer holds the seal for ten uninterrupted rounds. The Fear goes for the sealer with Reach for the Seal and Night Touch; the Sleepless surround the others and gaze. Each round the Fear wears one character's fear (that character has Disadvantage against it, everyone else Advantage). At Bloodied it wears the sealer's face; telling the sealer one true thing the party did together gives them Advantage.",
+   "exit": "The sealed minute ends the fight; the Fear goes out like a lamp and the Sleepless with it. Nobody dies: anyone dropped is Stable. If the seal breaks three times, the sealer may stop and the table may choose another ending; the Fear fades.",
+   "scale": "Written for four level-11 characters, in place of the seven Sleepless of the standard sealing minute. Remove a Sleepless for three characters; add one for five.",
+   "when": [
+    {
+     "flag": "bell_mirel",
+     "in": [
+      "unrung"
+     ]
+    },
+    {
+     "flag": "key",
+     "in": [
+      "party"
+     ]
+    },
+    {
+     "flag": "ysh",
+     "in": [
+      "unstruck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "enc-s27-p727-grey-vault",
+   "sessionId": "sb-b2b43775bb66b9c5",
+   "title": "The grey vault goes wrong (heist fight)",
+   "creatures": [
+    {
+     "name": "The Quiet Engine of the Grey Vault",
+     "statblock": "sb_quiet_engine",
+     "base": "Stone Golem",
+     "cr": "10",
+     "count": 1
+    },
+    {
+     "name": "Hushman Warden",
+     "statblock": "sb_hushman_warden",
+     "base": "Tough Boss",
+     "cr": "4",
+     "count": 2
+    },
+    {
+     "name": "Hushman",
+     "statblock": "sb_hushman",
+     "base": "Tough",
+     "cr": "1/2",
+     "count": 4
+    }
+   ],
+   "tactics": "The Engine stands in the Engine Room before the Key Room door; the Wardens hold the Ledger Hall shutters; the Hushmen run for the alarm. Pulling jars from the Engine's back weakens it (15 HP a jar). Speaking the pass-word stops it. Bloodied, it walks to close the Key Room door (DC 20 Athletics to hold). The alarm clock brings two more Wardens at 4 and Tristan at 6.",
+   "exit": "The Engine never leaves the vault and never pursues past the outer door: the way out is always the door, the jar-chute or the river grate. Hushmen take prisoners, not lives; a captured character is a rescue, not an ending.",
+   "scale": "Written for four level-11 characters as the fight a heist falls into; with two more Wardens it's Moderate, and with Tristan it's High. Remove the Wardens for three characters.",
+   "when": [
+    {
+     "flag": "key",
+     "in": [
+      "court",
+      "tristan"
+     ]
+    },
+    {
+     "flag": "resistance",
+     "in": [
+      "active"
+     ]
+    }
+   ]
+  }
+ ]
+}

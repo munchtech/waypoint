@@ -209,7 +209,7 @@ The boy's a long way back with somebody sensible. Nobody goes near him. Ilam's h
 
 ### Scene 4: The Strike
 
-**Where and why.** [The battle.](play:s23-fight) An hour. Pick your version from the fights section and lay it out.
+**Where and why.** [The battle.](play:s23-fight) An hour. Pick your version from the fights section and lay it out. **Before it, by what they've done:** [steal the board of faces](play:p727-act5-s23-faces-on-the-board) if the Court recorded them, or [walk in unseen](play:p727-act5-s23-nobody-knows-your-faces) if it never did; [the grey paper from Session 1](play:p727-act5-s23-grey-paper) at the carts; [Maudrin's own orders, read to her column](play:p727-act5-s23-orders-read-aloud); ["You were ours"](play:p727-act5-s23-you-were-ours) if they turned on her; [the Blanks as her porters](play:p727-act5-s23-blanks-in-column) if they informed. **Faces from earlier acts:** Isolde's [one true answer](play:p727-act5-s23-isolde-pays) or [what she learned](play:p727-act5-s23-isolde-knows); Orla Gaunt [hunting them](play:p727-act5-s23-gaunt-hunts) or [opening the line](play:p727-act5-s23-gaunt-deserts); [Warden Cobb Stillwell](play:p727-act5-s23-cobb-hunts); [Bree's signal](play:p727-act5-s23-bree-signal); [Thale's company](play:p727-act5-s23-thale-company).
 
 > **SAY:** "The first thing that goes is the wind. You can see the grass moving and you can't hear it. Then the line comes down the hill, all together, like a page turning."
 

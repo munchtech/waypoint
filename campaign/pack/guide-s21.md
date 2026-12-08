@@ -141,7 +141,7 @@
 > **SAY (neither):** "Nothing happens. It's an ordinary afternoon. You can hear a lark. You'd forgotten there were ordinary afternoons."
 
 **Pick one or two:**
-- **Road B, Kessa living:** he picks up a cup, with two fingers, easily. It's a season's ease, and he knows it won't last. "I'll wait at the Hall, rider. Don't be long." Then settle the oath, here or on the way:
+- **Road B, Kessa living:** he picks up a cup, with two fingers, easily. It's a season's ease, and he knows it won't last. "I'll wait at the Hall, rider. Don't be long." Then settle the oath, here or on the way: Before the patrol comes, [the Long Tables, quickly](play:p727-act4-s21-long-tables-quick) decide who rides; and if Bree's a friend, [Garrow meets the daughter he never knew](play:p727-act4-s21-garrow-meets-bree) in the rain.
   - **[Give the Heart back:](play:s21-return-tongue)** the oath's **Kept.** They'll ride at the Strike.
 
 > **SAY:** "Kessa hangs the Heart back on its skull. 'You kept your word.'"
@@ -152,7 +152,7 @@
 
   - **Never swore:** it's a thing between honest people. Ask what's fair.
 - **Road B, Kessa dead:** Yenna asks for it. Nobody's oath binds them. "I'd like one thing of his to be where he left it."
-- **Road A:** Lumen's on her knees. [The whole Cult's stopped humming.](play:s19b-cult-after-mirel) If they weren't convinced, they are now. Brother Lull's going along the rows with a list of names, and where they came from.
+- **Road A:** Lumen's on her knees. [The whole Cult's stopped humming.](play:s19b-cult-after-mirel) If they weren't convinced, they are now. Brother Lull's going along the rows with a list of names, and where they came from. Then [Lull's letters, and the road out](play:p727-act4-s21-letters-home).
 - **Road A, and they swore to Kessa months ago:** somebody rides in from the Ironhorn with one bronze bead. It's the same news: "He says, is it kept?" They know whether it is.
 
 **Go round:** "What does your character do with twenty minutes of this?" The Ringer last.
@@ -167,22 +167,22 @@
 
 > **SAY:** "Grey riders appear on the ridge, a long line, gloves like mirrors."
 
-**What's really going on.** [It's the biggest patrol they've seen.](play:s21-court-patrol-arrives) It was sent to hold the road, and it was sent two days before Maudrin decided to come herself. They want the Ringer and the Heart. They'd rather not kill anybody. Commander Rushe has been told not to come back without one of the two.
+**What's really going on.** [It's the biggest patrol they've seen.](play:s21-court-patrol-arrives) It was sent to hold the road, and it was sent two days before Maudrin decided to come herself. They want the Ringer and the Heart. They'd rather not kill anybody. Commander Rushe has been told not to come back without one of the two. New in 7.27: Cinder Ford shapes this line ([empty cases](play:p727-act4-s21-empty-cases), [a hungry column](play:p727-act4-s21-hungry-column), or [Rushe was ready](play:p727-act4-s21-rushe-was-ready)); with allies on the field, run [the battle in the valley](play:p727-act4-s21-valley-battle).
 
-**Commander Rushe.** Fifty, spare, exact; a scar through one eyebrow. Reads from a paper and hates it. *Lines:* "By order of the Court of Hush: the bell, the Ringer, or the Heart. I'm to ask for all three. I'd settle for the one." · "I've a list of your names. They've spelt yours wrong." · "I'd take a surrender. I'd take it at any point. Please remember that I said so."
+**Commander Rushe.** Fifty, spare, exact; a scar through one eyebrow. Reads from a paper and hates it. *Lines:* "By order of the Court of Hush: the bell, the Ringer, or the Heart. I'm to ask for all three. I'd settle for the one." · "I've a list of your names. They've spelt yours wrong." · "I'd take a surrender. I'd take it at any point. Please remember that I said so." Rushe learned to read from [Ansel Quay](play:p727-act4-s21-ansels-pupil), and there's [more on the back of the paper](play:p727-act4-s21-a-list-of-nights).
 
 **If they…**
 - **Talk:** Influence, Persuasion DC 17, once. A success doesn't send Rushe home. It buys the thing they asked for: ten minutes, or the wounded left alone, or the Hall untouched.
 - **Give up the Heart:** they'll go. Write it down. [It can be won back at the Strike:](play:s23-recover-thrane) tell them so. (Mirel's is [the same](play:s23-recover-mirel).)
 - **Give up the Ringer:** the Ringer goes to jail and lives, and there's a rescue.
-- **Use a friend:** the Ironhorn (oath kept, or Yenna alone), or the Cult's circle, or the Bellwrights with Corin, can break the line. **An ally takes an objective, never a kill:** Yenna's riders drive off the Knights' horses; the Cult links hands across the road; Corin's hounds open every lead case in the rear rank.
+- **Use a friend:** the Ironhorn (oath kept, or Yenna alone), or the Cult's circle, or the Bellwrights with Corin, can break the line. **An ally takes an objective, never a kill:** Yenna's riders drive off the Knights' horses; the Cult links hands across the road; Corin's hounds open every lead case in the rear rank. If Warden Thale came over, [he walks out to Rushe](play:p727-act4-s21-thale-and-rushe); on road A he may be [in Rushe's line](play:p727-act4-s21-thale-in-the-line). A Dawn Order knight may wear [Rook's ribbon](play:p727-act4-s21-rooks-ribbon), and turned Blanks [stand in front of the grey line](play:p727-act4-s21-blanks-in-the-line).
 - **Run:** there's one track. Horses are faster. They lose the tail of the party unless somebody holds the narrow place. Who?
 - **Hide:** group Stealth, DC 14, in a valley in broad daylight. With rain, or with mist, Advantage.
 - **Fight:** see below. Surrender's offered before, and once in each round.
 
 **Bring it back.** Rushe, between sentences, wipes rain off the list with a thumb. (If it's not raining, dust.)
 
-**How it ends.** Three Wardens down, or a Heart handed over, or the party gone. Rushe looks at the paper, and folds it up very small.
+**How it ends.** Three Wardens down, or a Heart handed over, or the party gone. Rushe looks at the paper, and folds it up very small. Then [Rushe can't go back](play:p727-act4-s21-rushe-cant-go-back), or [carries the party's word home](play:p727-act4-s21-rushe-carries-word).
 
 ### Scene 5: Maudrin is coming
 

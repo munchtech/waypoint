@@ -78,14 +78,14 @@
 
 > **SAY:** "The forest drips. Everywhere, glass is turning back into bark and leaf, and people are stepping out of their own winters with their arms still raised, asking each other's names."
 
-**What's really going on.** There are ninety-odd people who haven't eaten since 1082. Yara has a kitchen and no plan, which is a first. [Helping them is the whole scene.](play:s15-help-stilled)
+**What's really going on.** There are ninety-odd people who haven't eaten since 1082. Yara has a kitchen and no plan, which is a first. [Helping them is the whole scene.](play:s15-help-stilled) That first night, [read the Roll](play:p727-act3-s15-reading-the-roll) at the long table if they kept it, and if they raised the Warm House, [it holds them all](play:p727-act3-s15-warm-house-thaw).
 
 **Go round the table. Ask each player: "One person. What do they need, and what do you do?"** Take whatever they say, let it work, and give Heroic Inspiration for anything that costs them.
 
 **Who they might meet:** a tall woman who can't stop apologising; a boy with a fishing rod; two brothers who want to know who won; a baker; a nun of the Ninefold (Brother Ewin's friend Sister Corrow); Joss Arrand with his bucket, if he was calmed in Session 11.
 
 **If they…**
-- **[Organise it:](play:s15-help-stilled)** Yara's camp as a hall, Wyn and Maren as guides, Kell's Crossing bread if Calla rang. It earns their trust.
+- **[Organise it:](play:s15-help-stilled)** Yara's camp as a hall, Wyn and Maren as guides, Kell's Crossing bread if Calla rang. It earns their trust. If Calla rang with its Heart left in the bell, [Hobb's cart comes north](play:p727-act3-s15-calla-cart).
 - **Are in a hurry:** Yara takes charge. "Coin and one promise. Come back."
 - **The child asks for her mother.** Let the table decide who tells her, and what. Don't rush. Her mother isn't among the Stilled. Her name was on a ribbon that Maren's family never found.
 - **[The Stilled remember them badly:](play:s15-win-back-the-stilled)** if trust is wary, a woman steps out of the winter: "You. You woke my husband with fire." Read it, and let them answer. Influence DC 17, with advantage if Maren or a Stilled they saved vouches.
@@ -93,7 +93,7 @@
 
 > **SAY:** "'The *Brightwater* was moored at a river mouth, west of here, under a sky full of weather.' The bosun looks at the clear, still air. 'Where did the weather go?'"
 
-- **[Promise them passage:](play:s15-brightwater-crew)** it'll take Brannagh Wick's pilots and a captain who'll carry them. Influence DC 15 on a Baldurian factor or the Corvane Venture. Venn will ask for nothing and want everything. If they show Vell's badge, it counts as his word; the crew follow whoever holds it. Let the player who's holding it say what they promise.
+- **[Promise them passage:](play:s15-brightwater-crew)** it'll take Brannagh Wick's pilots and a captain who'll carry them. Influence DC 15 on a Baldurian factor or the Corvane Venture. Venn will ask for nothing and want everything. If they show Vell's badge, it counts as his word; the crew follow whoever holds it. Let the player who's holding it say what they promise. If Pellmoor changed or was evacuated, see [passage for the Brightwater](play:p727-act3-s15-brightwater-passage).
 - **If somebody offers Venn's agents:** they'd pay well to show the crew in Athkatla. Vell gets to hear that. He says no. "We're not a fair."
 - **Won't take them on:** they set out south alone, and Isolde's Hushmen arrest them at Kell's Crossing. Say so.
 
@@ -107,7 +107,7 @@
 
 > **SAY:** "The woman who steps forward is Maren Talla, thin and upright, with the dust of four centuries in her hair. 'We have a request,' she says. 'And a debt we would like to repay.'"
 
-**What's really going on.** [The Stilled have a voice.](play:s15-stilled-emissary) They want food, shelter and somewhere to go. They'll walk to the Tor when the time comes, if trust is earned, and carry the Sexton's story. If trust is wary they want amends first. Influence DC 15 then; none if it's earned.
+**What's really going on.** [The Stilled have a voice.](play:s15-stilled-emissary) They want food, shelter and somewhere to go. They'll walk to the Tor when the time comes, if trust is earned, and carry the Sexton's story. If trust is wary they want amends first. Influence DC 15 then; none if it's earned. First they may want to judge the man who froze them: [the Thaw Tribunal](play:p727-act3-s15-the-tribunal), or [the empty chair](play:p727-act3-s15-empty-chair) if the Court has him.
 
 **Maren.** *Lines:* "I've been told. I should like to hear it from you. What year is it?" · "We don't want to be a wonder. We want to be neighbours." · "We'll walk. Slowly. Tell us which road." · "He asked me to forgive him. I said I'd think about it. I've had practice thinking."
 
@@ -123,7 +123,7 @@
 
 ### Scene 3: What a lovely thaw
 
-**Where and why.** The south track, at the edge of the camp. Yara's at their back, and Maren's. Isolde comes with a Sergeant and four Hushmen.
+**Where and why.** The south track, at the edge of the camp. Yara's at their back, and Maren's. Isolde comes with a Sergeant and four Hushmen. The evening before, a bold party can [lift the envoy's orders](play:p727-act3-s15-envoys-satchel) from her camp.
 
 > **SAY:** "She's on foot, which she never is, with her skirt pinned up out of the mud and a Sergeant two paces behind. She looks at the fires, the table, the people. Then she looks at you, and smiles, the one that reaches her eyes."
 
@@ -131,7 +131,7 @@ Then, unless she's their informant or Tristan came instead, she says the plan's 
 
 > **SAY (Isolde):** "What a lovely thaw. I'm told you have something of ours. The Frost Heart, let us say. Give it to us, and the Court will forget your little interference. Refuse, and the Court will remember it very precisely."
 
-**What's really going on.** She's alone in the north, she doesn't want a fight, and she's frightened of what these people did. She'll leave if they refuse, and remember everything.
+**What's really going on.** She's alone in the north, she doesn't want a fight, and she's frightened of what these people did. She'll leave if they refuse, and remember everything. At noon she may raise [their papers](play:p727-act3-s15-papers), [which of them rang it](play:p727-act3-s15-faces-unknown), or, if the Tithe is running short, [the Stilled as a Tithe](play:p727-act3-s15-tithe-is-short). One of her Hushmen [heard the bell](play:p727-act3-s15-hushman-who-heard); if Ilam died, [his name comes up](play:p727-act3-s15-ilams-name).
 
 **Isolde.** Silk over mail, two sugars in a travelling cup, kind when nobody's looking. *Lines:* "You've made such a mess. It's charming." · "I'm not here to be clever, darling. I'm here because it's *cold*." · "Put it in my hands, and it stops being your problem. I'd love it if it stopped being your problem." · If they mention her son: "Leave my son out of this, or I'll put you in it."
 

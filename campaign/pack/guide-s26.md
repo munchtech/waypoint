@@ -110,7 +110,7 @@ Say to that player, "What do you feel?" Then read them, word for word, what they
 
 ### Scene 2: Her hand is shaking
 
-**Where and why.** *If she's got the Key.* She's been here an hour. She hasn't done it.
+**Where and why.** *If she's got the Key.* She's been here an hour. She hasn't done it. **For the legendary version,** run [Maudrin at the Seventh Bell](play:p727-act5-s26-ysh-lair): lair actions, two phases, and the bells they rang answering on count 10 (THE ROAD UP AND THE HUSH SHRINE, AS LAIRS has the room). If they read Edda's diary in Session 5, she knows: [the ribbon had moved](play:p727-act5-s26-the-ribbon-had-moved).
 
 > **SAY:** "Maudrin stands beside the bell with the Key raised. 'Let me seal it, and the world continues. Take another step, and I will choose what follows.' Her hand is shaking."
 
@@ -177,7 +177,7 @@ Say to that player, "What do you feel?" Then read them, word for word, what they
 
 ### Scene 4: What's on the table
 
-**Where and why.** [They're standing at the bell with the Key.](play:s26-the-choice) Nothing's chasing them. **This is the scene.**
+**Where and why.** [They're standing at the bell with the Key.](play:s26-the-choice) Nothing's chasing them. **This is the scene.** Check what they carry: [Edda's Notes](play:p727-act5-s26-edda-notes) open at the right page; [Corin's hammer](play:p727-act5-s26-corins-hammer) if he's dead; [the rising note](play:p727-act5-s26-rising-note) if they learned Maren's second verse.
 
 > **SAY:** "The bell is vast and blank, its surface like the face of a sleeping god. You stand before it with the Key in your hands. The lullaby is still there, very faint, asking you to be quiet. Your choice is the only one left in the world."
 

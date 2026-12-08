@@ -64,11 +64,11 @@
 > **SAY:** "Last time, a man who broke the world told you he was sorry, and gave you the bell's Heart. *(Say what they did about him.)* He asked you not to ring the Spire without it. You've carried it since yesterday, and it's so cold that nobody has been able to hold it for long. Look up. That's the Spire."
 
 - **Then hand it over:** "Who's carrying the Heart today, and what have you wrapped it in?"
-- **If Isolde's lot is close:** Yara points south-east. Smoke, one thin line of it. "That's a day off. They don't light fires unless they want you to see."
+- **If Isolde's lot is close:** Yara points south-east. Smoke, one thin line of it. "That's a day off. They don't light fires unless they want you to see." If she owes them from the masque, she lit it for them: [the fire she lit](play:p727-act3-s14-the-fire-she-lit). If she won the masque game, a rider brings [a letter from home](play:p727-act3-s14-letter-from-home) instead.
 
 ### Scene 1: The foot of the Spire
 
-**Where and why.** The middle of the glass forest. They see the whole climb before they start.
+**Where and why.** The middle of the glass forest. They see the whole climb before they start. If Aurelie is their ally, [the Dawn Mission reaches the Spire](play:p727-act3-s14-dawn-mission) here.
 
 > **SAY:** "A spire of ice rises from the centre of the glass forest like a frozen fountain. Inside it the bell hangs motionless, locked in frost. Every breath you take freezes on the air. The bell is singing, so softly you hear it only in your teeth."
 
@@ -97,7 +97,7 @@
 
 **Where and why.** Two hundred feet of ice. Three checks. Each one is a place they stop.
 
-**What's really going on.** [It's hard, and it isn't a puzzle.](play:s14-climb) The ice stair is broken in two places and stops short of the top; each gap is one of the three checks. They go as a rope team, or one by one. Ask each time: who's roped to whom, and who's Helping? Say the fall before they risk it.
+**What's really going on.** [It's hard, and it isn't a puzzle.](play:s14-climb) The ice stair is broken in two places and stops short of the top; each gap is one of the three checks. They go as a rope team, or one by one. Ask each time: who's roped to whom, and who's Helping? Say the fall before they risk it. A shout or a Thunder spell on the stair starts [the rimeslide](play:p727-act3-s14-rimeslide).
 
 > **SAY (the first third):** "At sixty feet you pass the first of them: a man with his hand on the rail, looking up. Somebody has tied a red ribbon round his wrist. The wood has vanished under you, and from here it looks like a lake."
 
@@ -118,7 +118,7 @@
 
 **Bring it back.** The frost on the nearest pane has a face-sized clear spot in it. Somebody's breath has been on the other side. Four hundred years of it.
 
-**How it ends.** At least one of them is standing under the bell with the Heart.
+**How it ends.** At least one of them is standing under the bell with the Heart. If the pack isn't broken yet, [the Rime-Mother holds the crown](play:p727-act3-s14-crown-fight) first.
 
 ### Scene 3: The bell
 
@@ -126,7 +126,7 @@
 
 > **SAY:** "Nobody's put a hand on it since the night it stopped. The rope's still there, stiff as a rod. The hook is empty. The Heart is humming in your hands, and you can feel it leaning."
 
-**What's really going on.** The one with the Heart can ring. They can't do it without the Heart, and they can't do it without agreeing to pay.
+**What's really going on.** The one with the Heart can ring. They can't do it without the Heart, and they can't do it without agreeing to pay. Anyone who learned Maren's second verse can [sing it whole](play:p727-act3-s14-sing-it-whole) as it rings; if Yara climbed with them, [Teo's laugh](play:p727-act3-s14-teos-laugh) belongs up here.
 
 **Say it out loud, to the player who'll do it, and then wait.**
 
@@ -152,7 +152,7 @@
 
 > **SAY:** "The bell rings once. The sound is high and thin and clear, like a single thread of ice pulled across the sky. The frost on the Spire cracks. The glass trees hum. Everywhere in the forest, something begins to move. The winter is going. Not all at once, but slowly, like a tide turning back."
 
-**What's really going on.** The Toll lands after this. Let them have the thaw first.
+**What's really going on.** The Toll lands after this. Let them have the thaw first. When the stair starts to drip, run [the melt-run](play:p727-act3-s14-melt-run), or, if the Tidewarden is sworn to them, [he rows them over the thaw](play:p727-act3-s14-tidewarden-melt). At the first dawn, if Vaer has rung, [Vaer answers from the south](play:p727-act3-s14-vaer-answers).
 
 **Then the Toll.** Ask the Ringer to close their eyes, if they like. Then tell them, plainly and kindly, what's gone. Say it as something missing, not as something stolen.
 

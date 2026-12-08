@@ -1,5 +1,7 @@
 # The Seventh Bell: is it fun? (audit of revision 7.17)
 
+*Superseded: the 7.27 audit, with blind re-scores, is in [campaign-audit-7.27.md](campaign-audit-7.27.md).*
+
 *Method: required files read in full, the rest skimmed; 525 plays and 51 encounters counted from the act JSON. "Never read" means no play's `when` checks the flag, so Foresight never surfaces it.*
 
 ## Verdict

@@ -131,10 +131,10 @@
 > **SAY:** "The Leader is on her knees. 'It sounded like someone loved it. We had forgotten.'"
 
 - **Wat and Pip.** Bed two hundred and twelve. She's dreaming, and she's laughing at it. Pip puts her shoes on the floor beside the bed, side by side, for when. [They can have a minute with her now,](play:s16b-wake-a-sleeper) and it's easier: no check.
-- **Brother Lull.** He's got his list. Every name, every village. He asks the party to carry copies. "So someone *comes*." Letters home for hundreds of people: it's a good thing to have in Act V.
+- **Brother Lull.** He's got his list. Every name, every village. He asks the party to carry copies. "So someone *comes*." Letters home for hundreds of people: it's a good thing to have in Act V. [Carrying Brother Lull's letters home](play:p727-act4-s19b-letters-home) is a real quest now. If somebody sang Tam's third line on the Mere, [the oldest sleeper is carried down to it](play:p727-act4-s19b-rest-your-oar).
 - **Page two hundred and six.** It shuts its book, and it's crying ink. "That is what we were *for*," says the Librarian.
 - **The stones.** The little lights are going up, one at a time, like sparks off a fire.
-- **Lie down in the grass.** Anyone who sleeps now dreams, and it's theirs. (Not if the Hush has their dreams. Then somebody sits with them.) It counts as a Short Rest.
+- **Lie down in the grass.** Anyone who sleeps now dreams, and it's theirs. (Not if the Hush has their dreams. Then somebody sits with them.) It counts as a Short Rest. If the Hush has someone's dreams: [awake in a dreaming Hall](play:p727-act4-s19b-awake-in-a-dreaming-hall); if they kept them: [a dream of somebody from the road behind you](play:p727-act4-s19b-a-dream-of-your-own). If they sang the Cantor's verse at Pellmoor, [the sleepers are humming it](play:p727-act4-s19b-the-hall-hums-the-verse).
 
 **Go round the table:** "What does your character do with half an hour of hope?" Ask the Ringer last. If their fear turns up, play it gently.
 
@@ -153,7 +153,7 @@
 **Warden Thale.** Quiet, tidy, tired; takes his helmet off to talk. *Lines:* "Which of you rang it? No. Don't tell me yet. Once you've told me I've got to do something." · "I'll have the Heart, and I'll have the Ringer. I'd like to do it in that order, with nobody lying down." · If they're kind about the sleepers: "Is there… do you know who's in sixty?"
 
 **If they…**
-- **Take him to bed sixty:** he goes, with two men. She's smiling. He stands there for as long as you like. **He still has an order.** But he'll give them until sunset before he remembers it, if they ask. Influence, Persuasion DC 16, or no roll if Lull shows him her socks.
+- **Take him to bed sixty:** he goes, with two men. She's smiling. He stands there for as long as you like. **He still has an order.** But he'll give them until sunset before he remembers it, if they ask. Influence, Persuasion DC 16, or no roll if Lull shows him her socks. New in 7.27: run it as [a three-round contest](play:p727-act4-s19b-bed-sixty-contest). He can [stand his company down](play:p727-act4-s19b-thale-stands-down) or [come over](play:p727-act4-s19b-thale-defects); if he puts his helmet on, [the stretchers](play:p727-act4-s19b-the-stretchers). Orla Gaunt may be in his company: [she's done this before](play:p727-act4-s19b-gaunt-stood-down-once) or [she asked for this posting](play:p727-act4-s19b-gaunt-asked-for-this).
 - **Lie about who rang:** Deception against his Insight, at Disadvantage: the Ringer's got honey-coloured light in their hair, and it won't brush out.
 - **Give up the Heart:** he'll take it, and he'll look away while the Ringer leaves. Write it down.
 - **Give up the Ringer:** it's a real choice. The Ringer goes to jail and lives; you've got a rescue for next session.
@@ -175,7 +175,7 @@
 
 **If they…**
 - **Ask what's next:** east. [A thane with black hands,](play:s20-brassfall-second) and a bell in a hole in the ground.
-- **Want to leave somebody here:** Lull'll have them. There's a bed, if they're tired. (There's always a bed.)
+- **Want to leave somebody here:** Lull'll have them. There's a bed, if they're tired. (There's always a bed.) If they reached the shrine in Session 18B, [the voice from the shrine says thank you](play:p727-act4-s19b-the-shrine-answers) as they go.
 - **[Ask the Cult to stand with them:](play:s22-ally-cult)** if they've ceased, yes. Lumen's asleep. Nod says it for her. "I'd like to. I'd forgotten that I could like to."
 - **Listen at the stair:** "Thank you," it says, in nobody's voice. Then, "Be quiet now."
 

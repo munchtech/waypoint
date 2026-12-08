@@ -12,7 +12,7 @@
 - **The duel:** did Rook or Haldric win? It decides who guards the Belfry and whether the Dawn Order helps or hunts.
 - **Vaer's Heart:** still in the armory, or did they take it in Session 6? Ossa's may hang beside it.
 - **Did they leave last night?** If they left by the north gate in Session 8, skip Scenes 1 and 2 and start on the road.
-- **Aurelie:** with them, on the terraces, or under arrest?
+- **Aurelie:** with them, on the terraces, or under arrest? 7.27: if she's under arrest, she's in [the Belfry cells](play:p727-act2-s09-belfry-cells).
 - **Jonah and Ilam:** together, apart, or not yet met?
 - **The Tithe Clock:** at 6 there's a checkpoint on every road, and the gate is the Gate Sweep.
 - **Bells rung so far:** count them. It sets the weight of the next Toll.
@@ -35,7 +35,7 @@
 
 **Rules you'll use tonight, in plain words (D&D 2024):**
 - **The armory grille:** Dexterity (Sleight of Hand) with Thieves' Tools, DC 17. The yard: Stealth DC 15. Pass without Trace makes the yard easy; the lock is still a lock.
-- **The chains on the bell:** Rook's chain-key opens them; or Thieves' Tools DC 17; or break three chain-stones (AC 12, 10 HP each), which is loud.
+- **The chains on the bell:** Rook's chain-key opens them; or Thieves' Tools DC 17; or break three chain-stones (AC 12, 10 HP each), which is loud. 7.27: the bell chamber has [lair actions](play:p727-act2-s09-belfry-lair) if it comes to a fight.
 - **The Toll warning:** before any ringing, say what kind of thing it takes and how heavy, never exactly what. Weight: 0 to 1 bells already rung is Heavy, 2 to 3 is Grievous, 4 to 5 is Ruinous. Wait for a yes. You choose what's lost after it rings. Children never ring, and an absent player's character never pays.
 - **The Silence Warrant:** any Hushman may arrest the Ringer on sight in a Court city. A bluff about the Ringer is 2 harder.
 - **The gate:** Group Stealth DC 15 through the drains; Deception DC 17 to bluff a search (+2 if Sergeant Cole remembers them from Session 4).
@@ -91,12 +91,12 @@
 - **[Steal Vaer's Heart:](play:s09-steal-vaer)** Stealth DC 15 across the yard, Thieves' Tools DC 17 on the grille. A quiet job never meets the knights, unless they climb straight up to ring. Haldric (or Rook's quartermaster) finds the gap by the second hour.
 - **[Take Ossa's too,](play:s09-steal-ossa-too)** if it hangs beside it: no further roll. It hums once, very low.
 - **[Ask Rook for a loan:](play:s09-rook-loans-vaer)** Influence DC 15. She "misplaces" the key for the night and brings her knights down from the chain-room.
-- **Go up to ring:** the chain-room knights, unless Rook cleared the stair or they carry Rook's writ (see the fights below). Then the chains.
+- **Go up to ring:** the chain-room knights, unless Rook cleared the stair or they carry Rook's writ (see the fights below). Then the chains. 7.27: on the way, [empty the Belfry cells](play:p727-act2-s09-belfry-cells).
 - **[Ring Vaer:](play:s09-ring-vaer)** warn the Ringer: "Vaer will take a memory of a beginning from you, and it will be *(the weight)*." Never say which. Wait for a yes. If they decline, the bell doesn't ring and nothing is taken. After it rings, you choose the memory: a dawn they loved or, for someone who never saw one, a hoped-for beginning. Then read:
 
 > **SAY:** "The bell cracks the grey like a knife through glass. For one heartbeat the cloud tears open, and a line of gold falls across the terraces. Every person in the city looks up. The opening widens. For this one day, sunlight reaches every terrace."
 
-- **After it rings:** one whole day of real sun, and then a real dawn every morning for a year. Dawn-based abilities are at full strength today. The Ringer has a Silence Warrant. If Aurelie is in the city, [she's on the terraces singing](play:s09-aurelie-on-the-terraces) within the hour.
+- **After it rings:** one whole day of real sun, and then a real dawn every morning for a year. Dawn-based abilities are at full strength today. The Ringer has a Silence Warrant. If Aurelie is in the city, [she's on the terraces singing](play:s09-aurelie-on-the-terraces) within the hour. 7.27: they can [leave the Heart in the bell](play:p727-act2-s09-leave-vaer-in-bell).
 
 **Bring it back.** Down in the yard, a horse that has never seen the sun stamps and whinnies at it. Somebody in the barracks starts to laugh.
 
@@ -116,7 +116,7 @@
   - *Wren's drains* under the Seaward Market: Group Stealth DC 15, one wet hour.
   - *Ilam's roster:* it names the shift whose Sergeant takes gold.
   - *A night crossing* under Pass without Trace.
-  - *Bluffing the search:* Deception DC 17, +2 if Sergeant Cole remembers them.
+  - *Bluffing the search:* Deception DC 17, +2 if Sergeant Cole remembers them. 7.27: [Cole at the gate](play:p727-act2-s09-cole-at-gate): if he owes them he doesn't see them; if he holds a grudge he searches them himself.
   - If every plan fails and Rook won, she rides out "on patrol" with the party as her escort.
 - **[Lie low](play:s09-lie-low)** two nights in Bet's attic, the Dawn Mission's cellar or Rook's barracks. The searches end; the Tithe Clock goes up 2. Use the time for Lysse, or Ilam finding Jonah. If the clock is near 6, Bet says, "You can't stay. They're counting."
 - **[Are spotted by the Warrant:](play:s09-warrant-arrest)** run it as a chase. Hushmen grapple for the Ringer and the Heart. The Dawn Order stands aside if Rook won and joins in if she lost. Hide in a crowd (Group Stealth DC 15), leave by the drains, or fight (the Gate Sweep, scaled down). If it turns grim, Rook rides across the terraces with six knights.
@@ -124,7 +124,7 @@
 - **Jonah and Ilam,** if still apart: [Ilam comes to Bet's door](play:s09-jonah-bakery) with his gloves off. Or [they fetch Jonah from the Hall](play:s09-free-jonah): a forged transfer (Deception or Forgery Kit DC 16) or Ilam's key, Stealth DC 15; Tithe Clock +1. Jonah is never shown in danger.
 - **[Go back for the jars](play:s09-second-vault-visit)** with Ilam's key, if they skipped [the Tithe-works](play:s08-tithe-works) in Session 8: no roll at the door; Hushmen pass every ten minutes (Stealth DC 15 to wait in the shadows); Tithe Clock +1. Mara Bray's jar can leave in a satchel; only she can open it.
 
-**Bring it back.** The gate bell clangs once for a shift change, and every Hushman on the road turns to look at it. Ask: "Who moves now?"
+**Bring it back.** The gate bell clangs once for a shift change, and every Hushman on the road turns to look at it. Ask: "Who moves now?" 7.27: if the Blanks trust them, [they sit down at the north gate](play:p727-act2-s09-blanks-sit-down); [Sergeant Gaunt](play:p727-act2-s09-gaunt-at-gate) may be there too.
 
 **How it ends.** They're through the gate and on the North Road.
 
@@ -153,16 +153,16 @@
 
 **What's really going on.** Calla is the bell of the harvest. Its Toll is a gift, given to someone in need. The village has had nothing to eat but Court grain for years. Nessa Harrow, Ila's mother, lives here.
 
-**People.** The innkeeper of the Empty Sheaf has six children and one coat. Bet, if she came of her own free choice (she's eighty, and decides for herself whether to travel three days), would be the natural one to receive the gift.
+**People.** The innkeeper of the Empty Sheaf has six children and one coat. Bet, if she came of her own free choice (she's eighty, and decides for herself whether to travel three days), would be the natural one to receive the gift. 7.27: [Bet comes north](play:p727-act2-s09-bet-comes-north) if she remembers; [Brother Eld is in the ash fields](play:p727-act2-s09-eld-at-kells) if he fled.
 
 **If they…** [ring Calla:](play:s09-ring-calla) warn the Ringer: "Calla will take a gift from you, given to someone in need, and it will be *(the weight)*." Wait for a yes. After it rings, you name the gift. Then read:
 
 > **SAY:** "The sound is warm and round, and it smells of baking bread. The ash on the fields stirs. Somewhere a child laughs, and a woman begins to cry without knowing why. For one season, the grain comes up green across the plain."
 
-- **After it rings:** one harvest season of bread for everyone. Any character who gives a gift at Kell's Crossing gains Heroic Inspiration, once per session. Decide with them where the Heart goes: left in the frame, or on with the party.
-- **Nessa** comes out to look at the green fields. If anyone says Ila's name, she sits down in the ash. Let it be quiet.
-- **The Court's collectors** will raid the Crossing for the rest of the season and try to take the Ringer. If the party stays, play it out; don't assume it.
-- **If nobody wants to pay,** Bet (if she's with them and remembers) asks to ring it herself. She has paid before.
+- **After it rings:** one harvest season of bread for everyone. Any character who gives a gift at Kell's Crossing gains Heroic Inspiration, once per session. Decide with them where the Heart goes: left in the frame, or on with the party. 7.27: they can [leave the Heart in the frame](play:p727-act2-s09-leave-calla-in-frame); if Aurelie is with them, [she sings over the first harvest](play:p727-act2-s09-aurelie-blesses-harvest).
+- **Nessa** comes out to look at the green fields. If anyone says Ila's name, she sits down in the ash. Let it be quiet. 7.27: if a character promised Ila, [they find her as promised](play:p727-act2-s09-promise-mother-kept); [give Nessa her jar](play:p727-act2-s09-harrow-jar-to-nessa) if they carried it out of the vault.
+- **The Court's collectors** will raid the Crossing for the rest of the season and try to take the Ringer. If the party stays, play it out; don't assume it. 7.27: run it the next day: [defend Kell's Crossing](play:p727-act2-s09-kells-defense), or [the raid](play:p727-act2-s09-kells-raided).
+- **If nobody wants to pay,** Bet (if she's with them and remembers) asks to ring it herself. She has paid before. 7.27: see [Bet rings Calla herself](play:p727-act2-s09-bet-rings-calla).
 
 **Bring it back.** Behind the granary, the green is already ankle-high. A child is eating a stalk of it raw.
 
@@ -270,4 +270,4 @@ Then the last question: **"Which unfinished promise do you carry north?"** Write
 
 **Getting out:** Bet's cart · Wren's drains (Group Stealth DC 15) · Ilam's roster · a bluff (Deception DC 17). Failure is the Gate Sweep, never losing the Heart. Nobody dies in the street.
 
-**Calla:** a gift to someone in need (you name it after). One season of bread; Heroic Inspiration for gifts at the Crossing. **Toll weight:** 0 to 1 rung Heavy, 2 to 3 Grievous, 4 to 5 Ruinous. **Break** after the bell, or after the gate. **Ledger** last, then level 5.
+**Calla:** a gift to someone in need (you name it after). One season of bread; Heroic Inspiration for gifts at the Crossing. **Toll weight:** 0 to 1 rung Heavy, 2 to 3 Grievous, 4 to 5 Ruinous. **Break** after the bell, or after the gate. **Ledger** last, then level 5. 7.27: the collectors come the next day: a two-hour skill challenge (DC 13 each), then two waves.

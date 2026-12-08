@@ -10,7 +10,7 @@
 
 **Check the world state first.** Five facts change tonight:
 - **Thrane's Heart:** do they have it? If not, the first scene is getting it. Go back to [Yenna](play:s17a-yenna-smuggles) or [the duel](play:s17a-duel-kessa).
-- **Kessa's oath:** sworn, or not? Read the exact words in the Bargain log.
+- **Kessa's oath:** sworn, or not? Read the exact words in the Bargain log. Never sworn? See [the storm keeps it](play:p727-act4-s19a-the-storm-keeps-it) for Scene 5.
 - **Kessa:** alive, or dead? If he's dead, use [the quieter ringing](play:s19a-ring-thrane-kessa-dead).
 - **Who won the duel in Act III: Haldric or Rook?** It decides which strike force comes up the road.
 - **How many bells have they already rung?** That sets the Toll's weight: none or one, **Heavy**; two or three, **Grievous**; four or five, **Ruinous.**
@@ -78,9 +78,9 @@
 **What's really going on.** The bell wants its Heart, the way a tooth wants its socket. Whoever's carrying it can feel it pull, and can put it down any time they like.
 
 **If they…**
-- **Carry Old Garrow's lamp:** he's out of it and floating ahead before anyone can stop him. *Lines:* "Mind your feet. I dug that. Mind that one as well, I dug it *badly.*" · "Four hundred years. You might wash your hands first."
+- **Carry Old Garrow's lamp:** he's out of it and floating ahead before anyone can stop him. *Lines:* "Mind your feet. I dug that. Mind that one as well, I dug it *badly.*" · "Four hundred years. You might wash your hands first." If the lamp's on Kessa's Heart-Hall pole, [Kessa takes it down himself](play:p727-act4-s19a-kessa-gives-back-the-lamp).
 - **Want to check it's safe:** Study, Arcana DC 13. The shaft's going to be hit by lightning, several times, about a second after the bell. The ledge is the safe place. It was built for it.
-- **Bring Kessa down with them:** he stops at the last turn. He can't go nearer; his hands are sparking. He sits on a step. "Go on. I'll hear it from here."
+- **Bring Kessa down with them:** he stops at the last turn. He can't go nearer; his hands are sparking. He sits on a step. "Go on. I'll hear it from here." If Corin died at the foundry, [Fen, Odile and Peal push through the riders](play:p727-act4-s19a-apprentices-come-to-hear) to hear the bell he never did.
 - **Put off deciding who:** let them. The bell hums at each of them in turn, a different note. Ask each player what their character hears in it.
 
 **Bring it back.** Somebody's coins slide out of their purse, across the ledge, and stop in a neat line under the bell.
@@ -125,7 +125,7 @@
 
 > **SAY:** "Two hundred people are standing in the rain with their mouths open. A child's holding out both hands and crying, because it's cold, and it won't stop landing on her. Somebody's grandmother has got down off her horse and is lying on her back in a puddle, in her good coat, laughing."
 
-**What's really going on.** For one hour nobody's fighting anyone. Kessa's sickness eases; for a season he'll have his hands.
+**What's really going on.** For one hour nobody's fighting anyone. Kessa's sickness eases; for a season he'll have his hands. New in 7.27: the rain fills [the forty pairs of boots](play:p727-act4-s19a-rain-in-the-boots) on the Brass Road; if Bree's a friend, [Garrow meets the daughter he never knew](play:p727-act4-s19a-daughter-he-never-met); and that evening [the Long Tables](play:p727-act4-s19a-long-tables) decide whether the Ironhorn ride in Scene 4.
 
 **Kessa.** *Lines:* "Look at that. *Look* at it. I'd have paid twice." · He picks up a cup, with two fingers, easily, and drinks rain out of it. · "Two days, rider. I'll wait two days for it. Then I'll start to wonder."
 
@@ -135,7 +135,7 @@
 - **Dance, race, drink, sleep:** let them, and give Heroic Inspiration to whoever makes the table smile.
 - **Stay with the Ringer:** ask what they say. Don't hurry.
 - **Ask what it means for the mines:** the Shafts'll flood, and the ore will wash down the hillsides. People can pick it up. It's good news and it's dangerous.
-- **[Meet the courier:](play:s19a-news-from-pellmoor)** Tamsin Reed, up from the coast, mud to the knees. The storm at sea's broken up.
+- **[Meet the courier:](play:s19a-news-from-pellmoor)** Tamsin Reed, up from the coast, mud to the knees. The storm at sea's broken up. She carries [Brannagh's letter](play:p727-act4-s19a-tamsins-letter) about how Pellmoor looks now, and Brannagh wants an answer: [open the harbour](play:p727-act4-s19a-answer-open), [send the pilots out](play:p727-act4-s19a-answer-pilots), or [chain it](play:p727-act4-s19a-answer-bar).
 
 > **SAY (Tamsin):** "The sea opened. Three ships came in on the tide, none flying a Corvane flag."
 
@@ -151,7 +151,7 @@
 
 > **SAY:** "Under the first rain in four hundred years, a line of grey riders comes up the Brass Road, and their gloves are dry."
 
-**What's really going on.** [They want the Heart, not a massacre.](play:s19a-strike-force) Warden Ostrel rides out alone first, and asks for it nicely.
+**What's really going on.** [They want the Heart, not a massacre.](play:s19a-strike-force) Warden Ostrel rides out alone first, and asks for it nicely. New in 7.27: if the Ironhorn [ride with the party](play:p727-act4-s19a-moot-ride) (or [half of them do](play:p727-act4-s19a-moot-split)), run this as [the battle in the rain](play:p727-act4-s19a-battle-in-the-rain), with Thrane's storm taking lair actions; if they [stay home](play:p727-act4-s19a-moot-stay), it's the skirmish below.
 
 **Ostrel.** Even, tired, correct. His horse makes no noise. *Lines:* "The Heart, please. Then everyone goes home in the wet." · "I have rung nothing and I have lost a great deal. Don't tell me about prices." · "I'll ask three times. That was one."
 
@@ -160,7 +160,7 @@
 
 > **SAY:** "The Warden holds out a gloved hand. 'Thank you. It will be safe.'"
 
-- **Talk to Dame Ines,** if Haldric's knights are here: Influence, Persuasion DC 14. She won't change sides. She will keep her three knights out of it for two rounds, "to see to the horses."
+- **Talk to Dame Ines,** if Haldric's knights are here: Influence, Persuasion DC 14. She won't change sides. She will keep her three knights out of it for two rounds, "to see to the horses." If Haldric died, she leads them with his sword: [Dame Ines rides without Haldric](play:p727-act4-s19a-ines-commands).
 - **Run for the hills with it:** the road's narrow and the Hushmen don't gallop. They can get to the Hall ahead of them; the fight happens at the tents.
 - **Won't, three times:** he opens the lead case. The light goes flat. Run the fight.
 - **[Kept their oath already,](play:s19a-ironhorn-ride-in)** by taking the Heart back before this: the Ironhorn ride in on round 3.
@@ -243,7 +243,7 @@ Either take away two Hushmen and one Warden, or leave the fight as it is and let
 
 - **Where to break:** when the rider shouts "Grey coats."
 - **Running long:** use the lighter force, and bring the horses in on round 2.
-- **Running short:** stay in the rain. Ask Yenna's sister to ride through it, very far off, on a bronze horse.
+- **Running short:** stay in the rain. Ask Yenna's sister to ride through it, very far off, on a bronze horse. Or run [the Long Tables](play:p727-act4-s19a-long-tables) at full length.
 - **If you need to stop early:** stop after the first rain. The strike force and the Hall make a good short session by themselves.
 
 ### If you get stuck (Session 19A)

@@ -136,7 +136,7 @@
 
 **Bring it back.** Odile reads over somebody's shoulder, out loud, and gets a word right that Corin's had wrong for years.
 
-**How it ends.** Somebody turns over the last page, and there it is in small neat letters: *the whole name.*
+**How it ends.** Somebody turns over the last page, and there it is in small neat letters: *the whole name.* If the party read Edda Thorne's diary (or the Court has it), [her hand is in the margins](play:p727-act4-s18a-edda-hand).
 
 ### Scene 4: The price
 
@@ -178,7 +178,7 @@ Influence, Persuasion DC 15, and only with a real alternative: he'll agree not t
 
 > **SAY:** "The tuning hammer rings once on the stone floor, a clean note, and nobody picks it up."
 
-- **Tell him about Wren:** he sits down on an upturned bell. He knew there was somebody. He asks what she was promised. He forgives her out loud and it takes him three tries.
+- **Tell him about Wren:** he sits down on an upturned bell. He knew there was somebody. He asks what she was promised. He forgives her out loud and it takes him three tries. If Tessa came out of the Archive with them, [Wren's own letter](play:p727-act4-s18a-wrens-letter) may say it first.
 
 **Bring it back.** One bell, on the top shelf, rings by itself. It's the one that makes the sound the player asked for.
 
@@ -214,7 +214,7 @@ Influence, Persuasion DC 15, and only with a real alternative: he'll agree not t
 
 - **Where to break:** when he unties the string.
 - **Running long:** cut the tavern to its read-aloud and the hatch.
-- **Running short:** cast a bell together. Ask what it'll be used for.
+- **Running short:** cast a bell together. Ask what it'll be used for. Or let [Corin hear the Tor go flat](play:p727-act4-s18a-the-tor-sings-flat): the road they didn't take, getting worse.
 - **If you need to stop early:** stop at "the whole name." Put the spoon down.
 
 ### If you get stuck (Session 18A)

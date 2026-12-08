@@ -68,7 +68,7 @@
 
 ### Scene 1: Across the plain
 
-**Where and why.** Three days on the road. Fifteen minutes. It's here so the players can see what they did.
+**Where and why.** Three days on the road. Fifteen minutes. It's here so the players can see what they did. New in 7.27, for a fuller trip: [three days across the plain](play:p727-act4-s20-crossing-the-plain) with travel jobs; if Thrane rang, [a flash flood](play:p727-act4-s20-flash-flood); and on day 2, [the heist at Cinder Ford](play:p727-act4-s20-cinder-ford), Rushe's depot (with [Osk Merrow](play:p727-act4-s20-osk-knows-the-depot) if he's with them; [Cobb on the gate](play:p727-act4-s20-cobb-opens-the-gate) or [Warden Cobb with their file](play:p727-act4-s20-cobb-has-your-file); [Imber in the cage-wagon](play:p727-act4-s20-the-cage-wagon) if the Court holds him). It changes Session 21: [clean](play:p727-act4-s20-depot-raided), [burned](play:p727-act4-s20-depot-burned) or [the alarm](play:p727-act4-s20-depot-alarm).
 
 > **SAY:** "You can tell where the bell reached. There's a line across the country, as if somebody'd drawn it. On one side of it people look the way they've always looked. On the other side they keep stopping, in the middle of things, with their heads up."
 
@@ -83,7 +83,7 @@
 - **Look behind:** Wisdom (Perception) DC 14. Two grey riders on the skyline, not closing. **They've been seen.** That's the start of Session 21, not tonight.
 - **Want a fight:** there isn't one here. Say so kindly and move on.
 
-**Bring it back.** Somebody on the road recognises the Ringer, and gives them an apple, and won't take money.
+**Bring it back.** Somebody on the road recognises the Ringer, and gives them an apple, and won't take money. On road B, a pedlar adds that [the Stormwall still holds](play:p727-act4-s20-the-wall-still-holds), with three ships waiting outside it.
 
 **How it ends.** The road goes up. Read the arrival, below.
 
@@ -95,7 +95,7 @@
 
 > **SAY:** "The mountains are veined with bronze, and the sky flickers without clouds. At the mouth of the Old Works, a blue lamp is waiting."
 
-**What's really going on.** [They've come to Brassfall second.](play:s20-brassfall-second) Garrow's been holding that lamp up since he died. He only wants one thing, and it's on the way.
+**What's really going on.** [They've come to Brassfall second.](play:s20-brassfall-second) Garrow's been holding that lamp up since he died. He only wants one thing, and it's on the way. New in 7.27: [the Thane slept](play:p727-act4-s20-the-thane-slept) through the first ringing, and if Bree's still a stranger, [she's missing in the dry lightning](play:p727-act4-s20-bree-in-the-dry-lightning).
 
 - **Old Garrow.** Gruff, impatient, funny. He calls everyone lads and lasses. *Lines:* "Lads and lasses! You took your time. Did you come the long way round, by the sea?" · "It's not heavy. It's only a lamp. It only wants carrying to somebody." · "Tell her I'm sorry about the collapse. Tell her I'm proud. In that order, and don't drop it."
 - **[Run the lamp and Yenna in one scene.](play:s20-lamp-delivered-quick)** He asks, they say yes, and it's dusk at the red horse-skull:
@@ -112,7 +112,7 @@
 **What's really going on.** [They've come to the Tor second.](play:s20-vael-tor-second) The Hall's doors are never locked. Who'd leave?
 
 - **Brother Lull,** if you like a guide: round, whispering, always folding something. *Lines:* "Oh, *shoes*, please. Thank you." · "You can talk. They like it. Just don't sing."
-- **Let them walk the rows.** Ask each player for one sleeper they notice. One of them's somebody the party's heard of. [They can try to wake one:](play:s16b-wake-a-sleeper) it's a minute of somebody looking up at them, and then it's over.
+- **Let them walk the rows.** Ask each player for one sleeper they notice. One of them's somebody the party's heard of. [They can try to wake one:](play:s16b-wake-a-sleeper) it's a minute of somebody looking up at them, and then it's over. If Thrane rang, [the rain followed them onto the Hall's glass roof](play:p727-act4-s20-rain-on-the-glass). Bed sixty is a Warden's sister ([bed sixty](play:p727-act4-s16b-bed-sixty)).
 - **If Mirel's already rung,** they've all turned over, and some of them are smiling.
 
 **Bring it back.** Brassfall: the lamp leans toward whoever just told a lie. The Tor: everyone in one row breathes out together.
@@ -181,7 +181,7 @@ He comes into the firelight with his hands where they can see them.
 
 #### If he isn't
 
-- **Brassfall:** the clan's dancing, and somebody has to dance. Or Yenna comes and sits by the fire and doesn't say anything for a while, and then tells one story about her father.
+- **Brassfall:** the clan's dancing, and somebody has to dance. Or Yenna comes and sits by the fire and doesn't say anything for a while, and then tells one story about her father. On road B, [a letter from Brother Lull](play:p727-act4-s20-lulls-letter) comes in with a pedlar from the west.
 - **The Tor, if Mirel's unrung:** they've got to decide where to sleep. [On the hill,](play:s16b-rest-on-tor) with the saves; or in [the Cult's circle,](play:s17b-accept-rest) at the Cult's price; or down on the road, cold and safe. If something walks, see the fights.
 - **The Tor, if she's rung:** everyone dreams. Go round: one image each.
 

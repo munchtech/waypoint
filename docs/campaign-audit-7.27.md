@@ -1,0 +1,127 @@
+# The Seventh Bell, revision 7.27: audit, changes and re-score
+
+Revision 7.27 is a full audit of the campaign for emotional beats, tie-ins, callbacks, choices that matter and proper D&D activity. The improvements were made in the pack itself. Six auditors each took one scope (Acts I to V, plus a cross-cutting "Proper D&D things to do" pass). Each wrote a full report; those are in [campaign-audit-7.27/](campaign-audit-7.27/). This page is the summary.
+
+## Scores
+
+After 7.23, every row was at 8 by the authors' own estimate. For 7.27, two independent reviewers also scored the campaign blind. Each got the 7.26 and 7.27 packs as anonymous "drafts", with the version and change notes stripped out, plus a rubric. They did not see earlier scores, the target or any notes. Reviewer 1 ran on Opus and reviewer 2 on Sonnet; their full reports are [blind-reviewer-1.md](campaign-audit-7.27/blind-reviewer-1.md) and [blind-reviewer-2.md](campaign-audit-7.27/blind-reviewer-2.md).
+
+| Row | 7.17 audit | 7.23 (own) | 7.27 (own) | 7.26 blind (avg) | 7.27 blind: R1 / R2 | 7.27 blind (avg) | What changed |
+|---|---|---|---|---|---|---|---|
+| 1. Fun | 8 | 8 | 9 | 6.75 | 8.0 / 8.0 | **8.0** | A cold open, a set piece in every session, games and wagers, a recurring rival (Kettle Marr), warm and funny beats per session. |
+| 2. Proper D&D things to do | 5 | 8 | 9.5 | 6.5 | 8.5 / 8.0 | **8.25** | 2024 Bastion, downtime and crafting, four heirlooms, chase, heist, skill-challenge and social-contest procedures, hazards, travel, faction jobs, 18 new stat blocks, and lair actions, phases and Legendary Actions on the bosses. |
+| 3. Room for improv | 7 | 8 | 8.5 | 7.0 | 8.0 / 8.0 | **8.0** | Generic chase, heist and contest frames, a d10 complications table, flashbacks, and a fallback on every new play. |
+| 4. Ways to grow | 5 | 8 | 9 | 6.0 | 8.5 / 7.0 | **7.75** | A Bastion that grows from level 5 to level 9, heirlooms tied to the finale, NPC arcs with dials, Heroic Inspiration for honest or generous play. |
+| 5. Can it change completely | 6 | 8 | 9 | 7.0 | 8.5 / 8.0 | **8.25** | 40 new flags read across later acts, A/B roads that feel each other, a four-verdict tribunal, ending routes for every place the Key can be. |
+| 6. Pacing | 6 | 8 | 7.5 | 7.0 | 6.5 / 7.0 | **6.75** | Gone down: S22 now has 57 plays, the Aftermath 53 and S3 50, so prep is heavier. Gating means a table sees only some of them. |
+| *Emotional impact* | | | | 6.75 | 8.5 / 8.0 | **8.25** | |
+| *Callbacks and tie-ins* | | | | 5.75 | 8.5 / 8.5 | **8.5** | |
+| *Choices that matter* | | | | 6.5 | 8.5 / 8.5 | **8.5** | |
+
+**The honest read:**
+- **Blind scores are stricter than our own.** The reviewers scored the 7.26 pack at 6.5 to 7, where we had called it 8.
+- **7.27 moves well.** On their scale the five content rows rose by about 1.25 to 1.75 points. "Proper D&D things to do" and "Ways to grow" rose the most, as did the three diagnostic rows (emotional impact, callbacks, choices).
+- **No row reaches 9 on the blind scale.** The best are callbacks and choices that matter, at 8.5.
+- **Pacing went down** (7.0 to 6.75 blind, 8 to 7.5 on our own scale), because the new content adds prep weight.
+- **Our own 7.27 column** is on the old 7.23 scale and is an estimate, not evidence.
+- **Reviewer 1's penalty was partly our mistake.** It counted 168 empty "()" pointers and 39 cut-off "enc-sNN-" ids as broken references. These were an artifact of the anonymising export, which stripped revision-tagged ids out of the text. In the real pack, every play and encounter reference resolves.
+- **Reviewer 2 read less than asked:** three sessions in full rather than nine. Weigh its scores accordingly.
+
+## What 7.27 adds
+
+| Scope | Plays | Encounters | Flags | Stat blocks | Wiki pages | Guide lines |
+|---|---|---|---|---|---|---|
+| Act I (S1–S3) | 41 | 3 | 9 | 0 | 6 | 30 (S1 9, S2 8, S3 10, S1 card 3) |
+| Act II (S4–S9) | 65 | 6 | 9 | 2 | 5 | 60 |
+| Act III (S10–S15) | 53 | 4 | 9 | 2 | 6 | 28 |
+| Act IV (S16A–S21) | 76 | 6 | 8 | 4 | 5 | 36 |
+| Act V and finale (S22–S30) | 88 | 5 | 1 | 5 | 3 | 13, plus endings.cjs |
+| Proper D&D things to do | 92 + 22 anytime | 7 | 4 | 5 (+6 bosses upgraded) | 10 | 0 |
+| **Total** | **415 + 22 anytime** | **31** | **40** | **18** | **35** | **167** |
+
+The pack goes from 545 to 960 session plays, 129 to 151 anytime plays, 76 to 107 encounters, 23 to 41 stat blocks and 84 to 119 wiki pages.
+
+## What the audit found
+
+- **Act I (S1–S3).**
+  - The opening was all talk, and the one fight had no terrain or objective.
+  - There was no social contest, puzzle, heist or chase.
+  - Ila's warmth gave the party nothing they could later lose or keep.
+  - Several promises in the text had no flag behind them: "three households owe the party" and "the Tidewarden will remember".
+  - Handing the Heart over in S1 locked out S3's biggest choice.
+- **Act II (S4–S9).**
+  - Big scenes were one roll against one DC.
+  - Four scenes said "it's a chase" with no chase rules.
+  - Only two fights had terrain or an objective.
+  - The Act I writ made no difference at the gate.
+  - The S5 heist had no planning phase.
+  - The S6 duel was all talk.
+  - Act I's promise to find Ila's mother never resolved.
+- **Act III (S10–S15).**
+  - Almost nothing read S1–S9 flags, so Act III ran the same whatever the party had done.
+  - The act had no puzzle, chase, heist, trial or lair action.
+  - The Stilled emissary almost never fired.
+- **Act IV (S16A–S21).**
+  - The road not taken was barely felt.
+  - Many set-up beats never returned (the forty pairs of boots, Thale's sister, Wren's letter).
+  - The deaths of Haldric, Rook, Corin and Ansel changed nothing.
+  - There was no mass combat or heist.
+- **Act V (S22–S30).**
+  - Allies came from a fixed list.
+  - The Strike was one battle in three versions.
+  - The final boss had no lair, phases or objectives.
+  - Most Aftermath beats were one line with no read-aloud.
+  - Bells left with their Hearts were never read.
+- **Across the campaign.**
+  - There was no Bastion, downtime, crafting or growing treasure.
+  - Only one boss had Legendary Actions.
+  - There were no procedures for chases, heists, contests or hazards.
+  - Factions were story only.
+  - 49 flag values were set but never read by any play.
+
+## Choices that matter: flags paid off
+
+Of the 49 set-but-never-read flag values, about 40 are now read by at least one play. These include:
+- the Act I writ, Quill's and Eld's fates, Court attention and the Pellmoor outcome;
+- Haldric's, Rook's, Ansel's, Ilam's and Corin's deaths;
+- Tessa rescued, the diary read, the release verse sung and the Blanks turned;
+- the Stormwall, the bells left with their Hearts, a broken Hush oath, a sealed or spent Key, and kept or returned dreams.
+
+Each act also planted new seed flags that later acts read. Two examples:
+- **Tam's knot-cord** returns from S1 to S27.
+- **Cobb the Hushman** is pulled from the Mere in S1, holds the vault door in S27, or, if he died, his mother appears in S28.
+
+The seed lists are in each act report.
+
+## Where the changes live
+
+All files are in `campaign/pack/`:
+- **New plays and encounters:** `act-7.27-<scope>.json` and `anytime-7.27-dnd.json`.
+- **New flags:** `flags-7.27-<scope>.json`, loaded with `flags.json` by `flags-all.cjs`.
+- **New stat blocks:** `statblocks-7.27-<scope>.cjs`, loaded by `statblocks.cjs`. CR now runs 0 to 20.
+- **New and edited wiki pages:** `wiki-7.27-<scope>.json`, loaded by `lore.cjs`.
+- **Guides and the S1 table card:** edited in place (`guide-sN.md`, `table-card-s1.md`). Each guide's 7.26 text is frozen as `guide-sN-7.26.md`, so installed campaigns get line edits. Line counts are unchanged.
+- **Small edits to existing plays:** `act1.json`, `act2-3.json`, `act4a.json`, `act5.json`, `endings.cjs` and `statblocks.cjs`. Each act report lists them.
+- **Ordering:** the build lists each session's original plays and fights first, then the 7.27 ones.
+
+## Fixed during the merge
+
+- **Encounter ids:** 19 new ids didn't start with their session number, so the encounter list couldn't place them. They were renamed.
+- **Edda's diary:** it could never reach "Court moved it", although two new plays read that value. The S5 play now says when to set it.
+- **Raw page ids:** five raw wiki page ids showed in play text. They now show the page title.
+- **The S27 sealing minute:** it had three different counting rules. The Bastion heirloom play now uses the guide's count and is gated on Mirel unrung, like the fight.
+- **Session 1–3 scenes:** the D&D plays in these sessions now name a guide scene, so the app can group them.
+- **Search:** "bribe the hushman" finds the Quill bribe again.
+- **Tests:** two tests assumed which play came first, and new content changed that.
+  - The Session 3 rise test now picks a play gated only on the Heart being with Venn.
+  - The Foresight UI test counts log entries from its own step, because Quick record on the guide's first link now records the S1 cold open.
+
+## Still open
+
+- **Pacing is the weak row.** The largest sessions (S3 50, S19A, S22 57, the Aftermath 53) need a short "core tonight" triage in each guide, and overlapping plays should be merged. Known overlaps:
+  - S5 has two heist procedures.
+  - S10 has two Rime-Mother entries, and the rose is called both a keep and a heartkeep.
+  - Several sessions have duplicate goodbye beats.
+- **The crossing debt.** Act I's Pilots' Hall crossing debt can now be spent in S7. Act IV meant to save it for Act V. It's a one-time debt, so whichever comes first uses it. Drop the S7 play to keep it for later.
+- **Flags never set:** `tessa=unused` is set by no play. `ila=tithed` and `t_vaer/t_calla=court` are set only by hand (that predates 7.27). A few new outcomes are also set by hand, as their plays say: Marr bought or beaten, the Bastion burned.
+- **No Bastion-attack fight card or map.** The guides don't point to the new procedure and Bastion pages, and the new encounters aren't listed in the session briefs (the app shows them by session anyway).

@@ -109,7 +109,7 @@ Choose who sees it before you start: the character whose story is most tied to t
 > **SAY:** "You wrap the glass in two cloaks and wait. It takes an hour. Water runs down the inside like tears, and then Maren Talla takes her first breath in four hundred and ten years."
 
 - **Her first words:** "Did Pell get home?" Pell was her brother. Let Wyn answer. Wyn kneels in the ash: "He got home. He had six children. I'm what's left."
-- **The song:** Wyn sings the family's thaw song, four notes falling and one rising. Maren knows it. She taught it to Pell the week before. She sings the second verse, which the family lost three hundred years ago.
+- **The song:** Wyn sings the family's thaw song, four notes falling and one rising. Maren knows it. She taught it to Pell the week before. She sings the second verse, which the family lost three hundred years ago. Whoever learns it can [carry the second verse](play:p727-act3-s11-second-verse); if they also know the Cantor's verse, see [the Cantor's verse in the glass](play:p727-act3-s11-cantors-verse).
 - **Ask her about the Sexton:** "His chapel's past the second frozen stream. He sang to us. He has a beautiful voice. But don't argue. He can't bear to be argued with. That's when the glass cracks."
 - **Ask what year it was for her:** "Two. The second winter since the bells stopped. They told us it would pass."
 - **How long does she stay awake?** Wyn's candles and a fire keep her warm. She stays, as long as someone is with her. She tires easily and keeps touching things.
@@ -148,7 +148,7 @@ Choose who sees it before you start: the character whose story is most tied to t
 > **SAY (if they do):** "The glass comes apart in a sound like a chandelier falling. What was inside does not get up."
 
 - **Use Speak with Dead** on one that's been shattered: five questions. It remembers the first night, and a man in a tower singing so nobody would be afraid.
-- **Read the ribbons:** there are names on them, in Wyn's family's hand. Whoever reads a name aloud has advantage on calming that person.
+- **Read the ribbons:** there are names on them, in Wyn's family's hand. Whoever reads a name aloud has advantage on calming that person. Keeping every name is [the Roll of the Stilled](play:p727-act3-s11-roll-of-names). A cut ribbon means the Court's trappers: [the silence-snare](play:p727-act3-s11-silence-snare), and if Cobb Stillwell is on the line, he either [looks away](play:p727-act3-s11-cobb-looks-away) or [knows their names](play:p727-act3-s11-cobb-knows-your-names).
 
 **The ones who wake,** if you need a name and a last moment:
 - **Joss Arrand,** with the bucket: "The river! The river is cold!"
@@ -162,7 +162,7 @@ Choose who sees it before you start: the character whose story is most tied to t
 
 ### Scene 4: The second stream
 
-**Where and why.** The far side of the wood, at dusk. The chapel is on the other bank.
+**Where and why.** The far side of the wood, at dusk. The chapel is on the other bank. The way over is [the ringing stones](play:p727-act3-s11-ringing-stones).
 
 > **SAY:** "The second stream is frozen in the middle of a splash, a crown of drops standing in the air. On the far bank the trees lean together into an arch, and through the arch there is a light, very pale, like a candle behind a curtain of ice. The voice is close now. You can hear the words."
 

@@ -1,0 +1,433 @@
+{
+ "plays": [
+  {
+   "id": "p727-dnd-any-bastion-turn",
+   "title": "They take a Bastion turn at the Chapel-House",
+   "style": "Roleplay",
+   "likelihood": "Likely",
+   "why": "The 2024 Bastion rules need a turn every 7 days or story beat; this is the how-to at the table.",
+   "tells": "A Bastion beat comes up (S10, S13, S15, S19, S20, S22, S24, S28), or the party has 7 days of downtime.",
+   "readAloud": "\"A letter in the steward's hand, folded small: what was made, what was grown, who came to the door, and at the bottom, 'What do you want us to do next?'\"",
+   "response": "Resolve last turn's orders, then each character gives one order per special facility (Craft, Empower, Harvest, Maintain, Recruit, Research, Trade). If every facility Maintains, or no word can reach Pellmoor, roll on Bastion events. Read the result as the steward's letter, in voice.",
+   "rules": "2024 Bastion turn; orders reach the house by Sending, Bell-Stones, a pilot's courier or a Landing ship (The Chapel-House).",
+   "consequence": "Goods, coin, defenders or news from home.",
+   "later": "S22: defenders at 3 or more send a company to the Strike.",
+   "fallback": "If the table doesn't want to manage it, let the steward choose and just read the letter.",
+   "keywords": "Bastion, turn, orders, Chapel-House, facilities, hirelings, letter, home",
+   "when": [
+    {
+     "flag": "dnd_bastion",
+     "in": [
+      "open",
+      "grown"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p727-dnd-any-bastion-attack",
+   "title": "The Chapel-House is attacked",
+   "style": "Combat",
+   "likelihood": "Possible",
+   "why": "A Bastion Attack event, or the Court finding out where the party sleeps, puts the house in danger.",
+   "tells": "An Attack event comes up, or the Court Clock is 12 or more and the party has a Bastion.",
+   "readAloud": "\"The letter is in a hand you don't know. 'The steward asked me to write. They came at night. We held the crypt. Some of us didn't.'\"",
+   "response": "Roll 6d6 (d8s with an Armory; fewer dice with walls, per 2024): each 1 is a defender lost (lower the defenders clock by 1 for every two lost). With no defenders, one facility is shut until next turn. If the party is home, run it instead as a fight with Court Hushmen (Siege patrol on the Old Shore works at any level: add Wardens).",
+   "rules": "2024 Bastion Attack event; Chapel-House defenders clock.",
+   "consequence": "The house is hurt, or holds.",
+   "later": "If the house falls (no defenders twice running), it is Burned or seized; rebuilding is a level-9 project.",
+   "fallback": "If the party wants to ride home and fight, let them arrive for the second night.",
+   "keywords": "attack, raid, Bastion, defend, Chapel-House, Court, siege, defenders",
+   "when": [
+    {
+     "flag": "dnd_bastion",
+     "in": [
+      "open",
+      "grown"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p727-dnd-any-bastion-burned",
+   "title": "They rebuild the Chapel-House",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "A house that falls should come back, at a price, with the same people.",
+   "tells": "The Chapel-House was burned or seized, and the party goes home or sends word.",
+   "readAloud": "\"The chapel walls are still standing, black to the roofline. The bell is in the crypt where somebody dragged it. On the door, someone has chalked: WE'RE AT DORRA'S. COME AND GET US.\"",
+   "response": "Rebuilding costs half the 2024 cost of each lost facility and takes one Bastion turn per facility. The hirelings come back if the party asks each of them in person (or by a letter that names them). The Court's claim on the building can be fought at the harbour-reeve's court as a social contest.",
+   "rules": "Half cost to rebuild; social contest at the harbour-reeve's court (Influence DC 15).",
+   "consequence": "The house comes back. Set dnd_bastion to Open or Grown when it does.",
+   "later": "S28: a rebuilt house is where the homecoming happens.",
+   "fallback": "If there is no time, the Old Shore rebuilds it while they are away, roughly, and the letter says so.",
+   "keywords": "rebuild, burned, Bastion, Chapel-House, ruin, restore, home",
+   "when": [
+    {
+     "flag": "dnd_bastion",
+     "in": [
+      "burned"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p727-dnd-any-downtime",
+   "title": "The party has a week of downtime",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "The story gives the party days with nothing chasing them; downtime turns them into progress.",
+   "tells": "The party rests in a safe place for more than a day, or asks what they can do in the meantime.",
+   "readAloud": "\"For once nothing is chasing you. The days stretch out ahead: a week, maybe two, before the road calls again.\"",
+   "response": "Each character picks one activity per workweek from Downtime in Corvane: crafting, brewing or scribing (2024 PHB), research, training, carousing, work, pit fighting, religious service, crime, or selling memories in Pellmoor. Roll a complication on any 1. Remind them that nights in a Court city tick the Tithe Clock.",
+   "rules": "Downtime in Corvane (workweeks of 5 days). Tithe Clock: one tick per night in a Court city.",
+   "consequence": "Gold, items, contacts, proficiencies or knowledge.",
+   "later": "Complications feed the next session: a Hushman, Smiling Dace, a Blank who follows them home.",
+   "fallback": "If the table would rather skip, give each character one sentence of what their week was like.",
+   "keywords": "downtime, rest, week, between, free time, craft, train, carouse, research, work"
+  },
+  {
+   "id": "p727-dnd-any-bellcraft",
+   "title": "They craft a magic item",
+   "style": "Exploration",
+   "likelihood": "Possible",
+   "why": "Players with tool proficiencies want to make things, and Corvane's ingredients are reasons to explore.",
+   "tells": "Someone asks about crafting, formulas, or what an ingredient is for.",
+   "readAloud": "\"It takes longer than you thought and costs more than you hoped, and then, one evening, it's finished: warm in your hands, and humming faintly, like everything in Corvane that matters.\"",
+   "response": "Use Bellcraft: the formula (from a teacher), the tool, the time and cost by rarity (2024 DMG), and a story ingredient to cut cost or time. Name the ingredient the item needs when they ask, and where it can be found.",
+   "rules": "2024 DMG crafting: Common 5 days/50 gp, Uncommon 10 days/200 gp, Rare 50 days/2,000 gp, Very Rare 125 days/20,000 gp.",
+   "consequence": "A magic item they made.",
+   "later": "The Chapel-House Workshop, Smithy and Arcane Study can craft while the party is away.",
+   "fallback": "If no one can cast spells, a hireling or teacher can provide the magic for a share of the cost.",
+   "keywords": "craft, make, magic item, forge, formula, Bellcraft, build, enchant, recipe"
+  },
+  {
+   "id": "p727-dnd-any-research-notes",
+   "title": "They research the bells with Edda Thorne's Notes",
+   "style": "Exploration",
+   "likelihood": "Possible",
+   "why": "A party that carries Edda Thorne's Notes has the best research source in Corvane, and downtime to use it.",
+   "tells": "The party has the Notes and asks a question about the bells, the Key, the Concord or the Stormwall.",
+   "readAloud": "\"Edda Thorne's hand is small and slanted, and she wrote in the margins of her own margins. On the third night you find a line you missed: half a sentence, underlined twice.\"",
+   "response": "Research (Downtime in Corvane) with the Notes has Advantage, and the false result can't happen. Each success gives one true thing: pick from what the party hasn't learned yet (the Stormwall's storms, the Concord's price, the Key's making). Corin will trade almost anything for a copy.",
+   "rules": "Research: a workweek, Intelligence (Arcana, History or Religion) DC 15 for one truth, 20 for two; Advantage with the Notes.",
+   "consequence": "A true answer to a question the campaign has been hiding.",
+   "later": "S24, S26: Corin's Last Argument has Advantage against a party that shows him the line he never read.",
+   "fallback": "If no one wants to study, the underlined line is: \"Thrane's weather will go to the rim and wait.\"",
+   "keywords": "research, study, Notes, Edda Thorne, read, lore, bells, Concord, books",
+   "when": [
+    {
+     "flag": "notes",
+     "in": [
+      "party"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p727-dnd-any-diary-heist",
+   "title": "They steal Edda Thorne's diary back from the Court",
+   "style": "Mischief",
+   "likelihood": "Possible",
+   "why": "If the Court moved the diary, or the party read it and left it, it is now a heist target with everything the Court knows written in its margins.",
+   "tells": "The diary is with the Court or was left behind, and the party wants it.",
+   "readAloud": "\"The diary is in a glass case in the Chancellery's reading room, open at a page someone has annotated in red ink. A Reckoner sits beside it all day. At night, the case is locked and the room is silent.\"",
+   "response": "Run it as a heist (Chases, heists and contests): legwork DC 15, Heat from the Court's knowledge of their faces. If they read it before and left it, they have one free Edge: they know the page it was open at. The Court's red annotations tell them what the Court knows about the Key.",
+   "rules": "Heist procedure; the reading room has a warding bell (Heat +3) and a Silence-Stone Sentinel if you want one.",
+   "consequence": "The diary, with the Court's notes in it, or Heat that follows them.",
+   "later": "Research with the diary has Advantage. The Court knows it is gone by morning (Court Clock +1 if Heat reached 3).",
+   "fallback": "If they are caught, the Reckoner lets them go with the diary: she has read it too.",
+   "keywords": "diary, Edda Thorne, steal, heist, Court, Chancellery, book, break in",
+   "when": [
+    {
+     "flag": "diary",
+     "in": [
+      "read",
+      "court"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p727-dnd-any-carousing",
+   "title": "They go carousing",
+   "style": "Mischief",
+   "likelihood": "Possible",
+   "why": "A night out finds contacts, rumours and trouble.",
+   "tells": "Someone wants a night on the town.",
+   "readAloud": "\"Somewhere between the third tavern and the fourth, you lose track of who is buying. By the time the bells (the silent ones) would have rung midnight, you have a new best friend and no memory of how.\"",
+   "response": "Carousing from Downtime in Corvane: 10 gp (Strangers' Row), 50 gp (the Brass Lantern) or 250 gp (a Hallowmere salon). Charisma (Persuasion): 1-5 a hostile contact and a complication; 11-15 one contact; 16-20 two; 21+ three and a rumour about a faction clock. Name the contacts from the people already in the session.",
+   "rules": "Charisma (Persuasion); complications d8 (Downtime in Corvane).",
+   "consequence": "Contacts and rumours, or trouble.",
+   "later": "A contact made here returns in the next city as a favour or a problem.",
+   "fallback": "If no one rolls well, they wake up in the Pilots' Hall loft owing Brannagh for breakfast.",
+   "keywords": "party, drink, tavern, carouse, night out, contacts, rumours, inn"
+  },
+  {
+   "id": "p727-dnd-any-chase",
+   "title": "Running a chase",
+   "style": "Exploration",
+   "likelihood": "Possible",
+   "why": "Someone runs: a thief, a Hushman with a message, the party itself. Chases need a structure or they become one roll.",
+   "tells": "A character says \"after them\" or \"run\".",
+   "readAloud": "\"Then they're off, and so are you, and the street is suddenly full of everything in the way.\"",
+   "response": "Use the chase procedure (Chases, heists and contests): distance, free Dashes (3 + Constitution modifier), complications on d20 1-10 from the location's table, escape by Stealth against Passive Perception at the end of each round. A chase that lasts 10 rounds ends with the pursuers giving up.",
+   "rules": "Chase: extra Dashes need DC 10 Constitution or 1 Exhaustion level.",
+   "consequence": "Caught or lost, with whatever the complications cost.",
+   "later": "",
+   "fallback": "If it drags, the next complication is the one that ends it: a dead end, a door, a crowd.",
+   "keywords": "chase, run, pursue, follow, flee, escape, catch"
+  },
+  {
+   "id": "p727-dnd-any-heist",
+   "title": "Running a heist",
+   "style": "Mischief",
+   "likelihood": "Possible",
+   "why": "Corvane's best treasures are behind Court doors, and parties love a plan.",
+   "tells": "The party starts planning to break in somewhere.",
+   "readAloud": "\"You spread the plan out on the table: the doors, the guards, the shift change. Everyone looks at it. Everyone sees a different way it goes wrong.\"",
+   "response": "Use the heist procedure: legwork checks for Edge, Heat from what the Court knows (unknown 0, recorded 1, enemy 2, Tithe Clock 6+ adds 1), 3-5 obstacles, flashbacks for Edge, a getaway chase at Heat 3+. A true writ or invitation is a free flashback; a forged one risks Heat.",
+   "rules": "Heist: Heat 3 alert, Heat 6 alarm.",
+   "consequence": "The prize, or an alarm and a fight.",
+   "later": "Heat 3 or more: the Court's faces-record improves (court_eye recorded) if it wasn't already.",
+   "fallback": "If the plan stalls, spend an Edge for them: \"Didn't we bribe the porter?\"",
+   "keywords": "heist, break in, steal, rob, plan, sneak, vault, job"
+  },
+  {
+   "id": "p727-dnd-any-skill-challenge",
+   "title": "Running a skill challenge",
+   "style": "Exploration",
+   "likelihood": "Possible",
+   "why": "A journey, a ritual, an escape or a rescue is better as a group effort than a single roll.",
+   "tells": "The party faces something no single check should decide.",
+   "readAloud": "\"It isn't one thing. It's everything at once, and everyone has to do their part.\"",
+   "response": "2 successes per character before 3 failures; each character says how they help and rolls what fits; no skill twice in a row. DC 12 at levels 3-4, 14 at 5-8, 16 at 9+. A clever idea or a class feature is one automatic success. Failure never stops the story: it takes the slower, more dangerous road.",
+   "rules": "Skill challenge (Chases, heists and contests).",
+   "consequence": "Success, success at a cost, or the hard road.",
+   "later": "",
+   "fallback": "If someone is stuck, offer them the Help action instead of a roll.",
+   "keywords": "skill challenge, group check, together, journey, escape, ritual, rescue"
+  },
+  {
+   "id": "p727-dnd-any-social-contest",
+   "title": "Running a social contest",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "Councils, courts and crowds are fought with arguments; a structure gives every player a turn.",
+   "tells": "The party has to win an audience: a council, a court, a crowd, a rival speaker.",
+   "readAloud": "\"Every face in the room turns toward you. Nobody has decided yet. That is the only good news.\"",
+   "response": "Three exchanges; each speaker makes an argument and an Influence check (DC 15 or the audience's Intelligence). Advantage for an argument that touches what they want; evidence wins one exchange outright. 3-0 they act now; 2-1 with conditions; 1-2 they stall; 0-3 they turn Hostile.",
+   "rules": "Influence (2024); opposing speaker rolls too.",
+   "consequence": "The audience's attitude changes, and they act on it.",
+   "later": "",
+   "fallback": "If a player doesn't want to speak in character, let them say what their argument is and roll.",
+   "keywords": "debate, argue, council, court, persuade, speech, contest, convince, crowd"
+  },
+  {
+   "id": "p727-dnd-any-faction-job",
+   "title": "They take a faction job",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "Each faction has small jobs that pay in coin and standing, and they are the side quests between the big ones.",
+   "tells": "The party asks a faction for work, or needs to raise their standing.",
+   "readAloud": "\"'There's something you could do for us,' they say, in the tone people use when it is a small thing that has been eating at them for months.\"",
+   "response": "Pick a job for that faction from Games, wagers and jobs (one per faction per act), or roll the job board d6. Run it as one scene, one check or one fight. On success, the faction's standing goes up one step (Faction standing), and the pay is as listed.",
+   "rules": "Faction standing moves one step for a real favour.",
+   "consequence": "Coin, standing, and someone who owes them.",
+   "later": "Trusted standing unlocks each faction's perk (Faction standing).",
+   "fallback": "If the job goes wrong, the faction is still grateful they tried: no standing lost.",
+   "keywords": "job, work, faction, quest, side quest, favour, standing, reputation, task"
+  },
+  {
+   "id": "p727-dnd-any-games",
+   "title": "They play a game or make a wager",
+   "style": "Mischief",
+   "likelihood": "Possible",
+   "why": "Every tavern, camp and barracks in Corvane has a game, and a dice game at the table is pure fun.",
+   "tells": "Someone asks what people do for fun, or wants to bet.",
+   "readAloud": "\"Cups slam down on the table. Somebody is already shouting that nobody ever has four bells.\"",
+   "response": "Use Games, wagers and jobs: Bells-and-Silence with real dice, Liar's Toll with real stories, a regatta, a horse race, ledger-riddles. Put an NPC from this session at the table who has something to lose.",
+   "rules": "Cheating: Sleight of Hand against the table's best Insight.",
+   "consequence": "Coin won or lost, and a contact.",
+   "later": "",
+   "fallback": "If the game drags, the loudest player flips the table.",
+   "keywords": "game, dice, gamble, bet, wager, cards, contest, tavern, fun"
+  },
+  {
+   "id": "p727-dnd-any-journey",
+   "title": "A day on the road",
+   "style": "Exploration",
+   "likelihood": "Likely",
+   "why": "Corvane is a road campaign; the roads should be places, not cuts.",
+   "tells": "The party travels for a day or more.",
+   "readAloud": "\"The road goes on ahead of you, further than you can see, and the weather is already changing its mind.\"",
+   "response": "Use Journeys and weather: pace, roles (Guide, Scout, Forager, Quartermaster, Watch), the leg's DCs, the morning weather (d8) and the day hazard (d6). End the day on one image. If the table wants to skip, roll the Guide check once for the whole leg.",
+   "rules": "Exhaustion (2024): -2 per level to d20 Tests; forced march DC 10 Constitution per extra hour.",
+   "consequence": "They arrive, rested or not, and with or without surprise.",
+   "later": "",
+   "fallback": "If no one wants a role, the most experienced traveller guides and rolls once.",
+   "keywords": "travel, road, journey, march, ride, weather, guide, scout, forage, camp"
+  },
+  {
+   "id": "p727-dnd-any-hazard",
+   "title": "A hazard or trap",
+   "style": "Exploration",
+   "likelihood": "Possible",
+   "why": "Dungeons, roads and cities in Corvane all have something that hurts people who aren't careful.",
+   "tells": "The party enters a dangerous place, or the DM wants the ground itself to matter.",
+   "readAloud": "\"Something is wrong here. You can feel it before you can name it.\"",
+   "response": "Pick the region's hazard or trap from Hazards and traps of Corvane, with its Detect and Disarm DCs and its damage for this level. Telegraph it a round early, always. A trap that triggers should change the scene (noise, Heat, a separated character), not just cost Hit Points.",
+   "rules": "Search action or Passive Perception against Detect DC; Thieves' Tools or the listed skill against Disarm DC.",
+   "consequence": "A danger avoided, disarmed or survived.",
+   "later": "",
+   "fallback": "If a character is stuck in a trap, someone else's Help action frees them.",
+   "keywords": "trap, hazard, danger, disarm, detect, search, dungeon, terrain"
+  },
+  {
+   "id": "p727-dnd-any-heirloom-attune",
+   "title": "An heirloom's attunement",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "Each heirloom attunes through a small scene with the person who gave it; play the scene.",
+   "tells": "A character takes a Short Rest to attune an heirloom.",
+   "readAloud": "\"It is just a thing, until you do what they asked. Then it isn't.\"",
+   "response": "Play the attunement from Ringers' Heirlooms: the Pitch-Pipe on the jetty, the Dawn-Steel's oath at dawn (write the words down), the Weather-Coat through a storm, the Ferry-Bell with one true thing about Tam Harrow. Each takes a Short Rest and one line of dialogue.",
+   "rules": "2024 attunement: a Short Rest; a creature can be attuned to three items at once.",
+   "consequence": "The heirloom works for its holder.",
+   "later": "S13: they ring. S24: they peal. S28: their holders decide where they go.",
+   "fallback": "If the giver isn't there, the holder says the words to the sky; it still works.",
+   "keywords": "attune, heirloom, magic item, ritual, oath, gift",
+   "when": [
+    {
+     "flag": "dnd_heirloom",
+     "in": [
+      "quiet",
+      "ringing",
+      "pealing"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p727-dnd-any-court-turned",
+   "title": "Turned Court agents run a job from inside",
+   "style": "Mischief",
+   "likelihood": "Possible",
+   "why": "A party that worked for the Court and turned on it still has keys, passwords and faces that open doors.",
+   "tells": "The party has turned on the Court and plans to use what they know.",
+   "readAloud": "\"The gate guard salutes you. He hasn't heard yet. For one more day, maybe two, you are still the Chancellor's people.\"",
+   "response": "Any heist against a Court building starts at Heat 0 and with two free Edges (passwords, a shift roster). The first time a guard checks with a superior (Heat 3), word of their turning reaches the guard post, and the rest of the job runs at normal Heat.",
+   "rules": "Heist procedure; two free Edges; Heat starts at 0.",
+   "consequence": "One last easy door, and the Court's rage after.",
+   "later": "Court Clock +1 after the job, whatever happens.",
+   "fallback": "If they hesitate, an old colleague recognises them, and doesn't say anything. Yet.",
+   "keywords": "Court, turned, inside, agent, heist, password, betray, infiltrate",
+   "when": [
+    {
+     "flag": "court_path",
+     "in": [
+      "turned"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p727-dnd-any-checkpoint-no-warrant",
+   "title": "Through a Court checkpoint with no warrant on the Ringer",
+   "style": "Mischief",
+   "likelihood": "Possible",
+   "why": "If no Silence Warrant names the Ringer, the checkpoints don't know who they are looking at, and a confident party can walk through.",
+   "tells": "The party reaches a Court checkpoint and no Silence Warrant has been issued.",
+   "readAloud": "\"The sergeant at the barrier looks at each of you in turn, checks his list, and shrugs. 'Foreigners. Papers?'\"",
+   "response": "With no warrant, getting through is a Deception or Persuasion check at DC 13 (a writ makes it automatic; a forged writ is DC 13 Deception). Run the checkpoint as a short skill challenge if the party is carrying something they shouldn't: 4 successes before 2 failures. Failure means a search, not an arrest.",
+   "rules": "Deception or Persuasion DC 13; a skill challenge (4 before 2) when smuggling.",
+   "consequence": "Through, quietly.",
+   "later": "Once a Silence Warrant is issued (warrant yes), the same checkpoints become fights or heists.",
+   "fallback": "If the sergeant hesitates, a bribe of 5 gp ends the hesitation.",
+   "keywords": "checkpoint, papers, guards, bluff, pass, Court, barrier, smuggle, warrant",
+   "when": [
+    {
+     "flag": "warrant",
+     "in": [
+      "no"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p727-dnd-any-tithe-closing",
+   "title": "The Tithe-stones close in",
+   "style": "Exploration",
+   "likelihood": "Possible",
+   "why": "A party that stays in a Court city with the Tithe Clock nearly full is running out of time, and the city should feel it.",
+   "tells": "The Tithe Clock is 9 or more and the party is still in a Court city.",
+   "readAloud": "\"Every Tithe-stone you pass hums a little louder. In the market, people step away from you without knowing why. Somewhere behind you a Reckoner is walking exactly as fast as you are.\"",
+   "response": "Each night now, one character (the players choose) loses a minor memory to the stones, recorded as a Tithe-ledger line. Leaving is a skill challenge (DC 14, 8 before 3) through the gate sweeps; hiding for the night is a Stealth check (DC 15) in a place without a stone (the Dawn Mission, the Inkwell's cellar).",
+   "rules": "Tithe Clock 9+: one minor memory per night (player's choice). Skill challenge DC 14 to leave.",
+   "consequence": "The city's debt paid in small things, or escaped.",
+   "later": "At 12 the Tithe is taken (any-long-rest). A week away resets the Clock.",
+   "fallback": "If the party is trapped, a Harper safehouse takes them in for one night, no stones.",
+   "keywords": "Tithe Clock, stones, memory, Court city, escape, hide, nights, Reckoner",
+   "when": [
+    {
+     "flag": "tithe_clock",
+     "min": 9
+    }
+   ]
+  },
+  {
+   "id": "p727-dnd-any-dreams-returned",
+   "title": "Their dreams come home",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "Characters who lost a dream to the Hush, or kept theirs through everything, should feel the first real night's sleep after.",
+   "tells": "The Hush is settled and the party sleeps for the first time after.",
+   "readAloud": "\"You sleep, and you dream, and in the dream you are somewhere you haven't been in a long time, and it is exactly as you remember it.\"",
+   "response": "After the first Long Rest, each character whose dream returned has Heroic Inspiration and tells the table, in one sentence, what they dreamed. A character who kept their dreams all along (never slept by the shrine) dreams of the people they met instead, and has Heroic Inspiration too.",
+   "rules": "Heroic Inspiration after the first Long Rest.",
+   "consequence": "Everyone wakes rested, and a little changed.",
+   "later": "",
+   "fallback": "If a player doesn't want to share, the dream stays private; the Inspiration doesn't.",
+   "keywords": "dreams, sleep, rest, return, Hush, inspiration, night",
+   "when": [
+    {
+     "flag": "dreams",
+     "in": [
+      "kept",
+      "returned"
+     ]
+    },
+    {
+     "flag": "shrine",
+     "in": [
+      "reached"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p727-dnd-any-quill-whistle",
+   "title": "Quill's whistle",
+   "style": "Roleplay",
+   "likelihood": "Wildcard",
+   "why": "If Tobias Quill is dead, the Hushmen of Pellmoor have a new sergeant, and Quill's whistle has to go somewhere.",
+   "tells": "Quill died and the party is back in Pellmoor, or a Hushman from the Landing House approaches them.",
+   "readAloud": "\"The young Hushman holds out a tin whistle on a cord. 'Sergeant Quill's. He said if anything happened, it should go to whoever it happened because of.' He doesn't look angry. He looks lost.\"",
+   "response": "The whistle is a Court Hushman's call: blown in a Court city, it brings 1d4 Hushmen within 10 minutes, who obey a sergeant's orders until they see the blower's face. In a heist it is one free Edge. The young Hushman, Pell Arrow, asks whether Quill was a bad man; the answer matters to him.",
+   "rules": "Whistle: one free Edge in a heist; or summon 1d4 Hushmen (Deception DC 15 to keep them once they see you).",
+   "consequence": "A tool, and a young Hushman thinking about whose side he is on.",
+   "later": "S22: Pell Arrow deserts to the Chapel-House if the answer was kind (Chapel-House defenders +1 then).",
+   "fallback": "If they refuse it, Pell keeps it and wears it: \"Then I'll remember him.\"",
+   "keywords": "Quill, whistle, Hushman, dead, Pellmoor, gift, Landing House",
+   "when": [
+    {
+     "flag": "quill",
+     "in": [
+      "dead"
+     ]
+    }
+   ]
+  }
+ ],
+ "encounters": []
+}

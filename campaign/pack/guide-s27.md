@@ -106,7 +106,7 @@
 
 ### Scene 2: The Concord
 
-**Where and why.** *All six bells rung; the Key with the party; somebody's said yes.* Under the lip, at the notch.
+**Where and why.** *All six bells rung; the Key with the party; somebody's said yes.* Under the lip, at the notch. In any ending's rite, bells that kept their Tongues answer from far away: [Vaer](play:p727-act5-s27-vaer-answers), [Calla](play:p727-act5-s27-calla-answers), [Mirel](play:p727-act5-s27-mirel-answers), [Thrane](play:p727-act5-s27-thrane-answers). If Tam's cord hangs on Ossa, [the homeward knot falls](play:p727-act5-s27-ossa-knot).
 
 **Let them seat it.** With their own hand, on the table. Don't speak until it's in. Then, slowly:
 
@@ -137,7 +137,7 @@
 
 ### Scene 3: The Second Dawn
 
-**Where and why.** *Any number of bells; the Key with the party, unstruck.* At the recess. One person kneeling.
+**Where and why.** *Any number of bells; the Key with the party, unstruck.* At the recess. One person kneeling. If Mirel was never rung, [the Last Fear](play:p727-act5-s27-last-fear) comes for whoever kneels: a legendary minute to outlast, not a monster to kill.
 
 **Count it.** Ten breaths, or ten rounds. Put a counter down for each. On each one, name a bell, or a place, or a person, from the ring ledger. After it:
 
@@ -211,7 +211,7 @@
 
 ### Scene 5: The first morning
 
-**Where and why.** All endings. Up the stairs or up the pit. Coming up is free.
+**Where and why.** All endings. Up the stairs or up the pit. Coming up is free. [On the way up](play:p727-act5-s27-climbing-up), each of them can read the step that holds what they paid. [Teo's rose](play:p727-act5-s27-teos-laugh), if they still carry it. If they broke the oath at the bell, [the Hush won't sing for them](play:p727-act5-s27-oath-breakers).
 
 *The Concord, the Second Dawn or a Remake:*
 
@@ -231,7 +231,7 @@ Ask each player: **"What of?"** Ten words.
 
 **The other three ways it can go:**
 - **[The Empty Choir](play:s27-empty-choir),** only because they all said they'd finished fighting. "The Hush falls quiet again, not because you saved it, but because the Hushmen have sealed the stairs. The places you changed still bear your mark. Elsewhere, the collectors return to their rounds." Then say what they changed that's still changed: the thaw, the storms, the quiet Sleepless. Dreams stay lost. Dawns and harvests run out when they run out. Ask if they're sure. A crew, the Choir or the Stilled would still come for them.
-- **[The rescue chapter](play:s27-rescue-chapter),** if the Court's got the Key and they're still fighting. "The Court's sealed stairs are a vault of grey stone. Somewhere inside is the Key." Make it a whole session: [one way in](play:any-key-back-from-court) (Ansel's schedule, the Stilled's tunnel, the Choir by water, a Stormborn crew over the top), **one** thing that goes wrong, and one person on the Court's side who lets them past. When it works, the Key's theirs, and you're back at Session 26, Scene 4.
+- **[The rescue chapter](play:s27-rescue-chapter),** if the Court's got the Key and they're still fighting. "The Court's sealed stairs are a vault of grey stone. Somewhere inside is the Key." Make it a whole session: [one way in](play:any-key-back-from-court) (Ansel's schedule, the Stilled's tunnel, the Choir by water, a Stormborn crew over the top), **one** thing that goes wrong, and one person on the Court's side who lets them past. When it works, the Key's theirs, and you're back at Session 26, Scene 4. **Or run it as a full heist:** [the grey vault](play:p727-act5-s27-grey-vault-heist), with a plan, an alarm clock, seven areas and the Quiet Engine (THE GREY VAULT, AREA BY AREA), and [Imber in the cells](play:p727-act5-s27-imber-in-the-cells) if the Court took him. Old debts at the vault: [Sergeant Cole's gate](play:p727-act5-s27-cole-opens-the-gate) (or [his grudge](play:p727-act5-s27-cole-remembers-quill)), [Cobb on the door](play:p727-act5-s27-cobb-looks-away), [the Bellwright's drawing](play:p727-act5-s27-belfry-bellwright), [Lysse Carrow's jar](play:p727-act5-s27-lysse-jar).
 - **They waited:** breakfast. Somebody makes it. The hill's humming.
 
 **What's really going on.** It's a morning. They'd forgotten what those are like.

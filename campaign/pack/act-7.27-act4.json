@@ -1,0 +1,2394 @@
+{
+ "plays": [
+  {
+   "id": "p727-act4-s16a-tithe-wagon",
+   "sessionId": "sb-65a7d51b78a8d14d",
+   "title": "The Remembrancer’s wagon on the Brass Road",
+   "style": "Combat",
+   "likelihood": "Possible",
+   "why": "The Court taxes the Ironhorn in memories (Kessa says so in S17A). Tonight the party can see the tax being collected, and stop it.",
+   "tells": "Scene 1, the Brass Road. Fresh wheel-ruts in the dust, and a sound ahead like a dresser full of crockery going over a bump.",
+   "readAloud": "Round the shoulder of the mountain comes a black wagon with a lead roof, drawn by four mules with their ears flat. It rattles like a cupboard of crockery. Grey riders walk beside it, and on the box sits a thin clerk in an archivist’s coat, writing as the wagon jolts. Through the slats you can see straw, and in the straw, rows of stoppered jars, each with a paper label. One of them is humming.",
+   "response": "A Court Remembrancer, Oda Venk, is taking the season’s Tithe from the clan tents: eleven jars of memory, each labelled with a name and a tent. Ilin’s mother’s name is in one of them. The escort is a Warden (Hask), two Sergeants and four Hushmen. Venk is courteous, exact and frightened of the sky. Let the party choose how: an ambush on the road, a quiet lift at the boot-hut where the escort waters the mules at noon, or a lie. Venk won’t hand over a single jar for any argument, but will trade the whole ledger for her life once her guards are down.",
+   "rules": "Encounter: the Remembrancer’s wagon (enc-s16a-p727-act4-tithe-wagon). The quiet way: one group Dexterity (Stealth) check, DC 15, then one Dexterity (Sleight of Hand) check, DC 14, to swap the jar crate for a crate of the forty boots’ dust. Anyone who counted the sky’s beat in Scene 1 (seven, and a rest) knows when the next strike lands, and has Advantage on either check: the Hushmen all look up in the rest. A writ (true or the Court’s invitation) lets one character try a DC 17 Charisma (Deception) check to claim the jars for “inspection.”",
+   "consequence": "The jars are taken, broken in the fight, or still rolling toward Hallowmere. Play the result: the jars carried to the Ironhorn (p727-act4-s16a-jars-carried) or the jars burned (p727-act4-s16a-jars-burned).",
+   "later": "S17A: Ilin and his mother (p727-act4-s17a-jar-comes-home), or the sparks (p727-act4-s17a-sparks-on-the-wind). The Remembrancer’s ledger is proof of the Tithe at the Summit (S24).",
+   "fallback": "If the party lets the wagon pass, Sorrel’s riders hear about it that night, and Ilin asks the party in S17A why they didn’t stop it. That is a fair question; let them answer it.",
+   "keywords": "tithe, remembrancer, wagon, jars, memories, heist, ambush, brass road, ilin",
+   "when": [],
+   "effects": []
+  },
+  {
+   "id": "p727-act4-s16a-jars-carried",
+   "sessionId": "sb-65a7d51b78a8d14d",
+   "title": "The jars go to the Ironhorn",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "They took the wagon’s jars intact. Somebody has to carry eleven people’s memories home.",
+   "tells": "The fight is over or the swap worked, and the jars are in the party’s hands.",
+   "readAloud": "The jars are cold, and heavier than they ought to be. Each label is in a neat Court hand: a name, a tent, a season. One says only “Ilin’s mother, Sorrel’s tents: her name.” When you lift that one, a woman’s voice inside it says one word, very quietly, over and over, as if she is practising it.",
+   "response": "The party now carries eleven Ironhorn memories: a wedding, a recipe for horse-milk cheese, a father’s face, a song, and Ilin’s mother’s own name (Maret). If Sorrel’s patrol is still on the road, the riders fall silent and then escort the wagon themselves. The Remembrancer, if alive, offers the ledger: every name she has taken since spring.",
+   "rules": "Breaking a jar returns its memory to its owner at once, wherever they are within a mile; carrying it home and unstopping it in front of them returns it gently. Each jar is an object (AC 10, HP 2). A Bell-Touched character who holds one hears a few words of it.",
+   "consequence": "The Ironhorn will hear that the party brought their memories home before the party arrives.",
+   "later": "S17A: Ilin unstops the jar (p727-act4-s17a-jar-comes-home). S22: the clans remember who carried their Tithe home.",
+   "fallback": "If nobody thinks to carry them, Sorrel does, and the credit is the party’s anyway.",
+   "keywords": "jars, memories, ilin, maret, ironhorn, return",
+   "when": [],
+   "effects": [
+    {
+     "flag": "act4_wagon",
+     "set": "returned"
+    },
+    {
+     "flag": "clock_ironhorn",
+     "add": 1
+    },
+    {
+     "flag": "clock_court",
+     "add": 1
+    }
+   ]
+  },
+  {
+   "id": "p727-act4-s16a-jars-burned",
+   "sessionId": "sb-65a7d51b78a8d14d",
+   "title": "The wagon burns, and the memories go up",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "Lightning, fire or a mistake. The jars broke in the fight.",
+   "tells": "The wagon’s lead roof took a strike, or a spell, or the mules bolted over the edge.",
+   "readAloud": "The jars break all at once, like a shelf of bottles in an earthquake. For a moment the air above the road is full of sparks, and every spark is saying something: a recipe, a joke, a man counting horses, a woman telling a child to come inside. Then the wind takes them east, toward the camp, and they’re gone.",
+   "response": "The memories are free, but nobody was there to catch them. Some will find their way home on the wind (the owners feel something return, and don’t know what); most won’t. Ilin, if he’s here, stands in the road with his hands up, as if he could catch one.",
+   "rules": "",
+   "consequence": "The Court has lost its Tithe and the Ironhorn have lost it too.",
+   "later": "S17A: Ilin asks what the sparks said (p727-act4-s17a-sparks-on-the-wind).",
+   "fallback": "",
+   "keywords": "jars, burned, sparks, memories, wagon",
+   "when": [],
+   "effects": [
+    {
+     "flag": "act4_wagon",
+     "set": "burned"
+    },
+    {
+     "flag": "clock_court",
+     "add": 1
+    }
+   ]
+  },
+  {
+   "id": "p727-act4-s16a-storm-stone-charms",
+   "sessionId": "sb-65a7d51b78a8d14d",
+   "title": "Crafting storm-stone charms at Garrow’s forge",
+   "style": "Exploration",
+   "likelihood": "Possible",
+   "why": "The vault is full of storm-stones, the mountain is full of lightning, and the Ironhorn trade in both. A party with tools wants to make something.",
+   "tells": "After the vault (Scene 4), with stones in their packs. Garrow’s old forge is two galleries up, cold for forty years.",
+   "readAloud": "The forge is exactly as he left it: a hammer hung on its nail, a half-made lamp-bracket on the anvil, and a slate on the wall with forty names chalked on it, thirty-nine crossed out. The stones in your pack start humming the moment you set them down beside the anvil, as if they know the place.",
+   "response": "One clean storm-stone per character can be worked into a Storm-stone Charm in an hour. With Garrow’s lamp in the room he stands at their shoulder and tells them they’re doing it wrong (Advantage). The slate is the roll of the forty men; the uncrossed name is his own.",
+   "rules": "Each charm: a DC 15 Intelligence (Arcana) check to read the stone’s grain, then a DC 15 check with Smith’s Tools or Tinker’s Tools. Fail by 5 or more and the stone discharges: 11 (2d10) Lightning damage to the crafter, and the stone is spent. **Storm-stone Charm** (wondrous item, uncommon, no attunement): when you take Lightning or Thunder damage, you can take a Reaction to halve it; the charm then goes dark until the next dawn. In Ironhorn country a charm is worth a good horse, and Kessa counts one as a success in his contest (S17A).",
+   "consequence": "The party carries charms that protect against the mountain and pay their way with the clans.",
+   "later": "S17A: trade a charm to Kessa (one contest success) or give one to Yenna. S19A and S21: the charms matter in the storm.",
+   "fallback": "If no one has the tools, Garrow’s hammer is still on its nail: anyone can try with Disadvantage.",
+   "keywords": "crafting, storm-stone, charm, forge, garrow, downtime, item",
+   "when": [],
+   "effects": []
+  },
+  {
+   "id": "p727-act4-s16a-the-other-road",
+   "sessionId": "sb-65a7d51b78a8d14d",
+   "title": "A lullaby on the west wind",
+   "style": "Roleplay",
+   "likelihood": "Likely",
+   "why": "They chose Brassfall first. The other road should be heard, so the choice feels like a choice.",
+   "tells": "Their first night in Ironhorn country, when the wind swings round to the west.",
+   "readAloud": "Late in the night the wind comes round from the west, over the plain, and it brings a sound you have to hold your breath to hear: hundreds of people humming the same four notes in their sleep. Sorrel, by the fire, spits into it. “The Tor,” he says. “Folk go up there to lie down. More every month.”",
+   "response": "Sorrel (or whoever’s at the fire) knows eleven riders who went west this year to sleep, and one who came back and couldn’t say what she’d given. Anyone who sleeps tonight dreams of a long hall of beds, and on one bed is somebody the party knows: choose one from their past (Ila Harrow, Yara Thenn, a Blank, a pilot). They aren’t asleep there. Yet.",
+   "rules": "",
+   "consequence": "The party knows the Tor is waiting, and that every week on this road is a week there.",
+   "later": "S20: what the wait cost at the Tor (s20-tor-cost-of-waiting) and the rain on the glass (p727-act4-s20-rain-on-the-glass).",
+   "fallback": "",
+   "keywords": "vael tor, lullaby, other road, branch, dream, west wind",
+   "when": [],
+   "effects": []
+  },
+  {
+   "id": "p727-act4-s16b-bed-sixty",
+   "sessionId": "sb-4a1554713c1ac7c1",
+   "title": "Bed sixty and the grey socks",
+   "style": "Roleplay",
+   "likelihood": "Likely",
+   "why": "One sleeper with a story the party will need later: Warden Thale’s sister.",
+   "tells": "Scene 2, walking the rows. A pair of darned grey socks on a sleeper’s feet, and a Court ribbon pinned to the blanket.",
+   "readAloud": "Bed sixty: a woman of about forty, asleep, with her hands folded the way somebody folded them. Her socks are grey wool, darned so many times they’re more darn than sock, and darned badly. Pinned to her blanket is a little grey ribbon, the kind the Court gives the families of men who serve.",
+   "response": "Brother Lull: “That’s Bess Thale. Nineteen years. Her brother comes once a year, out of uniform, and darns her socks, and goes. He thinks nobody here knows he’s Court. We all know. We don’t mind. He’s very bad at darning.” If anyone offers to darn them properly, Lull is delighted, and says the brother will notice.",
+   "rules": "If someone darns the socks (a DC 10 Dexterity check with a needle, or anyone proficient with Weaver’s Tools), note it: in S19B the Warden notices, and the first round of the bed-sixty contest is an automatic success.",
+   "consequence": "The party knows a Hushman Warden’s secret before they meet him.",
+   "later": "S19B: Warden Thale (p727-act4-s19b-bed-sixty-contest). S21 on road A: Thale in Rushe’s line (p727-act4-s21-thale-in-the-line).",
+   "fallback": "",
+   "keywords": "bed sixty, ada thale, warden thale, sleeper, socks, lull",
+   "when": [],
+   "effects": []
+  },
+  {
+   "id": "p727-act4-s16b-girl-on-the-bronze-horse",
+   "sessionId": "sb-4a1554713c1ac7c1",
+   "title": "A rider brings a sleepless boy to the Hall",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "They chose the Tor first, so Brassfall should be felt here: the Ironhorn are coming west to sleep because their Thane can’t.",
+   "tells": "Dusk, Scene 2 or 4. Sparks on the road east, and the sound of hooves that ring like a smithy.",
+   "readAloud": "A bronze-shod horse comes up the hill throwing sparks from every hoof. The rider is a woman of about forty with a girl’s grin and dry lightning crackling in her braid. Across her saddle, tied on like a rolled blanket, is a boy of seventeen with bronze wire in his hair and eyes like two burns. “He hasn’t slept since spring,” she says. “Like the Thane. Don’t tell anyone I said like the Thane. Have you got a bed?”",
+   "response": "She’s Bree Garrow, and every Ironhorn calls her “the girl” because she was the baby of the camp. The boy is Dov, one of Sorrel’s riders. She’ll talk while they settle him: the Thane’s hands are black to the knuckle, the clans are counting horses for a war, and her sister Yenna “thinks our father’s still down the mine, talking. Ghosts. She’s the sensible one, that’s the joke.” She never met him. She was born the winter after the roof came down.",
+   "rules": "To earn her: settle Dov (a DC 13 Wisdom (Medicine) check, or just a bed and a promise to look in on him), or race her once round the ring of stones (a contested Wisdom (Animal Handling) check; she has +6 and a bronze horse, and she’s delighted by anyone who tries).",
+   "consequence": "Bree trusts them, and the Ironhorn hear about the strangers on the Tor.",
+   "later": "S20 on road B: Bree takes them to Yenna. S21: her father (p727-act4-s21-garrow-meets-bree).",
+   "fallback": "If they’re busy, she leaves Dov with Lull and rides off at a gallop. She’ll be on the skyline at Brassfall.",
+   "keywords": "bree garrow, ironhorn, dov, sleepless, other road, sister, bronze horse",
+   "when": [],
+   "effects": [
+    {
+     "flag": "act4_sister",
+     "set": "friend"
+    }
+   ]
+  },
+  {
+   "id": "p727-act4-s16b-rising-note",
+   "sessionId": "sb-4a1554713c1ac7c1",
+   "title": "The rising note in the Sleeping Hall",
+   "style": "Exploration",
+   "likelihood": "Possible",
+   "why": "They learned Maren Talla’s lost second verse in the Glass (S11). A song that ends rising wakes instead of lulling, and this is a hall full of the lulled.",
+   "tells": "Someone hums in the Hall, or the Sleepless come at night.",
+   "readAloud": "Somebody hums it without meaning to: four notes falling, and then one rising, on the word home. All down the fourth row the sleepers frown, the way you do when somebody says your name in another room. The ferry-girl in bed nineteen turns her head toward you.",
+   "response": "The rising note doesn’t wake the Hall (nothing short of Mirel would), but it reaches them. A sleeper woken by the party (s16b-wake-a-sleeper) stays awake for two minutes instead of one, and remembers the party’s faces. Brother Lull goes pale and asks them, very politely, not to do it near the stair.",
+   "rules": "In the Sleepless fight (enc-s16b-sleepless) a character can sing the rising verse as an action: each Sleepless within 30 feet that can hear it makes a DC 14 Wisdom saving throw. On a failure it loses its borrowed face until the end of its next turn, and has Disadvantage on attack rolls for that time.",
+   "consequence": "The Hush hears a song that answers it.",
+   "later": "S17B: the rising note in the Cult’s circle (p727-act4-s17b-rising-note-in-the-circle). S27: the Dreamer’s lullaby.",
+   "fallback": "",
+   "keywords": "second verse, maren talla, rising note, song, sleepers, sleepless",
+   "when": [
+    {
+     "flag": "act3_second_verse",
+     "in": [
+      "learned"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act4-s17a-catch-the-bronze-horse",
+   "sessionId": "sb-3b3f7af5135fd7d2",
+   "title": "Chase the girl on the bronze horse",
+   "style": "Exploration",
+   "likelihood": "Possible",
+   "why": "Nobody has ever caught Yenna’s sister. A chase across the storm line is the most fun a horse-camp can offer, and it ends at a family secret.",
+   "tells": "Dusk, between Scenes 2 and 3. A rider on the skyline, throwing sparks. Somebody at the fire says, “Nobody’s ever caught her.”",
+   "readAloud": "Up on the ridge a bronze-shod horse is running along the line where the dry lightning walks, and every hoof strikes a spark. The rider stands in the stirrups and waves at you, all of you, the way you wave at someone you’re about to beat. Then she turns, and goes.",
+   "response": "It’s Bree Garrow, Yenna’s younger sister, about forty, and called “the girl” by everyone. She runs because it’s funny. If they keep up, she reins in on the ridge, laughing: “Nobody catches me. You didn’t catch me. You kept up.” Then the secret, freely: she was born the winter after the collapse. Her father never knew about her. “Yenna says I’ve got his nose. I’d rather have had his luck.” If the party carries the lamp, it flares blue when she comes near, and Garrow says nothing at all.",
+   "rules": "A chase: 3 successes before 3 failures. Each round each pursuer picks one: Wisdom (Animal Handling) to keep a horse running through the dry lightning, Strength (Athletics) to clear a gully, Wisdom (Survival) to cut across the ridge, or Dexterity (Acrobatics) to stay on. DC 14. A spell that solves a problem (Haste, Longstrider, Find Steed) is one success. Each round roll a d6 for a complication: 1, dry lightning strikes (DC 14 Dexterity save, 11 (2d10) Lightning damage; a storm-stone charm halves it); 2, a gully (the next check is at Disadvantage); 3, Bree doubles back and laughs (everyone’s next check is at Disadvantage); 4, wild horses (Animal Handling DC 12 to use them as cover: Advantage); 5, Court surveyors’ flags on the steppe (somebody has been measuring Ironhorn land); 6, a storm-stone glittering in the grass (a prize for whoever stops for it, at the cost of one failure).",
+   "consequence": "Bree is their friend, and they know something Garrow doesn’t.",
+   "later": "S19A: the daughter he never met (p727-act4-s19a-daughter-he-never-met). S22: Bree as scout and messenger.",
+   "fallback": "If they fail, Bree circles back to the fire later, still laughing, and asks which of them fell off first. She tells the secret anyway, but she won’t ride for them yet.",
+   "keywords": "chase, bree garrow, bronze horse, sister, skill challenge, storm line, yenna",
+   "when": [
+    {
+     "flag": "act4_sister",
+     "in": [
+      "unmet"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "act4_sister",
+     "set": "friend"
+    }
+   ]
+  },
+  {
+   "id": "p727-act4-s17a-jar-comes-home",
+   "sessionId": "sb-3b3f7af5135fd7d2",
+   "title": "Ilin unstops his mother’s jar",
+   "style": "Roleplay",
+   "likelihood": "Likely",
+   "why": "They carried the Tithe-wagon’s jars to the camp (S16A). The Ironhorn see it happen.",
+   "tells": "Scene 1, at the fire, when the party hands over the jars.",
+   "readAloud": "Ilin unstops a jar in the firelight. Out of it, very small and clear, comes a woman’s voice saying a name. Across the Ring an old woman with a blanket over her knees looks up, as if somebody had called her from outside. “Maret,” she says. “That’s me. Ilin, that’s me.”",
+   "response": "Ilin kneels in front of her and can’t speak. The drums stop on their own. One by one, ten more jars go to ten more tents; somebody gets back a song, somebody a recipe, somebody a dead husband’s face. Kessa watches it all with his black hand in his belt, and when it’s done he says, quietly, “My grandmother’s songs are on a shelf in Hallowmere. You know that? You know that now.”",
+   "rules": "Start the contest (s17a-contest) with one success already won. Two of the four old riders on the council, who want peace but haven’t said so in front of each other, say so now: Advantage on every Influence check with the council tonight.",
+   "consequence": "The Ironhorn trust the party before the party has asked for anything.",
+   "later": "S19A: Maret and Ilin speak at the Long Tables (p727-act4-s19a-long-tables). S22: Ilin rides at the Strike.",
+   "fallback": "",
+   "keywords": "ilin, maret, jar, memory, ironhorn, tithe, callback",
+   "when": [
+    {
+     "flag": "act4_wagon",
+     "in": [
+      "returned"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "clock_ironhorn",
+     "add": 1
+    }
+   ]
+  },
+  {
+   "id": "p727-act4-s17a-sparks-on-the-wind",
+   "sessionId": "sb-3b3f7af5135fd7d2",
+   "title": "Ilin asks what the sparks said",
+   "style": "Roleplay",
+   "likelihood": "Likely",
+   "why": "The jars burned on the Brass Road (S16A). The camp saw the sparks blow over.",
+   "tells": "Scene 1 or 2. Ilin stands in the party’s way at the edge of the Ring.",
+   "readAloud": "Ilin doesn’t sit. “The whole camp saw the sparks come over yesterday,” he says. “They hung in the air and said things. My mother sat up in the night and said a word, and then she couldn’t remember it.” He swallows. “Did one of them say Maret?”",
+   "response": "Let them answer. The truth is that they don’t know; one of the sparks may have reached her. If they tell him so, honestly, he nods for a long time. If they lie, he’ll find out at the Long Tables, from someone who was there.",
+   "rules": "Disadvantage on the first Influence check with the council tonight, unless somebody tells Ilin the truth first (no roll needed). A lie he later uncovers costs one success at the Long Tables (S19A).",
+   "consequence": "Ilin owes the party one honest answer back, whenever they ask for it.",
+   "later": "S19A: Ilin at the Long Tables.",
+   "fallback": "",
+   "keywords": "ilin, sparks, jars, burned, memory, honesty",
+   "when": [
+    {
+     "flag": "act4_wagon",
+     "in": [
+      "burned"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act4-s17a-grandmothers-songs",
+   "sessionId": "sb-3b3f7af5135fd7d2",
+   "title": "Kessa hears his grandmother’s songs are free",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "The Tithe jars in Hallowmere were smashed or burned in Act II. Kessa’s grandmother’s songs were on that shelf.",
+   "tells": "Scene 1, when Kessa says his grandmother’s songs sit on a shelf in Hallowmere.",
+   "readAloud": "Kessa stops with the cup halfway to his mouth. “Gone? The shelf’s gone?” He puts the cup down very carefully with his good hand. Then he sings one line, badly, in a voice like a cart going downhill, and stops, because it’s all he remembers. And the whole Ring sings the second line for him. Two hundred people. Nobody needed a jar for it.",
+   "response": "The songs survived in the people who heard her sing them. Kessa laughs until he has to wipe his eyes. “She hated shelves,” he says. He’ll want to know who smashed it, and he’ll drink to them by name.",
+   "rules": "Heroic Inspiration to whoever tells him how the shelf fell.",
+   "consequence": "Kessa’s welcome is the warmest it can be.",
+   "later": "S28: the jars (s28-jars-destroyed).",
+   "fallback": "",
+   "keywords": "kessa, grandmother, songs, jars, hallowmere, callback",
+   "when": [
+    {
+     "flag": "jars",
+     "in": [
+      "destroyed"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act4-s17b-rising-note-in-the-circle",
+   "sessionId": "sb-93be53f2a6747fe1",
+   "title": "The rising note breaks the circle’s hum",
+   "style": "Mischief",
+   "likelihood": "Possible",
+   "why": "The Cult hums four falling notes all night. The party knows a fifth that rises (Maren Talla’s second verse, S11).",
+   "tells": "Scene with the circle, while Mother Lumen’s people hum.",
+   "readAloud": "The circle hums its four notes, down and down, like a staircase. You add one more, and it goes up. The hum stumbles. Somebody laughs, surprised, the way you laugh when you miss a step in the dark. On Wat Furrow’s lap, Pip opens his eyes and says, very loudly, “That’s the *going home* bit.”",
+   "response": "Mother Lumen stops humming and stares. “Where did you learn that?” If they tell her about Maren Talla and the Glass, she’s quiet a long time. “We only ever learned the going-down half,” she says. Two of the four ordinary Cultists, who’d leave if somebody went first, look at each other.",
+   "rules": "Advantage on Influence checks with the Cult tonight. In a fight (enc-s17b-cult), singing the rising note is an action: each cultist within 30 feet that can hear makes a DC 13 Wisdom saving throw or stops humming and has the Incapacitated condition until the end of its next turn.",
+   "consequence": "The Cult has heard that their song has a second half.",
+   "later": "S27: the Dreamer’s lullaby (s27-sing-the-lullaby).",
+   "fallback": "",
+   "keywords": "second verse, rising note, cult, lumen, pip, hum, song",
+   "when": [
+    {
+     "flag": "act3_second_verse",
+     "in": [
+      "learned"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act4-s17b-the-thirty-ninth-man",
+   "sessionId": "sb-93be53f2a6747fe1",
+   "title": "A miner’s widow in the circle",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "They chose the Tor first. Brassfall and Old Garrow should be felt from here.",
+   "tells": "In the circle, a woman with bronze dust in the creases of her hands.",
+   "readAloud": "Next to you in the circle sits a woman with bronze dust worked so deep into the creases of her hands it’ll never wash out. “I came from Brassfall,” she says, without opening her eyes. “There’s a light in the Old Works. A blue one. The foreman. He got my Tam out, when the roof came down. Thirty-nine he got out, and he went back for the last pair of boots.” She smiles. “I gave the Hush that morning. I don’t miss it.”",
+   "response": "Tilde Brine gave away the day of the collapse. She still knows the facts; she’s lost the feeling. She says Garrow’s voice says sorry to somebody every night, in the dark, and nobody ever comes. If the party wants to know who to, she doesn’t know: “His girl, I suppose. Girls, he had two. He only knew the one.”",
+   "rules": "",
+   "consequence": "The party knows Garrow is waiting, and that there’s a second daughter.",
+   "later": "S20 on road B: Brassfall second (s20-brassfall-second), and the girl on the bronze horse.",
+   "fallback": "",
+   "keywords": "garrow, brassfall, widow, cult, other road, boots, collapse",
+   "when": [],
+   "effects": []
+  },
+  {
+   "id": "p727-act4-s18a-edda-hand",
+   "sessionId": "sb-42bb15639f8889ad",
+   "title": "Edda Thorne’s hand in the margins",
+   "style": "Exploration",
+   "likelihood": "Possible",
+   "why": "They read Edda Thorne’s diary in the Bone Archive (S5), or carried it out, or the Court moved it. Now they meet her Notes.",
+   "tells": "When Corin opens the Notes.",
+   "readAloud": "Corin turns the Notes toward you. The margins are full of a small, fierce hand, with the sevens crossed the old way. You’ve seen that hand before, in a diary in the Bone Archive, writing about her daughter and about bells.",
+   "response": "If they read or carried the diary, they can tell Corin things he never knew: what Edda was afraid of, and that she wrote her daughter’s name in the margin of the Seventh’s tuning. Corin sits down on a bell. If the Court moved the diary (it’s gone from the vault), Corin goes white: “Then the Court knows what she knew. That the Seventh can be tuned, not just struck.”",
+   "rules": "A character who read the diary has Advantage on Intelligence checks to use the Notes, tonight and at every ringing in Act IV.",
+   "consequence": "The Notes are a person’s work now, not a manual.",
+   "later": "S22: the Truth of the Key.",
+   "fallback": "",
+   "keywords": "edda thorne, diary, notes, corin, callback, handwriting",
+   "when": [
+    {
+     "flag": "diary",
+     "in": [
+      "read",
+      "party",
+      "court"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act4-s18a-wrens-letter",
+   "sessionId": "sb-42bb15639f8889ad",
+   "title": "Wren Caddock’s letter",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "They got Tessa out of the Hall of Tithes (S6). Her mother has something to give back.",
+   "tells": "Mother Ash, behind the bar, slides a letter across.",
+   "readAloud": "Mother Ash puts a folded paper by your cup without looking at it. The hand is a seamstress’s, neat and small. *You gave me my daughter. Here is what I sold to keep her: every Bellwright house I named to the Court. I have marked the ones they have not reached yet. Get them out. W.*",
+   "response": "Eleven Bellwright houses, from Hallowmere to the Ninefold Shore. Seven are crossed out in another hand: raided. Four are not. Mother Ash reads it over their shoulder and goes to get her coat. Corin can send the apprentices with warnings tonight, if somebody keeps the hounds quiet.",
+   "rules": "",
+   "consequence": "Four Bellwright families get out ahead of the Court.",
+   "later": "S22: the Bellwrights at the Strike (s22-ally-bellwrights).",
+   "fallback": "",
+   "keywords": "wren caddock, tessa, letter, bellwrights, names, callback, redemption",
+   "when": [
+    {
+     "flag": "tessa",
+     "in": [
+      "rescued"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "clock_bellwrights",
+     "add": 1
+    }
+   ]
+  },
+  {
+   "id": "p727-act4-s18a-the-tor-sings-flat",
+   "sessionId": "sb-42bb15639f8889ad",
+   "title": "Corin hears the Tor go flat",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "They chose Brassfall first. The Tor is paying for it, and a Bellwright can hear it.",
+   "tells": "Late, when the workshop is quiet. Corin stops filing, one ear turned west.",
+   "readAloud": "Corin holds up a hand. Everyone stops. Very, very faintly, from the west, there’s the hum you heard on the Brass Road. “Hear that?” he says. “The Tor. It’s gone flat by a quarter-tone since spring. That isn’t the Hush. That’s more people lying down, and not getting up.”",
+   "response": "He’s not blaming them. He says it the way a doctor says a temperature. “You can’t be in two places. Nobody can. But you’ll want to know.”",
+   "rules": "",
+   "consequence": "The Hush Cult’s clock ticks: the road not taken is costing somebody.",
+   "later": "S20: what the wait cost at the Tor (s20-tor-cost-of-waiting).",
+   "fallback": "",
+   "keywords": "vael tor, corin, flat, other road, hush, cost",
+   "when": [
+    {
+     "flag": "act4",
+     "in": [
+      "A"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "clock_hush",
+     "add": 1
+    }
+   ]
+  },
+  {
+   "id": "p727-act4-s18b-forgetting-stairs",
+   "sessionId": "sb-f0b728a69d395cb2",
+   "title": "The forgetting stairs",
+   "style": "Exploration",
+   "likelihood": "Likely",
+   "why": "The Stairs of the Hush should feel like a place that costs something step by step, and give the players a way to fight back.",
+   "tells": "The first step down. Pip says, “There’s a hundred. I counted by the sound.”",
+   "readAloud": "Every fifth step is a little worn in the middle, the way a step is worn where people stop. On the fifth one you stop too, without meaning to. Something very gentle asks you, in your own voice, whether you really need to remember the colour of your mother’s door.",
+   "response": "Every five steps down, the Hush asks each character for one small thing. The players choose what: a song’s second line, a friend’s middle name, the taste of an apple. They can refuse; refusing costs the save. Lost things come back when the Hush is struck, sealed or tuned.",
+   "rules": "A hazard skill challenge. At each fifth step, each character makes a DC 13 Wisdom saving throw. On a failure they lose the small thing (the player says what) until the Hush is struck, sealed or tuned. Ways to fight back: anyone who walks holding Pip’s hand and listening to him count has Advantage; a character can chalk a reminder on the wall (DC 12 Intelligence (Investigation) check to write one that will still make sense on the way back up), which gives everyone Advantage on the next save; singing anything that rises at the end (the second verse, the third line of the ferry hymn) gives one save automatic success, once. Three failures by one character in a row and they sit down on the step, content, until someone fetches them (an action and a hand).",
+   "consequence": "They reach step twenty, or turn back, knowing what each of them is willing to spend.",
+   "later": "S25: the Stairs of the Hush, all the way down. The chalk marks are still there.",
+   "fallback": "If the table hates it, stop after two flights and let Corin come up the stairs toward them (Scene start).",
+   "keywords": "stairs, hush, hazard, forgetting, skill challenge, pip, chalk",
+   "when": [],
+   "effects": []
+  },
+  {
+   "id": "p727-act4-s18b-thunder-in-the-stone",
+   "sessionId": "sb-f0b728a69d395cb2",
+   "title": "Dry thunder under the stairs",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "They chose the Tor first. The Ironhorn haven’t waited for them.",
+   "tells": "Halfway down, the stone under their hands shivers.",
+   "readAloud": "The stairs shiver. Not the Hush: something far off and east, a long roll like a barrel going down a cellar, coming up through the stone. Corin, below you, puts his palm flat on the wall. “Dry thunder,” he says. “Somebody’s let a lot of storm-stone off at once.”",
+   "response": "Corin guesses right: the Ironhorn have raided a Court bronze store on the Brass Road and blown it with their own stones. Kessa is going to war without anyone ringing anything. If the party reaches Brassfall in S20, there will be fewer riders, and more widows.",
+   "rules": "",
+   "consequence": "The Ironhorn clock ticks.",
+   "later": "S20: what the wait cost at Brassfall (s20-brassfall-cost-of-waiting).",
+   "fallback": "",
+   "keywords": "ironhorn, thunder, raid, other road, brassfall, corin",
+   "when": [
+    {
+     "flag": "act4",
+     "in": [
+      "B"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "clock_ironhorn",
+     "add": 1
+    }
+   ]
+  },
+  {
+   "id": "p727-act4-s19a-rain-in-the-boots",
+   "sessionId": "sb-ad6ec717a7e06917",
+   "title": "Rain in the forty pairs of boots",
+   "style": "Roleplay",
+   "likelihood": "Likely",
+   "why": "The forty pairs of boots outside the hut (S16A, Scene 1) have stood in the dust for forty years. Now it’s raining.",
+   "tells": "Scene 3, the first rain. Somebody walks down to the hut on the Brass Road, or the party passes it.",
+   "readAloud": "Outside the boot-hut the forty pairs still stand in their row, small to large, full of dust. The rain finds them one by one. You can hear it: forty small drums, filling up, all slightly different notes, like a bell-choir that hasn’t practised.",
+   "response": "If Garrow’s lamp is with the party or with Yenna, he’s there, counting under his breath. He stops at thirty-nine. “And mine,” he says, at the fortieth pair, the big ones at the end. “I went back for these. Daft. You don’t need boots where I went.” The Ironhorn come down in ones and twos and put a storm-stone in each pair, without anyone telling them to. It becomes a custom before the rain stops.",
+   "rules": "Heroic Inspiration to anyone who puts something of their own in a pair of boots.",
+   "consequence": "The Brass Road has a shrine now, and the Ironhorn remember who rang the rain into it.",
+   "later": "S28: Kessa’s storm (s28-kessa-storm) and Yenna’s lamp (s28-yenna-lamp).",
+   "fallback": "",
+   "keywords": "boots, forty, rain, garrow, brass road, memorial, callback",
+   "when": [
+    {
+     "flag": "bell_thrane",
+     "in": [
+      "rung"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act4-s19a-kessa-gives-back-the-lamp",
+   "sessionId": "sb-ad6ec717a7e06917",
+   "title": "Kessa takes Garrow’s lamp down",
+   "style": "Roleplay",
+   "likelihood": "Likely",
+   "why": "The party gave Garrow’s lamp to Kessa in S17A. The Thane has had a season to think about whose it was.",
+   "tells": "Scene 3 or Scene 5. Kessa, with rain on his hands, reaches up to the Heart-Hall’s pole.",
+   "readAloud": "Kessa reaches up with a hand that works this week, and lifts a blue lamp off the hook where he hung it. It has been burning very low. “I bought a man’s rest,” he says, “and I never asked his daughter what she’d sell it for.” He holds it out to you, not to her. “You brought it. You take it to her.”",
+   "response": "Yenna is at the horse lines. Garrow, inside the lamp, has been quiet for a season; when it changes hands he says, rustily, “About time.” Let the party carry it the last hundred yards and say his words: sorry about the collapse, and proud. Use the S17A read-aloud for the moment she takes it.",
+   "rules": "Kessa’s Toll-sickness is eased by the rain; giving away the stone costs him nothing now, and he knows it. If he’s dead, Yenna finds the lamp among his things and asks the party to stand with her while she opens the shutter.",
+   "consequence": "Garrow’s lamp ends where he asked for it.",
+   "later": "S28: Yenna’s lamp (s28-yenna-lamp). S22: Yenna’s riders (s22-ally-yenna-riders).",
+   "fallback": "",
+   "keywords": "lamp, kessa, yenna, garrow, callback, amends",
+   "when": [
+    {
+     "flag": "lamp",
+     "in": [
+      "kessa"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "lamp",
+     "set": "yenna"
+    }
+   ]
+  },
+  {
+   "id": "p727-act4-s19a-daughter-he-never-met",
+   "sessionId": "sb-ad6ec717a7e06917",
+   "title": "Garrow meets the daughter he never knew",
+   "style": "Roleplay",
+   "likelihood": "Likely",
+   "why": "Bree Garrow was born the winter after the roof came down. Her father has been in the dark ever since, and the party is the only one who knows both of them.",
+   "tells": "Scene 3, in the rain. A bronze horse comes in off the ridge at a walk, for once.",
+   "readAloud": "A bronze-shod horse comes down off the ridge at a walk, for once, and stops. The girl on it slides down and stands in the rain looking at the blue light. Garrow, in the lamp, goes very still. “Who’s that?” he says. “She’s got my nose. Poor lass. Who is she?”",
+   "response": "Let Yenna say it, or let the party, or let Bree: “I’m Bree. I came in the winter. You’d gone.” Garrow can’t touch her; the rain goes through him. He tries anyway. Then he starts asking questions the way he checks boots, all at once: is she warm enough, does she ride too fast (yes), did her mother tell her about him (yes, every winter). When he runs out of questions he says, “Forty years I’ve been saying sorry to the dark. I didn’t know there were two of you to say it to.”",
+   "rules": "Heroic Inspiration to the character who brings the two of them together. From now on Bree rides for the party whenever they ask: Advantage on checks to cross storm country or carry a message through it.",
+   "consequence": "Garrow has met both his daughters. He is ready to rest whenever they let him.",
+   "later": "S20: Bree guides the crossing (p727-act4-s20-crossing-the-plain). S22: Bree is the fastest messenger in Corvane. S28: Yenna’s lamp.",
+   "fallback": "If the lamp isn’t here (Yenna has it at the tent), run it at the red horse-skull instead, with the lamp on its hook.",
+   "keywords": "garrow, bree, yenna, daughter, lamp, reunion, emotional",
+   "when": [
+    {
+     "flag": "lamp",
+     "in": [
+      "carried",
+      "yenna"
+     ]
+    },
+    {
+     "flag": "act4_sister",
+     "in": [
+      "friend"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "act4_sister",
+     "set": "father"
+    }
+   ]
+  },
+  {
+   "id": "p727-act4-s19a-long-tables",
+   "sessionId": "sb-ad6ec717a7e06917",
+   "title": "The Long Tables: the Ironhorn moot",
+   "style": "Roleplay",
+   "likelihood": "Likely",
+   "why": "Thrane has rung, the Court is two days out, and the clans must decide whether to ride with the party when the bells go on. This is a social contest the whole camp watches.",
+   "tells": "The evening of the first rain, or the day after. Trestles end to end down the Ring, under hides, with rain drumming on them.",
+   "readAloud": "They’ve put every table in the camp end to end down the middle of the Ring, under hides, and the rain drums on them like a war-band. There’s meat, and horse-milk beer, and two hundred people, and one rule, which Kessa bellows from the head of the table: “Nobody says the word *war* till the meat’s cut!” Three people stand up to speak against you before the meat’s cut.",
+   "response": "Three speakers, one round each. Grandmother Sull (bangs a cup; wants peace, will bet against the party out loud): “Gold says they fall off before the white palace.” Sorrel (long and dry; never sits): “Our horses are thin. Their war isn’t.” Tolla Vance, Kessa’s champion (grinning, deadly serious): “He’ll ride with you, and die on the road, and you’ll be very sorry.” Each round a different player answers. Then the camp stamps on the tables, or doesn’t.",
+   "rules": "A social contest, three rounds, DC 15 each. The answering player chooses: Charisma (Persuasion) to argue, Charisma (Performance) to tell a story, Wisdom (Insight) first to read the speaker (Advantage on that round’s check, but it uses another player’s turn), Charisma (Intimidation) at Disadvantage (it’s rude at the Long Tables). Bring-ins: Maret and Ilin speak for them if the jars came home (one automatic success); Bree stands up if she knows them (Advantage on one round); Yenna speaks if she holds her father’s lamp (one automatic success); the oath kept earns a success, the oath broken puts one round at Disadvantage; a storm-stone charm given to the camp gives Advantage on one round. Result: 3 successes, the clans ride (p727-act4-s19a-moot-ride); 2, half ride (p727-act4-s19a-moot-split); 0 or 1, they stay (p727-act4-s19a-moot-stay). If Kessa is dead, Yenna sits at the head and the contest is the same.",
+   "consequence": "The Ironhorn decide, out loud, what they owe the party and the Court.",
+   "later": "S19A Scene 4: the Ironhorn at the battle in the rain. S22: the Ironhorn as allies (s22-ally-ironhorn).",
+   "fallback": "If the table doesn’t want a contest, ask one player to give one speech, roll once (DC 15), and read split on a success, stay on a failure.",
+   "keywords": "social contest, moot, long tables, ironhorn, sull, sorrel, tolla, council, allies",
+   "when": [
+    {
+     "flag": "bell_thrane",
+     "in": [
+      "rung"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act4-s19a-moot-ride",
+   "sessionId": "sb-ad6ec717a7e06917",
+   "title": "The Ironhorn ride with the party",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "They won the Long Tables outright.",
+   "tells": "Three successes at the Long Tables.",
+   "readAloud": "Grandmother Sull stands up, bangs her cup once, and pours her beer on the table. “Gold says they don’t fall off,” she says. Then two hundred people are stamping on the trestles, and the rain is coming down so hard you can’t tell the drums from the weather.",
+   "response": "Every clan rides: two Ironhorn Lances in the battle in the rain, and the whole Compact behind the party in Act V. Sull pays Tolla her bet in front of everyone.",
+   "rules": "In the battle in the rain (enc-s19a-p727-act4-battle-in-the-rain), the party has two Ironhorn Lances (sb_ironhorn_lance).",
+   "consequence": "The Ironhorn Compact is the party’s.",
+   "later": "S21: the Ironhorn in the valley battle. S22: allies (s22-ally-ironhorn).",
+   "fallback": "",
+   "keywords": "moot, ironhorn, ride, allies, lance",
+   "when": [
+    {
+     "flag": "bell_thrane",
+     "in": [
+      "rung"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "act4_moot",
+     "set": "ride"
+    },
+    {
+     "flag": "clock_ironhorn",
+     "add": 1
+    }
+   ]
+  },
+  {
+   "id": "p727-act4-s19a-moot-split",
+   "sessionId": "sb-ad6ec717a7e06917",
+   "title": "Half the Ironhorn ride",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "They won two rounds at the Long Tables.",
+   "tells": "Two successes at the Long Tables.",
+   "readAloud": "The tables split down the middle, as if somebody had sawn them. Half the camp stamps. Half sits with its arms folded. Kessa looks from one end to the other and laughs until he coughs. “Well,” he says. “That’s the Ironhorn.”",
+   "response": "The younger clans ride with the party; the old ones stay at Brassfall with Kessa and the herds. Nobody is angry about it by morning.",
+   "rules": "In the battle in the rain, the party has one Ironhorn Lance (sb_ironhorn_lance).",
+   "consequence": "Half the Compact rides.",
+   "later": "S22: allies (s22-ally-ironhorn or s22-ally-yenna-riders).",
+   "fallback": "",
+   "keywords": "moot, ironhorn, split, allies",
+   "when": [
+    {
+     "flag": "bell_thrane",
+     "in": [
+      "rung"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "act4_moot",
+     "set": "split"
+    }
+   ]
+  },
+  {
+   "id": "p727-act4-s19a-moot-stay",
+   "sessionId": "sb-ad6ec717a7e06917",
+   "title": "The Ironhorn stay home",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "They lost the Long Tables.",
+   "tells": "One success or none at the Long Tables.",
+   "readAloud": "Nobody stamps. Grandmother Sull collects her winnings from Tolla without looking at you, and then, on her way past, puts a hand on your shoulder for a moment. “It’s not no,” she says. “It’s not yet.”",
+   "response": "The Compact guards Brassfall and its own. A handful of volunteers (Ilin, Bree if she knows them, one of Sorrel’s riders) ride with the party anyway. No Lance in the battle; Kessa and six riders hold the road behind it, as the guide says.",
+   "rules": "",
+   "consequence": "The Ironhorn wait to see whether the party lives.",
+   "later": "S22: the Ironhorn can still be won (s22-ally-ironhorn), at a price.",
+   "fallback": "",
+   "keywords": "moot, ironhorn, stay, not yet",
+   "when": [
+    {
+     "flag": "bell_thrane",
+     "in": [
+      "rung"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "act4_moot",
+     "set": "stay"
+    }
+   ]
+  },
+  {
+   "id": "p727-act4-s19a-battle-in-the-rain",
+   "sessionId": "sb-ad6ec717a7e06917",
+   "title": "The battle in the rain",
+   "style": "Combat",
+   "likelihood": "Possible",
+   "why": "Warden Ostrel asked three times. This is the Court’s strike force at full strength, against the party and whoever rides with them, under Thrane’s first storm.",
+   "tells": "Scene 4, after the third refusal, if the Ironhorn ride or the party wants a battle rather than a skirmish.",
+   "readAloud": "Ostrel opens the lead case, and behind him the grey line opens too: two blocks of Hushmen, ten deep, gloves raised, and between them a black war-cart drawn by eight men, with three dull stones in iron cradles on its roof. Where the cart rolls, the rain stops making any sound. Above you, Thrane’s storm turns over, like something waking up. It knows who rang it.",
+   "response": "This is a mass battle on the Brass Road. The Court wants the Heart and the Ringer, not a massacre: Ostrel calls for surrender at the start of every round. The party’s objectives are the Silence Engine (silence the stones and the Court has no answer to the storm), Ostrel himself, and keeping the Ringer free. Allied Lances (from the Long Tables or the oath) act right after the player who speaks for them.",
+   "rules": "Encounter: the battle in the rain (enc-s19a-p727-act4-battle-in-the-rain). Thrane’s storm takes a lair action on initiative 20 (losing ties), never the same twice running, and the Lightning-Marked Ringer chooses where it falls (the DM chooses if nobody is marked). *Lightning Bar:* each creature in a 5-foot-wide, 60-foot-long Line makes a DC 15 Dexterity saving throw, taking 22 (4d10) Lightning damage on a failure or half on a success; a cradle stone in the Line takes 22 damage. *Flash:* for one second there isn’t a shadow on the road; no creature can be Invisible or Hidden until initiative 20 next round, and Hushmen lose Silent Hands for that time. *Flood:* the road in a 20-foot-radius Sphere becomes Difficult Terrain, and a creature that ends its turn in it makes a DC 13 Strength saving throw or has the Prone condition. A storm-stone charm halves Lightning Bar damage as usual.",
+   "consequence": "The Court’s strike force is broken, or it takes the Heart, or the party rides for the Hall.",
+   "later": "A prised-out silence-stone is a Warden’s Stone the party can carry (see the Silence Engine). S21: Rushe has heard about the Brass Road.",
+   "fallback": "If the battle drags, the storm decides it: a Lightning Bar hits the war-cart, the stones crack, and Ostrel asks for a truce to carry his wounded. He gets it.",
+   "keywords": "battle, mass combat, troops, silence engine, storm, lair actions, ostrel, brass road, ironhorn",
+   "when": [
+    {
+     "flag": "bell_thrane",
+     "in": [
+      "rung"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "clock_court",
+     "add": 1
+    }
+   ]
+  },
+  {
+   "id": "p727-act4-s19a-tamsins-letter",
+   "sessionId": "sb-ad6ec717a7e06917",
+   "title": "Brannagh’s letter: how Pellmoor looks now",
+   "style": "Roleplay",
+   "likelihood": "Likely",
+   "why": "Pellmoor was the first place the party saved. Tamsin carries a letter that shows them what it looks like now, after everything.",
+   "tells": "Scene 3, when Tamsin Reed comes up the road with the news (s19a-news-from-pellmoor).",
+   "readAloud": "Tamsin digs a letter out of her coat, wrapped in oilcloth, and hands it to whoever Brannagh named on the outside. The hand is large and impatient. *The sea opened. Three ships. You’ll want to know about home first, so here it is.*",
+   "response": "Read the paragraph that matches Pellmoor. **Unharmed:** “The Old Shore lamps are all lit. The quota houses have new doors. Old Joss Weir took his boat out to meet the first ship, at his age, because somebody had to.” **Changed by the siege:** “The Quays are half burned and all rebuilt, crooked. The Court’s posts are still on the Landing, but nobody looks at them. When the ships came in, every boat on the Mere went out to see.” **Evacuated:** “The Old Shore is empty. The families are up the hill road in tents, and they watched the ships come in from the ridge, and some of them cried.” Then, in every version: if the ferry hymn’s third line was sung in Act I, “The pilots sang Tam’s line coming in. *Rest your oar.* I don’t know who started it.” And at the end: “Three ships. One of them flies a black flag with a winged serpent on it. I don’t like it. What do I tell them?”",
+   "rules": "The black flag with the winged serpent is the Zhentarim: memory-smugglers, if the party has heard of them, and the reason Venn has been waiting for a buyer. Brannagh’s question is real. Play the answer the party gives: open the harbour (p727-act4-s19a-answer-open), send the pilots (p727-act4-s19a-answer-pilots), or chain it shut (p727-act4-s19a-answer-bar).",
+   "consequence": "The party sees what their first choices made of Pellmoor, and has to make the next one.",
+   "later": "S28: the fleets (s28-landing-fleets).",
+   "fallback": "",
+   "keywords": "pellmoor, brannagh, letter, ships, zhentarim, tamsin, callback, home",
+   "when": [
+    {
+     "flag": "pellmoor",
+     "in": [
+      "whole",
+      "changed",
+      "evacuated"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act4-s19a-answer-open",
+   "sessionId": "sb-ad6ec717a7e06917",
+   "title": "Tell Brannagh: open the harbour",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "The party answers Brannagh’s question: let them in.",
+   "tells": "They tell Tamsin to open the harbour.",
+   "readAloud": "Tamsin writes it on her palm, because she hasn’t got paper. “Open,” she says. “All three?” She looks at you. “Even the black one?”",
+   "response": "Pellmoor opens to the new ships. Within a month there are Faerûnian gold, new food, foreign priests and foreign trouble on the Landing; the Landing Charter breaks. The Zhentarim come too, and they come for memories. Brannagh will do it, and she’ll remember whose word it was.",
+   "rules": "",
+   "consequence": "Pellmoor becomes the door to the world.",
+   "later": "S28: the fleets arrive as friends, and with them a smuggling ring the party has to answer for (s28-landing-fleets).",
+   "fallback": "",
+   "keywords": "pellmoor, brannagh, harbour, open, ships, landing",
+   "when": [
+    {
+     "flag": "act4_brannagh",
+     "in": [
+      "none"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "act4_brannagh",
+     "set": "open"
+    },
+    {
+     "flag": "clock_landing",
+     "add": 1
+    }
+   ]
+  },
+  {
+   "id": "p727-act4-s19a-answer-pilots",
+   "sessionId": "sb-ad6ec717a7e06917",
+   "title": "Tell Brannagh: send the pilots out",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "The party answers Brannagh’s question: meet them at sea, on Pellmoor’s terms.",
+   "tells": "They tell Tamsin the pilots should meet each ship.",
+   "readAloud": "Tamsin grins for the first time since she arrived. “The pilots,” she says. “They’ll like that. They’ve been waiting four hundred years for somebody to need them.”",
+   "response": "Every ship is met out at the Seam by a Pellmoor pilot and brought in only if it says what it carries. The black-flag ship won’t say, and waits outside. Ila Harrow, if she’s a pilot now, takes the first boat out.",
+   "rules": "",
+   "consequence": "Pellmoor trades on its own terms, and the pilots have work again.",
+   "later": "S28: the fleets (s28-landing-fleets): the pilots hold the Seam.",
+   "fallback": "",
+   "keywords": "pellmoor, pilots, harbour, ships, ila, ferry",
+   "when": [
+    {
+     "flag": "act4_brannagh",
+     "in": [
+      "none"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "act4_brannagh",
+     "set": "pilots"
+    },
+    {
+     "flag": "clock_ferry",
+     "add": 1
+    }
+   ]
+  },
+  {
+   "id": "p727-act4-s19a-answer-bar",
+   "sessionId": "sb-ad6ec717a7e06917",
+   "title": "Tell Brannagh: chain the harbour",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "The party answers Brannagh’s question: not yet.",
+   "tells": "They tell Tamsin to keep the harbour shut.",
+   "readAloud": "Tamsin nods slowly. “Chain it,” she says. “Right. They’ll sit outside, then, and wait.” She looks at the rain. “They’re good at waiting, out there. So are we.”",
+   "response": "The chain goes across the harbour mouth. The three ships anchor outside the Mere and wait. Two of them are patient. The black-flag ship sends a boat in by night anyway, and Venn meets it.",
+   "rules": "",
+   "consequence": "The Landing Charter holds one more season, and a smuggler gets in through the gap.",
+   "later": "S28: the fleets (s28-landing-fleets): three ships that have been waiting a long time.",
+   "fallback": "",
+   "keywords": "pellmoor, chain, harbour, closed, ships, venn",
+   "when": [
+    {
+     "flag": "act4_brannagh",
+     "in": [
+      "none"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "act4_brannagh",
+     "set": "bar"
+    }
+   ]
+  },
+  {
+   "id": "p727-act4-s19a-ines-commands",
+   "sessionId": "sb-ad6ec717a7e06917",
+   "title": "Dame Ines rides without Haldric",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "Ser Haldric is dead. Dame Ines Corbel leads what’s left of his knights, with his sword across her saddle.",
+   "tells": "Scene 4. Three Dawn Order knights at Ostrel’s left hand, and the one in front carries a sword that isn’t hers.",
+   "readAloud": "The knight at Ostrel’s left hand lifts her visor. She has Haldric’s sword across her saddle, and it is too long for her. “Dame Ines Corbel,” she says. “I carry his sword because nobody else would. Before we start: which of you was there when he died?”",
+   "response": "She wants the truth about his death, from whoever saw it, and she will know a lie (she’s been told enough of them). If the party tells it straight, she keeps her knights out of the fight for the whole battle, not two rounds, “to see to the horses,” and afterwards she rides away rather than back to Ostrel. If the party killed him, she still wants the story; she just doesn’t thank them for it.",
+   "rules": "Charisma (Persuasion) DC 14, at Advantage if somebody tells her plainly how Haldric died. A lie she catches (Wisdom (Insight) +4 against Charisma (Deception)) and she fights in the first round.",
+   "consequence": "The Dawn Order begins to come apart without Haldric holding it together.",
+   "later": "S22: the Dawn Order (s22-ally-dawn-order). S28: Haldric and Rook (s28-haldric-rook).",
+   "fallback": "",
+   "keywords": "dame ines, haldric, dawn order, knights, callback, truth",
+   "when": [
+    {
+     "flag": "haldric",
+     "in": [
+      "dead"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act4-s19a-apprentices-come-to-hear",
+   "sessionId": "sb-ad6ec717a7e06917",
+   "title": "Fen, Odile and Peal come to hear Thrane",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "Corin Aldeth is dead. His apprentices carry his tones in skipping rhymes, and his oldest hound came with them.",
+   "tells": "Scene 1, at the lip of the shaft. Two young people and a bronze dog, very wet, pushing through the riders.",
+   "readAloud": "Two young people push through the horses at the lip of the shaft, very muddy, with a bronze dog at their heels that rings a little every time it scratches. Odile has Corin’s hammer through her belt. Fen has his coat on, sleeves rolled four times. “He’d have wanted to hear it,” Fen says. “So we came instead. Is that all right?”",
+   "response": "They know Thrane’s tone by heart, hidden in a skipping rhyme Corin made them learn (“Thunder in the bucket, thunder in the shoe”). They sing it, very fast, on the ledge, and the bell answers. Peal sits down under the bell and won’t move.",
+   "rules": "The apprentices can do what Corin did: put the Toll off one hour, once, by singing the rhyme. Fen asks to ring a tiny handbell after Thrane, for Corin. If the party lets him, every Bell-Touched character hears Corin’s hum for a second.",
+   "consequence": "Corin’s work goes on without him, and the Bellwrights have a reason to keep going.",
+   "later": "S22: the Bellwrights (s22-ally-bellwrights). S28: Corin’s epilogue (s28-corin-epilogue).",
+   "fallback": "",
+   "keywords": "corin, fen, odile, peal, apprentices, bellwrights, grief, callback",
+   "when": [
+    {
+     "flag": "corin",
+     "in": [
+      "dead"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act4-s19a-the-storm-keeps-it",
+   "sessionId": "sb-ad6ec717a7e06917",
+   "title": "Never swore: leave the Heart in the storm",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "The party never swore Kessa an oath. Then the Heart is honestly theirs, and there’s a third choice beside keeping it or trading it: leave it where it rang.",
+   "tells": "Scene 5, when Kessa says “That’s not an oath. It’s a trade.”",
+   "readAloud": "Kessa looks at the Heart in your hands and then out at the rain. “You know what I’d do,” he says, “if it were mine, and it isn’t? I’d hang it back in the bell. Let the storm keep it. Anybody who wants it can go down that shaft in the weather and ask Thrane nicely.”",
+   "response": "If the party agrees, they carry it down the stair one more time, in the storm, and hang it inside Thrane. The bell hums, satisfied. The Court will never take it from a party that doesn’t carry it, and nobody will take it from the shaft in a storm. Kessa sends a hundred riders with the party anyway: “That’s not a trade. That’s manners.”",
+   "rules": "Going down in the storm: one group Dexterity (Acrobatics) check, DC 13, or everyone takes 11 (2d10) Lightning damage on the stair (a storm-stone charm halves it).",
+   "consequence": "Thrane’s Heart stays in Thrane.",
+   "later": "S27: Thrane answers from its own shaft (p727-act5-s27-thrane-answers).",
+   "fallback": "If they keep it, that’s their right; play Kessa’s “It’s a trade” line from the guide.",
+   "keywords": "kessa, oath, never swore, thrane, heart, bell, storm, choice",
+   "when": [
+    {
+     "flag": "kessa_oath",
+     "in": [
+      "none"
+     ]
+    },
+    {
+     "flag": "kessa",
+     "not": [
+      "dead"
+     ]
+    },
+    {
+     "flag": "t_thrane",
+     "in": [
+      "party"
+     ]
+    },
+    {
+     "flag": "bell_thrane",
+     "in": [
+      "rung"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "t_thrane",
+     "set": "bell"
+    }
+   ]
+  },
+  {
+   "id": "p727-act4-s19b-bed-sixty-contest",
+   "sessionId": "sb-abff956ca382268b",
+   "title": "Bed sixty: turning Warden Thale",
+   "style": "Roleplay",
+   "likelihood": "Likely",
+   "why": "Warden Thale’s sister has been asleep in bed sixty for nineteen years. Now she’s smiling. This is the moment a decent man with an order can be turned, if the party argues well.",
+   "tells": "Scene 4, when Thale asks, “Do you know who’s in sixty?”",
+   "readAloud": "Thale stands at the foot of bed sixty with his helmet under his arm. His sister is smiling in her sleep, for the first time in nineteen years. He looks at her for a long time, and then at you. “I have an order,” he says. “Tell me why I shouldn’t carry it out. You get three tries. I’m listening to all of them.”",
+   "response": "A social contest, three rounds; a different player leads each. Round one is his sister (what Mirel did for her; what the Court never did). Round two is his order (the Court calls these people Tithe; the party can prove it lies). Round three is his men: Sergeant Quade and the company are watching from the door, and Thale won’t go anywhere they won’t.",
+   "rules": "Each round DC 15. Round one: Wisdom (Insight) or Charisma (Persuasion); automatic success if someone darned her socks in S16B or Lull shows him that they did. Round two: Intelligence (History or Investigation) or Charisma (Persuasion); automatic success if the party shows him the envoy’s orders counting the thawed Stilled “to the Tithe as unclaimed persons” (stolen in S15). Round three: Charisma (Persuasion or Performance) to the company; Advantage if anyone has noticed Quade humming (Wisdom (Insight) DC 13) and says so kindly. Result: 3 successes, he comes over (p727-act4-s19b-thale-defects); 2, he stands his company down (p727-act4-s19b-thale-stands-down); 0 or 1, he puts his helmet on (run the fight, or the stretchers: p727-act4-s19b-the-stretchers).",
+   "consequence": "Thale chooses, in front of his men, between his sister and his order.",
+   "later": "S21: Thale again (p727-act4-s21-thale-and-rushe). S22–S24: a Hushman officer who knows the white palace.",
+   "fallback": "If the table doesn’t want a contest, the guide’s single DC 16 check (until sunset) still works.",
+   "keywords": "warden thale, bed sixty, social contest, hushmen, quade, sister, defection",
+   "when": [
+    {
+     "flag": "bell_mirel",
+     "in": [
+      "rung"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act4-s19b-thale-stands-down",
+   "sessionId": "sb-abff956ca382268b",
+   "title": "Thale stands his company down",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "Two successes in the bed-sixty contest.",
+   "tells": "Thale puts his helmet on the end of the bed, not his head.",
+   "readAloud": "Thale puts his helmet down on the end of his sister’s bed, very carefully, as if it might wake her. “Company,” he says, not loudly. “We’re going home. I’ll write that the Hall was empty.” Quade opens his mouth, and shuts it, and hums two notes under his breath on the way out.",
+   "response": "The patrol goes back down the south road. Thale will report that the Ringer had gone. He won’t fight the party again, and he won’t help them either.",
+   "rules": "",
+   "consequence": "No fight on the hill. The Court’s report says the Hall was empty.",
+   "later": "S21: Thale is in Rushe’s line, and won’t raise his maul.",
+   "fallback": "",
+   "keywords": "thale, stand down, hushmen, report",
+   "when": [
+    {
+     "flag": "act4_thale",
+     "in": [
+      "none"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "act4_thale",
+     "set": "stood_down"
+    }
+   ]
+  },
+  {
+   "id": "p727-act4-s19b-thale-defects",
+   "sessionId": "sb-abff956ca382268b",
+   "title": "Thale comes over",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "Three successes in the bed-sixty contest.",
+   "tells": "Thale takes off his gloves.",
+   "readAloud": "Thale takes off his grey gloves, one finger at a time, and lays them on the blanket beside his sister’s hand. Behind him there’s a long silence, and then a soft sound like snow falling: twelve men taking off twelve pairs of gloves. Quade is the last. He’s humming, and this time he doesn’t stop.",
+   "response": "Warden Thale and his company of twelve come over to the party. They know Court signals, patrol routes and the posts on the Tor road, and they know Commander Rushe, who trained with Thale. They will not fight other Hushmen unless the Hushmen strike first. Thale asks for one thing: that someone stays with his sister when he can’t.",
+   "rules": "Thale uses the Hushman Warden block, his men the Hushman block. In a battle they count as one Hushman Line (sb_hushman_line) on the party’s side.",
+   "consequence": "The Court has lost a Warden and a company, and knows it.",
+   "later": "S21: Thale and Rushe (p727-act4-s21-thale-and-rushe). S22–S24: a Hushman officer who knows the white palace.",
+   "fallback": "",
+   "keywords": "thale, defection, hushmen, gloves, quade, allies",
+   "when": [
+    {
+     "flag": "act4_thale",
+     "in": [
+      "none"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "act4_thale",
+     "set": "defected"
+    },
+    {
+     "flag": "clock_court",
+     "add": 1
+    }
+   ]
+  },
+  {
+   "id": "p727-act4-s19b-the-stretchers",
+   "sessionId": "sb-abff956ca382268b",
+   "title": "The stretchers: the Court tries to carry the sleepers off",
+   "style": "Combat",
+   "likelihood": "Possible",
+   "why": "If Thale fights, his order includes the Hall: “unclaimed persons” are Tithe. Sergeant Quade’s half-company goes in with stretchers while the Warden holds the party on the hill.",
+   "tells": "Scene 4, if Thale puts his helmet on. Grey men going in at the Hall’s side door, carrying folded stretchers.",
+   "readAloud": "While Thale’s line holds you on the hill, you see grey men going in at the side door of the Hall with folded stretchers under their arms. A minute later the first one comes out, two Hushmen carrying a sleeping woman between them, very gently, down toward the marsh.",
+   "response": "This replaces the hill fight with an objective fight. The Court wants sleepers as Tithe; they carry them carefully, because they’re worth more whole. Every stretcher that reaches the marsh edge (120 feet from the Hall door) is a sleeper taken to Hallowmere. The Hall itself is on the party’s side now that Mirel has rung.",
+   "rules": "Encounter: the stretchers (enc-s19b-p727-act4-stretchers). Two Hushmen carry each stretcher at half Speed; dropping a stretcher is free; a carrier who takes damage drops it. Each round Quade sends out one more stretcher. The Hall takes a lair action on initiative 20 (losing ties): *Everyone Turns Over:* each Hushman inside the Hall makes a DC 13 Wisdom saving throw or its Speed is halved until initiative 20 next round (it wants, very badly, to lie down). *Lamps Gutter:* the rows of the Hall are Heavily Obscured until initiative 20 next round. *A Sleeper Speaks:* one sleeper sits up and says a Hushman’s name, his mother’s or his child’s; that Hushman has the Incapacitated condition until the end of its next turn.",
+   "consequence": "The party learns how many sleepers they can save, and the Hall remembers it.",
+   "later": "S21: Lull’s count of who came home. S28: the sleepers (s22-ally-sleepers).",
+   "fallback": "If the party can’t reach the stretchers, Wat Furrow and Lull carry them back up the hill under the Hushmen’s noses. Pip leads.",
+   "keywords": "objective combat, stretchers, sleepers, tithe, hall, lair actions, quade, thale",
+   "when": [
+    {
+     "flag": "bell_mirel",
+     "in": [
+      "rung"
+     ]
+    },
+    {
+     "flag": "act4_thale",
+     "in": [
+      "none"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act4-s19b-the-hall-hums-the-verse",
+   "sessionId": "sb-abff956ca382268b",
+   "title": "The sleepers hum the Cantor’s verse",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "The party sang the Cantor’s release verse to the Drowned at Pellmoor (Act I). Mirel’s ringing put it into every dream on the Tor.",
+   "tells": "Scene 3, the first good morning. A tune under the breathing of the Hall.",
+   "readAloud": "Under the breathing of the Hall there’s a tune, very faint: hundreds of sleepers humming it together without knowing they are. You know it. You sang it to the Drowned on the Mute Mere, a long way from here, to let them go. Somebody in a grey coat at the door is mouthing the words.",
+   "response": "It’s Sergeant Ivo Quade. His mother was ferry-folk; she sang it at funerals. He’s been humming it at night for a month and thought it was the Hush. If anyone tells him where it came from, he sits down on the step and doesn’t speak for a while.",
+   "rules": "Round three of the bed-sixty contest is an automatic success: Quade speaks for the party to the company.",
+   "consequence": "The verse that freed Pellmoor’s dead is now a lullaby on Vael Tor.",
+   "later": "S27: the Dreamer’s lullaby. S28: the Choir.",
+   "fallback": "",
+   "keywords": "verse, cantor, release, pellmoor, quade, ferry, song, callback",
+   "when": [
+    {
+     "flag": "verse",
+     "in": [
+      "sung"
+     ]
+    },
+    {
+     "flag": "bell_mirel",
+     "in": [
+      "rung"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act4-s19b-gaunt-stood-down-once",
+   "sessionId": "sb-abff956ca382268b",
+   "title": "Orla Gaunt has done this before",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "Sergeant Orla Gaunt stood her line down at the Hall of Tithes (S7) and was sent to the Tor for it, a punishment posting. She is in Thale’s company now, and she has already made the choice he is about to make.",
+   "tells": "Scene 4. A grey-haired Sergeant at the back of Thale’s company who knows the party’s faces and doesn’t say so.",
+   "readAloud": "At the back of the company a grey-haired Sergeant takes her helmet off and looks straight at you, and you know her: the Hall of Tithes, the crossbow that didn’t come up, the carts that never left. Orla Gaunt. She doesn’t say a word to you. She waits until Thale is standing at bed sixty, and then she says, quite loudly, “Sir. I did this once. Nobody died. I’ve slept since.”",
+   "response": "Gaunt was posted to the Tor “for letting a line go soft”. She will speak once, in the bed-sixty contest, and then let Thale choose. If he comes over, she comes with him and is his second instead of Quade; if he stands down, she goes home to Hallowmere and keeps the party’s secret. If he fights, she lays down her crossbow and walks out of the line, and nobody stops her.",
+   "rules": "Round two of the bed-sixty contest is an automatic success if a player asks Gaunt to speak (or simply looks at her). If the contest fails anyway, Gaunt’s walking out counts as breaking one Hushman in the stretchers fight: the first Line starts Bloodied.",
+   "consequence": "One mercy at the Hall of Tithes, two acts ago, turns a Warden on Vael Tor.",
+   "later": "S21: if Thale came over, Gaunt is in the line with him; she knows Rushe and calls the Commander “sir” out of habit. S22: a Sergeant who can bring two more deserters.",
+   "fallback": "If Gaunt’s line wasn’t memorable at the table, she still speaks; the party just doesn’t recognise her until she says “Hall of Tithes.”",
+   "keywords": "orla gaunt, sergeant, hall of tithes, callback, mercy, desertion, thale, bed sixty",
+   "when": [
+    {
+     "flag": "a2_gaunt",
+     "in": [
+      "stood_down"
+     ]
+    },
+    {
+     "flag": "bell_mirel",
+     "in": [
+      "rung"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act4-s19b-gaunt-asked-for-this",
+   "sessionId": "sb-abff956ca382268b",
+   "title": "Orla Gaunt asked for this posting",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "The party shamed Sergeant Orla Gaunt at the Hall of Tithes (S7). She asked to be sent wherever they were going. She is in Thale’s company, and she wants the party to lose this argument.",
+   "tells": "Scene 4. A grey-haired Sergeant at Thale’s shoulder who smiles when she sees the party.",
+   "readAloud": "At Thale’s shoulder there’s a grey-haired Sergeant with a crossbow, and when she sees you she smiles, which is worse than anything she could have said. Orla Gaunt. “Sir,” she says to Thale, very reasonably, “these are the ones I told you about. They talk well. Ask them what they did at the Hall of Tithes.”",
+   "response": "Gaunt argues against the party in every round of the bed-sixty contest. She isn’t lying; she tells Thale exactly what happened in S7, in the worst light. The party can answer her with the truth, or they can apologise to her, properly, in front of Thale’s men. If they apologise, she looks at them for a long moment, says “Late,” and says nothing else all night.",
+   "rules": "While Gaunt speaks, each round of the bed-sixty contest is DC 17 instead of 15. A real apology in character needs no roll and ends it; a token one is Charisma (Persuasion) DC 15. If the contest fails, Gaunt leads the stretcher-bearers instead of Quade and doesn’t drop a stretcher until she is Bloodied.",
+   "consequence": "A humiliation two acts ago comes back as the hardest voice in the room; an apology costs pride and buys a Warden.",
+   "later": "S21: if they apologised, Gaunt goes home and resigns; if not, she rides in Rushe’s column and asks for them by name.",
+   "fallback": "If the table doesn’t remember S7, Gaunt tells the story herself; that’s the point.",
+   "keywords": "orla gaunt, sergeant, grudge, hall of tithes, callback, apology, thale, bed sixty, social contest",
+   "when": [
+    {
+     "flag": "a2_gaunt",
+     "in": [
+      "shamed"
+     ]
+    },
+    {
+     "flag": "bell_mirel",
+     "in": [
+      "rung"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act4-s19b-rest-your-oar",
+   "sessionId": "sb-abff956ca382268b",
+   "title": "“Rest your oar. We’ll carry you home.”",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "The party sang Tam Harrow’s lost third line to the Drowned at Pellmoor (Act I): the ferry-folk’s funeral promise. Mirel’s first night of good dreams is also the night the Hall’s oldest sleeper dies, smiling, and somebody has to carry him down.",
+   "tells": "Scene 3 or 5, before dawn. Brother Lull at the end of a row with his hand on a blanket, not moving.",
+   "readAloud": "Old Abner in bed two hundred and nine was ninety-one, and asleep for thirty years, and some time before dawn he stopped breathing, smiling at something. Brother Lull doesn’t cry; he’s done this before. “We carry them down to the marsh-yard,” he says. “It’s a long way with a stretcher.” And from the door, very quietly, a Hushman in grey starts to sing, and it’s the line you gave back to the Mere: “Rest your oar. We’ll carry you home.”",
+   "response": "The singer is Sergeant Ivo Quade (or any Hushman of Thale’s company, whatever happened in Scene 4): his mother was ferry-folk. If the party sings with him, the whole company takes the stretcher, Court gloves and all, and carries the old man down the hill with the party. Nobody gives an order. Lull writes Abner’s name in his list with “carried by” and everyone’s names, Hushmen too.",
+   "rules": "Anyone who carries the stretcher and sings gains Heroic Inspiration. If Thale’s company is still hostile, this happens anyway, in a truce of one hour that nobody will admit to afterwards; the stretchers fight (if it comes) starts with the Line Bloodied, because two of its men won’t lift a weapon tonight.",
+   "consequence": "Tam Harrow’s line, sung on the Mute Mere in the first week of the campaign, is now a Hushman’s funeral song on Vael Tor.",
+   "later": "S27: the Dreamer hears it too. S28: the Choir. Ferry-folk everywhere now know the party gave the line back.",
+   "fallback": "If nobody sings, Quade stops after the first line, embarrassed, and the party carries Abner down with Lull alone. It’s still a good thing to do.",
+   "keywords": "rest your oar, tam harrow, third line, hymn, funeral, quade, ferry-folk, callback, grief, lull",
+   "when": [
+    {
+     "flag": "a1_line",
+     "in": [
+      "sung"
+     ]
+    },
+    {
+     "flag": "bell_mirel",
+     "in": [
+      "rung"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act4-s19b-letters-home",
+   "sessionId": "sb-abff956ca382268b",
+   "title": "Carrying Brother Lull’s letters home",
+   "style": "Exploration",
+   "likelihood": "Likely",
+   "why": "Lull has a list of every sleeper and where they came from. “So someone comes.” This is the quest that brings families up the hill in the Aftermath.",
+   "tells": "Scene 3 or 5, when Lull asks the party to carry copies.",
+   "readAloud": "Lull has written them all out, every one, by lamplight: hundreds of folded letters, each with a name and a village on the outside, tied in bundles with sleepers’ hair-ribbons. “Your sister is safe,” they say inside, or your son, or your mother. “She’s dreaming. Come up the hill. Bring her shoes.”",
+   "response": "There are too many letters for one party, but not for a party that asks the roads to help. Each character takes a bundle; the Ironhorn, Bellwrights, pilots and pedlars take the rest, if the party asks them. On the road in S20 and S21, every village they pass has a letter in it.",
+   "rules": "Carrying the letters costs nothing but kindness. In S20, each character who hands one over in person gets Advantage on one Influence check in that village. Bree Garrow, if she rides for them, takes a bundle east at a gallop.",
+   "consequence": "Families all over Corvane learn where their sleepers went.",
+   "later": "S28: the families come up the hill (s22-ally-sleepers; the Aftermath).",
+   "fallback": "",
+   "keywords": "letters, lull, sleepers, families, list, quest",
+   "when": [
+    {
+     "flag": "act4_letters",
+     "in": [
+      "none"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "act4_letters",
+     "set": "carried"
+    }
+   ]
+  },
+  {
+   "id": "p727-act4-s19b-awake-in-a-dreaming-hall",
+   "sessionId": "sb-abff956ca382268b",
+   "title": "Awake in a dreaming Hall",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "Some of the party gave their dreams to the Hush in S17B. Tonight everyone on the Tor dreams except them.",
+   "tells": "Scene 3, when the party lies down in the grass.",
+   "readAloud": "All round you, people are dreaming. You can see it on their faces: somebody running, somebody laughing at nothing. You lie in the grass with your eyes shut, and nothing comes. It’s very quiet in there. Somebody sits down beside you. It’s Sister Nod, who gave hers last winter. “I know,” she says. “Shall we just watch theirs?”",
+   "response": "Nod and the dreamless characters sit up together and watch the Hall dream. She tells them one thing she’s noticed: she can remember the shape of wanting things, even if she can’t remember what. “It’s like a coat-hook with no coat on it. I think that means there was a coat.”",
+   "rules": "It still counts as a Short Rest. The lost dreams come back when the Hush is struck, sealed or tuned (S27).",
+   "consequence": "The party knows exactly what the Hush took, and so does Nod.",
+   "later": "S27: the dreams come back, or don’t.",
+   "fallback": "",
+   "keywords": "dreams, lost, nod, hush, grief, quiet",
+   "when": [
+    {
+     "flag": "dreams",
+     "in": [
+      "lost"
+     ]
+    },
+    {
+     "flag": "bell_mirel",
+     "in": [
+      "rung"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act4-s19b-a-dream-of-your-own",
+   "sessionId": "sb-abff956ca382268b",
+   "title": "A dream of somebody from the road behind you",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "The party kept their dreams. Mirel gives each of them one worth having.",
+   "tells": "Scene 3, lying in the grass.",
+   "readAloud": "You dream, and it’s yours. You’re somewhere you’ve been: a jetty on the Mute Mere, a camp in the Glass, a back room in Hallowmere. Somebody you left behind is there, doing something ordinary. They look up as if they’ve been expecting you. “Oh,” they say. “There you are.”",
+   "response": "Ask each player who they dream of, from Acts I to III (Ila Harrow, Yara Thenn, Brannagh, Wren, Tobias Quill, a Blank, the Tidewarden), and what that person is doing. Don’t explain it. Somewhere in Corvane, that person dreamed of them too.",
+   "rules": "Heroic Inspiration to each character who describes their dream.",
+   "consequence": "The road behind them is still with them.",
+   "later": "Any later scene with that person can start: “I dreamed about you.”",
+   "fallback": "",
+   "keywords": "dream, kept, mirel, callback, hope",
+   "when": [
+    {
+     "flag": "dreams",
+     "in": [
+      "kept"
+     ]
+    },
+    {
+     "flag": "bell_mirel",
+     "in": [
+      "rung"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act4-s19b-the-shrine-answers",
+   "sessionId": "sb-abff956ca382268b",
+   "title": "The voice from the shrine says thank you",
+   "style": "Exploration",
+   "likelihood": "Possible",
+   "why": "They went to the bottom of the Stairs early (S18B). The Hush knows them, and Mirel’s ringing reaches all the way down.",
+   "tells": "Scene 5, at the head of the stair.",
+   "readAloud": "At the top of the stair the air is warm for the first time. Far down, where you’ve been, the child on the stairs has stopped humming. For one breath there’s nothing. Then, in a voice that isn’t yours any more, it’s its own: “Thank you. You came closest. I can hear myself.”",
+   "response": "If they ask it anything, it answers one question, truly, and then the hum starts again, gentler. The best question is who took its voice; it says, “The ones who made the Key. They were afraid of me. I was afraid of them.” That is the truth of the Key (S22) in one line; don’t say more than that tonight.",
+   "rules": "",
+   "consequence": "The party has heard the Hush speak with its own voice.",
+   "later": "S22: the Truth of the Key. S25: the Stairs.",
+   "fallback": "",
+   "keywords": "shrine, hush, stairs, voice, child, truth",
+   "when": [
+    {
+     "flag": "shrine",
+     "in": [
+      "reached"
+     ]
+    },
+    {
+     "flag": "bell_mirel",
+     "in": [
+      "rung"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act4-s20-crossing-the-plain",
+   "sessionId": "sb-5a3ec12d1d59e95c",
+   "title": "Three days across the plain",
+   "style": "Exploration",
+   "likelihood": "Likely",
+   "why": "The plain between Brassfall and the Tor is the first real journey of Act IV. A travel challenge lets every character do their job and shows what the first ringing changed.",
+   "tells": "Scene 1. Three days on the road.",
+   "readAloud": "The plain runs flat to the edge of the sky, grass and stone and old roads, and somewhere in the middle of it there’s a line across the country, as if somebody had drawn it: on one side people look the way they always have, and on the other they keep stopping in the middle of things with their heads up. You’ve got three days to cross it, and the Court is somewhere behind you.",
+   "response": "Each day every character takes one job: **Guide** (Wisdom (Survival)), **Scout** (Wisdom (Perception)), **Forager** (Wisdom (Survival) or Intelligence (Nature)), or **Talker** (Charisma (Persuasion) with whoever is on the road). DC 14. Count the day’s successes: 3 or more is a good day; 2, a complication (roll below); 0 or 1, a bad day (one character gains a level of Exhaustion, or the Court sees them: add 1 to the Quiet Court clock by hand). Day 1 shows the line the first bell drew. Day 2 passes Cinder Ford (p727-act4-s20-cinder-ford). Day 3 arrives. Three good days: they arrive a day ahead of the Court’s news (Advantage on the first Influence check tonight).",
+   "rules": "Complications (d6): 1, a checkpoint on the old road (Deception DC 15 or go round, a day’s Exhaustion risk); 2, Thrane’s new weather (if Thrane rang: the flash flood, p727-act4-s20-flash-flood; otherwise a dust storm, Constitution save DC 12 or a level of Exhaustion); 3, a village where everyone’s asleep in the fields (if Mirel is unrung: one of them is somebody they know); 4, deserters from the Court (s20-road-plain); 5, a broken bridge and a family on the far side; 6, a child following the Ringer, who wants to see a bell. Help: Bree Garrow guides if she knows them (Advantage on Guide checks); Warden Thale or Osk Merrow, if either travels with the party, knows the patrols (Advantage on Scout checks); Lull’s letters, if carried, feed them in every village (the Forager succeeds automatically).",
+   "consequence": "They arrive rested or ragged, early or late, and the players have seen the country their bell changed.",
+   "later": "S21: anyone with Exhaustion still has it on the ridge.",
+   "fallback": "If time is short, roll one day, not three, and read the line across the country.",
+   "keywords": "travel, journey, skill challenge, plain, roles, exhaustion, bree, scout",
+   "when": [],
+   "effects": []
+  },
+  {
+   "id": "p727-act4-s20-flash-flood",
+   "sessionId": "sb-5a3ec12d1d59e95c",
+   "title": "Thrane’s first children: a flash flood on the plain",
+   "style": "Combat",
+   "likelihood": "Possible",
+   "why": "Thrane rang, and the storms have a shepherd again. Some of them have come inland to see the country they were kept out of for four centuries.",
+   "tells": "Day 1 or 2 of the crossing, in a dry riverbed with a village on the bank. The sky to the east goes the colour of a bruise.",
+   "readAloud": "The riverbed is dry and white and wide as a road, and there are goats in it, and two children with sticks, and a woman shouting at them from the bank. Then the sky to the east comes down like a curtain. Out of the rain walk two shapes taller than houses, made of wind and grit, and the riverbed begins to fill, from the far end, with a sound like a crowd running.",
+   "response": "Two Wrongweather Squalls have come down with the flood. They aren’t wicked; they’re weather that’s never been allowed this far. The fight is the flood: get the children and the goats out of the riverbed, and get out themselves. Squalls answer bells: a bell rung within 60 feet makes a Squall save (DC 13 Wisdom) or move away, and ringing a Heart at one makes it come apart into rain.",
+   "rules": "Encounter: the flash flood (enc-s20-p727-act4-flash-flood). The riverbed is 60 feet wide. At the start of each round the water rises: round 1 ankle-deep (Difficult Terrain), round 2 waist-deep (a creature that starts its turn in it makes a DC 13 Strength saving throw or is swept 20 feet downstream, has the Prone condition and takes 7 (2d6) Bludgeoning damage), round 4 and later the bed is a river (DC 15, and 14 (4d6)). Two children and a woman are in it; each is rescued when a character carries or guides them to the bank. A storm-stone charm halves the Squalls’ Lightning damage.",
+   "consequence": "The village on the bank owes them its children, and the party has seen what a loosened Stormwall means inland.",
+   "later": "S21: the village sends a boy with the news that grey riders are on the ridge.",
+   "fallback": "If the fight drags, a Heart rung in the riverbed brings both Squalls apart into rain at once, and the water drops.",
+   "keywords": "flash flood, storm, squall, hazard, rescue, river, thrane, stormwall",
+   "when": [
+    {
+     "flag": "bell_thrane",
+     "in": [
+      "rung"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act4-s20-cinder-ford",
+   "sessionId": "sb-5a3ec12d1d59e95c",
+   "title": "The heist at Cinder Ford",
+   "style": "Mischief",
+   "likelihood": "Possible",
+   "why": "Commander Rushe’s column is staging at a ford on the plain for tomorrow’s ride. Its stores, its stones and its list are all in one stockade for one night. This is the heist of Act IV.",
+   "tells": "Day 2 of the crossing. Smoke from cookfires at a ford on the black-gravel river, and a stockade round an old toll-house.",
+   "readAloud": "Cinder Ford is a black-gravel river, waist-deep and cold, and an old toll-house with a new stockade round it. Inside: tents in rows, a picket of forty horses, sacks of oats under canvas, a cage-wagon with something in it, and under a second canvas something big and square with three bumps on its roof. A grey flag on the toll-house. The man on the gate is reading a book by lamplight, and the lamplight looks flat.",
+   "response": "Rushe’s quartermaster holds the depot with two Sergeants, ten Hushmen sleeping in shifts, and the crew of a Silence Engine. Inside are five prizes, and the party won’t get all of them: the **strongbox** of eight Warden’s Stones in lead cases; the **arrest list** in Rushe’s dispatch case in the toll-house (every name the Court wants on this road, informers included); the **Silence Engine** under canvas, the one Rushe means to use tomorrow; the **remount string** of forty horses; and the **cage-wagon**.",
+   "rules": "Run it as a heist. **Case it** (each player asks one question and rolls Wisdom (Perception) or Wisdom (Insight), DC 13). **Pick a way in:** the river (Strength (Athletics) DC 13, cold), the gate with papers (Charisma (Deception) DC 15; automatic with a true writ or the Court’s invitation; a forged writ makes it DC 13 but a failure adds 2 alarm), or as horse-handlers (Wisdom (Animal Handling) DC 14). **Alarm** runs 0 to 6: each failed check adds 1 (2 if it fails by 5 or more). At 3 the sleeping Hushmen are half-awake (Disadvantage on Stealth from then on); at 6 the bell goes (p727-act4-s20-depot-alarm). **Each prize** takes one character’s turn and one check: the strongbox (Thieves’ Tools DC 16, or lift the quartermaster’s key, Sleight of Hand DC 15); the list (Intelligence (Investigation) DC 13); spike the engine (Smith’s or Tinker’s Tools DC 15, or prise a stone, Strength DC 15); loose the horses (Animal Handling DC 14); the cage (Thieves’ Tools DC 15). **Flashback:** once per player, they can say “I did that earlier,” and roll the check for something they prepared before the heist began. Osk Merrow, if he travels with them, knows the posts: Advantage on casing and on the way in.",
+   "consequence": "Whatever they take changes the battle on the ridge tomorrow. Play the result: a clean raid (p727-act4-s20-depot-raided), the stores burned (p727-act4-s20-depot-burned), or the alarm (p727-act4-s20-depot-alarm).",
+   "later": "S21: empty cases (p727-act4-s21-empty-cases), a hungry column (p727-act4-s21-hungry-column), or Rushe ready (p727-act4-s21-rushe-was-ready). S22: the arrest list names Court informers in Hallowmere.",
+   "fallback": "If the table would rather not, the depot is a landmark: they pass it at a distance, and Rushe’s column comes from it tomorrow.",
+   "keywords": "heist, infiltration, depot, cinder ford, rushe, stones, list, engine, horses, alarm, flashback",
+   "when": [],
+   "effects": []
+  },
+  {
+   "id": "p727-act4-s20-osk-knows-the-depot",
+   "sessionId": "sb-5a3ec12d1d59e95c",
+   "title": "Osk Merrow reads the depot",
+   "style": "Mischief",
+   "likelihood": "Possible",
+   "why": "Osk Merrow, the Hushman who heard Hieme ring and walked away (S15), knows how a Court depot is laid out, how the sentries talk with their gloves, and how a silence-stone is tuned. This is the night he’s worth an army.",
+   "tells": "Casing Cinder Ford, when Osk lies down in the grass beside the party and starts watching the sentries’ hands.",
+   "readAloud": "Osk Merrow hasn’t said a word since the Spire. He lies on his belly in the wet grass and watches the sentries on the stockade, and his own hands start to move, small and quick, answering them without meaning to. Then he picks up a stick and draws the depot in the mud for you: gate, tents, picket, toll-house, strongbox, and a square with three dots on its roof. He taps the dots and shakes his head, slowly.",
+   "response": "Osk can read the gloves: the sentries tell each other who’s asleep, who’s drunk and when the relief comes. He can tune a silence-stone the way the Court’s engineers do, which means he can spike the Silence Engine without a sound. And one of the sleeping Hushmen, by the picket, is a man he served with. If the party gets that far, Osk kneels by him in the dark, puts a hand on his shoulder, and says the first words anyone has heard from him: “Go home, Hab.” The man goes.",
+   "rules": "With Osk, every Case It check has Advantage and the first point of alarm is ignored. Spiking the Silence Engine needs no roll if Osk is beside it. Hab Corley, if woken by Osk, doesn’t raise the alarm and is gone by morning: tomorrow Rushe’s column is one Hushman short, and he’s on the road north at S22.",
+   "consequence": "A deserter from the north road turns the heist from hard to clean, and speaks for the first time to send another man home.",
+   "later": "S21: if the Engine was spiked, Rushe’s engineers can’t tell why it won’t work. S22: Osk and Hab Corley bring two more deserters to the muster.",
+   "fallback": "If Osk isn’t with them tonight, he left his mud-map in the party’s pack: Advantage on one Case It check.",
+   "keywords": "osk merrow, deserter, heist, cinder ford, glove-signs, silence-stone, engine, callback",
+   "when": [
+    {
+     "flag": "act3_deserter",
+     "in": [
+      "joined"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act4-s20-depot-raided",
+   "sessionId": "sb-5a3ec12d1d59e95c",
+   "title": "Out of Cinder Ford clean",
+   "style": "Mischief",
+   "likelihood": "Possible",
+   "why": "They got out of the depot with the alarm under 6.",
+   "tells": "Dawn, half a mile downstream, counting what they took.",
+   "readAloud": "You stop half a mile downstream, soaked to the waist, and count. Behind you the depot is waking up the ordinary way, with somebody shouting about porridge. Nobody has looked in the strongbox yet.",
+   "response": "Note which prizes they took. Warden’s Stones: eight silence-stones in lead cases (each lets its holder silence a 10-foot Emanation for 1 minute once a day; house rule 2.6). The arrest list: forty names, the party’s spelt wrong, and nine Hallowmere informers spelt right. A spiked engine: Rushe has no engine tomorrow. The horses: Rushe’s column comes on foot. The cage: whoever was in it.",
+   "rules": "",
+   "consequence": "Rushe learns about it at breakfast.",
+   "later": "S21: empty cases (p727-act4-s21-empty-cases). S22: the nine informers.",
+   "fallback": "",
+   "keywords": "heist, depot, raided, stones, list, loot",
+   "when": [
+    {
+     "flag": "act4_depot",
+     "in": [
+      "none"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "act4_depot",
+     "set": "raided"
+    },
+    {
+     "flag": "clock_court",
+     "add": 1
+    }
+   ]
+  },
+  {
+   "id": "p727-act4-s20-depot-burned",
+   "sessionId": "sb-5a3ec12d1d59e95c",
+   "title": "Cinder Ford burns",
+   "style": "Mischief",
+   "likelihood": "Possible",
+   "why": "They set fire to the stores on the way out, or a lamp went over.",
+   "tells": "Fire in the oat-sacks, and the picket line screaming.",
+   "readAloud": "The oats go up like a hayrick, all at once, with a sound like a crowd saying “oh.” The horses break the picket and go past you into the dark. By the light of it you can see grey coats running with buckets, and one man standing still in the middle of it with a book under his arm.",
+   "response": "Rushe’s column will march tomorrow hungry, and partly on foot. Anything still in the depot (the engine, the strongbox) is scorched but there. Nobody died, unless the party wanted somebody to.",
+   "rules": "",
+   "consequence": "The Court’s column is hungry and angry, and knows who did it.",
+   "later": "S21: a hungry column (p727-act4-s21-hungry-column).",
+   "fallback": "",
+   "keywords": "fire, depot, burned, sabotage, stores",
+   "when": [
+    {
+     "flag": "act4_depot",
+     "in": [
+      "none"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "act4_depot",
+     "set": "burned"
+    },
+    {
+     "flag": "clock_court",
+     "add": 2
+    }
+   ]
+  },
+  {
+   "id": "p727-act4-s20-depot-alarm",
+   "sessionId": "sb-5a3ec12d1d59e95c",
+   "title": "The alarm at Cinder Ford",
+   "style": "Combat",
+   "likelihood": "Possible",
+   "why": "The alarm reached 6.",
+   "tells": "A hand-bell clangs, flat and dead, and the tents empty.",
+   "readAloud": "Somebody rings a hand-bell, and it sounds wrong, flat as a slapped table, and every tent in the depot empties at once. The canvas comes off the big square thing with the three bumps on its roof, and the air around it goes dead quiet.",
+   "response": "Fight out, or run for the river. The quartermaster wants them held, not killed; Rushe is a day away and would like to meet them.",
+   "rules": "Encounter: the alarm at Cinder Ford (enc-s20-p727-act4-depot-alarm). If they spiked the engine already, it doesn’t act. The river is 30 feet from the stockade’s back wall: anyone in it is out of the fight after one round of swimming (Strength (Athletics) DC 13).",
+   "consequence": "Rushe is ready for them tomorrow.",
+   "later": "S21: Rushe was ready (p727-act4-s21-rushe-was-ready).",
+   "fallback": "",
+   "keywords": "alarm, depot, fight, escape, river",
+   "when": [
+    {
+     "flag": "act4_depot",
+     "in": [
+      "none"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "act4_depot",
+     "set": "caught"
+    },
+    {
+     "flag": "clock_court",
+     "add": 2
+    }
+   ]
+  },
+  {
+   "id": "p727-act4-s20-the-cage-wagon",
+   "sessionId": "sb-5a3ec12d1d59e95c",
+   "title": "Imber Vesk in the cage-wagon",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "The Court took the Glass Sexton (S15). He’s being moved to Hallowmere with Rushe’s column, and he’s in the cage at Cinder Ford.",
+   "tells": "At Cinder Ford, when someone looks in the cage-wagon.",
+   "readAloud": "In the cage-wagon there’s an old man wrapped in three Court blankets, with frost still in his beard though it’s summer on the plain. He looks up at you without surprise. “The thaw people,” he says. “You’ll have come for me, or for the horses. I should like to know which before I get my hopes up.”",
+   "response": "Imber Vesk, the Glass Sexton, frail and clear-headed. If the Stilled deferred their verdict on him (S15), he asks to be taken back to them to hear it: “They should have the deciding of me. Not Hallowmere.” Freeing him is one prize of the heist (Thieves’ Tools DC 15). He can’t run; someone has to carry him.",
+   "rules": "He knows the Court’s winter sermons and the white palace chapel; at the Summit (S24) he can speak for the Stilled. He also hums Hieme’s note under his breath: a Bell-Touched character near him has Advantage on saves against being Charmed.",
+   "consequence": "The Court loses the Sexton, and the Stilled can have their verdict.",
+   "later": "S22–S24: Imber at the Strike and the Summit. The Stilled’s tribunal, if it waits for him.",
+   "fallback": "",
+   "keywords": "imber vesk, sexton, prisoner, rescue, cage, callback",
+   "when": [
+    {
+     "flag": "sexton",
+     "in": [
+      "court"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "sexton",
+     "set": "freed"
+    }
+   ]
+  },
+  {
+   "id": "p727-act4-s20-cobb-opens-the-gate",
+   "sessionId": "sb-5a3ec12d1d59e95c",
+   "title": "Cobb Stillwell on the gate",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "The party pulled Hushman Cobb Stillwell out of the Mere in S1, though he was trying to arrest them. He can’t swim. He hasn’t forgotten.",
+   "tells": "At Cinder Ford, the man reading on the gate.",
+   "readAloud": "The man on the gate looks up from his book, and it’s a broad face you know, older and greyer, the Hushman who couldn’t swim. He looks at you for a long moment. Then he looks at the river, and back at his book. “I owe you a ducking,” he says to the page. “Go on, then. I’ve not seen anybody.”",
+   "response": "Cobb lets them in the gate and turns his back. He won’t fight his own, and he won’t lie for them afterwards; he just won’t have seen anybody. If they ask, he’ll tell them one thing: where the quartermaster keeps the strongbox key.",
+   "rules": "The way in succeeds automatically and the alarm starts at 0. Advantage on the strongbox.",
+   "consequence": "A life saved on the Mere buys a door on the plain.",
+   "later": "S21: Cobb is in Rushe’s line and aims to miss.",
+   "fallback": "",
+   "keywords": "cobb stillwell, hushman, mercy, gate, callback, debt",
+   "when": [
+    {
+     "flag": "a1_cobb",
+     "in": [
+      "mercy"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act4-s20-cobb-has-your-file",
+   "sessionId": "sb-5a3ec12d1d59e95c",
+   "title": "Warden Cobb Stillwell has your file",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "The party let Hushman Cobb sink in the Mere in S1, or laughed. He climbed out, rose to Warden, and asked for their file.",
+   "tells": "At Cinder Ford, a Warden doing rounds with a thick folder under his arm.",
+   "readAloud": "A Warden walks the stockade with a folder under his arm as thick as a loaf, and he’s reading it as he walks, lips moving. You know the broad face: the Hushman who went under in the Mere. He’s a Warden now. On the folder, in Court capitals, are your names, spelt right.",
+   "response": "Warden Cobb Stillwell commands the depot tonight. He knows their faces, their habits, the way the Ringer stands. He doesn’t want them dead. He wants them to see him arrest them.",
+   "rules": "Charisma (Deception) checks at the depot are at Disadvantage while Cobb is on his rounds, and the alarm starts at 1. If the alarm goes, he leads the fight (use the Hushman Warden block). His folder is a sixth prize (Intelligence (Investigation) DC 15 in the toll-house): everything the Court knows about them, including who talked.",
+   "consequence": "The party has a nemesis with a pension and a grudge.",
+   "later": "S21: Cobb is in Rushe’s line, and he goes straight for the Ringer.",
+   "fallback": "",
+   "keywords": "cobb stillwell, grudge, warden, file, nemesis, callback",
+   "when": [
+    {
+     "flag": "a1_cobb",
+     "in": [
+      "grudge"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act4-s20-rain-on-the-glass",
+   "sessionId": "sb-5a3ec12d1d59e95c",
+   "title": "Rain on the Hall’s glass roof",
+   "style": "Roleplay",
+   "likelihood": "Likely",
+   "why": "They rang Thrane first. The rain has reached the Tor, where it hasn’t fallen in four hundred years, and the sleepers can hear it.",
+   "tells": "Scene 2, arriving at the Tor. Clouds behind them all the way across the plain.",
+   "readAloud": "It’s raining on the Sleeping Hall. You can hear it before you see it: the whole glass roof drumming softly, like fingers on a table. Inside, in the grey light, hundreds of sleepers have turned their faces up. Some of them are smiling. Brother Lull is standing in the middle of the floor with his mouth open and a blanket over his arm. “What *is* that?” he says.",
+   "response": "The first ringing reached the place they didn’t go. The Hall sleeps a little lighter under the rain: Sleepless don’t walk on the nights it rains. Lull asks if the Ringer will stand under the roof for a minute. He’d like to say he met them.",
+   "rules": "Sleeping on the Tor while it rains: no saves, no Sleepless.",
+   "consequence": "The party sees their first bell from the other side of the map.",
+   "later": "S21: the second ringing, with the rain still going.",
+   "fallback": "",
+   "keywords": "rain, vael tor, hall, glass roof, thrane, other road, lull",
+   "when": [
+    {
+     "flag": "act4",
+     "in": [
+      "A"
+     ]
+    },
+    {
+     "flag": "bell_thrane",
+     "in": [
+      "rung"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act4-s20-the-thane-slept",
+   "sessionId": "sb-5a3ec12d1d59e95c",
+   "title": "The Thane slept",
+   "style": "Roleplay",
+   "likelihood": "Likely",
+   "why": "They rang Mirel first. Her lullaby reached Brassfall, where the Thane hasn’t slept since spring.",
+   "tells": "Scene 2, arriving at Brassfall.",
+   "readAloud": "The camp is quiet when you ride in, which it never is. Riders are sitting by cold fires looking dazed and pleased, like people who’ve had a very good night and can’t remember the last one. Tolla Vance meets you at the Ring with her hat in her hands. “He slept,” she says. “Two nights ago. The Thane slept. Six hours. He woke up and cried and wouldn’t say why.”",
+   "response": "Kessa is still sick (his hands are black to the wrist), but he slept, and he knows who to thank. He opens the Heart-Hall to them without a contest, and his bargain is gentler (Persuasion DC 13 instead of 15). Dov, the sleepless boy, if they met him at the Tor, has written home.",
+   "rules": "The bargain in Scene 3 has one step less: Kessa takes their word without an oath if they ask him for it, and says so to his council.",
+   "consequence": "The Ironhorn are grateful before anyone rings their bell.",
+   "later": "S21: Thrane rings for a Thane who has slept.",
+   "fallback": "",
+   "keywords": "kessa, sleep, mirel, brassfall, other road, tolla, gratitude",
+   "when": [
+    {
+     "flag": "act4",
+     "in": [
+      "B"
+     ]
+    },
+    {
+     "flag": "bell_mirel",
+     "in": [
+      "rung"
+     ]
+    },
+    {
+     "flag": "kessa",
+     "not": [
+      "dead"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act4-s20-bree-in-the-dry-lightning",
+   "sessionId": "sb-5a3ec12d1d59e95c",
+   "title": "Bree is missing in the dry lightning",
+   "style": "Exploration",
+   "likelihood": "Possible",
+   "why": "They came to Brassfall second. Yenna’s sister rode out into the dry lightning to scout the Court’s road three days ago, and hasn’t come back.",
+   "tells": "Scene 2 or 4 at Brassfall. Yenna on the ridge with a spyglass, not looking at the party.",
+   "readAloud": "Yenna doesn’t turn round. “My sister went out three days ago to look at the Court’s road,” she says. “She always comes back. She’s fast.” She hands you the spyglass. Far out on the storm line, where the dry lightning walks in white bars, there’s a bronze horse standing still, with nobody on it.",
+   "response": "Bree is in a gully on the storm line with a broken leg and a Court scout’s map in her coat: Rushe’s road, and the depot at Cinder Ford. The party can reach her in an hour, through the dry lightning.",
+   "rules": "Getting there: a group Wisdom (Survival) check, DC 14, and each character makes one DC 14 Dexterity saving throw against the walking lightning (11 (2d10) Lightning damage on a failure; a storm-stone charm halves it). Bringing her back: a DC 13 Wisdom (Medicine) check to splint the leg, or any healing. She’s furious to need rescuing and grateful anyway: “Don’t tell Yenna I cried. I didn’t. It was the lightning.”",
+   "consequence": "Bree trusts them, and they know where the Court is staging.",
+   "later": "S20: the heist at Cinder Ford (p727-act4-s20-cinder-ford) is now on the map. S21: her father (p727-act4-s21-garrow-meets-bree).",
+   "fallback": "",
+   "keywords": "bree garrow, rescue, dry lightning, yenna, sister, hazard",
+   "when": [
+    {
+     "flag": "act4",
+     "in": [
+      "B"
+     ]
+    },
+    {
+     "flag": "act4_sister",
+     "in": [
+      "unmet"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "act4_sister",
+     "set": "friend"
+    }
+   ]
+  },
+  {
+   "id": "p727-act4-s20-lulls-letter",
+   "sessionId": "sb-5a3ec12d1d59e95c",
+   "title": "A letter from Brother Lull",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "They left Mirel’s Heart in her bell at the Tor. The Court came for it after they’d gone.",
+   "tells": "Scene 4, the night before. A pedlar from the west with a letter in a sleeper’s ribbon.",
+   "readAloud": "The letter is in Lull’s whispery hand, which is somehow whispery even on paper. *They came for the Heart two nights after you went. Grey coats, a great many. They got as far as the door, and then every sleeper in the Hall turned over at once, all together, and the Hushmen stood in the doorway and could not make their feet go in. They went away. I think the Hall is on our side now. P.S. The families have started coming up the hill.*",
+   "response": "Mirel’s Heart is safe in her bell. If Warden Thale came over or stood down, add a line: *Warden Thale’s men stood at the door with us. They had their gloves off.* The postscript is only true if the party carried Lull’s letters; otherwise it says *Nobody has come yet. I keep the beds made.*",
+   "rules": "",
+   "consequence": "The Tor holds without them.",
+   "later": "S27: Mirel answers from her own bell (p727-act5-s27-mirel-answers). The Aftermath: the families on the hill.",
+   "fallback": "",
+   "keywords": "lull, letter, mirel, heart, bell, court, sleepers, other road",
+   "when": [
+    {
+     "flag": "act4",
+     "in": [
+      "B"
+     ]
+    },
+    {
+     "flag": "t_mirel",
+     "in": [
+      "bell"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act4-s20-the-wall-still-holds",
+   "sessionId": "sb-5a3ec12d1d59e95c",
+   "title": "The Stormwall still holds",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "They went to the Tor first, so Thrane is still silent. Pellmoor’s news is what didn’t happen.",
+   "tells": "Scene 1, on the road. A ferry-folk pedlar coming east.",
+   "readAloud": "A pedlar with Pellmoor mud on his boots sells you a twist of salt and the news, which is that there isn’t any. “Wall’s still up,” he says. “Pilots go out to the Seam and come back. There’s ships out there, they say, three of them, waiting outside the storm like dogs at a door. Been waiting a month. Brannagh says it’s up to the bell, whatever that means.”",
+   "response": "Three ships are waiting outside the Stormwall for Thrane to ring. When it does (S21), the wall loosens and they come in, and Brannagh will want to know what to tell them.",
+   "rules": "",
+   "consequence": "The party knows ringing Thrane will open the sea.",
+   "later": "S21: the second ringing loosens the wall (s21-ring-thrane-second). S28: the fleets (s28-landing-fleets).",
+   "fallback": "",
+   "keywords": "stormwall, pellmoor, ships, seam, brannagh, other road, news",
+   "when": [
+    {
+     "flag": "act4",
+     "in": [
+      "B"
+     ]
+    },
+    {
+     "flag": "stormwall",
+     "in": [
+      "holding"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act4-s21-empty-cases",
+   "sessionId": "sb-24c29d78b60ca13f",
+   "title": "The Wardens open empty cases",
+   "style": "Mischief",
+   "likelihood": "Likely",
+   "why": "They raided Cinder Ford cleanly (S20). Rushe’s Wardens are about to find out.",
+   "tells": "Scene 4, when the first Warden reaches for the lead case at his belt.",
+   "readAloud": "The Warden on the left opens his lead case with a flourish, and looks into it, and goes on looking into it. So does the next one. Down the grey line, one by one, Wardens open their cases and find nothing inside. Commander Rushe doesn’t look round. “You’ve got my list as well, I suppose,” Rushe says, to the paper that isn’t there.",
+   "response": "Rushe reads the order from memory, and gets the names wrong on purpose this time, to make a point. The Hushmen are rattled: they’ve never fought without stones behind them.",
+   "rules": "If the party took the strongbox, no Warden can use Expose the Stone in this fight, and the party can expose their own stolen stones instead (house rule 2.6). If they took the list, Talk is DC 15 instead of 17. If they spiked the engine or loosed the horses, leave the engine out of the valley battle and the patrol comes on foot.",
+   "consequence": "The heist pays off in front of the people it was stolen from.",
+   "later": "S22: the arrest list names nine Court informers in Hallowmere.",
+   "fallback": "",
+   "keywords": "heist payoff, depot, stones, list, rushe, wardens",
+   "when": [
+    {
+     "flag": "act4_depot",
+     "in": [
+      "raided"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act4-s21-hungry-column",
+   "sessionId": "sb-24c29d78b60ca13f",
+   "title": "A hungry column on the ridge",
+   "style": "Roleplay",
+   "likelihood": "Likely",
+   "why": "They burned the stores at Cinder Ford (S20). The patrol marched on half rations and partly on foot.",
+   "tells": "Scene 4. The grey line on the ridge is shorter than it should be, and some of it is sitting down.",
+   "readAloud": "The grey line comes over the ridge on foot, mostly, and slowly. Half the horses are missing. One of the Hushmen at the end of the line is eating something out of his glove. Commander Rushe looks down at you with the face of someone who had no breakfast. “Cinder Ford,” Rushe says. “That was you. I’d have done the same. I’d still like my oats back.”",
+   "response": "The patrol is hungry, tired and angry, and it wants to go home more than it wants a fight.",
+   "rules": "Talk is DC 15 instead of 17, and offering food is Advantage. Every Hushman and Hushman Line surrenders when Bloodied unless Rushe is standing next to it. Each Hushman Line starts the valley battle Bloodied.",
+   "consequence": "The party can win this one with bread.",
+   "later": "",
+   "fallback": "",
+   "keywords": "depot, burned, hungry, rushe, surrender, payoff",
+   "when": [
+    {
+     "flag": "act4_depot",
+     "in": [
+      "burned"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act4-s21-rushe-was-ready",
+   "sessionId": "sb-24c29d78b60ca13f",
+   "title": "Rushe was ready",
+   "style": "Combat",
+   "likelihood": "Likely",
+   "why": "The alarm went at Cinder Ford (S20). Rushe has had a night to think about the party.",
+   "tells": "Scene 4. The grey line is longer than it should be, and it has picked its ground.",
+   "readAloud": "The grey line isn’t on the ridge. It’s on both sides of the valley, and behind you, and the ridge is just where Commander Rushe is standing to watch. “You came to the ford,” Rushe calls down. “I’d have come to the ford. So I sat up.”",
+   "response": "Rushe chose the ground. Hiding is harder, running is harder, and there are more of them.",
+   "rules": "Add four Hushmen to the Court patrol (or one Hushman Line to the valley battle). Hide is DC 17 instead of 15. Run needs a way out the party makes first (a distraction, a spell, a friend).",
+   "consequence": "This fight is as hard as Act IV gets.",
+   "later": "",
+   "fallback": "If the table is struggling, Rushe calls a halt after round 2 and offers terms: one of the three, and nobody dead.",
+   "keywords": "alarm, rushe, ambush, depot, consequence",
+   "when": [
+    {
+     "flag": "act4_depot",
+     "in": [
+      "caught"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act4-s21-valley-battle",
+   "sessionId": "sb-24c29d78b60ca13f",
+   "title": "The battle in the valley",
+   "style": "Combat",
+   "likelihood": "Possible",
+   "why": "Rushe brought the biggest patrol of the war, and the party has friends now. If they bring them, this is a battle, not an ambush.",
+   "tells": "Scene 4, if the party has allies on the field: an Ironhorn Lance, Thale’s company, the Cult’s circle, Brannagh’s pilots.",
+   "readAloud": "The grey line comes down off the ridge in three blocks, ten deep, in step, with a war-cart rolling between them and the rain going silent wherever it goes. Behind you, somebody blows a horn. Your friends are on the field: everyone you’ve ever helped who could carry something heavy. It’s the first time you’ve seen them all in one place.",
+   "response": "A mass battle. Rushe wants the Ringer, the bell or the Heart, and would take a surrender at any point. Each ally on the field takes an objective, not a creature: an Ironhorn Lance charges a Line, Thale’s company holds the second Line in place (they won’t strike first), the Cult’s circle hums and slows the third (each Line within 60 feet of it has its Speed halved), the pilots carry the wounded. The party goes for the engine and Rushe.",
+   "rules": "Encounter: the battle in the valley (enc-s21-p727-act4-valley-battle). If Thrane rang tonight, the storm takes initiative 20 (A battlefield in the storm); a Lightning-Marked Ringer chooses where each lightning Line falls, and a Line that crosses the Engine breaks one cradle stone. If Mirel is rung, the valley takes a lair action instead on initiative 20: one Hushman Line makes a DC 13 Wisdom saving throw or sits down for a round, very tired. If the Blanks marched with the Court, play p727-act4-s21-blanks-in-the-line first.",
+   "consequence": "The Court’s patrol is broken, or the party falls back to the Hall or the Shafts.",
+   "later": "S22: the Strike, with allies who’ve fought together once.",
+   "fallback": "If it drags past four rounds, Rushe folds the paper up very small. The patrol goes home.",
+   "keywords": "battle, mass combat, troops, allies, objectives, silence engine, rushe, valley",
+   "when": [],
+   "effects": [
+    {
+     "flag": "clock_court",
+     "add": 1
+    }
+   ]
+  },
+  {
+   "id": "p727-act4-s21-rushe-cant-go-back",
+   "sessionId": "sb-24c29d78b60ca13f",
+   "title": "Rushe can’t go back",
+   "style": "Roleplay",
+   "likelihood": "Likely",
+   "why": "Rushe was told not to come back without the Ringer, the bell or the Heart. The patrol is broken. There’s nowhere to go.",
+   "tells": "Scene 4 ends with the patrol broken or turned. Rushe sits down on a rock with the folded paper.",
+   "readAloud": "Commander Rushe sits down on a rock at the side of the road and unfolds the paper, very carefully, and reads it once more. Then Rushe holds it out to you. “They said I needn’t come back,” Rushe says. “I’ve been wondering all day whether they meant it kindly.”",
+   "response": "Rushe is fifty, has served thirty years and has nobody waiting in Hallowmere. The order on the paper names the party, spelt wrong, and is signed by Maudrin’s secretary, not by Maudrin. Let the party decide what to offer: a place with them, a road home with a message, or nothing.",
+   "rules": "Charisma (Persuasion) DC 15 to bring Rushe over (Advantage if Thale is with the party, or if they spared the patrol’s wounded). Rushe brings what’s left of the patrol: a dozen Hushmen who don’t want to go home either.",
+   "consequence": "A Court commander and a dozen Hushmen walk with the party.",
+   "later": "S22: Rushe knows the Tor road’s posts and Maudrin’s secretary. S24: a Court officer who saw both bells rung, at the Summit.",
+   "fallback": "If they’d rather send Rushe home, play p727-act4-s21-rushe-carries-word instead.",
+   "keywords": "rushe, defection, court, commander, order, choice",
+   "when": [
+    {
+     "flag": "act4_rushe",
+     "in": [
+      "none"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "act4_rushe",
+     "set": "joined"
+    },
+    {
+     "flag": "clock_court",
+     "add": 1
+    }
+   ]
+  },
+  {
+   "id": "p727-act4-s21-rushe-carries-word",
+   "sessionId": "sb-24c29d78b60ca13f",
+   "title": "Rushe carries the party’s word home",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "The party sends Rushe back to the Court with a message instead.",
+   "tells": "They tell Rushe to go home and say something.",
+   "readAloud": "Rushe listens to the whole message without interrupting, then takes out a pencil and writes it on the back of the order, word for word, and reads it back to you. “I’ll deliver it,” Rushe says. “Exactly as written. They hate that.”",
+   "response": "Whatever the party says (a warning, an offer, a demand) reaches the Chancellor’s secretary in Rushe’s own hand, word for word. Rushe may not survive delivering it, and knows.",
+   "rules": "Write down the exact message. It is read aloud at the Summit (S24).",
+   "consequence": "The Court hears the party in their own words.",
+   "later": "S24: the message, read out at the Summit.",
+   "fallback": "",
+   "keywords": "rushe, message, court, summit, word",
+   "when": [
+    {
+     "flag": "act4_rushe",
+     "in": [
+      "none"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "act4_rushe",
+     "set": "message"
+    }
+   ]
+  },
+  {
+   "id": "p727-act4-s21-thale-in-the-line",
+   "sessionId": "sb-24c29d78b60ca13f",
+   "title": "Warden Thale in Rushe’s line",
+   "style": "Roleplay",
+   "likelihood": "Likely",
+   "why": "They came to the Tor second. Warden Thale, whose sister sleeps in bed sixty, is in Rushe’s line, and he has just heard Mirel ring.",
+   "tells": "Scene 4, after Mirel rings. One Warden in the grey line has his helmet off and is looking at the Hall, not at the party.",
+   "readAloud": "One Warden in the grey line has taken his helmet off. He isn’t looking at you. He’s looking past you at the Hall, where the bell has just rung, and his face is doing something he can’t stop. “My sister’s in sixty,” he says, to nobody. “Nineteen years. Is she…?”",
+   "response": "Warden Thale. If anyone tells him what Mirel did (they’re dreaming; they’ve turned over; somebody is smiling), he takes off his gloves, and twelve men do the same. If the party saw bed sixty yesterday (Bess Thale, grey socks darned badly) and say so, there’s no roll at all.",
+   "rules": "Charisma (Persuasion) DC 15, or no roll if they can tell him about bed sixty. On a success his company comes over (counts as an allied Hushman Line in the valley battle). On a failure he stands his company down and walks away; set Warden Thale to stood down by hand.",
+   "consequence": "Rushe’s line loses a company in front of everyone.",
+   "later": "S22–S24: a Hushman officer who knows the white palace.",
+   "fallback": "",
+   "keywords": "warden thale, bed sixty, sister, defection, mirel, hushmen",
+   "when": [
+    {
+     "flag": "act4",
+     "in": [
+      "A"
+     ]
+    },
+    {
+     "flag": "act4_thale",
+     "in": [
+      "none"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "act4_thale",
+     "set": "defected"
+    },
+    {
+     "flag": "clock_court",
+     "add": 1
+    }
+   ]
+  },
+  {
+   "id": "p727-act4-s21-thale-and-rushe",
+   "sessionId": "sb-24c29d78b60ca13f",
+   "title": "Thale walks out to Rushe",
+   "style": "Roleplay",
+   "likelihood": "Likely",
+   "why": "Warden Thale came over at the Sleeping Hall (S19B). He trained under Rushe twenty years ago.",
+   "tells": "Scene 4, before the first blow. Thale walks out alone, gloves off.",
+   "readAloud": "Thale walks out between the lines alone, with his gloves in his belt. Rushe watches him come the whole way. “You taught me to stand like this,” Thale says. “You taught me to ask three times. I’m asking. Once.”",
+   "response": "They talk for a minute where nobody can hear. Then Rushe comes back to the line and reads the order again, slower.",
+   "rules": "Talk succeeds automatically once (it buys one of the things on the guide’s list, or Rushe’s surrender if the patrol is already Bloodied).",
+   "consequence": "Rushe has heard the party’s side from someone Rushe trained.",
+   "later": "S21: Rushe can’t go back (p727-act4-s21-rushe-cant-go-back), with Advantage.",
+   "fallback": "",
+   "keywords": "thale, rushe, parley, hushmen, payoff",
+   "when": [
+    {
+     "flag": "act4_thale",
+     "in": [
+      "defected"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act4-s21-rooks-ribbon",
+   "sessionId": "sb-24c29d78b60ca13f",
+   "title": "The knight with Rook’s ribbon",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "Captain Dessa Rook is dead. Her knights remember who was there.",
+   "tells": "Scene 4. One of the two Dawn Order knights in Rushe’s line has a black ribbon round her sword-arm.",
+   "readAloud": "One of the knights in the grey line has a black ribbon tied round her sword-arm, and the ribbon has a captain’s knot in it. She rides forward three paces and lifts her visor. “Rook’s,” she says, and touches the ribbon. “I was her second. She said if anyone ever rang the storms back, it would be you lot. She’d have wanted to see it.” A pause. “Were you there, when she died?”",
+   "response": "Ser Maud Harlan wants to know how Rook died, and whether it was for something. If the party caused it, she already knows, and she is here to see their faces. If they weren’t to blame, and tell her so honestly, she turns her horse round and takes the second knight with her: “Not for this. Not for a list.”",
+   "rules": "Charisma (Persuasion) DC 14 if they had no hand in Rook’s death; DC 18 if they did, and only if they admit it.",
+   "consequence": "Rook’s knights either leave the field or fight the party with her name on their lips.",
+   "later": "S22: the Dawn Order (s22-ally-dawn-order). S28: Haldric and Rook (s28-haldric-rook).",
+   "fallback": "",
+   "keywords": "rook, dawn order, ribbon, knight, grief, callback",
+   "when": [
+    {
+     "flag": "rook",
+     "in": [
+      "dead"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act4-s21-ansels-pupil",
+   "sessionId": "sb-24c29d78b60ca13f",
+   "title": "Ansel Quay taught Rushe to read",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "Ansel Quay, the vault steward, died in the Bone Archive (S5). Rushe learned letters from him.",
+   "tells": "Scene 4, when Rushe reads from the paper, slowly, moving a thumb under the words.",
+   "readAloud": "Rushe reads the order slowly, thumb under each word, the way children read. Then stops, and looks at you over the paper. “An old man taught me to read,” Rushe says. “In the Bone Archive, nights, when I was a boy on the door. He wanted a cat, and a house on the coast. He’s dead. You were in the vault that week.” A long pause. “Was it quick?”",
+   "response": "Let them answer. If they killed Ansel, Rushe knows, and isn’t here for revenge, only for the truth. If someone else did, Rushe listens. Either way, Rushe folds the paper and puts it away before going on, and reads the rest from memory.",
+   "rules": "A true answer, whatever it is, gives Advantage on the first Talk check with Rushe tonight. A lie Rushe catches (Wisdom (Insight) +3) ends any chance of Rushe coming over.",
+   "consequence": "The party learns their past is in Rushe’s file, and in Rushe.",
+   "later": "S21: Rushe can’t go back (p727-act4-s21-rushe-cant-go-back).",
+   "fallback": "",
+   "keywords": "ansel quay, rushe, reading, vault, grief, guilt, callback",
+   "when": [
+    {
+     "flag": "ansel",
+     "in": [
+      "dead"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act4-s21-a-list-of-nights",
+   "sessionId": "sb-24c29d78b60ca13f",
+   "title": "The list of untithed nights",
+   "style": "Mischief",
+   "likelihood": "Possible",
+   "why": "The Tithe Clock counted every night the party spent in a Court city. The Court counted too.",
+   "tells": "Scene 4. Rushe turns the paper over: there’s more on the back.",
+   "readAloud": "Rushe turns the order over. On the back is a column of figures in a clerk’s hand. “Nights spent in Court cities, untithed,” Rushe reads. “Per person.” A long look along your line. “You owe the Court a great many nights. I’m instructed to collect them.” Rushe sighs. “I don’t know how. Nobody does. They just like it written down.”",
+   "response": "The number is the Tithe Clock, per person. If the Court only has their faces recorded, the names at the top are spelt wrong and one of them is just “the tall one.” If they are named enemies, every name is spelt right and underlined twice. Either way it’s absurd and it’s chilling: the Court has counted every night they slept.",
+   "rules": "Heroic Inspiration to whoever makes Rushe laugh about it.",
+   "consequence": "The party sees how closely they’ve been watched.",
+   "later": "S22: the Tor road is watched by people who can count.",
+   "fallback": "",
+   "keywords": "tithe clock, list, nights, rushe, court eye, humour, dread",
+   "when": [
+    {
+     "flag": "tithe_clock",
+     "min": 3
+    },
+    {
+     "flag": "court_eye",
+     "in": [
+      "unknown",
+      "recorded",
+      "enemy"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act4-s21-garrow-meets-bree",
+   "sessionId": "sb-24c29d78b60ca13f",
+   "title": "Garrow meets the daughter he never knew",
+   "style": "Roleplay",
+   "likelihood": "Likely",
+   "why": "They came to Brassfall second and befriended Bree. Now Thrane has rung, and her father is in the lamp.",
+   "tells": "Scene 3, in the rain after the second ringing. A bronze horse at a walk.",
+   "readAloud": "Bree rides up through the rain at a walk, for once, with her leg still splinted, and stops in front of the blue light. Garrow, in the lamp, goes very still. “Who’s that?” he says. “She’s got my nose. Poor lass.”",
+   "response": "Run it as p727-act4-s19a-daughter-he-never-met: Bree says “I came in the winter. You’d gone,” and he asks all his questions at once. If Yenna is there, she stands between them and holds the lamp up so he can see.",
+   "rules": "Heroic Inspiration to the character who brings them together. Bree rides for the party from now on (Advantage on checks to cross storm country or carry a message).",
+   "consequence": "Garrow has met both his daughters.",
+   "later": "S22: Bree the messenger. S28: Yenna’s lamp.",
+   "fallback": "",
+   "keywords": "garrow, bree, yenna, lamp, daughter, reunion",
+   "when": [
+    {
+     "flag": "act4",
+     "in": [
+      "B"
+     ]
+    },
+    {
+     "flag": "lamp",
+     "in": [
+      "carried",
+      "yenna"
+     ]
+    },
+    {
+     "flag": "act4_sister",
+     "in": [
+      "friend"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "act4_sister",
+     "set": "father"
+    }
+   ]
+  },
+  {
+   "id": "p727-act4-s21-long-tables-quick",
+   "sessionId": "sb-24c29d78b60ca13f",
+   "title": "The Long Tables, quickly",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "They came to Brassfall second, and Thrane has rung. The Ironhorn have one night to decide whether to ride, with the Court on the ridge.",
+   "tells": "Scene 3, after the rain, before the patrol arrives. Kessa (or Yenna) bangs the table once.",
+   "readAloud": "There’s no time for the Long Tables, so they do it standing up, in the rain, round one table with the meat still raw. Grandmother Sull bangs her cup. “One speech,” she says. “Make it a good one. The grey coats are on the ridge.”",
+   "response": "One speech, one roll: the speaker chooses Charisma (Persuasion) or Charisma (Performance), DC 15, with every bring-in from the full Long Tables (p727-act4-s19a-long-tables) counting as Advantage instead of an automatic success. Success: the clans ride, tonight, into the valley.",
+   "rules": "On a success, the Ironhorn ride (one Ironhorn Lance in the valley battle). On a failure, half ride if the oath to Kessa was kept, otherwise they stay: set the moot to split or stay by hand.",
+   "consequence": "The Ironhorn decide in the rain.",
+   "later": "S21: the valley battle. S22: allies (s22-ally-ironhorn).",
+   "fallback": "",
+   "keywords": "moot, long tables, ironhorn, social contest, speech",
+   "when": [
+    {
+     "flag": "act4",
+     "in": [
+      "B"
+     ]
+    },
+    {
+     "flag": "bell_thrane",
+     "in": [
+      "rung"
+     ]
+    },
+    {
+     "flag": "act4_moot",
+     "in": [
+      "none"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "act4_moot",
+     "set": "ride"
+    },
+    {
+     "flag": "clock_ironhorn",
+     "add": 1
+    }
+   ]
+  },
+  {
+   "id": "p727-act4-s21-letters-home",
+   "sessionId": "sb-24c29d78b60ca13f",
+   "title": "Lull’s letters, and the road out",
+   "style": "Exploration",
+   "likelihood": "Likely",
+   "why": "They came to the Tor second. When Mirel rings, Brother Lull has his list ready, and the party is the only one leaving by the road.",
+   "tells": "Scene 3, after the second ringing. Lull with bundles of letters tied in hair-ribbons.",
+   "readAloud": "Lull has been writing since you arrived. Hundreds of folded letters, tied in bundles with sleepers’ hair-ribbons, each with a name and a village. *She’s safe. She’s dreaming. Come up the hill. Bring her shoes.* “You’re going down the road,” he says. “Everybody else is staying. Would you…?”",
+   "response": "Same as the S19B version (p727-act4-s19b-letters-home): each character takes a bundle, and the roads take the rest if asked. The valley battle will be fought by people carrying letters.",
+   "rules": "A character carrying a bundle who would drop to 0 Hit Points in the valley battle may, once, drop to 1 instead: they have somewhere to be.",
+   "consequence": "Families all over Corvane learn where their sleepers went.",
+   "later": "The Aftermath: the families come up the hill.",
+   "fallback": "",
+   "keywords": "letters, lull, sleepers, families, road, quest",
+   "when": [
+    {
+     "flag": "act4",
+     "in": [
+      "A"
+     ]
+    },
+    {
+     "flag": "act4_letters",
+     "in": [
+      "none"
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "flag": "act4_letters",
+     "set": "carried"
+    }
+   ]
+  },
+  {
+   "id": "p727-act4-s21-blanks-in-the-line",
+   "sessionId": "sb-24c29d78b60ca13f",
+   "title": "The Blanks in the Court’s line",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "The Blanks of Hallowmere turned against the party (S7). The Court has found a use for people with nothing left to lose: it walks them in front of the Hushmen.",
+   "tells": "Scene 4, the valley battle or the patrol. In front of the grey line, a row of people in ordinary clothes, not armed, not looking at anything.",
+   "readAloud": "In front of the grey line walks a row of people in ordinary clothes. They aren’t armed. They aren’t looking at anything. You know some of the faces from the streets of Hallowmere, people who sold everything to the Tithe and turned on you when you couldn’t buy it back. They walk where they’re told, in step, and stop where they’re told, between you and the Hushmen.",
+   "response": "The Court is using the Blanks as a wall. They won’t fight; they’ll stand. Any area spell that reaches the Hushmen reaches them first. The party has to go round, through, or talk to them, and the Blanks have very little left to talk with.",
+   "rules": "The Blanks are a line of Commoners (one per 5 feet, 60 feet wide) 15 feet in front of the Court’s line. They have Disadvantage on every save and don’t move unless led. A character can lead one Blank out of the line per action (an Influence check, DC 12, saying their name if anyone knows it); a Bell-Touched character who sings to them leads two. Rushe hates this and will say so if asked.",
+   "consequence": "The battle costs exactly as much as the party lets it.",
+   "later": "S22: the Blanks (s22-ally-blanks), if any of them remember who led them out.",
+   "fallback": "",
+   "keywords": "blanks, hallowmere, human shield, court, dread, callback, choice",
+   "when": [
+    {
+     "flag": "blanks",
+     "in": [
+      "turned"
+     ]
+    }
+   ],
+   "effects": []
+  }
+ ],
+ "encounters": [
+  {
+   "id": "enc-s20-p727-act4-flash-flood",
+   "sessionId": "sb-5a3ec12d1d59e95c",
+   "title": "The flash flood",
+   "creatures": [
+    {
+     "name": "Wrongweather Squall",
+     "statblock": "sb_dnd_squall",
+     "base": "Air Elemental",
+     "cr": "5",
+     "count": 2
+    }
+   ],
+   "tactics": "The Squalls fight like weather: no plan, no retreat. Each goes for whatever is highest or loudest in the riverbed, which is usually whoever is carrying a child. The real enemy is the water (see p727-act4-s20-flash-flood): it rises every round. Two children and a woman are in the riverbed; the goats can fend for themselves, mostly.",
+   "exit": "A bell rung within 60 feet drives a Squall off (DC 13 Wisdom save or it moves away); a Heart rung at it brings it apart into rain. Or climb the bank: the Squalls follow the river, not the party.",
+   "scale": "Written for four level-8 characters: 3,600 XP, under Low (4,000), because the flood and the rescue are the fight. Three characters: one Squall. Five: three Squalls, or start the water a round higher."
+  },
+  {
+   "id": "enc-s20-p727-act4-depot-alarm",
+   "sessionId": "sb-5a3ec12d1d59e95c",
+   "title": "The alarm at Cinder Ford",
+   "creatures": [
+    {
+     "name": "The quartermaster (a Warden)",
+     "statblock": "sb_hushman_warden",
+     "base": "Tough Boss",
+     "cr": "4",
+     "count": 1
+    },
+    {
+     "name": "Hushman Sergeant",
+     "statblock": "sb_hushman_sergeant",
+     "base": "Bandit Captain",
+     "cr": "2",
+     "count": 2
+    },
+    {
+     "name": "Hushman Line (the night shift, half-dressed)",
+     "statblock": "sb_hushman_line",
+     "base": "Swarm (troop of ten Toughs)",
+     "cr": "5",
+     "count": 1
+    },
+    {
+     "name": "The Silence Engine",
+     "statblock": "sb_silence_engine",
+     "base": "Helmed Horror (as a siege engine)",
+     "cr": "6",
+     "count": 1
+    }
+   ],
+   "tactics": "The quartermaster wants the party held for Rushe, not killed: the Line uses Arrest whenever it can. The Engine’s crew pull the canvas off in round 1 and the silence spreads in round 2 (say the light goes flat first). The Sergeants guard the strongbox and the gate. If the party loosed the horses, the picket stampedes through the camp on round 2: everyone in the rows makes a DC 13 Dexterity saving throw or takes 7 (2d6) Bludgeoning damage and has the Prone condition.",
+   "exit": "The river behind the stockade: one round of swimming (Strength (Athletics) DC 13) and they’re out; the Hushmen don’t follow into deep water at night. Or surrender: they’re held in the toll-house for Rushe, and Cobb Stillwell (if he owes them) leaves the back door unbarred.",
+   "scale": "Written for four level-8 characters: 6,100 XP, between Low (4,000) and Moderate (6,800). If they spiked the engine, it doesn’t act (3,800 XP, under Low). Three characters: one Sergeant and no engine. Five: a second Line, half-dressed (it starts Bloodied)."
+  },
+  {
+   "id": "enc-s16a-p727-act4-tithe-wagon",
+   "sessionId": "sb-65a7d51b78a8d14d",
+   "title": "The Remembrancer’s wagon",
+   "creatures": [
+    {
+     "name": "Remembrancer Oda Venk",
+     "statblock": "sb_remembrancer",
+     "base": "Priest",
+     "cr": "4",
+     "count": 1
+    },
+    {
+     "name": "Warden Hask",
+     "statblock": "sb_hushman_warden",
+     "base": "Tough Boss",
+     "cr": "4",
+     "count": 1
+    },
+    {
+     "name": "Hushman Sergeant",
+     "statblock": "sb_hushman_sergeant",
+     "base": "Bandit Captain",
+     "cr": "2",
+     "count": 2
+    },
+    {
+     "name": "Hushman",
+     "statblock": "sb_hushman",
+     "base": "Tough",
+     "cr": "1/2",
+     "count": 4
+    }
+   ],
+   "tactics": "The Warden and two Hushmen hold the road in front of the mules; the Sergeants and two Hushmen guard the wagon’s tailboard. Venk stays on the box and uses Draw Out on whoever looks strongest. The Warden opens his case the first time someone casts (say the light goes flat first). The mountain strikes on initiative 20 (losing ties): lightning hits the tallest metal thing in the fight, usually the wagon’s lead roof; each creature within 10 feet of it makes a DC 14 Dexterity saving throw, taking 16 (3d10) Lightning damage on a failure or half on a success. Anyone who counted the sky’s beat in Scene 1 has Advantage on that save. The second strike on the roof sets the wagon alight: 1d4 jars break each round after that until someone pulls the crate out (an action, Strength DC 12).",
+   "exit": "Venk surrenders the moment the Warden falls, and offers the ledger for her life. Hushmen retreat when Bloodied. The party can send them back down the Brass Road without their gloves.",
+   "scale": "Written for four level-7 characters: 3,500 XP, between Low (3,000) and Moderate (5,200), with the lightning as a hazard. Three characters: drop a Sergeant and two Hushmen. Five: add a Sergeant and two Hushmen."
+  },
+  {
+   "id": "enc-s19a-p727-act4-battle-in-the-rain",
+   "sessionId": "sb-ad6ec717a7e06917",
+   "title": "The battle in the rain",
+   "creatures": [
+    {
+     "name": "Warden Ostrel",
+     "statblock": "sb_hushman_warden",
+     "base": "Tough Boss",
+     "cr": "4",
+     "count": 1
+    },
+    {
+     "name": "Hushman Line",
+     "statblock": "sb_hushman_line",
+     "base": "Swarm (troop of ten Toughs)",
+     "cr": "5",
+     "count": 2
+    },
+    {
+     "name": "The Silence Engine",
+     "statblock": "sb_silence_engine",
+     "base": "Helmed Horror (as a siege engine)",
+     "cr": "6",
+     "count": 1
+    }
+   ],
+   "tactics": "The two Lines advance in step with the Engine between them, so the silence covers both. The Engine fires at whoever casts. Each Line tries to Arrest the Ringer and carry them back behind the Engine (60 feet behind the Court line means taken: say so out loud each round). Ostrel stays beside the Engine and asks for the Heart at the start of every round. If Dame Ines’s knights are here, they hold back two rounds (or the whole fight: p727-act4-s19a-ines-commands) and aren’t counted. Allied Ironhorn Lances act right after the player who speaks for them; they won’t charge into the silence unless a Bell-Touched character leads them. Thrane’s storm takes the lair actions in p727-act4-s19a-battle-in-the-rain.",
+   "exit": "Ostrel asks for a truce to carry his wounded as soon as the Engine’s stones are gone or one Line breaks. Give it, and the Court goes back down the road in the wet.",
+   "scale": "Written for four level-7 characters: 7,000 XP, a little over High (6,800), because the party shouldn’t fight it alone and the storm is on their side. With one Ironhorn Lance it plays as High; with two, Moderate. Without allies, drop one Line (5,200 XP, Moderate). Three characters: one Line and the Engine. Five: add a Hushman Sergeant behind each Line."
+  },
+  {
+   "id": "enc-s19b-p727-act4-stretchers",
+   "sessionId": "sb-abff956ca382268b",
+   "title": "The stretchers",
+   "creatures": [
+    {
+     "name": "Warden Thale",
+     "statblock": "sb_hushman_warden",
+     "base": "Tough Boss",
+     "cr": "4",
+     "count": 1
+    },
+    {
+     "name": "Sergeant Ivo Quade",
+     "statblock": "sb_hushman_sergeant",
+     "base": "Bandit Captain",
+     "cr": "2",
+     "count": 1
+    },
+    {
+     "name": "Hushman Line",
+     "statblock": "sb_hushman_line",
+     "base": "Swarm (troop of ten Toughs)",
+     "cr": "5",
+     "count": 1
+    },
+    {
+     "name": "Stretcher-bearer (Hushman)",
+     "statblock": "sb_hushman",
+     "base": "Tough",
+     "cr": "1/2",
+     "count": 4
+    }
+   ],
+   "tactics": "Thale and the Line hold the hillside between the party and the Hall’s side door. Quade works inside, sending out one stretcher (two bearers) a round toward the marsh edge, 120 feet away. Bearers move at half Speed and drop the stretcher when hit. The Hall takes the lair actions in p727-act4-s19b-the-stretchers. Thale won’t fight inside the Hall and won’t let his men strike a sleeper; if a sleeper is hurt, he calls the whole thing off.",
+   "exit": "Thale calls it off when he falls, when a sleeper is hurt, or when three stretchers have been stopped. Anyone can end it by putting Bess Thale’s bed between him and his men.",
+   "scale": "Written for four level-7 characters: 3,750 XP, between Low (3,000) and Moderate (5,200); the stretchers are the real difficulty. Three characters: drop two bearers and send a stretcher every other round. Five: a second Sergeant inside."
+  },
+  {
+   "id": "enc-s21-p727-act4-valley-battle",
+   "sessionId": "sb-24c29d78b60ca13f",
+   "title": "The battle in the valley",
+   "creatures": [
+    {
+     "name": "Commander Rushe",
+     "statblock": "sb_hushman_warden",
+     "base": "Tough Boss",
+     "cr": "4",
+     "count": 1
+    },
+    {
+     "name": "Hushman Line",
+     "statblock": "sb_hushman_line",
+     "base": "Swarm (troop of ten Toughs)",
+     "cr": "5",
+     "count": 3
+    },
+    {
+     "name": "The Silence Engine",
+     "statblock": "sb_silence_engine",
+     "base": "Helmed Horror (as a siege engine)",
+     "cr": "6",
+     "count": 1
+    },
+    {
+     "name": "Dawn Order Knight",
+     "base": "Knight",
+     "cr": "3",
+     "count": 2
+    }
+   ],
+   "tactics": "Three Lines come down off the ridge with the Engine between the first two; the third Line and the knights hold the ridge road behind. Rushe stays by the Engine and offers surrender at the start of every round. The Lines go for the Ringer and the Heart. Each ally on the field takes an objective (p727-act4-s21-valley-battle): give the allies’ player one Line to deal with, not a body count. The knights charge whoever reaches Rushe.",
+   "exit": "Rushe folds the paper up very small when two Lines break, the Engine falls silent, or Rushe is Bloodied. The patrol goes home, or doesn’t (p727-act4-s21-rushe-cant-go-back).",
+   "scale": "Written for four level-8 characters with allies: 10,200 XP, well over High (8,400) for the party alone. With one allied Lance or Thale’s company it plays as High; with two allies, Moderate. Without allies, use the Court patrol (enc-s21-court-patrol) instead. Cinder Ford: a spiked engine removes it (7,900 XP); burned stores start each Line Bloodied; an alarm adds a fourth Line."
+  }
+ ]
+}

@@ -366,7 +366,7 @@ if (backup) {
       );
       const next = applyUpdate(c, pack, new Set(plan.map((p) => p.id)));
       const pb7 = memoryOf(next).playbook!;
-      assert.equal(pb7.version, '7.26');
+      assert.equal(pb7.version, '7.27');
       const kinds = new Map(memoryOf(next).pages.map((p) => [p.id, p.kind]));
       assert.equal(kinds.get('sb-a3f365d1e9b361a9'), 'Faction');
       assert.equal(kinds.get('sb-efcdea29187495d0'), 'Location');
@@ -539,7 +539,7 @@ if (backup) {
       );
     const next = applyUpdate(c, pack, new Set(ready));
     const pb71 = memoryOf(next).playbook!;
-    assert.equal(pb71.version, '7.26');
+    assert.equal(pb71.version, '7.27');
     assert.equal(stateOf(pb71).quill, 'bribed');
     assert.equal(pb71.log.length, log);
     assert.equal(sentEntries(next).length, sent);
@@ -1113,8 +1113,8 @@ if (backup) {
   });
   test('a play opened by earlier choices rises and says why', () => {
     const s3 = installed.sessions[2];
-    const gated = s3.branches.find((b) =>
-      b.when?.some((c) => c.flag === 't_ossa' && c.in?.includes('venn')),
+    const gated = s3.branches.find(
+      (b) => b.when?.length === 1 && b.when[0].flag === 't_ossa' && b.when[0].in?.includes('venn'),
     )!;
     const moved = setFlag(pb, 't_ossa', 'venn', 'x');
     const r = rankPlays(installed, moved, s3.branches).find((x) => x.play.id === gated.id)!;

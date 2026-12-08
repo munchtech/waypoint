@@ -71,7 +71,7 @@
 
 ### Scene 1: The Brass Road
 
-**Where and why.** The last mile, at mid-morning. It's short: it shows them the place and makes them careful.
+**Where and why.** The last mile, at mid-morning. It's short: it shows them the place and makes them careful. New in 7.27: fresh wheel-ruts ahead mean [the Remembrancer's tithe-wagon](play:p727-act4-s16a-tithe-wagon) is on this road with a load of Court jars. Whether the party [carries the jars to the Ironhorn](play:p727-act4-s16a-jars-carried) or [the wagon burns](play:p727-act4-s16a-jars-burned) comes back in Session 17.
 
 > **SAY:** "The mountains are veined with bronze. Old lightning-shafts drop into the earth like the throats of bells. Storm-stones glitter in the walls, pale blue and humming. The sky flickers above you, though there are no clouds. Somewhere below, a stone cracks like a whip."
 
@@ -79,7 +79,7 @@
 
 **Give them three small things to find, one each:**
 - **A dropped pick,** standing straight up on its point. It falls over when it's touched.
-- **A row of boots** outside the hut, small to large, full of dust. Forty pairs.
+- **A row of boots** outside the hut, small to large, full of dust. Forty pairs. (Remember them. The day Thrane rings, [they fill with rain](play:p727-act4-s19a-rain-in-the-boots).)
 - **The flicker:** anyone who counts finds it's a beat. Seven, and a rest. The rest is where the thunder should be.
 
 **If they…**
@@ -162,7 +162,7 @@ Let him fuss at them for a minute. He checks their boots. He asks who's in charg
 
 **Bring it back.** A stone rolls off a shelf by itself and stops against somebody's boot. The golem's head turns.
 
-**How it ends.** They've got stones, or bruises, or sense. Garrow stops at the line where the daylight starts. He can't come further unless the lamp does.
+**How it ends.** They've got stones, or bruises, or sense. Garrow stops at the line where the daylight starts. He can't come further unless the lamp does. With stones in their packs, [Garrow's cold forge](play:p727-act4-s16a-storm-stone-charms) is two galleries up: a crafting scene.
 
 > **SAY (Old Garrow):** "Go on, then. Shift's over. Mind your heads."
 
@@ -222,7 +222,7 @@ Let him fuss at them for a minute. He checks their boots. He asks who's in charg
 
 - **Where to break:** at the wide door, when the metal starts to sing.
 - **Running long:** skip the riders, and ask the question from the ridge.
-- **Running short:** let them dig Garrow out and bury him. Ask who says something.
+- **Running short:** let them dig Garrow out and bury him. Ask who says something. Or, on their first night in Ironhorn country, play [a lullaby on the west wind](play:p727-act4-s16a-the-other-road): the road they didn't take, getting worse.
 - **If you need to stop early:** stop at the mouth of the mine, with the lamp in somebody's hand. The riders open next session.
 
 ### If you get stuck (Session 16A)

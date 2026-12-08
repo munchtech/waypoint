@@ -80,7 +80,7 @@
 **If they…**
 - **Sit down:** they're given tea, a blanket and a place. Nothing happens. It's lovely. Ask each of them what it's like to be asked how they are.
 - **Ask who they are:** "We keep it asleep. That's all. If it wakes, we're what it was dreaming."
-- **Ask about the humming:** they're keeping the tune going. It's the Hush's own lullaby. They learned it by listening.
+- **Ask about the humming:** they're keeping the tune going. It's the Hush's own lullaby. They learned it by listening. If they learned Maren Talla's second verse, [the rising note breaks the circle's hum](play:p727-act4-s17b-rising-note-in-the-circle). One of the nine is [a miner's widow from Brassfall](play:p727-act4-s17b-the-thirty-ninth-man): the other road, come looking for sleep.
 - **Stopped the song last night:** Lumen asks, without any anger, "Was it you? It's all right. It was so *quiet*. Please don't do that again."
 - **Threaten them:** the humming stops for a second and starts again. "You're frightened. Of course you are. Drink that."
 - **Go straight for the arch:** Sister Nod's sitting on it. "Not yet. Please."

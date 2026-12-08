@@ -10,7 +10,7 @@
 
 **Check the world state first.** Four facts in Foresight:
 - **Lady Isolde:** still in Hallowmere, with orders to follow them if they leave. If they've already turned or captured her, Scene 2 changes.
-- **Edda Thorne's diary:** if they have it, the Librarian can tell them more about I.V. (Scene 1).
+- **Edda Thorne's diary:** if they have it, the Librarian can tell them more about I.V. (Scene 1). 7.27: if it was lost but read, [rebuild it from memory](play:p727-act2-s08-diary-from-memory).
 - **The Tithe Clock:** every night they stay adds 1. At 6, the sweep; Session 9's gate is harder.
 - **Who they owe:** Rook, Wren, Bet, Lysse, the Bray family, Aurelie. Each gets a goodbye in Scene 3.
 
@@ -78,7 +78,7 @@
 - **[Read his mind](play:s08-read-edrin)** instead: the same facts, and Edrin's goodwill is gone.
 - **[Hire him as a guide:](play:s08-hire-edrin-guide)** no check. On the road, Perception DC 14 notices a carriage keeping its distance.
 - **[Ask the Librarian](play:s08-ask-the-librarian)** for one true memory: he names Imber Vesk, in the glass since 32 SS, and adds nothing more. Never take the memory from an absent player's character. Or take Lysse's shortcut through the Court receipts: a Study check, Intelligence (Investigation) DC 16, in an hour.
-- **Protect Edrin:** later that day, Isolde's man and three Hushmen try to take him off the street (the courier snatch, below). Isolde wants to read the letter too.
+- **Protect Edrin:** later that day, Isolde's man and three Hushmen try to take him off the street (the courier snatch, below). Isolde wants to read the letter too. 7.27: if the agent gets the letter, run [the rooftop chase](play:p727-act2-s08-rooftop-chase); if he reaches the bridge, [the letter is taken](play:p727-act2-s08-letter-taken).
 
 **Bring it back.** A grey coat in the alley mouth steps back out of sight, too late. Edrin sees it too.
 
@@ -88,11 +88,11 @@
 
 **Where and why.** That afternoon, a carriage outside the inn. Isolde, in grey lace, doesn't get out. She opens the door and waits.
 
-Read Maudrin's message from the plan above. Isolde reads it from a grey card, then tears the card in half.
+Read Maudrin's message from the plan above. Isolde reads it from a grey card, then tears the card in half. 7.27: if Haldric is dead, use [her message after Haldric](play:p727-act2-s08-haldric-dead-word); if they owe her nothing, [this message](play:p727-act2-s08-no-favor-word).
 
 **What's really going on.** Isolde has orders to follow them north. She hates it. Her son is in the Court's keeping, which keeps her loyal. And she's been selling memories to the Ironhorn Compact; if they found the export column, they can work that out.
 
-**Isolde.** Flirtatious and cutting, tired underneath it today. *Lines:* "She sends her regards. I send nothing; I'm only the post." · "You're going north. So am I, it seems." · "Don't threaten me. Offer me something."
+**Isolde.** Flirtatious and cutting, tired underneath it today. *Lines:* "She sends her regards. I send nothing; I'm only the post." · "You're going north. So am I, it seems." · "Don't threaten me. Offer me something." 7.27: if they played her game at the masque, [she remembers it](play:p727-act2-s08-isolde-remembers-game).
 
 **If they…**
 - **[Question her:](play:s08-question-isolde)** Insight DC 15: she's going north herself and isn't pleased. Influence DC 15 to learn when: within a day of them.
@@ -109,16 +109,16 @@ Read Maudrin's message from the plan above. Isolde reads it from a grey card, th
 **Where and why.** Their last evening in Hallowmere: Bet's bakery, Rook's hall, the Archive, a cellar.
 
 **Run it as a round.** Go round the table. Each player picks one person in the city their character wants to see before they go, and you play that person for a minute or two. Start with whoever has had the least spotlight tonight. Suggestions:
-- **Bet:** bread for the road, and she cries when they leave, and doesn't know why. If they [bring her jar out](play:s08-bring-the-jars-home), she opens it, and knows.
+- **Bet:** bread for the road, and she cries when they leave, and doesn't know why. If they [bring her jar out](play:s08-bring-the-jars-home), she opens it, and knows. 7.27: if she has her jar back, [she remembers ringing Calla](play:p727-act2-s08-bet-remembers) and asks to come north.
 - **Rook** (if she won): "We'll keep the dawn as long as we can. Ring it if you can."
-- **Lysse:** a copy of the diary entry, in her own hand, "in case."
+- **Lysse:** a copy of the diary entry, in her own hand, "in case." 7.27: [she goes into hiding to write it all down](play:p727-act2-s08-lysse-goodbye), unless the Court Clock is at 6 and [they come for her a third time](play:p727-act2-s08-third-tithe).
 - **Wren** (if she's out): Bellwright names in the north who'll take them in.
 - **Jonah:** a question. "Will you come back?" If Ilam's jar came out of the Tithe-works, he opens it here and says his son's name.
 - **Aurelie:** a blessing for the road. "When the sun comes back."
 
 **If they…** [leave tonight](play:s08-leave-tonight): Group Stealth DC 15 at the north gate, with Advantage. Then Session 9 begins on the road, and Scene 1 of it (Vaer) only runs if they came back for it.
 
-**Bring it back.** A lamplighter comes down the street, putting out lamps one by one, though it isn't morning.
+**Bring it back.** A lamplighter comes down the street, putting out lamps one by one, though it isn't morning. 7.27: if the Blanks trust them, [the Blanks light their lamps](play:p727-act2-s08-blanks-lamps) instead.
 
 **How it ends.** Ask the closing question.
 
@@ -131,7 +131,7 @@ Read Maudrin's message from the plan above. Isolde reads it from a grey card, th
 - **Each round:** the agent uses Cunning Action to Disengage and run with the letter.
 - **When it ends:** once the party intervenes hard, the Hushmen let go of Edrin and fall back. The agent drops the letter if Bloodied.
 - **Scale on the fly:** it's a scuffle, under Low. For a real fight, add a Hushman Sergeant. Three characters: the agent and two Hushmen.
-- **Non-lethal outcomes:** nobody here wants a death in the street. A downed character is left; the agent wants paper, not prisoners.
+- **Non-lethal outcomes:** nobody here wants a death in the street. A downed character is left; the agent wants paper, not prisoners. 7.27: the third Tithe in Copper Street is an objective fight on a moving wagon ([the play](play:p727-act2-s08-third-tithe)).
 
 ### Pacing (Session 8)
 
@@ -152,7 +152,7 @@ Read Maudrin's message from the plan above. Isolde reads it from a grey card, th
 
 **Three quick moves:**
 1. **Edrin asks for his money.** Somebody pays, or doesn't.
-2. **The Tithe Clock ticks out loud.** A Hushman knocks on the inn door: "Routine." Then ask, "How long are you staying?"
+2. **The Tithe Clock ticks out loud.** A Hushman knocks on the inn door: "Routine." Then ask, "How long are you staying?" If the Blanks were turned, [a Blank follows them](play:p727-act2-s08-blanks-informer).
 3. **Someone they helped comes to them.** Bet with bread. Ilam with a warning. Lysse with a book.
 
 **Names on the North Road** (cross one off when you use it): the carter Dob Sallis, the toll-keeper Mag Hurst, a pedlar called Finch, the trapper Wyn Talla (by name only, tonight).
@@ -186,4 +186,4 @@ Read Maudrin's message from the plan above. Isolde reads it from a grey card, th
 
 **Isolde:** Insight DC 15 (she's going north too); Influence DC 15 for when. Turn her only with a real offer or leverage (her son; the Compact trade). **Snatch:** they let go once the party intervenes; the agent drops the letter when Bloodied.
 
-**Goodbyes:** one person each, least-spotlit player first. **Break** after the carriage leaves. **Tithe-works:** Ilam's key, no roll; Nell's bell-pull (Influence DC 13); the funnel (Wisdom DC 13); the First Tallyman stands down for his own name, Wystan Pellow (the day-book). Short night? Run straight into Session 9.
+**Goodbyes:** one person each, least-spotlit player first. **Break** after the carriage leaves. **Tithe-works:** Ilam's key, no roll; Nell's bell-pull (Influence DC 13); the funnel (Wisdom DC 13); the First Tallyman stands down for his own name, Wystan Pellow (the day-book). Short night? Run straight into Session 9. 7.27: rooftop chase: a 30-foot lead, five rounds, AC 15.

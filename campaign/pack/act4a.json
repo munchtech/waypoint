@@ -2769,7 +2769,8 @@
     "Know which shaft is cracked (Garrow warns of the third)",
     "Storm-stone handling: DC 13 Dexterity or 3d8 Lightning",
     "Written for four level-7 characters",
-    "Lamp state: set lamp when they decide"
+    "Lamp state: set lamp when they decide",
+    "Optional (7.27): the Remembrancer's tithe-wagon on the Brass Road (enc-s16a-p727-act4-tithe-wagon); storm-stone charms at Garrow's forge; set the wagon flag (jars carried or burned)"
    ],
    "encounters": [
     "enc-s16a-golem"
@@ -2893,7 +2894,8 @@
     "Lightning-Marked until the next dawn",
     "Update World state: storms return, the Stormwall loosens; kessa is eased only if alive",
     "Pick the strike-force version for the duel result",
-    "Written for four level-7 characters"
+    "Written for four level-7 characters",
+    "7.27: run the Long Tables in the two days after the rain (sets the moot), then the strike force as a skirmish or as the battle in the rain (enc-s19a-p727-act4-battle-in-the-rain, Ironhorn Lances on the party's side); record Brannagh's answer"
    ],
    "encounters": [
     "enc-s19a-strike-force",
@@ -2913,7 +2915,8 @@
    "checklist": [
     "Warn of Mirel's Toll before ringing: a fear the bell gives, at its weight; you choose it after it rings",
     "Update World state: no new Sleepless on the Tor",
-    "Written for four level-7 characters"
+    "Written for four level-7 characters",
+    "7.27: Warden Thale's sister is in bed sixty; run the bed-sixty contest before any fight (sets Warden Thale), and if he fights, the stretchers (enc-s19b-p727-act4-stretchers); hand out Lull's letters"
    ],
    "encounters": [
     "enc-s19b-hushmen"
@@ -2932,7 +2935,8 @@
     "Combine scenes, not prerequisites: keep one acquisition decision with a real cost",
     "Skip optional fights and travel",
     "Run Corin's offer here only if corin is unmet",
-    "Written for four level-8 characters"
+    "Written for four level-8 characters",
+    "7.27 set pieces if there's time: the three-day crossing (travel roles), the heist at Cinder Ford (sets the depot flag; enc-s20-p727-act4-depot-alarm), the flash flood if Thrane rang (enc-s20-p727-act4-flash-flood)"
    ],
    "encounters": [
     "enc-s20-brassfall",
@@ -2953,7 +2957,8 @@
     "Warn of the second bell's Toll, at its new weight, before ringing",
     "A refusal is recorded; the Forecast shows its effect",
     "Kessa's oath: kept or broken if Thrane is the second bell",
-    "Written for four level-8 characters"
+    "Written for four level-8 characters",
+    "7.27: check Cinder Ford (depot flag) before Rushe arrives; with allies, run the battle in the valley (enc-s21-p727-act4-valley-battle); afterwards, Rushe can't go back (sets Commander Rushe)"
    ],
    "encounters": [
     "enc-s21-court-patrol"
@@ -2996,7 +3001,7 @@
      "count": 3
     }
    ],
-   "tactics": "Each takes the shape of a sleeper's fear and goes for that sleeper; they gaze, then touch.",
+   "tactics": "Each takes the shape of a sleeper's fear and goes for that sleeper; they gaze, then touch. The ring of stones takes a lair action on initiative 20 (losing ties), never the same one twice running (7.27): *The Lights Go Out:* one standing stone's little light gutters, and the 20 feet round it is Heavily Obscured until initiative 20 next round. *Somebody Else's Fear:* each character within 30 feet of a Sleepless makes a DC 13 Wisdom saving throw or, until the end of its next turn, sees that Sleepless wearing the face of someone it loves, and has Disadvantage on attack rolls against it. *The Hall Turns Over:* inside, every sleeper turns over at once; each Sleepless must use its next move to go toward the Hall door, and a character standing in the doorway gets one Opportunity Attack against each that comes. Singing anything that rises at the end (the rising verse, the ferry hymn's third line) cancels the next lair action.",
    "exit": "They dissolve at dawn, if Mirel rings, or if the party retreats into the Hush Cult's circle.",
    "scale": "Written for four level-7 characters. Two Sleepless for a lighter fight; four for a harder one."
   },

@@ -500,7 +500,7 @@ addPageEdits('sb-bb93b0c927c2b0dc',[{find:'- **Stat-lite:** Glass Sexton (CR 5).
 addPageEdits('sb-24aea1701bba67cd',[{find:'- **Stat-lite:** Campaign caster prototype (provisional CR 6). Casts *Silence* and *Counterspell*. Hushmen guard her.',
  replace:'- **2024 stat block:** Chancellor Maudrin Vesk (CR 8) up to the Strike (Session 23); Maudrin Vesk, Keeper of the Seventh (CR 12) from the Summit (Session 24). Both are in the Combat tab. She casts *Silence* and *Counterspell*, and Hushmen guard her.'}]);
 const firstSentence=t=>((t||'').match(/^.*?[.!?](?=\s|$)/)||[t||''])[0];
-const fights=fs.readdirSync(__dirname).filter(f=>/^act.*\.json$/.test(f)).sort()
+const fights=fs.readdirSync(__dirname).filter(f=>/^act.*\.json$/.test(f)).sort((a,b)=>a.includes('-7.27-')-b.includes('-7.27-')||(a<b?-1:a>b?1:0))
  .flatMap(f=>JSON.parse(fs.readFileSync(path.join(__dirname,f),'utf8')).encounters||[])
  .map((e,i)=>{const m=e.id.match(/^enc-s(\d+)([ab]?)-/);return {e,i,n:+m[1],x:m[2]};})
  .sort((a,b)=>a.n-b.n||a.x.localeCompare(b.x)||a.i-b.i);

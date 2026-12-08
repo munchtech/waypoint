@@ -78,7 +78,7 @@
 
 ### Scene 1: The three bends
 
-**Where and why.** The climb. Fifteen minutes. It's the last calm they'll get for a while.
+**Where and why.** The climb. Fifteen minutes. It's the last calm they'll get for a while. **Unless Haldric still serves her:** then [he holds the third bend](play:p727-act5-s24-third-bend), a legendary duel on a ledge with a forty-foot drop (THE ROAD UP AND THE HUSH SHRINE, AS LAIRS has the map), and every round past the fifth is a round Maudrin spends at the stones.
 
 > **SAY:** "It's an easy road. By the first bend you can see the whole valley. By the second, you can't hear it. By the third the grass is warm, and you're all walking in step."
 
@@ -107,11 +107,11 @@ At **three** on the allies clock, the party picks which side nobody comes from. 
 
 ### Scene 2: Shall we begin?
 
-**Where and why.** [The last conversation.](play:s24-negotiate) Twenty-five minutes, if they want it. Put the glove on.
+**Where and why.** [The last conversation.](play:s24-negotiate) Twenty-five minutes, if they want it. Put the glove on. She opens [her ledger](play:p727-act5-s24-her-ledger) if they never took her bargain or broke it. If Haldric is dead, [she asks how he died](play:p727-act5-s24-how-did-he-die). If Imber was argued out of his winter and walks free, [he speaks for them](play:p727-act5-s24-imber-speaks). Witnesses they may bring: [Commander Rushe](play:p727-act5-s24-rushe-witness), and [the widow from the Brass Road](play:p727-act5-s24-wagon-widow).
 
 > **SAY:** "The stones of the Tor stand in a ring. In the centre, Maudrin Vesk waits with her Hushmen in a silent line. Behind her, the ground opens onto a spiral of stairs. 'I'm glad you came,' she says. 'Shall we begin?'"
 
-(If she's lost the Key, there isn't a line. She's by herself, sitting on a stone. If she's captured or dead, go to [Tristan,](play:s24-remnant) in Scene 4.)
+(If she's lost the Key, there isn't a line. She's by herself, sitting on a stone. If she's captured or dead, go to [Tristan,](play:s24-remnant) in Scene 4; for the legendary version, [Tristan holds the ring of stones](play:p727-act5-s24-tristan-stand) and tries to seal the stairs.)
 
 **What's really going on.** If she's got the Key, she means to go down, seal the stairs behind her, and sit with the lullaby until she dies. If they've got it, she's got nothing left to bargain with except being right. She'd take a seal and a witness. **She doesn't want to strike. She'll strike before she lets it be taken.**
 

@@ -91,9 +91,9 @@
 
 > **SAY:** "Rook speaks first. 'I have not sold this Order's protection to the Court.' Haldric smiles at the crowd and says the same words, as if they were a kindness. A herald calls for the first question. The crowd turns, slowly, to look at you."
 
-**What's really going on.** Haldric denies payment until he's confronted with the armory-payment entry, Ansel's copy, or a corroborated witness. Rook admits her compromises and denies selling protection, which is true.
+**What's really going on.** Haldric denies payment until he's confronted with the armory-payment entry, Ansel's copy, or a corroborated witness. Rook admits her compromises and denies selling protection, which is true. 7.27: if Ansel Quay died, [Haldric asks where he is](play:p727-act2-s06-ansel-empty-chair).
 
-**Run the procedure:** each knight answers three questions. The players choose the questions and may present evidence. Give the quietest player one of the questions.
+**Run the procedure:** each knight answers three questions. The players choose the questions and may present evidence. Give the quietest player one of the questions. 7.27: run the questions as [a tally of three cracks](play:p727-act2-s06-three-questions); if champions cross swords, [the rite of three touches](play:p727-act2-s06-champion-rite) ([if Haldric wins](play:p727-act2-s06-champion-rite-lost)).
 
 **If they…**
 - **[Present the evidence:](play:s06-present-evidence)** Haldric breaks. Rook wins the Order and the armory's Hearts: Vaer's, and Ossa's if it's there. [Rook returns Ossa's Heart](play:s06-rook-returns-ossa) to the party without being asked.
@@ -101,7 +101,7 @@
 - **[Back Haldric:](play:s06-back-haldric)** he wins, and asks for Bellwright names. Only names they actually give are endangered.
 - **[Stay out:](play:s06-stay-out)** Rook's case fails, and the city tightens (Group Stealth DC 15 for the rest of the Act).
 - **[Use spells:](play:s06-spells-on-the-steps)** see the rules above. A Zone of Truth helps a witness; it doesn't convict a knight.
-- **[Attack Haldric:](play:s06-attack-haldric)** the hearing is void. See the brawl below. [Killing him](play:s06-kill-haldric) or [capturing him](play:s06-capture-haldric) has its own play.
+- **[Attack Haldric:](play:s06-attack-haldric)** the hearing is void. See the brawl below. [Killing him](play:s06-kill-haldric) or [capturing him](play:s06-capture-haldric) has its own play. 7.27: if he dies, [Maudrin kneels on the Dawn Steps at midnight](play:p727-act2-s06-haldric-dead-aftermath).
 - **[Steal Vaer's Heart while everyone watches:](play:s06-steal-vaer-at-the-steps)** Thieves' Tools DC 17, Stealth DC 15 through the yard.
 
 **Bring it back.** The herald strikes his staff on the stone, three times, and the crowd hushes. "The next question."
@@ -118,7 +118,7 @@ Read Wren's box from the plan above. Then stop talking.
 
 **Wren.** Warm, chatty when she's not frightened; tonight she isn't chatty. *Wants:* her daughter safe, and to stop. *Lines:* "I'd stop if I could." · "I warned them, too. Some of them. It wasn't enough." · "Don't tell me it's all right. It isn't."
 
-**This is a heavy moment.** If Ila is here, or the party knew Tam, the players lead now. Let them be angry. Answer questions; don't steer. If someone is cruel to Wren, she breaks, and leaves.
+**This is a heavy moment.** If Ila is here, or the party knew Tam, the players lead now. Let them be angry. Answer questions; don't steer. If someone is cruel to Wren, she breaks, and leaves. 7.27: see [Ila hears Wren's confession](play:p727-act2-s06-ila-hears-wren).
 
 **If they…**
 - **[Hear her out:](play:s06-wren-confesses)** they learn who gave up Tam Harrow, and how to reach Tessa: the room, the evening shift change, and that a Hushman named Ilam Bray knows the service entrance.
@@ -137,11 +137,11 @@ Read Wren's box from the plan above. Then stop talking.
 - **[Get her out quietly:](play:s06-rescue-tessa)** Deception or a Forgery Kit DC 16 for a forged transfer order; Stealth DC 15 in the corridor (Pass without Trace works; no silence-stones here). Or a deal with Ansel, or a kitchen evacuation. Bet shelters her; Wren has a cart at dawn.
 - **[Bring Ila too:](play:s06-rescue-tessa-with-ila)** the same checks; both are out.
 - **[Go without Wren's help:](play:s06-rescue-tessa-hard)** DC 19 and Stealth DC 17. Tessa's out; Wren is gone.
-- **Fail a check:** the guards are alerted, and it's a chase, not a Tithe. See the guards below.
+- **Fail a check:** the guards are alerted, and it's a chase, not a Tithe. See the guards below. Run [the roof chase](play:p727-act2-s06-roof-chase).
 
 **Bring it back.** The shift-change bell (a clapper wrapped in felt) thumps once at the stair-head. Ten minutes.
 
-**How it ends.** Tessa is at Bet's, or the Court still has her. Ask the closing question.
+**How it ends.** Tessa is at Bet's, or the Court still has her. Ask the closing question. 7.27: once she's out, [Tessa knows the dormitory rota](play:p727-act2-s06-tessa-knows-rota).
 
 ### Running the fights (Session 6)
 
@@ -214,8 +214,8 @@ Read Wren's box from the plan above. Then stop talking.
 | **Wren Caddock** | Quiet tonight; hands round a cup | Tessa out | "I'm sorry. You won't like this." |
 | **Bet Ostrow** | Cheerful; cries at bread | To know why | "You look hungry." |
 
-**The duel:** one oath, three questions each from the crowd; break it or refuse = lose. **Evidence** (the entry, Ansel's copy or a corroborated witness) breaks Haldric. Entry found in 10 minutes, no roll; Study DC 15 to have it before the hearing. **Spells support, never convict.**
+**The duel:** one oath, three questions each from the crowd; break it or refuse = lose. **Evidence** (the entry, Ansel's copy or a corroborated witness) breaks Haldric. Entry found in 10 minutes, no roll; Study DC 15 to have it before the hearing. **Spells support, never convict.** 7.27: three questions at DC 15 (Advantage with documents or the S4 dance).
 
-**Tessa:** Deception or Forgery DC 16, Stealth DC 15; failure is a chase, not a Tithe. Without Wren: DC 19 / 17. **Child peril:** check session zero; otherwise she's Wren's grown sister.
+**Tessa:** Deception or Forgery DC 16, Stealth DC 15; failure is a chase, not a Tithe. Without Wren: DC 19 / 17. **Child peril:** check session zero; otherwise she's Wren's grown sister. 7.27: the roof chase is five roofs in five rounds, with volleys on rounds 2 and 4.
 
 **Break** after the verdict. **Level 4** at the end.

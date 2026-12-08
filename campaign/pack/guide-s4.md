@@ -11,8 +11,8 @@
 **Check the world state first.** Open Foresight and look at five facts. They decide which scenes run:
 - **Ossa's Heart:** with the party (Maudrin bargains for it in Scene 3), with Ila (she asks where it is), at the Ossa Belfry (rung or returned: no bargain for it), with the Court (she offers an exemption for Ila instead), or sold to Venn (she knows, and asks what they were paid).
 - **Pellmoor:** "Under Court pressure" means they stayed to defend it. Run Scene 4 first; the city waits for next session.
-- **Writ of passage:** the Court invitation or a true writ gets them through the gate with a nod; a forged writ or none means Sergeant Cole looks closely.
-- **Brother Eld:** forgiven (an informant who meets their eyes), exposed and fled to Hallowmere (a frightened Court chaplain at the masque), or neither (use an unnamed chaplain).
+- **Writ of passage:** the Court invitation or a true writ gets them through the gate with a nod; a forged writ or none means Sergeant Cole looks closely. 7.27: [a forged writ](play:p727-act2-s04-forged-wax) · [the invitation](play:p727-act2-s04-invited-letter) · [a true writ in Quill's hand](play:p727-act2-s04-true-writ).
+- **Brother Eld:** forgiven (an informant who meets their eyes), exposed and fled to Hallowmere (a frightened Court chaplain at the masque), or neither (use an unnamed chaplain). 7.27: if he fled, [a Court priest asks after him](play:p727-act2-s04-eld-chaplain).
 - **Sister Aurelie:** if she's a devoted ally, she wants to come in with them (Scene 1).
 
 **What this session is about.** The party walks into the Quiet Court's own city. The gate takes a small memory from each of them, politely. At a masque in the white palace they meet the woman who runs the Silence, and she is kind, patient and reasonable. Then she makes them an offer. Whatever they answer, they leave knowing they're watched.
@@ -87,16 +87,16 @@ Start with a recap: the Chronicler's lines first if you have one, then this shap
 
 **What's really going on.** Every visitor gives a courtesy memory. It's a registration: from now on any Hushman can look up who they are and what they gave. Sergeant Cole watches from the door. If Quill sent a report from Pellmoor, Cole already has their names.
 
-**Clerk Oswin Tell.** Kind, blank, a little frightened. *Wants:* the line to keep moving. *Lines:* "It doesn't hurt. Nobody says it hurts." · "Gold? What would I do with that?" (He stares at a coin like a pebble.) · "Someone must." 
+**Clerk Oswin Tell.** Kind, blank, a little frightened. *Wants:* the line to keep moving. *Lines:* "It doesn't hurt. Nobody says it hurts." · "Gold? What would I do with that?" (He stares at a coin like a pebble.) · "Someone must." 7.27: a kindness here can make him [forget his own name in their favour](play:p727-act2-s04-oswin-forgets).
 
-**Sergeant Cole.** Clipped, bored, sharp-eyed. *Wants:* no trouble at his gate. *Lines:* "Hands where I can see them." · "Writ." · "Refusing is your right. So is a night in the Belfry."
+**Sergeant Cole.** Clipped, bored, sharp-eyed. *Wants:* no trouble at his gate. *Lines:* "Hands where I can see them." · "Writ." · "Refusing is your right. So is a night in the Belfry." 7.27: if Quill died in Act I, [Cole asks after him](play:p727-act2-s04-cole-knew-quill).
 
 **If they…**
 - **[Give the memory:](play:s04-give-courtesy-memory)** each player chooses a small memory and writes one line in the Memory Ledger, as a Tithe. No check. The clerk touches a tuning fork to a grey vial by their temple. Tell them where it goes: a labelled jar, which they can open again one day.
 - **[Refuse:](play:s04-refuse-courtesy-memory)** Cole steps in. Influence DC 15 to be let through as a refuser; or run (Athletics or Acrobatics DC 13), or lie (Deception DC 15). Failure: one day in Vaer's Belfry, and the Dawn Order hears of it. Refusers are remembered.
 - **[Bring Stormborn friends in](play:s04-stormborn-at-gate)** or **[charm their way past](play:s04-charm-the-gate):** see the plays. Every spell hums, and Cole writes down whoever cast it.
 - **[Bring Aurelie in without a writ:](play:s04-bring-aurelie)** Influence DC 15 on Cole, or Stealth DC 15. If they fail, [she's arrested](play:s04-aurelie-caught) (gently; the Court likes a bargaining chip).
-- **Start a fight:** see the gate Hushmen below. Nobody here wants a death.
+- **Start a fight:** see the gate Hushmen below. Nobody here wants a death. Or [run the fog-lane chase](play:p727-act2-s04-fog-chase).
 
 **Bring it back.** Cole raps his silence-stone glove on the counter and the sound dies in the air. "Next."
 
@@ -108,14 +108,14 @@ Start with a recap: the Chronicler's lines first if you have one, then this shap
 
 > **SAY:** "The hall is white stone and white candles, and a hundred guests in grey masks move through it without a sound louder than a glass set down. A woman in a grey lace mask detaches herself from the crowd and comes straight to you, a warm cup in her hand. 'You're the ones from the Mere. Oh, sit with me. Tell me everything. Is it true the water sings?'"
 
-**What's really going on.** Lady Isolde is collecting them for the Chancellor, and for herself. Ser Haldric stands near the side door with four palace guards. Brother Eld is here if he fled. Maudrin arrives late and speaks to each character alone.
+**What's really going on.** Lady Isolde is collecting them for the Chancellor, and for herself. Ser Haldric stands near the side door with four palace guards. Brother Eld is here if he fled. Maudrin arrives late and speaks to each character alone. 7.27: if Ila came with them, [she is at the masque too](play:p727-act2-s04-ila-at-masque).
 
-**Lady Isolde.** Flirtatious, cutting, half-truths beautifully told. *Wants:* to know what they carry and who they love. *Lines:* "Everyone here has lost something. The trick is choosing what." · "You're cleverer than they said. I hate that." · "Haldric? A darling. He'll do anything he's told."
+**Lady Isolde.** Flirtatious, cutting, half-truths beautifully told. *Wants:* to know what they carry and who they love. *Lines:* "Everyone here has lost something. The trick is choosing what." · "You're cleverer than they said. I hate that." · "Haldric? A darling. He'll do anything he's told." 7.27: she offers [her game of three secrets](play:p727-act2-s04-isolde-game), a social contest ([if she wins](play:p727-act2-s04-isolde-game-lost)).
 
-**Maudrin, arriving.** Read the "first meeting" box from the plan above. Then go round the table: she speaks to each character by name, about one thing she has read in their record (their courtesy memory, a refusal, their homeland). Let each player answer. She answers any question truthfully and leaves out the most important part.
+**Maudrin, arriving.** Read the "first meeting" box from the plan above. Then go round the table: she speaks to each character by name, about one thing she has read in their record (their courtesy memory, a refusal, their homeland). Let each player answer. She answers any question truthfully and leaves out the most important part. 7.27: [she learns their names](play:p727-act2-s04-maudrin-asks-names), or if the Court has them already, [she quotes Quill's report back to them](play:p727-act2-s04-maudrin-quotes-report).
 
 **What they can learn here:**
-- **Haldric takes her orders.** Free, by watching. Insight DC 15 to see that he is afraid of her.
+- **Haldric takes her orders.** Free, by watching. Insight DC 15 to see that he is afraid of her. 7.27: [dance the silent galliard with him](play:p727-act2-s04-silent-galliard) for Advantage in Session 6.
 - **[Eld, if he's here:](play:s04-eld-at-assembly)** forgiven, he whispers that Haldric keeps the city's Hearts in the Dawn Order armory. Exposed, he runs to Haldric.
 - **[Reading Maudrin:](play:s04-read-maudrin)** her gloves are silence-stone, so Detect Thoughts fails within 10 feet of her. Insight DC 15 shows she fears something she carries.
 - **[If Ossa's Heart is home again:](play:s04-assembly-after-ossa)** she makes no bargain. Insight DC 15: she's relieved it isn't in her city.
@@ -201,7 +201,7 @@ Most tables won't fight tonight. All three are written for four level-3 characte
 
 - **Where to break:** after Maudrin has spoken to every character and before she asks them out to the terrace. Never during Haldric's escort.
 - **Running long:** cut the first night. End on the terrace, with her offer answered, and ask the closing question there.
-- **Running short:** let Isolde invite one character to her carriage afterwards and trade one secret for one secret. Or let Rook's messenger find them at their inn.
+- **Running short:** let Isolde invite one character to her carriage afterwards and trade one secret for one secret. Or let Rook's messenger find them at their inn. 7.27: run that as [the game of three secrets](play:p727-act2-s04-isolde-game).
 - **If you need to stop early:** stop when Maudrin arrives at the masque. Next session opens with her going round the room.
 
 ### If you get stuck (Session 4)
@@ -244,7 +244,7 @@ Most tables won't fight tonight. All three are written for four level-3 characte
 | **Ser Haldric** | Smooth; "for the good of all" | Her approval | "Please, friends. Not here." |
 | **Maudrin Vesk** | Warm, never loud; uses names | Every Heart out of reach | "I have lost things too." |
 
-**Courtesy memory:** the player chooses it and writes one line; a Tithe, redeemable from its jar. Refuse: Influence DC 15 (Cole), run DC 13, lie DC 15; fail = a day in the Belfry. **Silence-stone:** no spells within 10 feet. Spells elsewhere hum for 30 feet.
+**Courtesy memory:** the player chooses it and writes one line; a Tithe, redeemable from its jar. Refuse: Influence DC 15 (Cole), run DC 13, lie DC 15; fail = a day in the Belfry. **Silence-stone:** no spells within 10 feet. Spells elsewhere hum for 30 feet. 7.27: Isolde's three secrets: first to 2 points.
 
 **The bargain:** passage, pension and one exempt memory, for the Heart. Accept: Haldric takes it to the armory; one favor owed (Session 23). Refuse: followed all Act (Group Stealth DC 15 for a day). Mention a key: she goes still; they're enemies. Haggle: DC 17.
 

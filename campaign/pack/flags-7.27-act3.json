@@ -1,0 +1,31 @@
+{
+ "flags": [
+  {"id": "act3_second_verse", "group": "Bells", "label": "Maren's second verse (the thaw song)", "initial": "none",
+   "options": [{"id": "none", "label": "Not learned"}, {"id": "learned", "label": "Learned by heart"}],
+   "help": "Set when the party learns the Talla thaw song's lost second verse from Maren (p727-act3-s11-second-verse). Read in S12 (it holds the sermon off) and S14 (the thaw wakes the Stilled whole). A song that ends rising wakes instead of lulling."},
+  {"id": "act3_rose", "group": "People", "label": "Teo's glass rose (Yara's brother's laugh)", "initial": "none",
+   "options": [{"id": "none", "label": "Still Yara's, unopened"}, {"id": "kept", "label": "Given to the party to carry"}, {"id": "opened", "label": "Opened on the Spire crown"}],
+   "help": "Yara trusts the party with the rose in S10 (p727-act3-s10-teos-rose); they open it with her on the Spire crown in S14 (p727-act3-s14-teos-laugh)."},
+  {"id": "act3_warmhouse", "group": "Pellmoor and the Seam", "label": "The Warm House at Yara's camp", "initial": "none",
+   "options": [{"id": "none", "label": "Not built"}, {"id": "begun", "label": "Begun (walls and stove)"}, {"id": "raised", "label": "Raised (roof, beds for forty)"}],
+   "help": "A hall the party builds at Yara's camp (not the party's Bastion, which is the Chapel-House in Pellmoor). Begun in S10, roofed in S13; in S15 the thawed Stilled have somewhere to sleep, and Glassreach has a safe house for Acts IV and V."},
+  {"id": "act3_roll", "group": "People", "label": "The Roll of the Stilled (ribbon names)", "initial": "none",
+   "options": [{"id": "none", "label": "Not copied"}, {"id": "kept", "label": "Copied and carried"}, {"id": "read", "label": "Read aloud at the thaw"}],
+   "help": "The names on the ninety-four ribbons in the sleepers' wood, copied into a book in S11 and read aloud at the thaw in S15."},
+  {"id": "act3_sermon", "group": "People", "label": "The disputation with the Glass Sexton", "initial": "none",
+   "options": [{"id": "none", "label": "Not held"}, {"id": "answered", "label": "Won: the sermon was answered"}, {"id": "drowned", "label": "Lost: the sermon went on"}],
+   "help": "The formal three-round disputation in the Chapel of Winter (S12). Answered: Imber confesses without a roll in S13 and remembers who argued with him."},
+  {"id": "act3_imber_verdict", "group": "People", "label": "The Thaw Tribunal's verdict on Imber Vesk", "initial": "none",
+   "options": [{"id": "none", "label": "Not judged"}, {"id": "mercy", "label": "Mercy: he lives among the Stilled"}, {"id": "penance", "label": "Penance: he walks with the party until every bell is rung"}, {"id": "condemned", "label": "Condemned: he walked north alone"}, {"id": "deferred", "label": "Deferred: the Court has him"}],
+   "help": "The Stilled judge the man whose tuning froze them (S15). Deferred if the Court took him: the Stilled will ask for him back."},
+  {"id": "act3_orders", "group": "People", "label": "The envoy's sealed orders", "initial": "none",
+   "options": [{"id": "none", "label": "Still in the envoy's satchel"}, {"id": "stolen", "label": "Stolen by the party"}],
+   "help": "Maudrin's own order that the thawed Stilled be counted to the Tithe as unclaimed persons. Lifted from the envoy's camp in S15 (p727-act3-s15-envoys-satchel). Proof for the summit."},
+  {"id": "act3_deserter", "group": "People", "label": "Hushman Osk Merrow, who heard the bell", "initial": "none",
+   "options": [{"id": "none", "label": "Still in the escort"}, {"id": "joined", "label": "Deserted to the party"}, {"id": "home", "label": "Deserted and went home"}],
+   "help": "One of Isolde's escort heard Hieme ring from the road and hasn't spoken since (S15, p727-act3-s15-hushman-who-heard)."},
+  {"id": "act3_alarm", "group": "Clocks", "label": "Envoy's camp alarm (heist)", "initial": 0, "max": 4,
+   "help": "Ticks once for each failed check during the heist on the envoy's camp (p727-act3-s15-envoys-satchel). It's only for that night.",
+   "thresholds": [{"at": 2, "text": "The Heart-Hound is let off its chain and starts quartering the camp."}, {"at": 4, "text": "The camp wakes: The envoy's camp, roused (Combat tab)."}]}
+ ]
+}

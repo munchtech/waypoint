@@ -124,11 +124,11 @@
 **The Sexton.** Slow, echoing, long sentences that turn corners, never raises his voice until it's too late. *Lines:* "Ah, the congregation arrives at last, late, and few, and with snow upon their shoulders." · "I had a beautiful voice. Everyone said so. That was the difficulty." · "You will forgive me. It is a long sermon. It has no end that I have found." · "Sit. You must be so tired of carrying things." · If someone tells a joke: a long pause, then, delighted, "Do you know, I had forgotten those."
 
 **If they…**
-- **[Listen for an hour:](play:s12-sit-and-listen)** he's Friendly, no roll. Everyone makes the [hourly save](play:s12-resist-sermon) (Wisdom DC 15). He tells them about the church as it was: nine choirs, a bell for every season, his daughter Cassia asleep in the vestry because the rehearsals ran late.
+- **[Listen for an hour:](play:s12-sit-and-listen)** he's Friendly, no roll. Everyone makes the [hourly save](play:s12-resist-sermon) (Wisdom DC 15). He tells them about the church as it was: nine choirs, a bell for every season, his daughter Cassia asleep in the vestry because the rehearsals ran late. Maren's second verse, if they learned it, [holds the Sermon off at the door](play:p727-act3-s12-verse-at-the-door).
 - **Answer "Maudrin Vesk":** he's silent a long time. Then: "Vesk. Then it stayed in the family." He won't explain until he has confessed (next session, or tonight if they've earned it).
 - **[Lie:](play:s12-lie-about-the-court)** Deception DC 15. On a success he believes it and is a little sad. On a failure: "That is not how a Vesk would answer." He's still Indifferent, but the patient hour won't work until someone answers honestly.
 - **Won't answer:** he answers himself. "Still a Vesk, I suppose. It always was."
-- **[Argue:](play:s12-argue)** tap the glass. Read the box. Then, every time: **"Do you wish me to go on?"** They can apologise, ask a question instead, or leave. If Maren is awake, the first crack doesn't count: she says "Don't" from the doorway, and they have one free chance to stop.
+- **[Argue:](play:s12-argue)** tap the glass. Read the box. Then, every time: **"Do you wish me to go on?"** They can apologise, ask a question instead, or leave. If Maren is awake, the first crack doesn't count: she says "Don't" from the doorway, and they have one free chance to stop. If they'd rather argue by his rules, run [the disputation](play:p727-act3-s12-disputation): won, [he stops singing](play:p727-act3-s12-disputation-won); lost, [the sermon deepens](play:p727-act3-s12-sermon-deepens).
 
 > **SAY:** "The word goes up into the vaults like a stone thrown at a window. The glass of the pulpit sings, very high, and a crack runs down it like a tear."
 

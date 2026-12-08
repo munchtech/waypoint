@@ -11,7 +11,7 @@
 **Check the world state first.** Five facts in Foresight change tonight:
 - **Isolde:** is she following them, working for them, captured, or never sent? If she's following, she's days behind and stays offstage tonight.
 - **Edrin Moss:** did they protect the courier in Session 8? If so, he's at Yara's fire and speaks up for them.
-- **The letter:** did they learn that Wyn Talla sent it? If so, they arrive asking for her by name.
+- **The letter:** did they learn that Wyn Talla sent it? If so, they arrive asking for her by name. If Isolde's agent took the letter in Session 8, the Court got there first: [they came first](play:p727-act3-s10-they-came-first).
 - **Who comes from the Sword Coast?** Scene 6 belongs to that character.
 - **Child peril:** check your session-zero list. If it's Off-limits, the Stilled child is an old woman who was a child when the winter came. Use that everywhere below.
 
@@ -74,7 +74,7 @@
 
 ### Scene 1: The edge of the glass
 
-**Where and why.** The end of the road, mid-morning. They see the forest for the first time.
+**Where and why.** The end of the road, mid-morning. They see the forest for the first time. On the road up, Kell's Crossing either [sends them north](play:p727-act3-s10-kells-sends-north) or [shuts its doors](play:p727-act3-s10-kells-raided).
 
 > **SAY:** "The trees appear first, like pale columns in the mist. Then you see they are not trees. They are glass. Every branch is frozen. Every leaf hangs motionless in the air, reflecting the light of a sun that does not move. Somewhere in the forest a bird is singing one note over and over. It has been singing for four hundred years."
 
@@ -91,7 +91,7 @@
 
 **Bring it back.** A leaf turns in the air beside someone's face, very slowly, as if it had been waiting for them to look. Ask them: "Do you touch it?"
 
-**How it ends.** A thread of smoke above the trees, and the sound of a saw.
+**How it ends.** A thread of smoke above the trees, and the sound of a saw. Between here and the smoke lies the Rime Pan: [crossing it](play:p727-act3-s10-singing-pan) is quiet work, [Tam's knot-cord](play:p727-act3-s10-tams-knots) helps if they carry it, and a loud crossing starts [the Rime-Mother's chase](play:p727-act3-s10-sled-chase).
 
 ### Scene 2: Yara's camp
 
@@ -111,13 +111,13 @@
 > **SAY:** "'I'll tell you where the safe paths are. You tell me why you're going to the Sexton. Nobody goes to the Sexton for a pleasant chat. And if you're going to die, I'd like to know what for, so I can sell the story.'"
 
 - **Fail, or insult her:** she still sells cloaks, at double. The map stays in her pocket until they do her a favour: hold the ladder while she cuts a high flower, or sharpen every saw on the bench.
-- **[Ask about the flower she won't sell:](play:s10-glass-flower)** read the box. It can't be bought, and if anyone tries to steal it she closes the camp to them. If someone tells her, freely, a true memory of their own grief, she tells them about Teo and the winter that took him. That player earns Heroic Inspiration. A Bell-Touched character can tell her it won't shatter. It's true, and she doesn't believe it yet.
+- **[Ask about the flower she won't sell:](play:s10-glass-flower)** read the box. It can't be bought, and if anyone tries to steal it she closes the camp to them. If someone tells her, freely, a true memory of their own grief, she tells them about Teo and the winter that took him. That player earns Heroic Inspiration. A Bell-Touched character can tell her it won't shatter. It's true, and she doesn't believe it yet. If she comes to trust them with it, see [Teo's rose](play:p727-act3-s10-teos-rose).
 
 > **SAY:** "It sits in a felt-lined box: a single glass rose, and inside it something moves like a laugh caught in a jar. 'That's not for sale,' Yara says, and shuts the box before you can see the colour."
 
 - **Ask about the Sexton:** "He preaches. All day, all night. If you argue, the trees crack. So nobody argues."
 - **Ask what happens if you break the glass:** "Depends what's in it. Warm it slow and they wake up confused. Crack it and they wake up screaming. Please don't find out which near my tent."
-- **[Rest here:](play:s10-rest-at-camp)** a long rest is safe and warm at 5 gp each or a keep. Outside, with no gear and no fire, a long rest gives nothing and costs a DC 10 Constitution save.
+- **[Rest here:](play:s10-rest-at-camp)** a long rest is safe and warm at 5 gp each or a keep. Outside, with no gear and no fire, a long rest gives nothing and costs a DC 10 Constitution save. A party thinking about the ninety-odd sleepers can start [raising the Warm House](play:p727-act3-s10-raise-the-warm-house).
 
 **Bring it back.** One of the glass petals on the string spins, catches the fire, and for a second everyone hears a wedding.
 
@@ -167,7 +167,7 @@
 
 ### Scene 5: The Stilled Clearing
 
-**Where and why.** An hour in. Their first Stilled.
+**Where and why.** An hour in. Their first Stilled. If Vaer has rung, the Stilled here [remember the dawn](play:p727-act3-s10-dawn-in-the-glass).
 
 > **SAY:** "A clearing, very quiet. A deer with one hoof lifted. A fox, turning to look back over its shoulder. And between them a small girl in a wool hat, running, both feet off the ground, with her arms out in front of her. Her mouth is open. She might be laughing. She has been about to land for four hundred years."
 
@@ -212,7 +212,7 @@
 
 ### Scene 7: The sermon at dusk
 
-**Where and why.** Back at camp, or wherever they've stopped.
+**Where and why.** Back at camp, or wherever they've stopped. If Aurelie is their ally, [her dawn-candle](play:p727-act3-s10-aurelie-candle) reaches the fire tonight.
 
 > **SAY:** "As the light goes, a voice comes through the trees. It's a long way off, and it doesn't hurry. You can't make out the words, only the shape of them: rising, and turning, and settling, the way a man speaks who has had a great deal of time to find the right one. Every glass leaf in the forest hums along."
 
