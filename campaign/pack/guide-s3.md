@@ -6,7 +6,7 @@
 
 ### Before you start (Session 3)
 
-**Level:** four characters at level 3. No level-up tonight, even after the big choice. Level 4 comes after the Hallowmere investigation (Session 6). **New pages for tonight (7.27):** Ondra's Pearl · Landing House strongroom · Tam's line · The Chapel-House (Bastion) · Ringers' Heirlooms. **Growth:** Act I ends tonight: each character names their Want, the first step on Growing Your Characters.
+**Level:** four characters at level 3. No level-up tonight, even after the big choice. Level 4 comes after the Hallowmere investigation (Session 6). **New pages for tonight:** Ondra's Pearl · Landing House strongroom · Tam's line · The Chapel-House (Bastion) · Ringers' Heirlooms. **Growth:** Act I ends tonight: while the Court's rider waits, each character names their Want and gains Heroic Inspiration, the first step on Growing Your Characters ([They accept the Chancellor's invitation](play:s03-accept-invitation)). The Chapel-House [keys](play:p727-dnd-s03-chapel-keys) and the first heirlooms come in the goodbyes.
 
 **Check the world state first.** Open Foresight and look at four facts. They decide which scenes run:
 - **Ossa's Heart:** with Ila or the party (the full choice in Scene 5), with the Court (the choice is how to get it back), at the bell already (they rang Ossa in Session 2: skip Scenes 5 and 6), or sold to Venn (Scene 5 becomes the Gilded Heron).
@@ -135,7 +135,7 @@ The answer: a Court patrol stopped Tam's boat on the Mere, took his memory of th
 - **[Master Venn's note](play:s03-sell-to-venn)** (if he knows about the Heart). A Coster clerk delivers it to the Shuttered Bell.
 > **SAY (the note):** "Friend: my offer stands. Six hundred in gold for the humming relic, and a berth home on the *Gilded Heron*, which sails in three days. Discretion assured. With warmest regard, O. Venn."
 
-- **[The three households warn them](play:s03-households-warn)** (if the party filled Quill's quota in Session 1). A ferry-folk woman (pick a name from the list) knocks: "The Hushmen are asking about the Harrow house again. You can hide her with us, or the bundle. Either. Both." Give Heroic Inspiration to a player who thanks her by name. **Or the party knocks first (7.27):** [the Landing House heist](play:p727-act1-s03-landing-house-heist), if Sela told them where Tam's route is kept or the Court has the Heart. Silence-stone, a night clerk who hums, and a storm-drain nobody fixed. Afterward they can [give Ila her father's knowing](play:p727-act1-s03-knowing-to-ila) ("He'd turned the boat round.") or [return it to Tam in the Mere](play:p727-act1-s03-knowing-to-the-mere).
+- **[The three households warn them](play:s03-households-warn)** (if the party filled Quill's quota in Session 1). A ferry-folk woman (pick a name from the list) knocks: "The Hushmen are asking about the Harrow house again. You can hide her with us, or the bundle. Either. Both." Give Heroic Inspiration to a player who thanks her by name. **Or the party knocks first:** [the Landing House heist](play:p727-act1-s03-landing-house-heist), if Sela told them where Tam's route is kept or the Court has the Heart. Silence-stone, a night clerk who hums, and a storm-drain nobody fixed. Afterward they can [give Ila her father's knowing](play:p727-act1-s03-knowing-to-ila) ("He'd turned the boat round.") or [return it to Tam in the Mere](play:p727-act1-s03-knowing-to-the-mere).
 
 **How it ends.** The pressure is clear: decide before the Court does. Go to Scene 5.
 
@@ -195,7 +195,7 @@ If none of those apply and the Choir is Hunting, see [the ferry-stair guard](#th
 
 **After the ringing:**
 - **[Mother Sallow remembers.](play:s03-ring-ossa)** On the shore, she suddenly remembers her husband Davin's face, and the night of the Wrongweather. She sits down on the stones and laughs and cries at once. Give it time. If anyone knows Tam's line, [sing it as the last note rolls out](play:p727-act1-s03-tams-line-at-the-bell): the Mere sings it back, one voice too loud, and Sallow, holding Ila, says, "There he is."
-- **[The release verse.](play:s03-sing-release)** If anyone learned it from the Cantor (or Mother Sallow reads it from the ledger: an hour's work), singing it now releases the Choir. The singer must sincerely remember someone who has died. The Cantor speaks her own name, "Ondra," and goes quiet. Released spirits may return once, willingly, as allies later: where Ondra was, [a grey pearl](play:s03-sing-release) hangs in the water, and crushing it while singing the hymn is that one return.
+- **[The release verse.](play:s03-sing-release)** If anyone learned it from the Cantor (or Mother Sallow reads it from the ledger: an hour's work), singing it now releases the Choir. The singer must sincerely remember someone who has died. The Cantor speaks her own name, "Ondra," and goes quiet. Released spirits may return once, willingly, as allies later: where Ondra was, [her last gift, a grey pearl,](play:p727-act1-s03-ondras-gift) hangs in the water, and crushing it while singing the hymn is that one return.
 - **The Court notices.** The Hushmen pull their collectors back from the newly quiet Mere for a while. The Court still wants the Heart.
 
 **How it ends.** The party climbs back up the stair into a breeze nobody on the Mere has felt in four hundred years. Go to Scene 7.
@@ -209,7 +209,7 @@ If none of those apply and the Choir is Hunting, see [the ferry-stair guard](#th
 **Hand over the letter prop and read the letter in the plan above aloud.** Then let them react.
 
 **If they…**
-- **[…accept:](play:s03-accept-invitation)** the letter is a writ. Brannagh offers the Mere crossing. Ten days to the Assembly. Whatever paper they carry, it is tested at [the first checkpoint on the Mere road](play:s03-accept-invitation), where Court seals hum to a tuning fork and forgeries don't.
+- **[…accept:](play:s03-accept-invitation)** the letter is a writ. Brannagh offers the Mere crossing. Ten days to the Assembly. Whatever paper they carry, it is tested at [the first checkpoint on the Mere road](play:p727-act1-s03-leaving-pellmoor), where Court seals hum to a tuning fork and forgeries don't.
 - **[…refuse:](play:s03-refuse-invitation)** don't force the trip. Act II comes to them instead: a Dawn Order rider, or a Bellwright courier asking for help. The letter still works as a writ if they keep it.
 - **[…burn it:](play:s03-refuse-invitation)** a grey seal hisses in the fire and doesn't melt. Mother Sallow says, "That's Court wax. It remembers." The Court will invite them again.
 
@@ -282,5 +282,5 @@ Most tables won't fight tonight. These are here if they do. Both are written for
 - **The letter:** a true writ of passage for everyone it names.
 - **Evidence:** the page, the Court forms and the patrol entry. Keep them; the Dawn Order will want them in Session 6.
 - **Coin:** 600 to 900 gp if they sold the Heart. Nothing if they didn't.
-- **Gifts:** if they returned the Heart, Brannagh gives them a pilot-letter: any pilot of the Hall will carry them anywhere on the Mere, free, for as long as she runs it; if they earned [her Weather-Coat](play:p727-dnd-s03-weather-coat), it comes in the same goodbye. If Ossa rang, Mother Sallow gives the Ringer one of Davin's net-needles, carved bone, and says, "So you remember what you paid for." If the Choir is at rest, [her pitch-pipe](play:p727-dnd-s03-weather-coat) goes to a caster in that same goodbye: one goodbye each, not two.
+- **Gifts:** if they returned the Heart, Brannagh gives them a pilot-letter: any pilot of the Hall will carry them anywhere on the Mere, free, for as long as she runs it; if they earned [her Weather-Coat](play:p727-dnd-s03-weather-coat), it comes in the same goodbye. If Ossa rang, Mother Sallow gives the Ringer one of Davin's net-needles, carved bone, and says, "So you remember what you paid for." If the Choir is at rest, [Sallow's pitch-pipe](play:p727-dnd-s03-pitch-pipe) goes to a caster in that same goodbye: one goodbye each, not two.
 - **Heroic Inspiration:** to the Ringer who paid the Toll, to whoever told Ila the truth gently, and to anyone who protected Eld or Ila when it cost them something.

@@ -6,12 +6,12 @@
 
 ### Before you start (Session 7)
 
-**Level:** four characters at level 4. **New pages for tonight (7.27):** Social Contests in Hallowmere · Pim Rowe · The Chapel-House (Bastion).
+**Level:** four characters at level 4. **New pages for tonight:** Social Contests in Hallowmere · Pim Rowe · The Chapel-House (Bastion). **Growth:** a Bastion step: Blanks who trust the party can become the Chapel-House's first hirelings and defenders ([They calm the crowd (it works)](play:s07-calm-crowd)), and Ila may tie [her father's ferry-bell](play:p727-dnd-s07-ferry-bell), an heirloom, to someone's wrist.
 
 **Check the world state first.** Four facts in Foresight:
 - **The oath-duel:** if Rook won, she can send knights to stand between the line and the crowd (once). If Haldric won, the Dawn Order stands with the Hushmen.
 - **The Tithe Clock:** at 6 or more, the sweep has started and every road has a checkpoint. Getting anyone out tonight is harder.
-- **The export column:** if they found it in Session 5, someone may want to tell the crowd. That's [a play with a cost](play:s07-tell-export). 7.27: it is also the strongest argument in [the parley with Sergeant Gaunt](play:p727-act2-s07-gaunt-parley).
+- **The export column:** if they found it in Session 5, someone may want to tell the crowd. That's [a play with a cost](play:s07-tell-export). It is also the strongest argument in [the parley with Sergeant Gaunt](play:p727-act2-s07-gaunt-parley).
 - **What the Court knows of the party:** named enemies are recognised in the crowd by the Sergeant.
 
 **What this session is about.** Hundreds of Blanks, people the Tithe has emptied, surround the Hall of Tithes asking who they were. The Hushmen form a line at dusk to clear them. In the crowd is a nine-year-old boy, Jonah, holding a wooden bird he can't explain. On the line is the Hushman who carved it, Ilam Bray, who can't remember his son's name. The party can calm the crowd, fight the line, or reunite a family, and then they have to hide it.
@@ -30,12 +30,12 @@
   - *The Hushman roster* (Ilam gives it, if they reunite): a list of names and patrol routes.
 
 **Rules you'll use tonight, in plain words (D&D 2024):**
-- **Calming the crowd.** Influence DC 16 for the whole crowd; Help gives Advantage. Calm Emotions or Thaumaturgy can also give Advantage. If it fails, a second try is DC 18, with Advantage if the speaker says sorry. 7.27: [the release verse](play:p727-act2-s07-release-verse-crowd) gives Advantage.
+- **Calming the crowd.** Influence DC 16 for the whole crowd; Help gives Advantage. Calm Emotions or Thaumaturgy can also give Advantage. If it fails, a second try is DC 18, with Advantage if the speaker says sorry. [The release verse](play:p727-act2-s07-release-verse-crowd) gives Advantage.
 - **Restoring a Blank.** Lesser Restoration and Remove Curse do nothing: a Tithed memory isn't a condition or a curse. Only the owner opening their jar restores it.
 - **The Silence spell is not silence-stone.** Spells work outside its sphere.
 - **Frightened, Grappled:** as before. Hushmen grapple and pass prisoners back to the carts.
 - **Child peril:** Jonah is threatened, never hurt. If anything would harm him, it happens off-screen or doesn't happen.
-- **The Tithe Clock:** hiding someone in the city overnight is +1. 7.27: at 3 or more, [a knock at Bet's door](play:p727-act2-s07-night-knock).
+- **The Tithe Clock:** hiding someone in the city overnight is +1. At 3 or more, [a knock at Bet's door](play:p727-act2-s07-night-knock).
 
 ### Key people tonight (Session 7)
 
@@ -76,7 +76,7 @@
 
 **What's really going on.** The Hushmen sweep the steps at dusk. If nobody takes a side, the Blanks are arrested and the children among them are taken into custody. The Court is watching whose faces stand with the crowd.
 
-**The crowd.** Give three faces: an old man with a drawing of a woman he can't name; a girl holding a shoe too small for her; a woman who keeps asking, "Was I a mother?" (That's Mara.) 7.27: if they spared or shamed him in Act I, [Hushman Cobb Stillwell is in the line](play:p727-act2-s07-cobb-in-the-line).
+**The crowd.** Give three faces: an old man with a drawing of a woman he can't name; a girl holding a shoe too small for her; a woman who keeps asking, "Was I a mother?" (That's Mara.) If they spared or shamed him in Act I, [Hushman Cobb Stillwell is in the line](play:p727-act2-s07-cobb-in-the-line).
 
 **If they…**
 - **[Calm the crowd:](play:s07-calm-crowd)** Influence DC 16, with Help. The Blanks trust them, and expect them to keep their promise. If it [fails](play:s07-calm-crowd-fails), the second try is DC 18. Or [talk the line down](play:p727-act2-s07-gaunt-parley): a social contest with Gaunt, Resolve 3. Winning by humiliation is [a different play](play:p727-act2-s07-gaunt-shamed).
@@ -84,7 +84,7 @@
 - **[Tell them about the export trade:](play:s07-tell-export)** the crowd boils. Calming it after that is DC 18.
 - **[Fight the line:](play:s07-fight-the-line)** see the Hushmen line below. Or run [the prisoner carts](play:p727-act2-s07-prisoner-carts): five rounds to open three carts.
 - **[Read the roster at them](play:s07-read-the-roster)** (after Scene 2): naming the Hushmen out loud, Intimidation or Persuasion DC 16 with Advantage. The line wavers.
-- **[Smuggle a handful of Blanks out:](play:s07-smuggle-blanks-out)** Group Stealth DC 15 at the gate; each night +1 on the Tithe Clock. 7.27: [Pellmoor's pilots](play:p727-act2-s07-ferry-folk) take forty out by water, and if the Pilots' Hall owes them, [Pim Rowe calls in the crossing](play:p727-act2-s07-pim-rowe-crossing).
+- **[Smuggle a handful of Blanks out:](play:s07-smuggle-blanks-out)** Group Stealth DC 15 at the gate; each night +1 on the Tithe Clock. [Pellmoor's pilots](play:p727-act2-s07-ferry-folk) take forty out by water, and if the Pilots' Hall owes them, [Pim Rowe calls in the crossing](play:p727-act2-s07-pim-rowe-crossing).
 
 **Bring it back.** The Hall's great doors open and a clerk reads a list of names in a flat voice. Nobody in the crowd answers to any of them.
 
@@ -107,7 +107,7 @@ Read Ilam's box from the plan above, if the party is close enough to hear.
 **If they…**
 - **[Reunite them:](play:s07-reunite)** no check if Jonah trusts the party. Stealth DC 13 to get Ilam out of the line before Gaunt notices. Ilam deserts, and gives them the service-passage key and the roster.
 - **[Find Mara too:](play:s07-find-mara)** she's in the crowd. They're a family on paper; one jar from a family in fact.
-- **[Attack Ilam:](play:s07-attack-ilam)** the crowd turns on the party. [Killing him](play:s07-kill-ilam) puts Jonah in custody (off-screen). 7.27: the morning after, [Gaunt sends back Ilam's gloves](play:p727-act2-s07-ilam-dead-aftermath).
+- **[Attack Ilam:](play:s07-attack-ilam)** the crowd turns on the party. [Killing him](play:s07-kill-ilam) puts Jonah in custody (off-screen). The morning after, [Gaunt sends back Ilam's gloves](play:p727-act2-s07-ilam-dead-aftermath).
 - **[Leave Jonah:](play:s07-leave-jonah)** he's taken into Court custody. He'll be back, as a hostage, in Session 23.
 
 **Bring it back.** Gaunt's whistle, two short blasts: "Bray! Back in line!"
@@ -122,7 +122,7 @@ Read Ilam's box from the plan above, if the party is close enough to hear.
 - **[Hide Jonah](play:s07-hide-jonah)** (and the family): Bet's cellar, Rook's hall, Aurelie's mission, or the party's own room. One night in the city: +1 on the Tithe Clock.
 - **Plan to get the jar:** Ilam's key opens the vault's service passage, through the old works under the palace. That's [the Tithe-works](play:s08-tithe-works), Session 8's big dungeon, or [a quick second vault visit](play:s09-second-vault-visit) in Session 9.
 
-**Let them talk.** This scene is the family in a cellar, and the party deciding what they owe them. Give Jonah one line to each character: a question only a child would ask. 7.27: if Tessa is at Bet's too, [she teaches Jonah the bell rhyme](play:p727-act2-s07-tessa-and-jonah).
+**Let them talk.** This scene is the family in a cellar, and the party deciding what they owe them. Give Jonah one line to each character: a question only a child would ask. If Tessa is at Bet's too, [she teaches Jonah the bell rhyme](play:p727-act2-s07-tessa-and-jonah).
 
 **Bring it back.** Upstairs, Bet starts the ovens for the morning. The smell of bread comes down the stairs, and Ilam closes his eyes.
 
@@ -190,7 +190,7 @@ Read Ilam's box from the plan above, if the party is close enough to hear.
 | **Sgt Orla Gaunt** | Whistle; hand crossbow | A clean sweep | "Clear the steps." |
 | **Mara Bray** | Gentle, lost | To know if she was a mother | "Was I a mother?" |
 
-**The crowd:** Influence DC 16 (Help gives Advantage); after a failure DC 18, Advantage if they apologise. Tell them about the export trade: DC 18 after. **Reunion:** no check if Jonah trusts them; Stealth DC 13 to get Ilam out of the line. Ilam gives the service-passage key and the roster. 7.27: Gaunt parley: Resolve 3, DC 15 per argument, three failures end it.
+**The crowd:** Influence DC 16 (Help gives Advantage); after a failure DC 18, Advantage if they apologise. Tell them about the export trade: DC 18 after. **Reunion:** no check if Jonah trusts them; Stealth DC 13 to get Ilam out of the line. Ilam gives the service-passage key and the roster. Gaunt parley: Resolve 3, DC 15 per argument, three failures end it.
 
 **No spell restores a Blank.** Only the owner opening the jar. **Child peril:** Jonah is never harmed on-screen. **Gaunt withdraws** at half her line down, the doors held, or the crowd sitting down.
 

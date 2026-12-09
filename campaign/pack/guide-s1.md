@@ -6,7 +6,7 @@
 
 ### Before you start (Session 1)
 
-**Level:** four characters at level 3. Nobody levels up tonight. The party reaches level 4 after the Hallowmere investigation (Session 6). **New pages for tonight (7.27):** Pim Rowe · Cobb Stillwell · Games, Wagers and Jobs · Bellcraft.
+**Level:** four characters at level 3. Nobody levels up tonight. The party reaches level 4 after the Hallowmere investigation (Session 6). **New pages for tonight:** Pim Rowe · Cobb Stillwell · Games, Wagers and Jobs · Bellcraft. **Growth:** pulling Pim out of the Mere raises the Ferry-folk one step ([Cold open: they pull a drowning pilot out of the Mere](play:p727-act1-s01-man-overboard)), and [Annet's Diving Hood](play:s01-treasure-annet-chest), a growing item, waits in the Undertow's sea-chest.
 
 **What this session is about.** The characters arrive at Pellmoor Landing, a loud foreign port built over a drowned town, and find the quiet old ferry village at its edge. A grieving fourteen-year-old girl, Ila Harrow, is holding a bronze bell-Heart that hums. Her father drowned six weeks ago. Mother Sallow, the village's old reed-witch, asks the party to keep the Heart from the Court for three days. Then the Court arrives, politely, in grey gloves. The session is about meeting people, earning trust, and making the first real choice: what do you tell the man from the Court?
 
@@ -37,7 +37,7 @@
 
 ### Scene 1: The old dock
 
-**Where and why.** The Old Shore's oldest ferry-dock, mid-morning. However the characters arrived, the dock is where the noise of the port runs out: newcomers walk here to get their bearings, locals walk here because they always have. Ila is standing at the end of it. **Cold open (7.27):** before anyone speaks to Ila, a pilot-boat's towline snaps and sixteen-year-old pilot Pim Rowe goes over the side, snagged on a drowned weathervane twelve feet down. [The rescue](play:p727-act1-s01-man-overboard) is a short skill challenge that lets every character act in the first ten minutes, and it leaves the Pilots' Hall owing the party one crossing.
+**Where and why.** The Old Shore's oldest ferry-dock, mid-morning. However the characters arrived, the dock is where the noise of the port runs out: newcomers walk here to get their bearings, locals walk here because they always have. Ila is standing at the end of it. **Cold open:** before anyone speaks to Ila, a pilot-boat's towline snaps and sixteen-year-old pilot Pim Rowe goes over the side, snagged on a drowned weathervane twelve feet down. [The rescue](play:p727-act1-s01-man-overboard) is a short skill challenge that lets every character act in the first ten minutes, and it leaves the Pilots' Hall owing the party one crossing.
 
 > **SAY:** "The fog lifts off the Mute Mere in long grey ribbons. Forty masts stand over water so still the ships look painted on it, and just under the surface you can see rooftops, a whole drowned town, asleep. Behind you the Quays shout in a dozen languages. Ahead, past the last warehouse, the old reed-roofed ferry village leans toward the water as if none of that were happening. On the end of the oldest dock stands a thin girl in a man's ferry coat, much too big for her. She is holding a bundle of oilskin against her chest. She doesn't turn round. She says: 'Are you here for the Heart, or for the bell?'"
 
@@ -239,5 +239,5 @@ Both fights are written for four level-3 characters. Foresight shows the 2024 di
 
 **Rewards:**
 - **Level:** none. They stay level 3.
-- **Treasure:** only what they bargained for: Quill's receipt and one-mote exemption chit if they handed over the Heart, Aurelie's letter of introduction, the Harper's brooch, coin from any memory they sold.
+- **Treasure:** only what they bargained for: Quill's receipt and one-mote exemption chit if they handed over the Heart, Aurelie's letter of introduction, the Harper's brooch, coin from any memory they sold, and [Annet's Diving Hood](play:s01-treasure-annet-chest) if they opened Brine Annet's sea-chest.
 - **Heroic Inspiration:** to any character who gave a memory freely, was the first to be kind to Ila, or told Mother Sallow a hard truth.

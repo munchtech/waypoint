@@ -6,7 +6,7 @@
 
 ### Before you start (Session 11)
 
-**Level:** four characters at level 5. **New pages for tonight (7.27):** The Warm House · Sefa Lorne · Act III Treasures with Stories. **Growth:** Tonight's personal beat is the Turn step on Growing Your Characters.
+**Level:** four characters at level 5. **New pages for tonight:** The Warm House · Sefa Lorne · Act III Treasures with Stories. **Growth:** Tonight's personal beat is the Turn step on Growing Your Characters ([the glass shows what they lost](play:s11-personal-beat)). Whoever [sees themselves in the glass](play:s11-winter-moment) answers the Turn question, and its reward is [a room of their own at the Chapel-House](play:p728-dnd-any-arc-room).
 
 **Check the world state first.** Four facts change tonight:
 - **Yara's map:** do they have it? It gives advantage on Stealth here and Survival everywhere in the glass.

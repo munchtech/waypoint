@@ -6,7 +6,7 @@
 
 ### Before you start (Session 28)
 
-**Level:** four characters at level 11. Nobody'll check. **New pages for tonight (7.27):** Finale Ledger: Who Comes Back · The Grey Vault, Area by Area · The Chapel-House (Bastion) · Games, Wagers and Jobs. **Growth:** Ask everyone the Become question from Growing Your Characters before the epilogue.
+**Level:** four characters at level 11. Nobody'll check. **New pages for tonight:** Finale Ledger: Who Comes Back · The Grey Vault, Area by Area · The Chapel-House (Bastion) · Games, Wagers and Jobs. **Growth:** the Become step: Ila writes each character into the ledger by the Title they choose, and asks who they are now, in one line ([They return to Pellmoor](play:s28-ledger)). Heirlooms find their last home ([Where the heirlooms go](play:p727-dnd-s28-heirloom-legacy)).
 
 **First, which ending was it?** It changes what you run.
 - **The Concord or the Second Dawn:** all five scenes, as they're written.
@@ -15,7 +15,7 @@
 - **The Empty Choir:** Scene 2, in whispers, then [the Court rules on](play:s28-court-rules) in Scene 5.
 - **They waited, or the Key's with the Court and they're still fighting:** you're not here yet.
 
-**Then check the world state for each person, before you say a word about them:** Ila, Eld, Quill, Ansel, Rook, Haldric, Maudrin, Kessa, the lamp, Corin, Ilam and Jonah, Wren and Tessa, the jars, Pellmoor, the Stormwall, the Choir and the verse. Each has a play, or a part of one, that runs only on what happened: [Eld's page](play:s28-ledger), [Ansel's shelf](play:s28-ledger), [Jonah's birds](play:s28-ilam-jonah), [Tessa's sleeve](play:s28-return-jars), [Garrow's lamp with Kessa](play:s28-yenna-lamp), [Corin's empty workshop](play:s28-corin-epilogue), [Pellmoor](play:s28-ledger), [the wall still standing](play:p727-act5-s28-stormwall-stands), [the Choir's names](play:p727-act5-s28-roll-and-ledger), [the Roll beside the Ledger](play:p727-act5-s28-roll-and-ledger), [Aurelie's dawn](play:p727-act5-s28-aurelie-dawn), [what they dream now](play:p727-act5-s28-hall-unsung), [what's left of the Key](play:p727-act5-s28-key-remnant), [the empty vault as a Bastion](play:s28-return-jars), [the Sleeping Hall, unsung](play:p727-act5-s28-hall-unsung). The FINALE LEDGER: WHO COMES BACK page lists every thread. **From the first acts:** [Rest your oar](play:p727-act5-s28-rest-your-oar) · [Ila at the tiller](play:p727-act5-s28-ila-pilot) · [Ila goes north](play:s28-ila-nessa) · [Ila remembers](play:s28-ila-nessa) · [Cobb's mother](play:p727-act5-s28-cobb-mother) · [Hadrik's last page](play:p727-act5-s28-roll-and-ledger) · [Lysse reads](play:s28-who-rules) · [Bet's bread](play:p729-act5-s28-bell-fair) · [the families at the Tor](play:p727-act5-s28-hall-unsung) · [bed sixty](play:p727-act5-s28-hall-unsung) · [the three ships](play:p727-act5-s28-stormwall-stands).
+**Then check the world state for each person, before you say a word about them:** Ila, Eld, Quill, Ansel, Rook, Haldric, Maudrin, Kessa, the lamp, Corin, Ilam and Jonah, Wren and Tessa, the jars, Pellmoor, the Stormwall, the Choir and the verse. Each has a play, or a part of one, that runs only on what happened: [Eld's page](play:p727-act5-s28-eld-page), [Ansel's shelf](play:p727-act5-s28-ansel-shelf), [Jonah's birds](play:p727-act5-s28-jonah), [Tessa's sleeve](play:p727-act5-s28-tessa), [Garrow's lamp with Kessa](play:p727-act5-s28-kessa-lamp), [Corin's empty workshop](play:p727-act5-s28-corin-workshop), [Pellmoor](play:p727-act5-s28-pellmoor), [the wall still standing](play:p727-act5-s28-stormwall-stands), [the Choir's names](play:p727-act5-s28-ondra-name), [the Roll beside the Ledger](play:p727-act5-s28-roll-and-ledger), [Aurelie's dawn](play:p727-act5-s28-aurelie-dawn), [what they dream now](play:p727-act5-s28-dreams), [what's left of the Key](play:p727-act5-s28-key-remnant), [the empty vault as a Bastion](play:p727-act5-s28-empty-shelves), [the Sleeping Hall, unsung](play:p727-act5-s28-hall-unsung). The FINALE LEDGER: WHO COMES BACK page lists every thread. **From the first acts:** [Rest your oar](play:p727-act5-s28-rest-your-oar) · [Ila at the tiller](play:p727-act5-s28-ila-pilot) · [Ila goes north](play:p727-act5-s28-ila-goes-north) · [Ila remembers](play:p727-act5-s28-ila-remembers) · [Cobb's mother](play:p727-act5-s28-cobb-mother) · [Hadrik's last page](play:p727-act5-s28-hadrik-names) · [Lysse reads](play:p727-act5-s28-lysse-reads) · [Bet's bread](play:p727-act5-s28-bets-bread) · [the families at the Tor](play:p727-act5-s28-letters-families) · [bed sixty](play:p727-act5-s28-bed-sixty) · [the three ships](play:p727-act5-s28-strange-ships).
 
 **How to split it:**
 - **One evening:** Scene 2, Scene 3, Scene 5.
@@ -110,7 +110,7 @@
 
 **If they…**
 - **Look for their own Tolls:** there's no jar. There never was one. Lysse is the only person who says it properly: "I can't find it. I looked twice. I'm going to leave a page."
-- **Ask about [those who paid the stairs](play:p727-act5-s28-hall-unsung):** Ilam says nothing about a morning he cannot remember. Each ally who went down says one thing that's gone soft at the edges. Let the players answer.
+- **Ask about [those who paid the stairs](play:s28-stairs-payers):** Ilam says nothing about a morning he cannot remember. Each ally who went down says one thing that's gone soft at the edges. Let the players answer.
 - **Meet Yara Thenn:** selling tools for opening jars. She's got a glass-flower on the counter, not for sale. If somebody's kind, she opens it, and the whole room hears Teo laugh, once. Then it's a flower.
 - **Want to open one that isn't theirs:** it won't.
 
@@ -160,7 +160,7 @@
 
 **Who's here:**
 - **[Captain Rook](play:s28-haldric-rook),** if she's alive. If she won the duel, half the city'd follow her. *Clipped. "We" for "I," till tonight.* "We'd want… no. *I'd* want it looked after. I don't want to be looked at." If she lost, she's on the edge of the crowd in somebody else's coat.
-- **[Tristan Vesk](play:s28-who-rules),** if Maudrin's gone. "Tristan Vesk sits in the chair a little too carefully." He stands straight back up again. *Soft. Writes it down.* "I'm not her. I know you'd rather I was worse. I'd do the drains."
+- **[Tristan Vesk](play:s28-tristan-chair),** if Maudrin's gone. "Tristan Vesk sits in the chair a little too carefully." He stands straight back up again. *Soft. Writes it down.* "I'm not her. I know you'd rather I was worse. I'd do the drains."
 - **Thane Kessa,** if he's alive, with rain on him. *Big. "Rider."* "End the Tithe-tax on my grass and you can put a goat in it."
 - **The Blanks,** if they were freed, right at the front. Nobody's asked them. If a player does, it goes very quiet, and one says, "Could it be a *bench?*"
 
@@ -198,7 +198,7 @@
 **If they…**
 - **Go and look:** it's just the sea.
 - **Meet Master Venn:** he's got nothing left to sell; people have stopped. He's taken up clocks. His own's ticking. "Friend! Listen!"
-- **Go to [Corin's workshop](play:s28-corin-epilogue),** on the way: "The workshop is quiet." He's asleep in a chair. Peal's on his feet. Or there's nobody, and all the bells on the wall ring a bit when you come in, and nobody knows who hung them.
+- **Go to [Corin's workshop](play:s28-corin-epilogue),** on the way: "The workshop is quiet." He's asleep in a chair. Peal's on his feet. Or [there's nobody](play:p727-act5-s28-corin-workshop), and all the bells on the wall ring a bit when you come in, and nobody knows who hung them.
 - **Meet Imber:** he's preaching to six people and a dog in a wood that's dripping. He gets to the end. "That's all," he says, astonished. "That's the end of it."
 - **Find the Librarian:** it's open on a step, in the sun. **It reads out their names.** Each of them, whole. (It leaves a space, the length of a name, if somebody became the voice.) Then it closes, and it's a book.
 - **Didn't ring Thrane:** the wall's still there. Kessa, or whoever rides after him, will see to it. Skip the scene.

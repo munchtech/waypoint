@@ -6,7 +6,7 @@
 
 ### Before you start (Session 15)
 
-**Level:** four characters at level 6. They reach level 7 at the end, once Glassreach is settled. **New pages for tonight (7.27):** The Thaw Tribunal · Sefa Lorne · Osk Merrow · The Warm House · Downtime in Corvane.
+**Level:** four characters at level 6. They reach level 7 at the end, once Glassreach is settled. **New pages for tonight:** The Thaw Tribunal · Sefa Lorne · Osk Merrow · The Warm House · Downtime in Corvane. **Growth:** A Turn step for anyone still without one, and [a Bastion turn at the Thaw](play:p727-dnd-s15-bastion-turn). Imber's tuning fork wakes to Tuned when the verdict is spoken ([the Thaw Tribunal](play:p727-act3-s15-the-tribunal)); level 7 at the end.
 
 **Check the world state first.** Six facts change tonight:
 - **Did Hieme ring?** If nobody rang it, there's no thaw: the Stilled who are awake are the only ones, Scene 1 is a few people by one fire, and Isolde still comes.

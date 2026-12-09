@@ -6,7 +6,7 @@
 
 ### Before you start (Session 10)
 
-**Level:** four characters at level 5. **New pages for tonight (7.27):** The Chapel-House (Bastion) · Glassreach Set Pieces · Act III Treasures with Stories · Journeys and Weather.
+**Level:** four characters at level 5. **New pages for tonight:** The Chapel-House (Bastion) · Glassreach Set Pieces · Act III Treasures with Stories · Journeys and Weather. **Growth:** At level 5 the Chapel-House becomes a full Bastion ([the Chapel-House becomes a Bastion](play:p727-dnd-s10-bastion-opens)), and it shows at Yara's fire: once she learns they own a house, she offers to sled glass south to it ([they befriend Yara Thenn](play:s10-befriend-yara)).
 
 **Check the world state first.** Five facts in Foresight change tonight:
 - **Isolde:** is she following them, working for them, captured, or never sent? If she's following, she's days behind and stays offstage tonight.

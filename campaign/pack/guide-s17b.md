@@ -6,7 +6,7 @@
 
 ### Before you start (Session 17B)
 
-**Level:** four characters at level 7. **New pages for tonight (7.27):** Boss Fights · Hazards and Traps of Corvane.
+**Level:** four characters at level 7. **New pages for tonight:** Boss Fights · Hazards and Traps of Corvane. **Growth:** A Cost step: in the morning Mother Lumen asks each dreamless sleeper what they dreamed of last ([they accept the Hush Cult's rest](play:s17b-accept-rest)), and its reward is [a blessing for what they gave up](play:p728-dnd-any-arc-blessing).
 
 **Check the world state first.** Four facts change tonight:
 - **The Cult:** feeding, or ceased? It's nearly always feeding.

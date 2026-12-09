@@ -6,7 +6,7 @@
 
 ### Before you start (Session 18B)
 
-**Level:** four characters at level 7. **New pages for tonight (7.27):** Act IV Battles and Set Pieces · Boss Fights.
+**Level:** four characters at level 7. **New pages for tonight:** Act IV Battles and Set Pieces · Boss Fights. **Growth:** A Cost step for whoever pays the price at step twenty ([they walk a few steps down to the Hush](play:s18b-few-steps)); Pip counts them back up for free, and the reward is [a blessing for what they gave up](play:p728-dnd-any-arc-blessing).
 
 **Check the world state first.** Five facts change tonight:
 - **The Cult:** ceased or feeding? It decides who's sitting on the top step.
@@ -18,7 +18,7 @@
 **What this session is about.** The thing that's holding the world together is tired, and it would like them to be quiet. It's the first person in the campaign to ask for nothing but rest, and they can't give it any.
 
 **Your goals tonight:**
-- **State the price of the stairs before anyone takes a step.** Then count. New in 7.27: you can run the descent as [the forgetting stairs](play:p727-act4-s18b-forgetting-stairs), with a counter for every step, a small question every five and a step save at 5, 10 and 15 (a failure takes a small thing, never a memory, until the Hush is struck), and halfway down [the stone shivers with dry thunder](play:p727-act4-s18b-thunder-in-the-stone) from the mountain they didn't go to.
+- **State the price of the stairs before anyone takes a step.** Then count. You can run the descent as [the forgetting stairs](play:p727-act4-s18b-forgetting-stairs), with a counter for every step, a small question every five and a step save at 5, 10 and 15 (a failure takes a small thing, never a memory, until the Hush is struck), and halfway down [the stone shivers with dry thunder](play:p727-act4-s18b-thunder-in-the-stone) from the mountain they didn't go to.
 - Let each player hear the Hush in their own voice, and answer it.
 - Have Corin's whole offer, if they haven't had it: his plan, and the part that frightens him.
 - End on the question: **"What did the Hush ask of you?"** Then stop.

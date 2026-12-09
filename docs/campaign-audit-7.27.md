@@ -27,6 +27,65 @@ After 7.23, every row was at 8 by the authors' own estimate. For 7.27, two indep
 - **Reviewer 1's penalty was partly our mistake.** It counted 168 empty "()" pointers and 39 cut-off "enc-sNN-" ids as broken references. These were an artifact of the anonymising export, which stripped revision-tagged ids out of the text. In the real pack, every play and encounter reference resolves.
 - **Reviewer 2 read less than asked:** three sessions in full rather than nine. Weigh its scores accordingly.
 
+## Revision 7.30: ways to grow, then pacing
+
+7.30 is a ways-to-grow pass followed by a pacing pass. Two independent reviewers scored it blind against 7.29: Opus as R1, Sonnet as R2. Each got both packs as anonymous drafts, with the same rubric. Their reports are [blind-7.30-reviewer-1.md](campaign-audit-7.27/blind-7.30-reviewer-1.md) and [blind-7.30-reviewer-2.md](campaign-audit-7.27/blind-7.30-reviewer-2.md); in both, draft J is 7.30 and draft M is 7.29.
+
+| Row | 7.29 blind: R1 / R2 | 7.29 (avg) | 7.30 blind: R1 / R2 | 7.30 (avg) |
+|---|---|---|---|---|
+| 1. Fun | 7.5 / 8.0 | 7.75 | 8.0 / 8.0 | **8.0** |
+| 2. Proper D&D things to do | 8.0 / 8.0 | 8.0 | 8.5 / 8.5 | **8.5** |
+| 3. Room for improv | 8.0 / 8.0 | 8.0 | 8.0 / 8.5 | **8.25** |
+| 4. Ways to grow | 6.5 / 6.5 | 6.5 | 8.5 / 9.0 | **8.75** |
+| 5. Can it change completely | 8.5 / 8.0 | 8.25 | 8.5 / 8.0 | **8.25** |
+| 6. Pacing | 6.5 / 8.0 | 7.25 | 7.0 / 7.5 | **7.25** |
+| *Emotional impact* | 8.0 / 8.5 | 8.25 | 8.5 / 8.5 | **8.5** |
+| *Callbacks and tie-ins* | 8.0 / 8.5 | 8.25 | 8.5 / 9.0 | **8.75** |
+| *Choices that matter* | 8.0 / 8.5 | 8.25 | 8.5 / 8.5 | **8.5** |
+| **Total (of 90)** | 69.0 / 72.0 | 70.5 | 74.0 / 75.5 | **74.75** |
+
+The 7.29 columns come from this round's reviewers. They scored 7.29 lower than last round's pair did (70.5 against 74.0), so compare within a round. R2 gave its 7.29 total as 71.5, but its rows add up to 72.0.
+
+**The read:**
+- **Ways to grow made the biggest jump of any pass so far:** up 2.25 points within the round. Both reviewers named it as the main difference. R1 says 7.30 "turns the growth ladder from a wiki page into something that happens at the table".
+- **Every other row held or rose,** except pacing, which stayed level. R1 raised it by half a point because the gated cards show only when they apply. R2 lowered it by half a point because S22 and S28 now list 52 and 53 plays. The app hides a gated card until its branch happens, but a reader of the files sees every card.
+- **Both reviewers still call the volume heavy** (30–53 plays a session in the files).
+- **R2 read only the regions that differ,** not whole sessions, so weigh its scores accordingly.
+- **Both reviewers scored 7.30 before the last fixes.** These were fixed after the review:
+  - 66 raw fight-card ids in play and wiki text, which showed as blanks such as "run ." in the export;
+  - 53 revision labels such as "(7.22)" left in the wiki;
+  - the play and fight card that were both called "A friendly bout". The fight card is now *The bout on the green*.
+
+**What changed in 7.30:**
+- **Growth in every session.**
+  - Every guide's Level line ends with a **Growth:** note naming what grows tonight and the play where it happens.
+  - Each session has one growth moment in a Core or Likely play.
+  - The five ladder steps are spread across the acts and end in a Title in the Aftermath.
+  - *Growing Your Characters* gains a "Where growth lands" table.
+- **Seven items that grow in three tiers.** Each later tier unlocks at a story beat, not at a level:
+
+  | Item | Tier sessions |
+  |---|---|
+  | Annet's Diving Hood | S1, S2/S3, S8 |
+  | Ashdown's Grey Hat | S5, S8, S9 |
+  | Imber's tuning fork | S13, S15, S21 |
+  | Garrow's Pick | S16A, S17A or S19A, S21 |
+  | the Sleeper's Torc | S16B, S19B, S21 |
+  | the Quarry-Master's Amulet | S22, S23, S25 |
+  | the Ringers' Mantle | S24, S25, S27 |
+
+  The Treasure page lists the Pick's and the Torc's tiers.
+- **Branch cards back out.** 64 branch outcomes that 7.29 had folded into long "run the parts that apply" cards are short gated cards again: 15 in S1–S9 and 49 in S22–S28. They reuse their 7.28 ids and titles, so history marks still match. True duplicates stay merged, such as the Ironhorn pair and *Word from home*.
+  - **Play counts:** 852 → 916 in all. S22 went 35 → 52, S23 32 → 44, S28 33 → 53, S3 41 → 45, S9 35 → 40.
+  - **What a DM sees at once:** at most 20 plays in any session are always visible, and each session has 4–8 Likely plays.
+- **No card over 2,200 characters.** Before this pass, 54 were.
+- **The Bell-Fair and the friendly bout** now need only a world that wasn't unmade; the "still resisting" condition is gone.
+- **Cleanup:**
+  - Guides and wiki no longer carry revision labels.
+  - Raw fight-card ids in text now read "(fight card: *title*)".
+
+**Still open:** the reviewers' main pacing note is the volume they read in the files. The app shows only what applies, so this mostly affects reading the files, not running a session. A shorter export or a "what you'll see tonight" view would address it.
+
 ## Revision 7.29: fun pass and pacing pass
 
 7.29 is a fun pass and a second pacing pass. Two independent reviewers scored it blind against the final 7.28: Opus as R1, Sonnet as R2. Each got both packs as anonymous drafts, with the same rubric. Their reports are [blind-7.29-reviewer-1.md](campaign-audit-7.27/blind-7.29-reviewer-1.md) (draft Q is 7.29, W is 7.28) and [blind-7.29-reviewer-2.md](campaign-audit-7.27/blind-7.29-reviewer-2.md).

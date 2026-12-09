@@ -6,7 +6,7 @@
 
 ### Before you start (Session 19B)
 
-**Level:** four characters at level 7. **New pages for tonight (7.27):** Warden Thale · Commander Rushe · Act IV Battles and Set Pieces.
+**Level:** four characters at level 7. **New pages for tonight:** Warden Thale · Commander Rushe · Act IV Battles and Set Pieces. **Growth:** Ringing Mirel gives Mirel's boon and a Toll-mark, and the Sleeper's Torc wakes to Gold ([they ring Mirel](play:s19b-ring-mirel)). Level 8 at the end, and a Bastion turn ([a quiet letter from the Old Shore](play:p727-dnd-s19b-quiet-letter)).
 
 **Check the world state first.** Five facts change tonight:
 - **Mirel's Heart:** do they have it? If it's still with the courier, the first scene is [the bargain](play:s16b-courier-bargain), again.
@@ -153,7 +153,7 @@
 **Warden Thale.** Quiet, tidy, tired; takes his helmet off to talk. *Lines:* "Which of you rang it? No. Don't tell me yet. Once you've told me I've got to do something." · "I'll have the Heart, and I'll have the Ringer. I'd like to do it in that order, with nobody lying down." · If they're kind about the sleepers: "Is there… do you know who's in sixty?"
 
 **If they…**
-- **Take him to bed sixty:** he goes, with two men. She's smiling. He stands there for as long as you like. **He still has an order.** But he'll give them until sunset before he remembers it, if they ask. Influence, Persuasion DC 16, or no roll if Lull shows him her socks. New in 7.27: run it as [a three-round contest](play:p727-act4-s19b-bed-sixty-contest). He can [stand his company down](play:p727-act4-s19b-thale-stands-down) or [come over](play:p727-act4-s19b-thale-defects); if he puts his helmet on, [the stretchers](play:p727-act4-s19b-the-stretchers). Orla Gaunt may be in his company: [she's done this before](play:p727-act4-s19b-gaunt-stood-down-once) or [she asked for this posting](play:p727-act4-s19b-gaunt-asked-for-this).
+- **Take him to bed sixty:** he goes, with two men. She's smiling. He stands there for as long as you like. **He still has an order.** But he'll give them until sunset before he remembers it, if they ask. Influence, Persuasion DC 16, or no roll if Lull shows him her socks. Run it as [a three-round contest](play:p727-act4-s19b-bed-sixty-contest). He can [stand his company down](play:p727-act4-s19b-thale-stands-down) or [come over](play:p727-act4-s19b-thale-defects); if he puts his helmet on, [the stretchers](play:p727-act4-s19b-the-stretchers). Orla Gaunt may be in his company: [she's done this before](play:p727-act4-s19b-gaunt-stood-down-once) or [she asked for this posting](play:p727-act4-s19b-gaunt-asked-for-this).
 - **Lie about who rang:** Deception against his Insight, at Disadvantage: the Ringer's got honey-coloured light in their hair, and it won't brush out.
 - **Give up the Heart:** he'll take it, and he'll look away while the Ringer leaves. Write it down.
 - **Give up the Ringer:** it's a real choice. The Ringer goes to jail and lives; you've got a rescue for next session.

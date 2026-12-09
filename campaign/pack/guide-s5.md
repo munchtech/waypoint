@@ -6,7 +6,7 @@
 
 ### Before you start (Session 5)
 
-**Level:** four characters at level 3. **New pages for tonight (7.27):** The Tithe-Ledger Vault, Shelf by Shelf · Chases, Heists and Contests · Downtime in Corvane.
+**Level:** four characters at level 3. **New pages for tonight:** The Tithe-Ledger Vault, Shelf by Shelf · Chases, Heists and Contests · Downtime in Corvane. **Growth:** [Ashdown's Grey Hat](play:s05-treasure-grey-hat), a growing item, waits in the Inkwell's floor safe, and a character who [opens their own jar](play:s05-open-own-jar) can win back the thing they lost (an Origin feat or a named ally).
 
 **Check the world state first.** Four facts in Foresight:
 - **Courtesy memories:** who gave one at the gate. Each has a jar on the vault's newest shelf, near their own oldest jar.
@@ -19,7 +19,7 @@
 **Your goals tonight:**
 - The players find the diary (always) and read the Quiet Night entry aloud.
 - Each player who wants to finds their own jar, and decides whether to open it.
-- They choose what to carry out, knowing that some things set off the alarm. 7.27: run [the legwork and flashbacks](play:p727-act2-s05-heist-legwork) first, so the heist is theirs.
+- They choose what to carry out, knowing that some things set off the alarm. Run [the legwork and flashbacks](play:p727-act2-s05-heist-legwork) first, so the heist is theirs.
 - End on: "What did the Court take from the diary?"
 
 **Prepare:**
@@ -31,9 +31,9 @@
   - *A small cloth-wrapped book* labelled MIREL, LOST.
 
 **Rules you'll use tonight, in plain words (D&D 2024):**
-- **Silence-stone, the whole room.** No spell can be cast in the vault or reach into it. A fixed stone (AC 12, 10 HP) can be broken, which is loud. Casters inside fight with what's in their hands. 7.27: [the vault's hum](play:p727-act2-s05-vault-hum) also steals what they learn inside (Wisdom DC 12 every ten minutes; written notes help).
+- **Silence-stone, the whole room.** No spell can be cast in the vault or reach into it. A fixed stone (AC 12, 10 HP) can be broken, which is loud. Casters inside fight with what's in their hands. [The vault's hum](play:p727-act2-s05-vault-hum) also steals what they learn inside (Wisdom DC 12 every ten minutes; written notes help).
 - **Jars.** Opening your own jar restores the memory: it was a Tithe, so it comes back. Opening someone else's only lets you witness it, and it fades; after three strangers it's spent. Smashing a jar scatters a memory; it doesn't restore it.
-- **The alarm.** Taking Calla's Heart or the original Ledger rings a bell-pull. Hushmen arrive in three rounds. 7.27: [the weighing shelf](play:p727-act2-s05-weighing-shelf) lets them lift Calla's Heart quietly: a memory for a memory.
+- **The alarm.** Taking Calla's Heart or the original Ledger rings a bell-pull. Hushmen arrive in three rounds. [The weighing shelf](play:p727-act2-s05-weighing-shelf) lets them lift Calla's Heart quietly: a memory for a memory.
 - **Librarian trades** are their own kind in the Memory Ledger: not a Tithe, not a Toll. They don't come back.
 - **Study:** an Intelligence check to find something fast. A failure costs time, never the clue.
 
@@ -76,7 +76,7 @@
 
 **What's really going on.** Lysse is right: the diary is in the vault. She doesn't know it's been mislabelled, or that the Librarian upstairs knows the label. She's also a Tithe victim herself, and doesn't know where her own memories went.
 
-**Lysse.** Excitable, precise, cites sources, trails off when frightened. *Wants:* to read the diary. *Lines:* "According to the Second Index, no, sorry, the Third." · "Hushmen don't come in here. Usually." · "Can you bring me back a copy? Just a copy." 7.27: her own lost inquiries are on a shelf ([Lysse opens her own jars](play:p727-act2-s05-lysse-inquiries)); if the Court is watching her, [the Archive Keepers come for her](play:p727-act2-s05-keepers-come-for-lysse).
+**Lysse.** Excitable, precise, cites sources, trails off when frightened. *Wants:* to read the diary. *Lines:* "According to the Second Index, no, sorry, the Third." · "Hushmen don't come in here. Usually." · "Can you bring me back a copy? Just a copy." Her own lost inquiries are on a shelf ([Lysse opens her own jars](play:p727-act2-s05-lysse-inquiries)); if the Court is watching her, [the Archive Keepers come for her](play:p727-act2-s05-keepers-come-for-lysse).
 
 **What they can learn here:**
 - **Where the diary is:** the vault. Free.
@@ -129,7 +129,7 @@
 - **[Calla's Heart:](play:s05-take-calla)** on the HARVEST, WITHHELD shelf, warm in its cloth. Taking it sets off the alarm. A weight-swap (Sleight of Hand DC 15) only delays it.
 - **[The Tithe-Ledger:](play:s05-take-ledger)** on the stand. Study DC 15 finds Haldric's armory payments in a minute, or ten minutes with no roll. Taking the original sets off the alarm. Copying the page doesn't.
 - **[The export column:](play:s05-export-column)** a column of jars bound for somewhere that isn't Hallowmere. Anyone who reads the ledger notices. Someone is selling memories abroad.
-- **[Other people's jars:](play:s05-free-other-jars)** they can carry them out, but only the owner can restore one. Lysse's jars are under other names (Study DC 17). 7.27: [the Harrow jars](play:p727-act2-s05-harrow-jars) and [the Pellmoor quota shelf](play:p727-act2-s05-quota-shelf).
+- **[Other people's jars:](play:s05-free-other-jars)** they can carry them out, but only the owner can restore one. Lysse's jars are under other names (Study DC 17). [The Harrow jars](play:p727-act2-s05-harrow-jars) and [the Pellmoor quota shelf](play:p727-act2-s05-quota-shelf).
 
 > **SAY (a character opens their own jar):** "The glass is warm. When the seal breaks there's no sound, of course, but there's a smell, and then you're somewhere else, and you're very small, and someone is…" *(Stop. Let the player finish it.)*
 
@@ -150,7 +150,7 @@
 - **Each round:** they block the doors and grapple rather than swing among the jars. No spells work inside, so casters must reach the corridor first.
 - **When it ends:** the service passage is the way out, and the Hushmen won't follow past the kitchens.
 - **Scale on the fly:** escape only: remove the Sergeant. At level 4: add two Hushmen.
-- **Non-lethal outcomes:** surrender means a cell, not a Tithe. They never break a jar to stop a thief. 7.27: a second fight, [the Archive Keepers in the Lower Stacks](play:p727-act2-s05-keepers-come-for-lysse), is an objective fight with book-carts and ladders.
+- **Non-lethal outcomes:** surrender means a cell, not a Tithe. They never break a jar to stop a thief. A second fight, [the Archive Keepers in the Lower Stacks](play:p727-act2-s05-keepers-come-for-lysse), is an objective fight with book-carts and ladders.
 
 #### The Librarian
 
@@ -219,6 +219,6 @@
 
 **Get in:** Ansel (Influence DC 15; a Gift or safety makes him Friendly) · lock DC 17, Stealth DC 15 · clerks' smocks (Deception DC 15, Lysse gives Advantage).
 
-**Inside: no spells at all.** Own jar restores; others' only witness and fade. **Alarm** on Calla's Heart or the original Ledger: Hushmen in 3 rounds; out by the service passage; they never break jars. 7.27: the hum (Wisdom DC 12 every 10 minutes) and the weighing shelf (a memory for a memory).
+**Inside: no spells at all.** Own jar restores; others' only witness and fade. **Alarm** on Calla's Heart or the original Ledger: Hushmen in 3 rounds; out by the service passage; they never break jars. The hum (Wisdom DC 12 every 10 minutes) and the weighing shelf (a memory for a memory).
 
 **Break** after the Librarian, before the heist.

@@ -6,7 +6,7 @@
 
 ### Before you start (Session 18A)
 
-**Level:** four characters at level 7. **New pages for tonight (7.27):** Boss Fights · Bellcraft.
+**Level:** four characters at level 7. **New pages for tonight:** Boss Fights · Bellcraft. **Growth:** A Cost step: Corin asks the Ringer what a bell has already cost them ([they argue with Corin about the price](play:s18a-argue-with-corin)), and its reward is [a blessing for what they gave up](play:p728-dnd-any-arc-blessing).
 
 **Check the world state first.** Five facts change tonight:
 - **Corin:** unmet. He makes his offer **once in the whole campaign.** If they've met him already, skip the speech and start from where they left it.

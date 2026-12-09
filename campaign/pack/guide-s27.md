@@ -6,7 +6,7 @@
 
 ### Before you start (Session 27)
 
-**Level:** four characters at level 11. **New pages for tonight (7.27):** The Grey Vault, Area by Area · Finale Ledger: Who Comes Back · Boss Fights.
+**Level:** four characters at level 11. **New pages for tonight:** The Grey Vault, Area by Area · Finale Ledger: Who Comes Back · Boss Fights. **Growth:** at the top of the stairs, whoever waited greets each character by their deed-name, and the Ringers' Mantle wakes to Named ([Coming back up the stairs](play:p727-act5-s27-climbing-up)).
 
 **Check the world state first.**
 - **Ysh.** Unstruck, or struck last time? **Struck:** go from the recap straight to Scene 4, at Oum's question.

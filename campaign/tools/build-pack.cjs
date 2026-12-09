@@ -1,4 +1,4 @@
-// Assembles the Seventh Bell update pack (revision 7.29) from the authored files and checks every edit anchor against the live campaign.
+// Assembles the Seventh Bell update pack (revision 7.30) from the authored files and checks every edit anchor against the live campaign.
 // node tools/build-pack.cjs  →  waypoint/desktop/data/packs/seventh-bell-v7.json and outputs/The-Seventh-Bell-v7.waypoint-pack.json
 const fs = require('fs'),
   path = require('path');
@@ -194,12 +194,13 @@ const result = {
   kind: 'waypoint-update-pack',
   version: 1,
   id: 'seventh-bell-v7',
-  title: 'The Seventh Bell · revision 7.29',
-  summary: `Revision 7.29 of The Seventh Bell, for Waypoint 1.48. It installs over revisions 7.28 to 7, revision 6 or the original campaign, and keeps your world state, notes and the wiki entries you have sent.
+  title: 'The Seventh Bell · revision 7.30',
+  summary: `Revision 7.30 of The Seventh Bell, for Waypoint 1.48. It installs over revisions 7.29 to 7, revision 6 or the original campaign, and keeps your world state, notes and the wiki entries you have sent.
 
-- **Fun and pacing (7.29).** 111 duplicate plays merged away (S22 58 to 35, the Aftermath 53 to 33); a laugh and a toy every session, running gags, an Aftermath Bell-Fair with a friendly bout.
+- **Growth and pacing (7.30).** Growth in every guide and session; seven items that grow in three tiers; 64 branch outcomes back on short cards shown only when they apply.
+- **Fun and pacing (7.29).** Duplicate plays merged; a laugh and a toy every session, running gags, an Aftermath Bell-Fair.
 - **Core tonight (7.28).** Each guide names the plays a session can't do without; one rule per clock; a five-step arc for each character.
-- **Choices come home (7.27).** What the table chose in each act returns later, and every ending answers it; a 2024 Bastion, downtime, crafting, heirlooms, chases, heists and hazards; boss lair actions.
+- **Choices come home (7.27).** What the table chose in each act returns later; a 2024 Bastion, downtime, crafting, heirlooms, chases, heists and hazards; boss lair actions.
 - **Polish and audit (7.24 to 7.26).** If it stalls lines on every play; read-alouds and epilogues; three Very Rare items in Act V.
 - **Shapes and threads (7.23).** Skip Glassreach, or run Sessions 10 and 11 in one evening; a Shapes of the campaign page; personal threads on the Roster; Prep names who is due a beat.
 - **Dungeons, roads and markets (7.21 to 7.23).** Seven side dungeons and big dungeons in Sessions 8, 14 and 22; road tables, random magic, wayshrines, a peddler, puzzles and every trader's stock.
@@ -211,7 +212,7 @@ const result = {
 - **Silly and serious (7.8).** **Bring it back** lines for jokes that run on, **Where to break**, recaps that name what was lost, session zero's **Silly and serious**, and an **Epilogue round**.
 - **Know who is in the room (7.7).** **Key people tonight**, **Places at a glance**, a rumour table and **Table jobs**.
 - **Tolls that cost (7.5).** Before a ringing the DM warns of the kind and the weight, never exactly what. Tolls last and escalate: Heavy, then Grievous, then Ruinous.
-- **Run Act I from the page (7.1 to 7.6).** Sessions 1 to 3 each gain **Running this session (new DM guide)** and a table card; every "If they…" option is a button that opens its play; session zero becomes a full guide.
+- **Run Act I from the page (7.1 to 7.6).** Sessions 1 to 3 each gain a new-DM guide and a table card; every "If they…" option opens its play; session zero becomes a full guide.
 - **Tongues are now Hearts** (Ossa's Heart, the Heart-Hound). One review item renames it in your notes and cards.
 - **Built for your table: four characters starting at level 3.** Every encounter is rebudgeted with the 2024 XP rules for the level each chapter expects.
 - **The finale.** Acts IV and V have full sets of prepared plays, and every ending can be reached and recorded. Maudrin as Keeper of the Seventh (CR 12, legendary actions).
@@ -231,7 +232,7 @@ Your notes, chronicle and any world state you have recorded are kept. Replaced w
   playbook: {
     id: 'seventh-bell',
     title: 'The Seventh Bell playbook',
-    version: '7.29',
+    version: '7.30',
     flags,
     anytime,
     encounters,

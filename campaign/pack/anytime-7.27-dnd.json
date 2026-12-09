@@ -32,7 +32,7 @@
    "why": "A Bastion Attack event, or the Court finding out where the party sleeps, puts the house in danger.",
    "tells": "An Attack event comes up, or the Court Clock is 12 or more and the party has a Bastion.",
    "readAloud": "\"The letter is in a hand you don't know. 'The steward asked me to write. They came at night. We held the crypt. Some of us didn't.'\"",
-   "response": "Roll 6d6 (d8s with an Armory; fewer dice with walls, per 2024): each 1 is a defender lost (lower the defenders clock by 1 for every two lost). With no defenders, one facility is shut until next turn. If the party is home, run it instead as the fight The Court comes for the Chapel-House (enc-s20-p727-dnd-bastion-attack; its scale line covers levels 5 to 9).",
+   "response": "Roll 6d6 (d8s with an Armory; fewer dice with walls, per 2024): each 1 is a defender lost (lower the defenders clock by 1 for every two lost). With no defenders, one facility is shut until next turn. If the party is home, run it instead as the fight The Court comes for the Chapel-House (the Court comes for the Chapel-House fight card; its scale line covers levels 5 to 9).",
    "rules": "2024 Bastion Attack event; Chapel-House defenders clock.",
    "consequence": "The house is hurt, or holds.",
    "later": "If the house falls (no defenders twice running, or three facilities burn in the fight), mark it with The Chapel-House falls; rebuilding is a level-9 project.",

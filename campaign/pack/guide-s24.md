@@ -6,7 +6,7 @@
 
 ### Before you start (Session 24)
 
-**Level:** four characters at level 10. They go up to **level 11** when the summit's settled. **New pages for tonight (7.27):** The Road Up and the Hush Shrine, as Lairs · Finale Ledger: Who Comes Back · Boss Fights. **Growth:** Anyone who has not had the Cost step on Growing Your Characters gets it tonight.
+**Level:** four characters at level 10. They go up to **level 11** when the summit's settled. **New pages for tonight:** The Road Up and the Hush Shrine, as Lairs · Finale Ledger: Who Comes Back · Boss Fights. **Growth:** Maudrin reads one character's first page from her ledger and asks who they are now ([They talk with Maudrin instead of fighting](play:s24-negotiate)); anyone still owed the Cost step on Growing Your Characters gets it, and its Blessing, in the [personal beat](play:s24-personal-beat). The second growing item of Act V is in the bell-chest ([the Ringers' Mantle](play:s24-treasure-bell-chest)), Unstitched.
 
 **Check the world state first.** It decides who's standing in the ring.
 - **The Key.** With Maudrin: she's **the Keeper of the Seventh,** and she'll fight. With the party: she'll talk. Run Scene 2, and you may never need Scene 4.

@@ -366,7 +366,7 @@ if (backup) {
       );
       const next = applyUpdate(c, pack, new Set(plan.map((p) => p.id)));
       const pb7 = memoryOf(next).playbook!;
-      assert.equal(pb7.version, '7.29');
+      assert.equal(pb7.version, '7.30');
       const kinds = new Map(memoryOf(next).pages.map((p) => [p.id, p.kind]));
       assert.equal(kinds.get('sb-a3f365d1e9b361a9'), 'Faction');
       assert.equal(kinds.get('sb-efcdea29187495d0'), 'Location');
@@ -539,7 +539,7 @@ if (backup) {
       );
     const next = applyUpdate(c, pack, new Set(ready));
     const pb71 = memoryOf(next).playbook!;
-    assert.equal(pb71.version, '7.29');
+    assert.equal(pb71.version, '7.30');
     assert.equal(stateOf(pb71).quill, 'bribed');
     assert.equal(pb71.log.length, log);
     assert.equal(sentEntries(next).length, sent);

@@ -41,7 +41,7 @@
    "readAloud": "\"Right, lads and lasses, you look like you can carry a lamp. My girl's in the Ironhorn foothills, near the camp, with a red horse-skull on her tent. Yenna's her name. Tell her I'm sorry about the collapse. And don't drop it. It's the only thing down here that hums on purpose.\"",
    "response": "The lamp holds the storm-stone that tethers Garrow. Carrying it lets his ghost rest near his daughter. In exchange he leads them safely through the Old Works, past the unstable shaft and, if they ask, past the Storm-stone Golems. Tell the table plainly that the lamp holds a stone, and stones attract the Thane (H-20). On the way he starts a joke, \"Three miners walk into a shaft...\", and something always cuts it off: a rockfall, a golem, his own cough. \"Later,\" he says. \"It's a good one.\"",
    "rules": "The lamp is a storm-stone: metal near it sparks. Old Garrow uses the 2024 Specter (CR 1) but rarely fights.",
-   "consequence": "A safe path through the mine, and a reason to meet Yenna.",
+   "consequence": "A safe path through the mine, and a reason to meet Yenna. At the changing-shed Garrow tells whoever carries the lamp which locker was his: 'Pick's yours. It'll wake up proper once my girl's held this lamp.' (Treasure: Garrow's locker)",
    "later": "S17A: Yenna takes the lamp, or Kessa demands the storm-stone for his Tongue-Hall (see the lamp plays there). S17A and S19A: the end of the joke. S28: Garrow's laugh is heard once more if the lamp reached Yenna.",
    "fallback": "If they hesitate, Garrow offers to walk ahead of them as far as the first shaft, lamp or no lamp, so they can see what he's worth.",
    "keywords": "garrow, lamp, ghost, yenna, carry, favor, old works, h-20",
@@ -163,7 +163,7 @@
    "readAloud": "You dream of a child singing in a language you almost know. When you wake, something is standing at the edge of the firelight wearing the shape of the thing you fear most.",
    "response": "Warn them before they choose to sleep there. Each sleeper makes the save. Any failure brings a nightmare. At most one Sleepless forms per night, from the fear of the sleeper who failed by the most (5 or more); a character who keeps watch and does not sleep makes no save. Camp inside the Hush Cult's circle (S17B) and no Sleepless forms, at a price.",
    "rules": "DC 13 Wisdom save per sleeper per long rest on the Tor. Failure: Disadvantage on the first Insight check the next day. Failure by 5 or more: one Sleepless (CR 5) forms, once per night. Calm Emotions on the camp, or Protection from Evil and Good on a sleeper, gives Advantage on the saves.",
-   "consequence": "Rest, at a price.",
+   "consequence": "Rest, at a price. Whoever wears the Sleeper's Torc sleeps without the Hush and makes no save (Treasure: the sleepers' offerings); Brother Lull, seeing them wake rested, asks very quietly whether they'd sit with bed sixty tonight.",
    "later": "H-22: sleepers share the singing child's dream (They stop humming when the child asks). Every Sleepless dissolves into mist once Mirel rings; no new ones form on the Tor afterwards (S19B or S21).",
    "fallback": "If they argue about sleeping, a short rest is safe: the Tor only takes from those who sleep through a night.",
    "keywords": "rest, sleep, camp, long rest, tor, nightmare, dream"
@@ -275,7 +275,7 @@
    "response": "She weeps and thanks them. If they tell her what the ghost said, she gives a horse, a bow, or a bargain with her clan. She can smuggle Thrane's Tongue out for a favor (Yenna smuggles the Tongue out) if Kessa refuses them. Garrow's laugh, very far away, is the last thing the lamp does. If anyone mentions her father's joke, Yenna says flatly, \"The fourth one ducks.\" She has heard it a thousand times. It is the only time they see her smile.",
    "rules": "Yenna uses the Ironhorn Rider block (CR 3).",
    "consequence": "A friend inside the Ironhorn camp, and the lamp is where it belongs.",
-   "later": "S22: Yenna's riders are an ally (The Ironhorn ride for the party), cutting the Hushmen's retreat at the Strike. S28: Yenna sets the lamp on her tent.",
+   "later": "S22: Yenna's riders are an ally (The Ironhorn ride for the party), cutting the Hushmen's retreat at the Strike. S28: Yenna sets the lamp on her tent. Garrow's Pick, if they carry it, wakes to Strike as she takes the lamp: she lays her hand on its head, says her father's name, and the storm-stone catches (Treasure: Garrow's locker).",
    "fallback": "If they can't find Yenna, the lamp flickers brighter as they walk toward her tent.",
    "keywords": "yenna, lamp, garrow, daughter, red horse-skull, ironhorn, gift",
    "when": [
@@ -396,7 +396,7 @@
    "readAloud": "\"Rest, friends. You're so tired. Why not rest here, where the song is kind?\"",
    "response": "The Leader states the price in the offer: one night by the Hush Shrine, and the Hush takes a dream from each sleeper, who then cannot dream until the Hush is struck, sealed or tuned. Anyone may refuse; characters of absent players are away and lose nothing. A character who does not sleep (Trance, keeping watch) loses nothing and the Cult is courteous. The Hush stirs.",
    "rules": "Record each lost dream as Other in the ledger. Not a Toll: only a struck, sealed or tuned Seventh returns it.",
-   "consequence": "A full rest, and a hollow where dreams were. The Hush stirs.",
+   "consequence": "A full rest, and a hollow where dreams were. The Hush stirs. In the morning Mother Lumen asks each dreamless sleeper what they dreamed of last, and listens to the whole answer: that is the character's Cost beat, and its Blessing comes from whoever they name (A blessing for what they gave up (Act IV beat: Cost)).",
    "later": "S27: the Concord, the Second Dawn and the Unbound all return dreams (Dreams return); the Empty Choir does not. The Cult's secret: feeding dreams to the Hush is why it is failing.",
    "fallback": "If they can't decide, the Leader offers rest to one of them only, and the others can watch what it costs.",
    "keywords": "rest, sleep, cult, shrine, dreams, accept, hush cult",
@@ -563,7 +563,7 @@
    "response": "Run the Bellwright ambush. Corin joins only if forced, and stops the moment someone says they have rung a bell. If the party kills him, use They kill Corin; if they spare him, he stays an enemy who still wants the Concord.",
    "rules": "Encounter: Tongue-Hounds and Corin. Non-lethal: declare it when a melee attack drops a hound or Corin to 0 HP.",
    "consequence": "Corin becomes an enemy, and the Notes may be taken by force.",
-   "later": "S24: an enemy Corin reaches the summit with Tongue-Hounds (enc-s24-summit-corin); a spared one may come round (Corin comes round).",
+   "later": "S24: an enemy Corin reaches the summit with Tongue-Hounds (fight card: A three-sided fight at the summit (Corin hostile)); a spared one may come round (Corin comes round).",
    "fallback": "If the fight stalls, Corin calls the hounds off and asks, out of breath, whether any of them has rung a bell.",
    "keywords": "fight, corin, hounds, tongue-hound, workshop, ambush",
    "effects": [
@@ -584,7 +584,7 @@
    "readAloud": "\"Be quiet now. You're so close. I've held everything together for four hundred years, and I'm so tired. If you wake me, the dream will end. Do you want that?\"",
    "response": "They can hear the Hush, but cannot ring Ysh without the Key. The Hush speaks in the listener's own sleeping voice. State the price before the first step: the first nineteen steps cost no memory, only small things that come back (The forgetting stairs); every full twenty steps walked costs one memory, up to the campaign cap. A character makes one DC 13 Wisdom save, the price save, the first time they reach step 20: on a failure their total stairs price across the whole campaign is capped at five memories, on a success at two. Count steps for each character.",
    "rules": "Record any stairs memories as Stairs in the ledger; they count toward the S25 maximum. The price save is made once per character, ever. The step saves at 5, 10 and 15 take only small things, never memories, and never count toward the cap.",
-   "consequence": "They know what waits below.",
+   "consequence": "They know what waits below. Whoever paid the price at step twenty has had their Cost beat (A blessing for what they gave up (Act IV beat: Cost)). On the way up, Pip takes that character's hand and counts their steps for them all the way to the top, free: 'This one's on me.'",
    "later": "S25: the full descent costs only what remains of the cap.",
    "fallback": "If they stall at the top, the Hush speaks one line in a sleeper's voice from below, then goes quiet.",
    "keywords": "stairs, hush, shrine, visit, listen, steps, voice"
@@ -625,8 +625,8 @@
    "readAloud": "The bell cracks like a whip. The sky above Brassfall splits open, and for the first time in four centuries a real storm rolls over the mountains. Rain falls like bronze filings. The storm-stones blaze, and every metal object you carry hums in answer.",
    "response": "Warn first: 'Thrane will take a sense from you, and it will be [weight].' You choose which sense after it rings: dulled for a year at Heavy, for good at Grievous, gone for a year and then dulled for good at Ruinous (sight or hearing only if the player agreed at session zero). The Ringer is Lightning-Marked until the next dawn. Storms return; the Ironhorn celebrate; Kessa's sickness eases for a season.",
    "rules": "Lightning-Marked: once, when the Ringer takes Lightning damage before dawn, they can use their Reaction to deal 1d6 Lightning to a creature within 10 feet. The Sense Toll can't be ended early by magic.",
-   "consequence": "Thrane is rung. Storms return to Brassfall.",
-   "later": "S19A: the Court sends a strike force for the Tongue (They face the Court's strike force). S28: within a month new fleets crowd Pellmoor and the Landing Charter starts to fail (The fleets reach Pellmoor). Concord: one step closer.",
+   "consequence": "Thrane is rung. Storms return to Brassfall. That night Kessa sits the Ringer at his right hand and calls them 'storm-friend' in front of the whole camp; from now on every Ironhorn smith sells the party storm-stone at cost (Thrane's boon), and the Toll leaves its mark (The Toll leaves a mark).",
+   "later": "S19A: the Court sends a strike force for the Tongue (They face the Court's strike force). S28: within a month new fleets crowd Pellmoor and the Landing Charter starts to fail (The fleets reach Pellmoor). Concord: one step closer. Garrow's Pick wakes to Strike now if the lamp never reached Yenna (Treasure: Garrow's locker).",
    "fallback": "If the Ringer hesitates, the storm overhead holds its breath for one round, then the first fork of lightning lands beside the bell.",
    "keywords": "ring thrane, storm, bell, toll, sense, lightning shafts, brassfall",
    "when": [
@@ -799,8 +799,8 @@
    "readAloud": "The bell sings like a lullaby sung by someone who loves you. Every sleeper on the Tor sighs and turns over. The Sleepless dissolve into mist. For a moment the air feels like the first morning of spring, and you feel, impossibly, hopeful.",
    "response": "Warn first: 'Mirel will give you a fear, and it will be [weight].' You choose the fear after it rings (2.7 The Toll). It changes a feeling, not the player's authority or immunity to magical fear. If Pip is there, he counts the stroke: \"One.\" He waits. \"Is that *it*?\" Brother Lull pays him a copper from the poor box for counting. Pip says he's still owed a hundred for the stairs.",
    "rules": "Record the Toll (Fear, bell Mirel).",
-   "consequence": "Mirel is rung. The Sleepless stop walking. The Hush's lullaby changes key: sad, then grateful.",
-   "later": "S19B: the Court sends Hushmen to the Tor (Court Hushmen reach the Tor). Concord: one step closer. S25: the Sleepless do not stir on the hillside.",
+   "consequence": "Mirel is rung. The Sleepless stop walking. The Hush's lullaby changes key: sad, then grateful. Next morning every character wakes from a good dream, even those who lost theirs (Mirel's boon); Pip, if he's there, asks to hear each one, and doesn't charge.",
+   "later": "S19B: the Court sends Hushmen to the Tor (Court Hushmen reach the Tor). Concord: one step closer. S25: the Sleepless do not stir on the hillside. The Sleeper's Torc, if they carry it, wakes to Gold: the dead sleeper's grey gold warms for the first time, and Lull says, 'She'd have liked that.' (Treasure: the sleepers' offerings)",
    "fallback": "If the Ringer hesitates, the sleepers in the Hall all turn toward the bell at once.",
    "keywords": "ring mirel, dream bell, sleeping hall, toll, fear, ring",
    "when": [
@@ -916,7 +916,7 @@
    "response": "As Session 19A's ringing: warn of the Sense Toll first, at its new weight; the Ringer is Lightning-Marked until dawn. Then a scout reports Maudrin is preparing to leave Hallowmere; she leaves within a day.",
    "rules": "Record the Toll (Sense, bell Thrane).",
    "consequence": "Thrane is rung; Maudrin moves.",
-   "later": "S22 begins at dusk with the Court moving. S28: new fleets crowd Pellmoor (The fleets reach Pellmoor). Concord: one step closer.",
+   "later": "S22 begins at dusk with the Court moving. S28: new fleets crowd Pellmoor (The fleets reach Pellmoor). Concord: one step closer. The growing items reach their last tier: the Sleeper's Torc wakes to Waking (Treasure: the sleepers' offerings), and Imber's tuning fork to True (Imber's tuning fork (for the one who answered him)).",
    "fallback": "If the Ringer hesitates, a scout rides in with news that Maudrin is moving, so it's now or after the Strike.",
    "keywords": "ring thrane, second bell, storm, toll, sense",
    "when": [
@@ -980,7 +980,7 @@
    "response": "As Session 19B's ringing: warn of the Fear Toll first, at its new weight. Then a scout reports Maudrin is preparing to leave Hallowmere; she leaves within a day.",
    "rules": "Record the Toll (Fear, bell Mirel).",
    "consequence": "Mirel is rung; Maudrin moves.",
-   "later": "S22 begins at dusk.",
+   "later": "S22 begins at dusk. The growing items reach their last tier: Garrow's Pick wakes to Thunderhead (Treasure: Garrow's locker), and Imber's tuning fork to True (Imber's tuning fork (for the one who answered him)).",
    "fallback": "If the Ringer hesitates, a scout rides in with news that Maudrin is moving, so it's now or after the Strike.",
    "keywords": "ring mirel, second bell, dream, toll, fear",
    "when": [
@@ -1444,7 +1444,7 @@
    "readAloud": "“You think I do not know how it sounds? My grandmother rang a bell once. She forgot her sister's face for a week and called that the price. She was wrong. It was only the first line.”",
    "response": "Corin is passionate and honest: he does not know if the Notes mean the Ringer's name in the world's memory or on the page. He asks no one to decide tonight. He explains the Deferred Toll he can offer (an hour, never cancel). Let the table argue; at the end they accept (They agree to help Corin), refuse (They refuse Corin) or fight. He argues with his hands full: he is pouring a small bell as he talks, and halfway through he hands someone the tongs (DC 12 Strength (Athletics) to hold the crucible steady; on a failure, 1d6 Fire damage and a scar to match his: \"That's how I learned that one too.\"). When he reaches for the chalk, Odile calls from the stairs, \"He'll do the diagram now.\"",
    "rules": "Insight DC 12: he believes every word. Influence (Persuasion) DC 15 to move him from the Concord only with a better route.",
-   "consequence": "The party understands the price before choosing.",
+   "consequence": "The party understands the price before choosing. Corin asks the Ringer one question back: what has a bell already cost you? The answer is that character's Cost beat. He writes it in the margin of Edda's Notes, beside his grandmother's, and its Blessing comes from whoever they name (A blessing for what they gave up (Act IV beat: Cost)).",
    "later": "S22: the Great Toll is asked of one volunteer in private (They perform the Concord).",
    "fallback": "If the argument goes round, Corin says he'll take any answer by morning, and leaves them the Notes.",
    "keywords": "corin, argue, price, name, toll, great toll",
@@ -1621,7 +1621,7 @@
    "response": "Run as They fight Corin's hounds, but every loud blow wakes the Hush a little: each round of fighting the Hush's voice grows (Wisdom save DC 13 or Frightened until the end of the next turn). Corin stops when someone says they have rung a bell.",
    "rules": "Encounter: Corin, 2 Tongue-Hounds. DC 13 Wisdom save per round in the stairwell.",
    "consequence": "Corin is an enemy.",
-   "later": "S24: enemy Corin at the summit (enc-s24-summit-corin).",
+   "later": "S24: enemy Corin at the summit (fight card: A three-sided fight at the summit (Corin hostile)).",
    "fallback": "If the fight stalls, the Hush's voice drowns out both sides, and Corin lowers his hammer to listen.",
    "keywords": "corin, fight, stairs, enemy",
    "sessionId": "sb-f0b728a69d395cb2",
@@ -2372,7 +2372,7 @@
    "tells": "Act IV route is Brassfall first.",
    "readAloud": "The village below the Tor is quiet in daylight. Every other house has its shutters closed, and behind them people are humming in their sleep.",
    "response": "While the party was at Brassfall, the Court reached the Tor and the Cult recruited. Tick the Hush Clock up by 2. The Court has a post on the hill path, so one more Hushman Warden waits at the Sleeping Hall. Name one person the party would have met here; they are a sleeper now, and waking them is part of the price of the Tor.",
-   "rules": "Add one Hushman Warden (CR 4) to the Tor's Court fight (enc-s20-tor). Waking the sleeper works as in The Hush Cult takes a sleeper (Hush Clock 6).",
+   "rules": "Add one Hushman Warden (CR 4) to the Tor's Court fight (fight card: The Sleepless of the Tor). Waking the sleeper works as in The Hush Cult takes a sleeper (Hush Clock 6).",
    "consequence": "Vael Tor is worse for the wait: more sleepers, a Court post, and a louder lullaby.",
    "later": "Hush Clock 6: the Cult takes a sleeper (The Hush Cult takes a sleeper (Hush Clock 6)). S21: if Mirel rings, the sleepers in the Hall wake.",
    "fallback": "If the table feels punished, the new sleeper is still wakeable: name it as something they can fix before Session 22.",
@@ -2544,7 +2544,7 @@
    "why": "Tonight is talk and games. If the table wants a fight, the Court has followed them here.",
    "tells": "The table is restless, the games are over, or the Court Clock is 6 or more.",
    "readAloud": "The fiddles stop. Over the music you hear hooves, a lot of them, and somebody in the camp shouts the word every Ironhorn child learns first: \"Grey!\"",
-   "response": "Court riders come for the Thane's Tongue at the edge of the firelight (enc-s17a-grey-riders). Fighting beside the Ironhorn is the quickest way into Kessa's trust: if they defend the camp, skip the champion's games, and she treats them as kin. If they hold back, the camp remembers that too.",
+   "response": "Court riders come for the Thane's Tongue at the edge of the firelight (fight card: The grey riders hit the wedding camp). Fighting beside the Ironhorn is the quickest way into Kessa's trust: if they defend the camp, skip the champion's games, and she treats them as kin. If they hold back, the camp remembers that too.",
    "rules": "Anyone who wants to fight mounted borrows an Ironhorn horse (Warhorse).",
    "consequence": "Defending the camp counts as winning the games. If the riders reach the Thane's tent, tick the Court Clock.",
    "later": "",
@@ -2561,7 +2561,7 @@
    "why": "Tonight is an argument. A party that would rather break in than be told has a real fight waiting, and the forge's treasure behind it.",
    "tells": "They break into the Bellwrights' lower hall, refuse Corin's welcome, or go looking for the storm-stones.",
    "readAloud": "Behind the last door, in the dark, two shapes as tall as bells stand in their moulds. Bronze faces, half finished. As the door bangs against the wall, both of them turn their heads.",
-   "response": "Run enc-s18a-forge-wakes. The lower hall holds the moulds and the storm-stones. If they win, they can take the stones, and anyone with smith's tools can make Storm-Set (see Rewards) in a day with a DC 15 check, without Corin's help. Corin's argument still happens afterwards, angrier.",
+   "response": "Run the forge's bell-guards wake fight card. The lower hall holds the moulds and the storm-stones. If they win, they can take the stones, and anyone with smith's tools can make Storm-Set (see Rewards) in a day with a DC 15 check, without Corin's help. Corin's argument still happens afterwards, angrier.",
    "rules": "",
    "consequence": "They broke into the forge: tick the Bellwrights Clock, and Corin starts Wary.",
    "later": "",
@@ -2583,7 +2583,7 @@
    "why": "There's hardly any rolling tonight. If the table wants a fight, the Cult's sitters are on the top step, and they won't move for a threat.",
    "tells": "The Cult is still feeding, its sitters hold the top step, and the party won't wait.",
    "readAloud": "Six people in grey sit on the top step and the landing, eyes closed, humming. One of them opens her eyes. \"You can't go down,\" she says kindly. \"It's sleeping. Sit with us.\"",
-   "response": "The sitters let them pass if they sit and listen for a minute; no roll. If they won't, run enc-s18b-top-step. It's fought on the landing above step one, so nothing costs a step unless someone is shoved down; say so before the first roll. After it, the stairs work as written.",
+   "response": "The sitters let them pass if they sit and listen for a minute; no roll. If they won't, run the Cult's sitters on the top step fight card. It's fought on the landing above step one, so nothing costs a step unless someone is shoved down; say so before the first roll. After it, the stairs work as written.",
    "rules": "",
    "consequence": "The Cult hears that the party fought on the Hush's stairs: tick the Hush Cult clock.",
    "later": "",
@@ -2614,9 +2614,9 @@
    "tells": "They search the changing-shed, or Garrow is at peace.",
    "readAloud": "The lockers in the changing-shed still have names chalked on them. In Garrow's, under a pair of boots nobody has worn in thirty years, there's a pick with a head of blue-black stone that crackles when it's lifted.",
    "response": "The lockers hold the crew's pay (600 gp in Brassfall scrip and silver) and a Potion of Resistance (Lightning) for each character. If they carried his lamp, Garrow gives them the pick himself; if not, the ghost swears at whoever takes it.",
-   "rules": "**Garrow's Pick** (rare, requires attunement): a Flame Tongue (a war pick, or any melee weapon at your table's choice) whose flame is lightning: the extra 2d6 damage is Lightning instead of Fire.",
-   "consequence": "One more character has a Rare item. Treasure runs to about two Rare items each by level 9: see Treasure in the wiki.",
-   "later": "Next treasure: Session 9, 11, 13, then 16A, 19A or 16B, 17B, 19B, and the bell-charm.",
+   "rules": "**Garrow's Pick** grows in three tiers and requires attunement. **Spark** (Uncommon; tonight): a war pick (or any melee weapon at your table's choice) with a storm-stone head. Once per Long Rest, as a Bonus Action, it crackles for 1 minute: it sheds Bright Light in a 20-foot radius and deals an extra 1d6 Lightning damage on a hit. **Strike** (Rare; Session 17A, when Yenna takes her father's lamp, or Session 19A, when Thrane rings, if she never does): a Flame Tongue whose flame is lightning: the extra 2d6 damage is Lightning instead of Fire. **Thunderhead** (Rare; Session 21, when the second bell rings): it also has 3 charges, regaining 1d3 at dawn. When you hit with it, you can expend 1 charge: each creature in a 5-foot-wide, 30-foot-long Line beyond the target makes a DC 15 Dexterity saving throw, taking 4d10 Lightning damage on a failure or half as much on a success.",
+   "consequence": "One character carries a growing item. It counts as their Rare item once it reaches Strike (Treasure in the wiki).",
+   "later": "S17A: it wakes to Strike when Yenna takes the lamp (in S19A when Thrane rings, if she never does). S21: Thunderhead, at the second ringing. Next treasure: Session 9, 11, 13, then 16A, 19A or 16B, 17B, 19B, and the bell-charm.",
    "fallback": "If they never search the shed, Garrow's ghost leaves the pick by their camp the night after.",
    "keywords": "treasure, loot, magic item, pick, flame tongue, lightning, garrow, miners, lockers, reward",
    "effects": []
@@ -2631,9 +2631,9 @@
    "tells": "The Sleepless are faced, or the keepers thank them.",
    "readAloud": "Around each sleeper's cot people have left things for when they wake: bread gone to stone, letters, and on one sleeper who never woke, a torc of grey gold.",
    "response": "The keepers give them what the dead sleepers were left: the torc, 300 gp in offerings and two Potions of Greater Healing. Taking from a living sleeper's cot is theft, and the keepers notice.",
-   "rules": "**Sleeper's Torc** (rare, requires attunement): an Amulet of Health (Constitution 19). While you wear it, the Hush never speaks in your dreams.",
-   "consequence": "One more character has a Rare item. Treasure runs to about two Rare items each by level 9: see Treasure in the wiki.",
-   "later": "Next treasure: Session 9, 11, 13, then 16A, 19A or 16B, 17B, 19B, and the bell-charm.",
+   "rules": "**Sleeper's Torc** grows in three tiers and requires attunement. **Grey** (Uncommon; tonight): the Hush never speaks in your dreams. You make no save to rest on the Tor, and you have Advantage on saving throws against anything that would put you to sleep. **Gold** (Rare; Session 19B, when Mirel rings, or the next bell rung if she doesn't): an Amulet of Health: your Constitution is 19 while you wear it. **Waking** (Rare; Session 21, when the second bell rings): also, once per Long Rest, as a Magic action, you can touch a creature and end the Charmed or Frightened condition on it, or remove one of its Exhaustion levels.",
+   "consequence": "One character carries a growing item. It counts as their Rare item once it reaches Gold (Treasure in the wiki).",
+   "later": "S19B: it wakes to Gold when Mirel rings. S21: Waking, at the second ringing. Next treasure: Session 9, 11, 13, then 16A, 19A or 16B, 17B, 19B, and the bell-charm.",
    "fallback": "If they leave before the keepers thank them, a keeper catches them at the foot of the Tor with the offerings.",
    "keywords": "treasure, loot, magic item, torc, amulet of health, sleepers, offerings, hall, reward, potions",
    "effects": []
@@ -2770,7 +2770,7 @@
     "Storm-stone handling: DC 13 Dexterity or 3d8 Lightning",
     "Written for four level-7 characters",
     "Lamp state: set lamp when they decide",
-    "Optional (7.27): the Remembrancer's tithe-wagon on the Brass Road (enc-s16a-p727-act4-tithe-wagon); storm-stone charms at Garrow's forge; set the wagon flag (jars carried or burned)"
+    "Optional (7.27): the Remembrancer's tithe-wagon on the Brass Road (fight card: The Remembrancer’s wagon); storm-stone charms at Garrow's forge; set the wagon flag (jars carried or burned)"
    ],
    "encounters": [
     "enc-s16a-golem"
@@ -2895,7 +2895,7 @@
     "Update World state: storms return, the Stormwall loosens; kessa is eased only if alive",
     "Pick the strike-force version for the duel result",
     "Written for four level-7 characters",
-    "7.27: run the Long Tables in the two days after the rain (sets the moot), then the strike force as a skirmish or as the battle in the rain (enc-s19a-p727-act4-battle-in-the-rain, Ironhorn Lances on the party's side); record Brannagh's answer"
+    "7.27: run the Long Tables in the two days after the rain (sets the moot), then the strike force as a skirmish or as the battle in the rain (the battle in the rain fight card, Ironhorn Lances on the party's side); record Brannagh's answer"
    ],
    "encounters": [
     "enc-s19a-strike-force",
@@ -2916,7 +2916,7 @@
     "Warn of Mirel's Toll before ringing: a fear the bell gives, at its weight; you choose it after it rings",
     "Update World state: no new Sleepless on the Tor",
     "Written for four level-7 characters",
-    "7.27: Warden Thale's sister is in bed sixty; run the bed-sixty contest before any fight (sets Warden Thale), and if he fights, the stretchers (enc-s19b-p727-act4-stretchers); hand out Lull's letters"
+    "7.27: Warden Thale's sister is in bed sixty; run the bed-sixty contest before any fight (sets Warden Thale), and if he fights, the stretchers; hand out Lull's letters"
    ],
    "encounters": [
     "enc-s19b-hushmen"
@@ -2936,7 +2936,7 @@
     "Skip optional fights and travel",
     "Run Corin's offer here only if corin is unmet",
     "Written for four level-8 characters",
-    "7.27 set pieces if there's time: the three-day crossing (travel roles), the heist at Cinder Ford (sets the depot flag; enc-s20-p727-act4-depot-alarm), the flash flood if Thrane rang (enc-s20-p727-act4-flash-flood)"
+    "7.27 set pieces if there's time: the three-day crossing (travel roles), the heist at Cinder Ford (sets the depot flag; the alarm at Cinder Ford fight card), the flash flood if Thrane rang (fight card: The flash flood)"
    ],
    "encounters": [
     "enc-s20-brassfall",
@@ -2958,7 +2958,7 @@
     "A refusal is recorded; the Forecast shows its effect",
     "Kessa's oath: kept or broken if Thrane is the second bell",
     "Written for four level-8 characters",
-    "7.27: check Cinder Ford (depot flag) before Rushe arrives; with allies, run the battle in the valley (enc-s21-p727-act4-valley-battle); afterwards, Rushe can't go back (sets Commander Rushe)"
+    "7.27: check Cinder Ford (depot flag) before Rushe arrives; with allies, run the battle in the valley; afterwards, Rushe can't go back (sets Commander Rushe)"
    ],
    "encounters": [
     "enc-s21-court-patrol"

@@ -25,6 +25,60 @@
    ]
   },
   {
+   "id": "p727-act2-s04-invited-letter",
+   "sessionId": "sb-0408eb3a9ef383eb",
+   "title": "They quote the Chancellor's invitation at the gate",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "The invitation has a line nobody reads closely. A careful party can use it, and Maudrin notices.",
+   "tells": "A player rereads the invitation, or argues about the courtesy memory.",
+   "readAloud": "Clerk Oswin Tell turns your invitation over twice. “Guests of the Chancellor give a courtesy memory like anyone else. Something small.” His tray holds a row of empty glass thimbles.",
+   "response": "Her letter says: “Nothing you carry will be asked of you that you do not wish to give.” Read aloud, it refuses the memory with no check: Oswin fetches Cole, who reads it twice and waves them through.",
+   "rules": "No check. Without the quote, use (They refuse the courtesy memory).",
+   "consequence": "They keep their memories. Maudrin greets them: “You read my letter carefully. Most people don't.”",
+   "later": "S23: held to her own words again, she smiles: “You still read carefully.”",
+   "fallback": "If nobody thinks of it, Lysse mentions in S5 that guests are exempt “if they read their letters”.",
+   "keywords": "invitation, letter, courtesy memory, oswin tell, small print, maudrin, gate",
+   "when": [
+    {
+     "flag": "writ",
+     "in": [
+      "invited"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p727-act2-s04-true-writ",
+   "sessionId": "sb-0408eb3a9ef383eb",
+   "title": "Cole recognises Quill's hand on a true writ",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "Quill's true writ carries his signature into the capital, and Cole trained him.",
+   "tells": "The party shows the writ Quill expedited in S1.",
+   "readAloud": "Sergeant Cole's face changes at the signature. “Toby Quill. I trained him, you know. Still writes his Q like a little bell.”",
+   "response": "Quill routine, suspicious or bribed: Cole waves them through without the courtesy memory (“Toby's people are my people”). Quill an ally: Cole asks, too casually, whether he seemed well. Quill made them a Tithe-case: Cole lets them in and tells the Gate Office to watch them.",
+   "rules": "No check. Insight DC 13: Cole genuinely misses Quill.",
+   "consequence": "They are in, and Cole links them with a man he cares about.",
+   "later": "S9: unless they are a Tithe-case, Cole waves one cart of “Toby's people” through the north gate unsearched.",
+   "fallback": "If Quill is dead, use (Sergeant Cole asks after Toby Quill).",
+   "keywords": "true writ, quill, cole, signature, gate, toby",
+   "when": [
+    {
+     "flag": "writ",
+     "in": [
+      "writ"
+     ]
+    },
+    {
+     "flag": "quill",
+     "not": [
+      "dead"
+     ]
+    }
+   ]
+  },
+  {
    "id": "p727-act2-s04-cole-knew-quill",
    "sessionId": "sb-0408eb3a9ef383eb",
    "title": "Sergeant Cole asks after Toby Quill",
@@ -96,11 +150,11 @@
    "title": "Isolde's game of three secrets (they win)",
    "style": "Roleplay",
    "likelihood": "Possible",
-   "why": "The brief says Isolde has been told to learn what the party cares about. Make it a contest they can win, with stakes on both sides of the table.",
+   "why": "Isolde has been told to learn what the party cares about. Make it a contest they can win, with stakes on both sides of the table.",
    "tells": "Isolde finds a character alone at the masque, or a player flirts with her, fences with her or asks her a question.",
-   "readAloud": "Isolde Drave sits down beside you without asking and sets two glasses between you. “Do you know the Quiet game? It's played at every masque in Hallowmere. I tell you a secret, and you tell me whether it's true. Then you tell me one. First to catch the other out twice wins.” She smiles. “The loser owes the winner one true answer. Any question. Any time.”",
+   "readAloud": "Isolde Drave sits down beside you without asking and sets two glasses between you. “Do you know the Quiet game? I tell you a secret, and you tell me whether it's true. Then you tell me one. First to catch the other out twice wins.” She smiles. “The loser owes the winner one true answer. Any question. Any time.”",
    "response": "Run it as a social contest of up to three rounds. Each round Isolde tells a secret and the player judges it with Wisdom (Insight), DC 15; a right call scores a point. Her secrets: 'I have a son, and he is the only thing I love' (true); 'The Chancellor has never once raised her voice' (true); 'I have never been north of the Mere' (false). Then the player tells a secret, true or false. A false one needs Charisma (Deception) against her Insight (+5); a true one she will believe on a DC 13 Persuasion check. She scores a point each time she calls it right. First to two points wins. If the party wins, she pays one true answer, now or whenever they ask, and keeps her word, because it is the only rule of the game she respects.",
-   "rules": "Three rounds, first to two points. Insight DC 15 to judge her secrets. Deception against her Insight +5, or Persuasion DC 13 to be believed. If she wins, use Isolde's game of three secrets (she wins) instead. At the table: set out two real cups. Each point drops a coin into the scorer's cup, so everyone sees the score. Before each judgement the rest of the table votes true or false aloud; if the majority is right, the player has Advantage. A wrong call costs a sip and one harmless true fact about the character, which Isolde repeats sweetly for the rest of the night. The prize stays the same: one true answer, any question, any time.",
+   "rules": "Three rounds, first to two points. Insight DC 15 to judge her secrets. Deception against her Insight +5, or Persuasion DC 13 to be believed. If she wins, use (Isolde's game of three secrets (she wins)). At the table: set out two real cups, and drop a coin in the scorer's cup for each point. Before each judgement the table votes true or false aloud; if the majority is right, the player has Advantage. A wrong call costs a sip and one harmless true fact about the character, which Isolde repeats sweetly all night.",
    "consequence": "Isolde owes them one true answer, and she is a little fascinated.",
    "later": "S8: she remembers the game when she brings Maudrin's message (Isolde remembers the Quiet game). S15 or S23: the answer can be saved for her son's story, the Key's hiding place or Maudrin's next move.",
    "fallback": "If nobody plays, Isolde asks each character one harmless question and remembers every answer.",
@@ -179,6 +233,31 @@
    ]
   },
   {
+   "id": "p727-act2-s04-eld-chaplain",
+   "sessionId": "sb-0408eb3a9ef383eb",
+   "title": "A Court priest asks after Brother Eld",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "The Court kept Eld's file, and somebody here loved him.",
+   "tells": "Any time at the Assembly once the party mentions Pellmoor.",
+   "readAloud": "An old priest in Court grey bows over a plate of untouched oysters. “You're from Pellmoor. I was Brother Eld's confessor. His reports stopped coming. Do you know where he is?”",
+   "response": "Father Benet. If Eld left, Benet only wants to know he is alive. If Eld is dead, Benet hands over Eld's last report, found unsent in his cell: “They are not what the Chancellor thinks. Tell Mother Sallow I am sorry.”",
+   "rules": "No check. Insight DC 12: he is no spy, only grieving or worried.",
+   "consequence": "The party learns the Court counted Eld as its own, and that he regretted it.",
+   "later": "S9: a living Eld is at Kell's Crossing under another name (Brother Eld in the ash fields). S28: his last report can go to Mother Sallow.",
+   "fallback": "If they skip the Assembly, Benet's letter reaches them in S8.",
+   "keywords": "eld, priest, father benet, report, confession, pellmoor, guilt, callback",
+   "when": [
+    {
+     "flag": "eld",
+     "in": [
+      "gone",
+      "dead"
+     ]
+    }
+   ]
+  },
+  {
    "id": "p727-act2-s04-maudrin-asks-names",
    "sessionId": "sb-0408eb3a9ef383eb",
    "title": "Maudrin learns their names",
@@ -189,7 +268,7 @@
    "readAloud": "The Chancellor takes both your hands, as if you were old friends, and then lets them go. “Forgive me,” says Maudrin. “I've been told so much about you, and none of it was your names.”",
    "response": "Nothing about the party has reached the Court's records: no report from Quill, no invitation. Maudrin needs their names to have anything on them. A character who gives a false name makes a Charisma (Deception) check against Isolde's Insight (+5) when she checks the Gate Office ledger that night, with Advantage if they registered under the same false name at the gate. Anyone who gives a true name is on record. Maudrin laughs at an obviously false name and calls them by it all evening.",
    "rules": "Deception against Isolde's Insight +5. Mark this play if any character gives a true name or a Deception fails.",
-   "consequence": "As of tonight, the Court knows who they are.",
+   "consequence": "As of tonight, the Court knows who they are. Growth (Price, Growing Your Characters): Maudrin ends each private word with the same question about that character's Want from S3: “And what would you give for it?” Write the answer beside the Want; the personal beat in S8 settles it and pays a Charm.",
    "later": "S9: faces the Court never recorded aren't on any Warrant description, and the gate sweep can't single them out. Act IV: an unknown party can walk Hallowmere in daylight.",
    "fallback": "If every character gives a false name and the Deception holds, don't mark this play: the Court still doesn't know them.",
    "keywords": "maudrin, names, court eye, unknown, false name, deception, records",
@@ -219,7 +298,7 @@
    "readAloud": "“'Four strangers. One of them laughs at the quota,'” the Chancellor recites, smiling. “'Shoes unsuited to the Mere. Polite to the ferryman's daughter. Not afraid of me, yet.'” She tucks a folded paper back into her sleeve. “Tobias writes such lovely reports. I've been looking forward to meeting the one who laughs.”",
    "response": "Maudrin has the S1 and S3 reports by heart and quotes one real detail about each character: something they did or said at the table (the DM picks; the funnier the better). She is not threatening them. She is showing them that the Court pays attention, and inviting them to pay attention back. If Quill was bribed or turned, the report is suspiciously dull and she says so: 'Tobias has grown lazy, or fond of you.' Then she draws a second paper from her sleeve. “Tobias also sent a Form Thirty-One, Grievance Regarding Guests. Under nature of grievance he has written one word.” She turns it round: THEM. If they signed Form Twelve in Session 3, it is pinned behind it, all three copies, and somebody pressed so hard the third one tore.",
    "rules": "No check. Insight DC 15: she is enjoying herself, and she has no idea yet how dangerous they are.",
-   "consequence": "The party knows the Court has a file on them, and that Quill's reports are read at the very top.",
+   "consequence": "The party knows the Court has a file on them, and that Quill's reports are read at the very top. Growth (Price, Growing Your Characters): Maudrin ends each private word with the same question about that character's Want from S3: “And what would you give for it?” Write the answer beside the Want; the personal beat in S8 settles it and pays a Charm.",
    "later": "S6: the file is why Haldric knows their faces. S9: a recorded face goes on the Warrant description if they ring Vaer. Running gag (Quill's forms).",
    "fallback": "If Maudrin is busy, Isolde delivers the same lines later in the evening.",
    "keywords": "maudrin, report, quill, court eye, recorded, callback, file",
@@ -262,14 +341,14 @@
    "title": "Chase through the lamp-lit fog lanes",
    "style": "Exploration",
    "likelihood": "Possible",
-   "why": "The Assembly ends in a refusal, a threat or a theft often enough that the party will need to get out of the Upper City fast. A chase is better than a fight here.",
-   "tells": "The party leaves the Assembly with Hushmen behind them, runs from the Gate Office, or someone shouts 'Stop them'. Or the party chases someone who stole from them.",
-   "readAloud": "The fog in the Upper City has a colour at night, a dirty gold from the lamps. Behind you, boots, and no voices at all: the Hushmen don't shout when they run. Ahead the lane forks. Steps go down to the right, a laundry yard opens on the left, and somewhere a clock tower with no bell is striking nothing.",
-   "response": "Three Hushmen chase (Hushman statistics); they never follow into the Hall of Tithes square. Each round every character moves, the Hushmen move, and the DM rolls a d6 complication for one character. The party escapes if they end a round 60 feet ahead and out of sight (Hide in the fog, Dexterity (Stealth) DC 13), or after five rounds. Complications: 1, a lamplighter's ladder across the lane (Acrobatics DC 12 or treat it as Difficult Terrain); 2, a laundry line of grey sheets (Perception DC 12 or lose track of the pursuit); 3, a sedan chair and two bearers (Athletics DC 12 to vault it, or lose 10 feet); 4, a Blank sitting on the steps who doesn't move (stop for them, or Acrobatics DC 13); 5, a locked gate (Thieves' Tools or Athletics DC 13); 6, a door opens and someone beckons: Wren Caddock, or Bet's back door if they have met her. Over the roofs instead: a staircase of grey roofs with laundry lines strung between them, a Tithe-procession filling the street below with candles and silence, and a silence-stone square where no footstep sounds (Stealth with Advantage there, no spells with a Verbal component). Escaping clean puts them somewhere useful: the Inkwell's back door, or the Dawn Mission's gate. Cornered, a door opens and an old Reckoner beckons: hiding costs a memory-mote each.",
-   "rules": "Hide DC 13 in the fog. A character can Dash freely three times plus their Constitution modifier; each Dash after that needs a DC 10 Constitution save or they gain 1 Exhaustion level. A caught character is Grappled (escape DC 12) and dragged toward the Belfry, and friends get one round to free them.",
+   "why": "The Assembly often ends in a refusal, a threat or a theft, and the party needs to get out of the Upper City fast. A chase is better than a fight.",
+   "tells": "The party leaves the Assembly with Hushmen behind them, runs from the Gate Office, or someone shouts 'Stop them'. Or they chase someone who stole from them.",
+   "readAloud": "The fog in the Upper City is a dirty gold from the lamps. Behind you, boots, and no voices at all: the Hushmen don't shout when they run. Ahead the lane forks: steps down to the right, a laundry yard on the left, and somewhere a clock tower with no bell striking nothing.",
+   "response": "Three Hushmen chase (Hushman statistics); they never follow into the Hall of Tithes square. Each round everyone moves and the DM rolls a d6 complication for one character. The party escapes by ending a round 60 feet ahead and out of sight (Hide in the fog, Stealth DC 13), or after five rounds. Complications: 1, a lamplighter's ladder (Acrobatics DC 12 or Difficult Terrain); 2, grey sheets on a line (Perception DC 12 or lose the pursuit); 3, a sedan chair (Athletics DC 12, or lose 10 feet); 4, a Blank on the steps who doesn't move (stop, or Acrobatics DC 13); 5, a locked gate (Thieves' Tools or Athletics DC 13); 6, a door opens and Wren Caddock, or Bet, beckons. Over the roofs, add a Tithe-procession below and a silence-stone square (Stealth with Advantage, no Verbal spells). A clean escape ends at the Inkwell's back door or the Dawn Mission's gate.",
+   "rules": "Hide DC 13 in the fog. Each character can Dash three times plus their Constitution modifier freely; after that, each Dash needs a DC 10 Constitution save or 1 Exhaustion level. A caught character is Grappled (escape DC 12) and dragged toward the Belfry; friends get one round to free them.",
    "consequence": "They lose the Hushmen in the fog, or someone spends the night in a Belfry cell.",
-   "later": "S9: a character who spent a night in the Belfry knows its cell floor and stair (They empty the Belfry cells, Advantage on the first check there). S5: escaping clean helps the heist (Heat starts lower while the Court doesn't know their faces).",
-   "fallback": "If the party doesn't run, the Hushmen just walk behind them to their lodging and note the door. Tithe Clock +1.",
+   "later": "S9: a character who spent a night in the Belfry knows its cells (They empty the Belfry cells), with Advantage on the first check there.",
+   "fallback": "If the party doesn't run, the Hushmen walk behind them to their lodging and note the door (Tithe Clock +1). Cornered, an old Reckoner beckons them in: hiding costs a memory-mote each.",
    "keywords": "chase, fog, lanes, hushmen, escape, complications, upper city, roofs, rooftops, whistle, thief, procession, run"
   },
   {
@@ -278,11 +357,11 @@
    "title": "Casing the vault: legwork and flashbacks",
    "style": "Mischief",
    "likelihood": "Likely",
-   "why": "S5 is a heist, so give it the shape of one: legwork, a plan, a few things going wrong, and flashbacks so the players don't spend two hours planning.",
+   "why": "S5 is a heist, so give it the shape of one: legwork, a plan, a few things going wrong, and flashbacks so nobody spends two hours planning.",
    "tells": "The party decides to go into the vault, by any route.",
    "readAloud": "Lysse spreads a clerk's floor plan across the table and weights the corners with a teacup and two candle stubs. “The vault is a room,” she says. “Rooms have doors, and doors have people who are bored. Tell me what you need to know.”",
-   "response": "Before the night, each character does one piece of legwork, a DC 13 check. Watch the Hushman round (Perception): they learn the ten-minute gap and gain Advantage on the first Stealth check. Drink with the clerks (Persuasion): Ansel counts the shelves at dawn, not midnight, so a swap holds until morning. Study Ansel (Insight): he is frightened, not loyal, and wants 25 gp and a promise. Copy the clerks' pass-token (Sleight of Hand): one free entry without a Disguise check. Read the Archive plans (Investigation): the service passage and the kitchens. Then run the night. Once, each character may call a flashback ('I already bribed the lamp-boy'): it is a check at DC 10, plus 2 for each flashback already used tonight, and it costs a few coins or a favour if that makes sense.",
-   "rules": "Legwork: one DC 13 check per character. Flashbacks: once per character, DC 10 + 2 per earlier flashback. A failed flashback still happened, but went wrong: the lamp-boy took the coin and told someone. This is the only heist procedure tonight: faces on the wall (They plan the vault job with their faces on the wall) or papers (They walk into the Bone Archive with a writ) adjust it, never replace it. The lamp-boy is Ottley, nine. The first failed flashback brings him to the service door: he took the coin, told his mother, and has come to make sure they get their money's worth. Each failed flashback after that brings another of his cousins, all whispering loudly.",
+   "response": "Before the night, each character does one piece of legwork, a DC 13 check. Watch the Hushman round (Perception): the ten-minute gap, and Advantage on the first Stealth check. Drink with the clerks (Persuasion): Ansel counts the shelves at dawn, not midnight, so a swap holds until morning. Study Ansel (Insight): he is frightened, not loyal, and wants 25 gp and a promise. Copy the clerks' pass-token (Sleight of Hand): one free entry without a Disguise check. Read the Archive plans (Investigation): the service passage and the kitchens. Then run the night. Once, each character may call a flashback ('I already bribed the lamp-boy'): a check at DC 10, plus 2 for each flashback already used tonight, costing a few coins or a favour if that makes sense.",
+   "rules": "Legwork: one DC 13 check per character. Flashbacks: once per character, DC 10 + 2 per earlier flashback. A failed flashback still happened, but went wrong. This is the only heist procedure tonight: faces on the wall (They plan the vault job with their faces on the wall) or papers (They walk into the Bone Archive with a writ) adjust it, never replace it. The lamp-boy is Ottley, nine. The first failed flashback brings him to the service door: he took the coin, told his mother, and has come to make sure they get their money's worth. Each failed flashback after that brings another cousin, all whispering loudly.",
    "consequence": "The party goes in with a plan, and the players feel clever doing it.",
    "later": "S9: the same shortcuts work on a second visit with Ilam's key (A second visit to the vault with Ilam's key). S27: the grey vault under Hallowmere is the same kind of night; remind them how this one went.",
    "fallback": "If the players want to skip the planning, give them one legwork result free and go straight to the door.",
@@ -312,11 +391,11 @@
    "likelihood": "Possible",
    "why": "Calla's shelf is a puzzle, not just an alarm. The Court weighs memories by meaning, not mass, and a clever party can beat it.",
    "tells": "The party searches the HARVEST, WITHHELD shelf before lifting anything, or asks how the shelf knows.",
-   "readAloud": "Calla's Heart sits in a brass pan like a loaf on a baker's scale. Beside it hangs a second pan, empty. A line is cut along the beam: WHAT IS TAKEN MUST BE PAID. Each pan hums softly on its own note, and they are not level.",
-   "response": "The shelf weighs meaning, not weight. Searching shows the bell-pull wire without a roll, and Investigation or Arcana DC 14 shows that the pans balance by their hum, not by the scale. Anything without meaning (coins, a stone) leaves the pans uneven, and the alarm sounds. To lift the Heart quietly, put a memory of equal meaning in the empty pan as it comes out. A harvest or a gift will do: Bet's jar (OSTROW, B.) works, but then it stays here; so does the courtesy memory a character gave at the gate (it is on the next shelf, HALLOWMERE, GATE), or a character's own memory, freely poured into an empty jar (the DM chooses something real but small). Then one Dexterity (Sleight of Hand) check, DC 12, makes the swap smooth. The bell-pull never moves.",
-   "rules": "Investigation or Arcana DC 14 to understand it. Sleight of Hand DC 12 with an equal memory in the pan. A character who gives their own memory gains Heroic Inspiration. Ansel's dawn count still finds the Heart gone, so carts are searched for two days, but nobody knows faces. At the table: balance a ruler on a pencil with a cup at each end and a die in one. The player tells the memory they are pouring in, dropping one die into the empty cup for each true detail; when the cups level, roll the Sleight of Hand. If the ruler tips the wrong way, the pans clank and the bell-pull trembles: for one round nobody at the table may say a word, and whoever does sets off the alarm. The prize for a clean swap is the Heroic Inspiration above, and the memory hums faintly whenever that character passes a bell for the rest of Act II.",
+   "readAloud": "Calla's Heart sits in a brass pan like a loaf on a baker's scale. Beside it hangs a second pan, empty. Cut along the beam: WHAT IS TAKEN MUST BE PAID. Each pan hums on its own note, and they are not level.",
+   "response": "The shelf weighs meaning, not weight. Searching shows the bell-pull wire without a roll, and Investigation or Arcana DC 14 shows that the pans balance by their hum, not by the scale. Anything without meaning (coins, a stone) leaves the pans uneven, and the alarm sounds. To lift the Heart quietly, put a memory of equal meaning in the empty pan as it comes out: Bet's jar (OSTROW, B.), though then it stays here; the courtesy memory a character gave at the gate (on the next shelf, HALLOWMERE, GATE); or a character's own memory, freely poured into an empty jar (the DM chooses something real but small). Then one Sleight of Hand check, DC 12, makes the swap smooth. The bell-pull never moves.",
+   "rules": "Investigation or Arcana DC 14 to understand it. Sleight of Hand DC 12 with an equal memory in the pan. A character who gives their own memory gains Heroic Inspiration. Ansel's dawn count still finds the Heart gone, so carts are searched for two days, but nobody knows faces. At the table: balance a ruler on a pencil with a cup at each end. The player tells the memory they pour in, dropping a die in the empty cup for each true detail; when the cups level, roll. If the ruler tips the wrong way, nobody at the table may speak for one round, and whoever does sets off the alarm.",
    "consequence": "Calla's Heart leaves without an alarm, and something the party chose stays behind in its place.",
-   "later": "S9: Calla rings at Kell's Crossing (They ring Calla at Kell's Crossing). If they left Bet's jar in the pan, she can only get it back on a second visit (A second visit to the vault with Ilam's key). S28: the courtesy memory they paid with can be fetched home.",
+   "later": "S9: Calla rings at Kell's Crossing (They ring Calla at Kell's Crossing). Bet's jar, if left in the pan, comes back only on a second visit (A second visit to the vault with Ilam's key). S28: the courtesy memory they paid with can be fetched home.",
    "fallback": "If nobody solves it, the shelf works as They take Calla's Heart from HARVEST, WITHHELD says, and the alarm sounds.",
    "keywords": "puzzle, weighing shelf, calla, heart, tongue, memory, scale, alarm, swap",
    "when": [
@@ -429,7 +508,7 @@
    "tells": "The party is in the Lower Stacks with Lysse after the vault, comes back for a second night, or the Court clock reaches 3.",
    "readAloud": "The lamps on the next aisle go out one by one, as if someone were pinching them. Then a soft clatter of hooks on brass rails, high up, and a figure in grey robes slides down a ladder without touching the rungs. “Clerk Carrow,” says the keeper. “You have been asked to come to the reading room. Bring your friends.”",
    "response": "Four Archive Keepers come through the Lower Stacks to take Lysse to the reading room, where Court Tithe-men are waiting. They fight from ladders and shelf-tops with long hooks, pulling people off balance, and they won't set anything on fire. The objective is Lysse: she moves 20 feet a round and breathes badly. The ways out are the stair up to the Sealed Stacks (the keepers never go up it) or the service passage to the kitchens. Terrain: rolling book-carts (push one 15 feet as an action; anything it hits makes a DC 12 Dexterity save or falls Prone), lecterns (half cover), and ladders on rails (a creature shoved off one falls 10 feet).",
-   "rules": "Use enc-s05-p727-act2-keepers. Book-cart: an action, 15 feet, Dexterity save DC 12 or Prone. A shove from a ladder is a 10-foot fall (1d6 Bludgeoning). The silence-stones are only in the vault, so Tonework works in the Stacks.",
+   "rules": "Use the Archive Keepers in the Lower Stacks fight card. Book-cart: an action, 15 feet, Dexterity save DC 12 or Prone. A shove from a ladder is a 10-foot fall (1d6 Bludgeoning). The silence-stones are only in the vault, so Tonework works in the Stacks.",
    "consequence": "Lysse is out, or she is in the reading room by midnight and Tithed by morning.",
    "later": "S8: if the keepers took her, mark a2_lysse=taken by hand and run The Court comes for Lysse a third time as a rescue from the Hall of Tithes. If she was saved, the Court tries again in S8.",
    "fallback": "If the party is never in the Stacks with Lysse, the keepers take her quietly and the S8 third Tithe happens on schedule.",
@@ -450,13 +529,13 @@
    "title": "The oath-hearing: three questions for Haldric",
    "style": "Roleplay",
    "likelihood": "Likely",
-   "why": "The hearing is a courtroom scene and should play like one: the party gets three questions to put to Haldric, and each one can crack him.",
+   "why": "The hearing is a courtroom scene: the party puts three questions to Haldric, and each one can crack him.",
    "tells": "Rook brings her case to the Dawn Steps and asks the party to speak for her.",
-   "readAloud": "The Dawn Steps are packed to the top: knights in white on one side, Court grey on the other, and the whole city in between. Rook stands on the lowest step and Haldric on the highest. The Abbot raises a hand. “The challenger's friends may put three questions to the challenged. He swears to answer. Let the Dawn hear it.”",
+   "readAloud": "The Dawn Steps are packed to the top: knights in white on one side, Court grey on the other, and the whole city in between. Rook stands on the lowest step and Haldric on the highest. The Abbot raises a hand. “The challenger's friends may put three questions to the challenged. Let the Dawn hear it.”",
    "response": "Run it as a tally. Each question is one check at DC 15: Intimidation, Persuasion or Deception for pressing him, or Intelligence (Investigation) for quoting documents. Questions have Advantage with Ansel's copy or the payment entry in hand, or from the character who danced with Haldric at the masque. Each success is a crack. One crack: the crowd murmurs. Two: Haldric's knights look at the floor, and two of them step down to stand behind Rook. Three: Haldric snaps and says Maudrin's name aloud: 'The Chancellor paid for my sword, because nobody else ever did.' Without the payment entry even three cracks are not proof; Haldric keeps his office, but the whole city has heard him say it.",
-   "rules": "Three questions, DC 15 each; Advantage with documents or the S4 dance. With the evidence, three cracks win (mark They present Haldric's payments at the oath-duel). Without it, mark The hearing goes ahead without proof, but two knights follow Rook from now on and Haldric's words are on record. At the table: put three candles (or dice) on the edge of the map, one per question, and light (or turn up) one for each crack. A failed question isn't silence: Haldric asks the questioner one back, and the player answers in character, honestly; the crowd cheers whichever answer was better, and a cheer for the party gives the next question Advantage. The prize: whoever lands the last crack gets the Abbot's dawn-ribbon, which gives Advantage once on a Persuasion check with any Dawn Order knight.",
+   "rules": "Three questions, DC 15 each; Advantage with documents or the S4 dance. With the evidence, three cracks win (They present Haldric's payments at the oath-duel). Without it, use (The hearing goes ahead without proof): two knights follow Rook from now on and Haldric's words are on record. At the table: one candle (or die) per question, lit or turned up for each crack. A failed question isn't silence: Haldric asks the questioner one back, and the player answers in character; if the crowd cheers the party's answer, the next question has Advantage. Whoever lands the last crack gets the Abbot's dawn-ribbon: Advantage once on a Persuasion check with any Dawn Order knight.",
    "consequence": "The hearing is won, or lost with Haldric cracked in public.",
-   "later": "S9: knights who stepped down stand aside at the Belfry stair (enc-s09-chain-room). Act V: when 'H.V.' is explained, the city remembers Haldric saying nobody else paid for him.",
+   "later": "S9: knights who stepped down stand aside at the Belfry stair (fight card: Chain-room knights). Act V: when 'H.V.' is explained, the city remembers Haldric saying nobody else paid for him.",
    "fallback": "If the party won't speak, Rook asks the questions herself, at Disadvantage.",
    "keywords": "hearing, trial, haldric, rook, dawn steps, questions, social contest, evidence",
    "when": [
@@ -501,7 +580,7 @@
    "why": "The Dawn Order's oldest law lets a champion settle an oath-hearing by steel. It is a duel with rules, not a brawl, and a very D&D answer to a hearing they can't win on paper.",
    "tells": "A character offers to fight for Rook, or the hearing is going badly and someone asks whether there is an older way.",
    "readAloud": "The Abbot looks at the book, then at you, then at the book again. “The rite of three touches,” he says, as if he had hoped nobody would ever ask. “Steel only. No Tonework, no hymn, no friend's hand. The first to be touched three times yields. The Dawn sees who is true.” Haldric unbuckles his shield and sets it down on the step. “Gladly,” he says.",
-   "response": "Use enc-s06-p727-act2-champion. A touch is any hit that deals damage. By the rite, Haldric fights without his shield and makes one attack per turn, and he can Parry only once in the whole duel. Instead of attacking, the champion may try one stunt per turn: a feint (Charisma (Deception) against his Insight +3), a bind (Strength (Athletics) DC 15) or footwork on the steps (Dexterity (Acrobatics) DC 15); a success gives Advantage on their next attack. If the champion wins, Haldric kneels, yields the armory and Vaer's Heart to Rook, and keeps his rank: he lost cleanly, and the Order respects that. Spells or help from anyone forfeit the rite.",
+   "response": "Use the rite of three touches fight card. A touch is any hit that deals damage. By the rite, Haldric fights without his shield and makes one attack per turn, and he can Parry only once in the whole duel. Instead of attacking, the champion may try one stunt per turn: a feint (Charisma (Deception) against his Insight +3), a bind (Strength (Athletics) DC 15) or footwork on the steps (Dexterity (Acrobatics) DC 15); a success gives Advantage on their next attack. If the champion wins, Haldric kneels, yields the armory and Vaer's Heart to Rook, and keeps his rank: he lost cleanly, and the Order respects that. Spells or help from anyone forfeit the rite.",
    "rules": "Three touches. Haldric: AC 16 without his shield, one attack per turn, Parry once. Stunts: Deception against Insight +3, Athletics DC 15 or Acrobatics DC 15 for Advantage. Mark this play if the champion wins.",
    "consequence": "Rook wins her case by steel. Haldric keeps his rank and his pride, and Vaer's Heart goes to Rook.",
    "later": "S9: Rook lends Vaer's Heart, and Haldric doesn't oppose the party at the Belfry; he may stand on the stair and watch the ringing. Act V: a Haldric who lost cleanly is easier to turn.",
@@ -548,7 +627,7 @@
    "response": "Haldric wins the hearing. He offers the champion his hand, and if they take it he says quietly, 'You fought well. Don't fight for her again.' Rook doesn't blame the champion; she blames herself for letting them. The Order backs Haldric, the Court collects its bets, and patrols tighten.",
    "rules": "Mark this play if Haldric wins. The champion has no lasting injury: under the rite, no blow is meant to kill.",
    "consequence": "Haldric is stronger than ever, and the Dawn Order will enforce a Silence Warrant if Vaer rings.",
-   "later": "S9: the chain-room knights are Haldric's men and won't stand aside for Rook (enc-s09-chain-room: Influence DC 17). Act V: Haldric remembers the champion's name.",
+   "later": "S9: the chain-room knights are Haldric's men and won't stand aside for Rook (fight card: Chain-room knights; Influence DC 17). Act V: Haldric remembers the champion's name.",
    "fallback": "",
    "keywords": "champion, duel, lost, haldric, rook, hearing",
    "when": [
@@ -749,7 +828,7 @@
    "rules": "Resolve 3, DC 15 per argument, three failures end it. Advantage as listed. Charming her ends the parley at once, and she knows.",
    "consequence": "The line stands down without a blow struck. Gaunt keeps her post and her silence.",
    "later": "S9: Gaunt is at the north gate and doesn't report them (They smuggle a Tongue or a wanted Ringer past the gate). Act IV: the Court posts her to the Tor for letting a line go soft, and a sergeant who stood down once can be asked to again.",
-   "fallback": "If the parley fails, run enc-s07-hushmen-line or The prisoner carts roll at the fifth bell.",
+   "fallback": "If the parley fails, run the Hushmen Line at the Hall of Tithes fight card or The prisoner carts roll at the fifth bell.",
    "keywords": "gaunt, parley, social contest, resolve, hushmen line, blanks, persuasion",
    "when": [
     {
@@ -809,7 +888,7 @@
    "why": "A straight fight with the line is a slog. A fight with a clock is better: three carts full of Blanks, and they roll in five rounds.",
    "tells": "The crowd scene goes wrong, the Hushmen start loading carts, or the party arrives late.",
    "readAloud": "Three carts stand at the foot of the Hall of Tithes steps, iron cages on wheels, and the Hushmen are loading them gently, almost kindly, a hand under each elbow. The Blanks go in without arguing; they don't remember why they shouldn't. A Hushman with a slate is counting heads. At the top of the steps, the clock begins to strike.",
-   "response": "Use enc-s07-p727-act2-carts. Each cart holds ten Blanks and rolls for the Belfry at the end of round 5. A cart door takes an action and Thieves' Tools DC 13 or a Strength check DC 15. Cutting the traces takes an action and no check, and then that cart can't move. The Hushmen guard the carts, not their own lives, and grapple anyone at a door. Every cart still shut at the end of round 5 goes to the Belfry cells.",
+   "response": "Use the prisoner carts fight card. Each cart holds ten Blanks and rolls for the Belfry at the end of round 5. A cart door takes an action and Thieves' Tools DC 13 or a Strength check DC 15. Cutting the traces takes an action and no check, and then that cart can't move. The Hushmen guard the carts, not their own lives, and grapple anyone at a door. Every cart still shut at the end of round 5 goes to the Belfry cells.",
    "rules": "Five rounds. Cart door: Thieves' Tools DC 13 or Strength DC 15. Cut the traces: an action. Blanks in a cart don't fight back; they wait to be told. Area spells hit the Blanks too.",
    "consequence": "Some carts are opened and some aren't. The ones that aren't fill the Belfry cells.",
    "later": "S9: every Blank taken to the Belfry is still there, and They empty the Belfry cells can get them out.",
@@ -999,7 +1078,7 @@
    "style": "Exploration",
    "likelihood": "Possible",
    "why": "The courier snatch ends with Isolde's agent running with the letter. Don't end it on one failed grab: run the chase.",
-   "tells": "Isolde's agent gets the letter and runs (enc-s08-courier-snatch).",
+   "tells": "Isolde's agent gets the letter and runs (fight card: Courier snatch).",
    "readAloud": "The agent goes up a drainpipe like a cat and is three roofs away before you reach the ladder. You can see the letter in his left hand, the blue wax bright against his glove, and he is heading for the palace bridge.",
    "response": "The agent has a 30-foot lead and five rounds to reach the palace bridge, where Hushmen wait. Each round he Dashes with Cunning Action, and the DM rolls a d6 complication for the lead pursuer: 1, a slate slide (Acrobatics DC 13); 2, a gap (Athletics DC 13, or lose 20 feet); 3, a lamplighter on a ladder (Persuasion DC 10 to make him shift, or go round); 4, a pigeon loft bursts open (Perception DC 13, or lose sight of him); 5, a washing line (a free grab at the letter, Sleight of Hand against his Dexterity); 6, a Blank who thinks you're the thief (stop, or Intimidation DC 12). Ranged attacks can bring him down (AC 15). If he drops the letter, it skitters down a gutter (Dexterity DC 12 to catch it).",
    "rules": "Five rounds, a 30-foot lead, and the agent has Cunning Action. If he is caught or downed, mark this play. If he reaches the bridge, mark Isolde's agent escapes with the letter instead.",
@@ -1256,7 +1335,7 @@
    "why": "At Court clock 6 the Court makes a major move. A clerk who has been asking too loudly is the obvious first target, and the party can stop it.",
    "tells": "The Court clock reaches 6, or the party hasn't hidden Lysse by the end of S8.",
    "readAloud": "There's a Tithe-wagon in Copper Street with its lamps lit, and a woman in a clerk's apron is being helped into the back of it, very gently. It's Lysse. She sees you and shakes her head once, hard: don't. A man in a grey coat with a ledger is writing down her name.",
-   "response": "A Tithe Collector, a Hushman Sergeant and three Hushmen are taking Lysse to the Hall of Tithes; run enc-s08-p727-act2-third-tithe. If the wagon reaches the end of Copper Street (four rounds), she is Tithed by morning: she no longer knows Edda Thorne's name, and her jar goes on the shelf. If the party stops it, she is free and has to be hidden (mark Lysse goes into hiding to write it all down instead of this play).",
+   "response": "A Tithe Collector, a Hushman Sergeant and three Hushmen are taking Lysse to the Hall of Tithes; run the third Tithe in Copper Street fight card. If the wagon reaches the end of Copper Street (four rounds), she is Tithed by morning: she no longer knows Edda Thorne's name, and her jar goes on the shelf. If the party stops it, she is free and has to be hidden (mark Lysse goes into hiding to write it all down instead of this play).",
    "rules": "Four rounds for the wagon to reach the end of the street. The Collector's ledger is an object (AC 11, HP 5); destroying it stops the Tithe. Mark this play only if Lysse is taken.",
    "consequence": "Lysse is Tithed a third time.",
    "later": "S9: her jar (CARROW, L.) is in the vault, and a second visit can fetch it (A second visit to the vault with Ilam's key); only she can open it. S28: if she is never restored, she never writes the history, and someone else has to.",
@@ -1291,7 +1370,7 @@
    "why": "Vaer's Belfry is the city prison. Everyone the party lost to the Court in Act II may be in it, and the cells sit right under the chain-room stair.",
    "tells": "The party climbs the Belfry to ring Vaer, comes to free Aurelie, or anyone they care about was taken to the Belfry in S4–S8.",
    "readAloud": "The cell floor is one long stone corridor with a row of iron doors and a single lamp. Behind the doors people are humming, each to themselves, the way people do when there is nothing else to do. At the far end a Hushman Warden sits at a table with a lead case open in front of him, and the air around him is dead flat, like cotton wool.",
-   "response": "Run enc-s09-p727-act2-belfry-cells. The Warden's exposed silence-stone covers the end of the corridor (no spells within 10 feet of him), so knocking it off its chain is the key move. The cells hold anyone the party lost in Act II (a character caught in a chase, Aurelie if she was arrested, Blanks from the carts in S7, Wren if she was handed over), plus refusers, debtors and an old Bellwright named Agnes Reach, who has been here since before Ila was born and built half the locks in the Court. Each door is Thieves' Tools DC 13, or the Warden's keys. Emptying the cells takes five minutes, and the noise wakes the knights in the chain-room above.",
+   "response": "Run the Belfry cell floor fight card. The Warden's exposed silence-stone covers the end of the corridor (no spells within 10 feet of him), so knocking it off its chain is the key move. The cells hold anyone the party lost in Act II (a character caught in a chase, Aurelie if she was arrested, Blanks from the carts in S7, Wren if she was handed over), plus refusers, debtors and an old Bellwright named Agnes Reach, who has been here since before Ila was born and built half the locks in the Court. Each door is Thieves' Tools DC 13, or the Warden's keys. Emptying the cells takes five minutes, and the noise wakes the knights in the chain-room above.",
    "rules": "The Warden's Stone (see his stat block). Doors: Thieves' Tools DC 13 or the keys. The freed need leading out: group Stealth DC 13 through the lower Belfry, or a fight at the door. If Aurelie is here, mark They free Aurelie from the Belfry as well.",
    "consequence": "The Belfry cells are empty, and every person who was in them knows who opened the doors.",
    "later": "S9: Aurelie, Wren and the others can go north or home. Act IV: the freed are a network in Hallowmere, and Agnes Reach knows the old Bellwright passages under the Court. S27: she is the Bellwright who drew the vault door (The Bellwright from Vaer's cells).",
@@ -1309,6 +1388,30 @@
    ]
   },
   {
+   "id": "p727-act2-s09-belfry-lair",
+   "sessionId": "sb-3b8d18ebd647c28a",
+   "title": "The Belfry fights back",
+   "style": "Combat",
+   "likelihood": "Possible",
+   "why": "The chain-room fight is two knights on a stair. Make the room a third side.",
+   "tells": "A fight starts in the chain-room or at the top of the stair.",
+   "readAloud": "When the first blow lands, the tower shivers, and Vaer's bell begins, very slowly, to swing.",
+   "response": "On initiative count 20 (losing ties), the Belfry does one thing, never the same twice running.",
+   "rules": "Swing: a 10-foot line through the room; DC 13 Dexterity save or 2d6 Bludgeoning and pushed 10 feet. Dust: no spells within 10 feet of the bell until the next count 20. Wind: Disadvantage on ranged attacks; at an arch, DC 12 Strength save or pushed 5 feet toward the 90-foot drop (DC 13 Dexterity to catch a chain). Breaking all three chain-stones (AC 12, 10 HP each) stops the Swing.",
+   "consequence": "The room is dangerous for everyone, knights included, which gives the party a reason to talk.",
+   "later": "Once Vaer rings (They ring Vaer), the bell hangs still.",
+   "fallback": "If nobody fights here, the bell stays still.",
+   "keywords": "lair actions, belfry, chain-room, bell, swing, silence-stone, wind, terrain",
+   "when": [
+    {
+     "flag": "bell_vaer",
+     "in": [
+      "unrung"
+     ]
+    }
+   ]
+  },
+  {
    "id": "p727-act2-s09-cole-at-gate",
    "sessionId": "sb-3b8d18ebd647c28a",
    "title": "Sergeant Cole has the north gate",
@@ -1317,8 +1420,8 @@
    "why": "How the party treated Cole's gate in S4 decides how he treats them on the way out: he pays debts, and he keeps grudges (a2_cole).",
    "tells": "The party reaches the north gate.",
    "readAloud": "Sergeant Cole has the north gate this morning, watching four of his men slit grain sacks. He sees you. He looks at your cart for a long moment.",
-   "response": "If Cole owes them (a2_cole=owes, for Oswin): he turns his back, takes out his pipe and spends a very long time lighting it. 'Oswin,' he says to the clerk beside him, 'go and count something.' One cart passes unsearched, whatever is in it. He won't do it twice, or for a Warrant-marked Ringer in plain view, because that would hang him. If anyone thanks him out loud he says, 'I didn't see you,' and means it as a warning. If he holds a grudge (a2_cole=grudge, over Quill): he puts down his tea. 'Well. Pellmoor.' He lays one gloved hand flat on their cart. 'I'll do this one.' Every check to smuggle, bluff or hide anything past him is 2 harder, and he names each trick in They smuggle a Heart or a wanted Ringer past the gate as he finds it ('Bet's flour cart is a joke, Pellmoor'). They can still get past him: the truth about Quill told plainly (Persuasion DC 17: 'Get out of my city'), a real distraction elsewhere on the gate (DC 15 for a good plan), or a fight (enc-s09-gate-sweep, with Cole as the Sergeant).",
-   "rules": "Owes: one cart passes without a check, and Cole's men take no part in enc-s09-gate-sweep. Grudge: +2 to every DC at the gate; Persuasion DC 17 with the truth; a failed check starts enc-s09-gate-sweep.",
+   "response": "If Cole owes them (a2_cole=owes, for Oswin): he turns his back, takes out his pipe and spends a very long time lighting it. 'Oswin,' he says to the clerk beside him, 'go and count something.' One cart passes unsearched, whatever is in it. He won't do it twice, or for a Warrant-marked Ringer in plain view, because that would hang him. If anyone thanks him out loud he says, 'I didn't see you,' and means it as a warning. If he holds a grudge (a2_cole=grudge, over Quill): he puts down his tea. 'Well. Pellmoor.' He lays one gloved hand flat on their cart. 'I'll do this one.' Every check to smuggle, bluff or hide anything past him is 2 harder, and he names each trick in They smuggle a Heart or a wanted Ringer past the gate as he finds it ('Bet's flour cart is a joke, Pellmoor'). They can still get past him: the truth about Quill told plainly (Persuasion DC 17: 'Get out of my city'), a real distraction elsewhere on the gate (DC 15 for a good plan), or a fight (the Gate sweep at the north gate fight card, with Cole as the Sergeant).",
+   "rules": "Owes: one cart passes without a check, and Cole's men take no part in the Gate sweep at the north gate fight card. Grudge: +2 to every DC at the gate; Persuasion DC 17 with the truth; a failed check starts the Gate sweep at the north gate fight card.",
    "consequence": "Owes: they are through, and Cole's debt is paid. Grudge: getting out costs more, because of Pellmoor.",
    "later": "Owes: back in Hallowmere in Act IV or V, Cole owes them nothing more, but remembers they were decent. Grudge: Cole is a named enemy in Hallowmere and will testify against them if they are ever tried.",
    "fallback": "",
@@ -1339,10 +1442,10 @@
    "title": "They find Nessa Harrow, as they promised Ila",
    "style": "Roleplay",
    "likelihood": "Possible",
-   "why": "In S1 a character took Ila's hand and promised to find her mother (a1_promise=mother), and Ila gave them a sealed letter she never sent. Kell's Crossing is where that letter has been going all along.",
+   "why": "In S1 a character promised Ila to find her mother, and Ila gave them a sealed letter she never sent. Kell's Crossing is where that letter has been going all along.",
    "tells": "The party reaches Kell's Crossing, or asks anyone there for Nessa Harrow.",
    "readAloud": "The woman at the well has a pilot's squint she never lost, though there's no water here worth the name. When she hears the name Harrow the bucket rope stops in her hands. “Who's asking?” Then, more quietly, as if she already knows the answer: “Which of them sent you? Tam, or the girl?”",
-   "response": "Nessa left Pellmoor when Ila was a baby and never went back. She doesn't know Tam is dead. The character who made the promise tells her, in their own words: let the player say it, and don't help. Nessa listens without crying, then asks one thing: 'Did he still hum when he rowed?' Anyone who has heard Tam (his jar, the knot-cord, the hymn's third line) can answer. Then they give her Ila's letter, wax and thumbprint. She doesn't open it in front of them. She holds it against her chest with both hands and asks about Ila instead, every small thing they know, and writes none of it down. The jar isn't needed to keep the promise; if they carry it, run They give Nessa Harrow her jar straight after. Before they leave, she asks the one who promised whether Ila still counts the people who say it will be fine. Whatever they answer, Nessa nods. \"She gets that from me. I'm at two hundred and six.\" A pause. \"You don't count. You came.\"",
+   "response": "Nessa left Pellmoor when Ila was a baby and never went back. She doesn't know Tam is dead. The character who made the promise tells her, in their own words: let the player say it, and don't help. Nessa listens without crying, then asks one thing: 'Did he still hum when he rowed?' Anyone who has heard Tam (his jar, the knot-cord, the hymn's third line) can answer. Then they give her Ila's letter. She doesn't open it in front of them; she holds it to her chest and asks about Ila instead, every small thing they know. If they carry the jar, run (They give Nessa Harrow her jar) straight after. Before they leave, she asks whether Ila still counts the people who say it will be fine. Whatever they answer, Nessa nods. \"She gets that from me. I'm at two hundred and six.\" A pause. \"You don't count. You came.\"",
    "rules": "No check. The character who promised gains Heroic Inspiration. Set the promise to Kept. If Ila is travelling with them, she stays at the end of the lane and won't come closer yet.",
    "consequence": "The promise to Ila is kept: her mother is found, and knows about Tam.",
    "later": "S28: Nessa is still at the Crossing when Ila is ready, and she has read the letter a hundred times. Act IV: a reply in a farmer's hand reaches the party through the Bellwrights, addressed to 'the one who promised'. Running gag (Ila's count): the last beat; in S28 Ila and Nessa can compare numbers.",
@@ -1364,6 +1467,77 @@
    ]
   },
   {
+   "id": "p727-act2-s09-blanks-sit-down",
+   "sessionId": "sb-3b8d18ebd647c28a",
+   "title": "The Blanks sit down at the north gate",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "The party stood with the Blanks in S7. On the last morning the Blanks stand with them, by sitting down.",
+   "tells": "The party reaches the north gate with something to smuggle, or the Gate Sweep starts.",
+   "readAloud": "A hundred Blanks come up the road quietly, with candles in jam jars. They walk into the gate square and sit down all at once, between the Hushmen and the carts, and someone starts to hum. There's no order for this.",
+   "response": "Nobody can search a cart in that, and the Hushmen won't drag Blanks away in front of the whole North Road. If the release verse was sung in S7, they hum it.",
+   "rules": "Advantage on every gate check. The Gate Sweep waits an hour. If a Blank is hurt here, the Court clock ticks by 2.",
+   "consequence": "They are through, and the Blanks are still sitting there when the Court arrives.",
+   "later": "S22: if the Blanks march, they are the Hallowmere company.",
+   "fallback": "If the party never comes to the gate, the Blanks sit anyway, and the Court notices.",
+   "keywords": "blanks, sit-down, north gate, protest, crowd, gratitude, smuggle",
+   "when": [
+    {
+     "flag": "blanks",
+     "in": [
+      "yes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p727-act2-s09-gaunt-at-gate",
+   "sessionId": "sb-3b8d18ebd647c28a",
+   "title": "Sergeant Gaunt at the north gate",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "What they did to Gaunt in S7 comes back on the last morning.",
+   "tells": "The party reaches the north gate.",
+   "readAloud": "Orla Gaunt leans on the gatehouse wall, off duty, arms folded. When she sees you, she straightens.",
+   "response": "Stood down: she looks in their cart, tells the sweep's Sergeant it's clean, and says quietly, “Tell the boy with the bird I'm sorry.” Shamed: in uniform, with two Hushmen, she follows the cart to the first empty mile and attacks; when Bloodied she pulls back (“Not here. Further north.”).",
+   "rules": "Stood down: one cart passes clean. Shamed: a Hushman Sergeant and two Hushmen, below Low for four level 4 characters. An apology that means it (Persuasion DC 18, Advantage if they kneel) ends it early.",
+   "consequence": "Gaunt pays back what she was given: silence, or a fight.",
+   "later": "Stood down: in Act IV she is on the Tor (S19B). Shamed: S15, she runs the envoy's camp; S23, she hunts them.",
+   "fallback": "If they slip past her, she is waiting in S15.",
+   "keywords": "gaunt, north gate, callback, ambush, grudge, mercy",
+   "when": [
+    {
+     "flag": "a2_gaunt",
+     "in": [
+      "stood_down",
+      "shamed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p727-dnd-s09-gate-escape",
+   "sessionId": "sb-3b8d18ebd647c28a",
+   "title": "The gates are closing: getting out of Hallowmere",
+   "style": "Exploration",
+   "likelihood": "Possible",
+   "why": "A party that stayed too many nights has the Tithe Clock nearly full and the gates closing.",
+   "tells": "The Tithe Clock is at 6 or more and the party tries to leave by the north gate.",
+   "readAloud": "The north gate's bell is muffled with a sack. Hushmen check every face against a sheaf of drawings, and the Tithe-stones in the arch have started to hum.",
+   "response": "Use the routes and checks in (They smuggle a Tongue or a wanted Ringer past the gate); don't run a second procedure. Each failed gate check also lets the Tithe-stones pull one minor memory from someone (the player chooses), and a failure that starts the Gate Sweep brings one more Hushman.",
+   "rules": "One minor memory per failed check. The Gate Sweep gains one Hushman.",
+   "consequence": "They get out with the Clock's debt paid in small things, or they fight at the gate.",
+   "later": "S10: the Clock resets after a week away.",
+   "fallback": "If they stall, the stones hum louder until they move.",
+   "keywords": "escape, gate, leave, Tithe Clock, sneak out, wall, kilns, run, Hallowmere",
+   "when": [
+    {
+     "flag": "tithe_clock",
+     "min": 6
+    }
+   ]
+  },
+  {
    "id": "p727-act2-s09-kells-defense",
    "sessionId": "sb-3b8d18ebd647c28a",
    "title": "Defend Kell's Crossing from the collectors",
@@ -1372,7 +1546,7 @@
    "why": "After Calla rings, the Court's collectors raid the Crossing for the harvest. Preparation, objectives and waves make the right finale for Act II.",
    "tells": "Calla has rung and the party stays at the Crossing, or the innkeeper begs them to.",
    "readAloud": "The fields are green, a green nobody here has seen in seventy years, and children are running through the wheat, shouting at it. At noon a boy comes down the road at a run. “Wagons,” he says. “Grey wagons. Six of them. And men with ledgers.”",
-   "response": "The party has two hours before the collectors arrive. Run the preparation as a skill challenge, one job per character at DC 13: barricade the Granary lane (Athletics), hide the grain in the kilns (Stealth or Sleight of Hand), rouse the Crossing (Persuasion, with Advantage if Bet or Nessa is with them), dig a ditch or set a snare in the road (Survival or Thieves' Tools), or scout the wagons (Perception: the collectors' power is in their ledgers). Each success removes one Hushman from the second wave or gives the party a ready position. Then run enc-s09-p727-act2-kells-collectors in two waves. The collectors want to load the grain and take the Heart, not to kill.",
+   "response": "The party has two hours before the collectors arrive. Run the preparation as a skill challenge, one job per character at DC 13: barricade the Granary lane (Athletics), hide the grain in the kilns (Stealth or Sleight of Hand), rouse the Crossing (Persuasion, with Advantage if Bet or Nessa is with them), dig a ditch or set a snare in the road (Survival or Thieves' Tools), or scout the wagons (Perception: the collectors' power is in their ledgers). Each success removes one Hushman from the second wave or gives the party a ready position. Then run the collectors at Kell's Crossing fight card in two waves. The collectors want to load the grain and take the Heart, not to kill.",
    "rules": "Skill challenge: one DC 13 check per character. Each success: one fewer Hushman, a barricade (half cover and Difficult Terrain), or a hidden grain-store. Objectives in the fight: three grain-stores (2 rounds each to load), the Granary door, and the Heart if it was left in the frame.",
    "consequence": "The harvest stays at the Crossing, and Kell's Crossing knows who stood for it.",
    "later": "Act III: the North Road has a friendly town on it, with bread. S22: Kell's Crossing sends a wagon company. S28: the Crossing holds a feast.",
@@ -1629,7 +1803,7 @@
    "response": "Nessa remembers the day Ila was born: Tam's hands shaking as he held her, the rain on the Old Shore roof. She sits down in the ash and laughs until she cries. If the promise to Ila is still open (a1_promise=mother), run They find Nessa Harrow, as they promised Ila first. If the party also carries Tam's blue jar, she holds it to her ear and hears him humming Ossa's hymn and counting the channel markers, and says, 'That's him. That's his rowing voice'; the jar fades a step. She asks where Ila is. If Ila is with the party, Ila stays at the edge of the field and doesn't come closer. 'Not yet,' she says. 'When this is done. When I've done something he'd be proud of.' Don't push past that.",
    "rules": "No check. Only Nessa can open her jar. The character who gives it to her gains Heroic Inspiration.",
    "consequence": "Nessa has her daughter's birth back, and knows her daughter is alive and close.",
-   "later": "S28: Ila meets her mother (Ila meets her mother), and Nessa already knows her face. Tam's jar sits on Nessa's mantel.",
+   "later": "S28: Ila goes north to her mother (Ila goes north), and Nessa already knows her face. Tam's jar sits on Nessa's mantel.",
    "fallback": "",
    "keywords": "nessa, harrow, jar, ila, birth, tam, mother, grief, joy, kell's crossing",
    "when": [
@@ -1644,6 +1818,36 @@
     {
      "flag": "a2_harrow",
      "set": "given"
+    }
+   ]
+  },
+  {
+   "id": "p727-act2-s09-aurelie-blesses-harvest",
+   "sessionId": "sb-3b8d18ebd647c28a",
+   "title": "Aurelie sings over the first harvest",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "Aurelie came to bring a dawn. Let her see what a bell does for people hungry for seventy years.",
+   "tells": "Calla rings with Aurelie at Kell's Crossing.",
+   "readAloud": "Sister Aurelie kneels in the first green row and sings a harvest hymn of Lathander's. Halfway through, the innkeeper's children sing it back, wrong, with Corvanese words to a Faerûnian tune. She laughs, loses her place, and keeps going.",
+   "response": "The hymn has no power here, and that isn't the point. From now on the Dawn Mission speaks of the Bellfolk as a people, not a field for converts. She asks the party to carry a sheaf of the first wheat to Strangers' Row.",
+   "rules": "No check. A character who sings with her gains Heroic Inspiration.",
+   "consequence": "The Dawn Mission is Corvane's friend now, not its missionary.",
+   "later": "S22: the Dawn Mission comes as allies for Corvane's sake. S28: the tune is the Crossing's harvest song.",
+   "fallback": "If the moment passes, she sings it alone at dusk.",
+   "keywords": "aurelie, harvest, blessing, hymn, dawn mission, stormborn, kell's crossing, joy",
+   "when": [
+    {
+     "flag": "aurelie",
+     "in": [
+      "ally"
+     ]
+    },
+    {
+     "flag": "bell_calla",
+     "in": [
+      "rung"
+     ]
     }
    ]
   },

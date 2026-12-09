@@ -11,7 +11,7 @@
    "response": "Let them plan; good plans get a real chance. Use the Strike (S23) or summit (S24) forces scaled to where she is. She has allies, a favor she may be owed, and a retreat, but she can die. Foreshadow her successor with a rumour: her cousin Tristan Vesk has been writing quietly to the Court's council.",
    "rules": "Use the Maudrin Vesk stat block (CR 8) plus her guards; calculate the 2024 budget in Foresight. Her Silence-Stone Gloves impose Disadvantage on one spell attack within 10 feet each round.",
    "consequence": "She is dead. The Court splinters and Hallowmere's factions fight each other; the party is hunted by both sides. Tristan Vesk takes the chair and the Key.",
-   "later": "S22: Tristan marches in her place (Why Maudrin leaves Hallowmere now). S23: the Strike with Tristan (enc-s23-strike-tristan). Anytime: he offers a deal for the Key (They bargain with Chancellor Tristan).",
+   "later": "S22: Tristan marches in her place (Why Maudrin leaves Hallowmere now). S23: the Strike with Tristan (fight card: The Strike (Tristan's column)). Anytime: he offers a deal for the Key (They bargain with Chancellor Tristan).",
    "fallback": "If the attempt stalls, Haldric's knights arrive and offer the party a clean surrender instead of a death.",
    "keywords": "kill, assassinate, murder, maudrin, chancellor, attack her, poison, crossbow",
    "when": [

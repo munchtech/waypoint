@@ -6,7 +6,7 @@
 
 ### Before you start (Session 16B)
 
-**Level:** four characters at level 7. **New pages for tonight (7.27):** Bree Garrow · Warden Thale · Act IV Battles and Set Pieces.
+**Level:** four characters at level 7. **New pages for tonight:** Bree Garrow · Warden Thale · Act IV Battles and Set Pieces. **Growth:** Act IV's ladder step is Cost, and its reward is [a blessing for what they gave up](play:p728-dnd-any-arc-blessing). [The Sleeper's Torc](play:s16b-treasure-sleepers-torc) is a growing item, Grey tonight: its wearer [rests on the Tor](play:s16b-rest-on-tor) without the Hush.
 
 **Check the world state first.** Five facts change tonight:
 - **The route.** Mark **Vael Tor first** (B). You'll run 16B, 17B, 18B and 19B; Brassfall comes later, shorter, in Sessions 20 and 21.
@@ -19,7 +19,7 @@
 
 **Your goals tonight:**
 - Make the players want to whisper.
-- Show them the Hall, and let them count the beds. New in 7.27: at dusk [a rider on a bronze horse](play:p727-act4-s16b-girl-on-the-bronze-horse) brings a sleepless boy up the hill (the other road, come to them); if they learned Maren Talla's second verse, [the rising note](play:p727-act4-s16b-rising-note) wakes instead of lulls; and in the night fight the ring of stones takes lair actions (see the fight notes).
+- Show them the Hall, and let them count the beds. At dusk [a rider on a bronze horse](play:p727-act4-s16b-girl-on-the-bronze-horse) brings a sleepless boy up the hill (the other road, come to them); if they learned Maren Talla's second verse, [the rising note](play:p727-act4-s16b-rising-note) wakes instead of lulls; and in the night fight the ring of stones takes lair actions (see the fight notes).
 - Let someone buy Mirel's Heart with a dream, or not.
 - End on the question: **"Whose fear walked out of the dark?"** Then stop.
 

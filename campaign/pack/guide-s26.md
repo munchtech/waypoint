@@ -6,7 +6,7 @@
 
 ### Before you start (Session 26)
 
-**Level:** four characters at level 11. **New pages for tonight (7.27):** The Road Up and the Hush Shrine, as Lairs · Boss Fights · Finale Ledger: Who Comes Back.
+**Level:** four characters at level 11. **New pages for tonight:** The Road Up and the Hush Shrine, as Lairs · Boss Fights · Finale Ledger: Who Comes Back. **Growth:** the older self from Session 11 says one line about who the character became, and the player writes it down: their Become answer in draft ([The party stands at the bell with the Key](play:s26-the-choice), or [with empty hands](play:s26-winter-figure-empty-hands)).
 
 **Check the world state first.**
 - **Who's got the Key?** This is the whole night. **Maudrin:** run Scenes 1, 2, 4 and 5. **The party:** Scene 2 is a page long. **The Court, sealed away:** they're not here; run [the rescue chapter](play:s27-rescue-chapter) instead.

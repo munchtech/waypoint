@@ -79,7 +79,7 @@
    "readAloud": "\"I'm not your enemy. I'm the last person in Corvane who understands what the silence costs. Four centuries of Tithes. Blanks. Children who forget their mothers. And you want to wake the thing that holds it all together? You're mad, or you're brave. I've never been able to tell the difference.\"",
    "response": "Let her make her case honestly: she has kept the lullaby steady for thirty-eight years by keeping the truth from everyone. She will agree to a seal if she thinks the party won't strike. Her Final Offer (H-26): everything they want, all of it already Tithed and in her vault. She can be persuaded to surrender, or to come down the stairs as a witness; her voice-for-the-Seventh offer (Maudrin offers to be the Seventh's voice) is the only way she ever pays the Great Toll. *Before she begins:* a Hushman unfolds a camp stool on the summit for her. She had it carried all the way up the Tor. She looks at the party, then at the stool, and apologises that there is only the one.",
    "rules": "Influence (Persuasion) to stand her down: DC 20 (her Intelligence as the Keeper), or 18 if she hasn't got the Key; no roll if the party holds the Key and offers a seal. Her ledger can change it (Maudrin reads them their account). Insight DC 15: she believes every word.",
-   "consequence": "A truce at the summit, on terms.",
+   "consequence": "A truce at the summit, on terms. **Growth:** before she answers, Maudrin opens her ledger at one character's first page and reads what her clerks wrote when they first crossed the Court. She looks up. “That isn't you any more, is it?” Ask the player what the page should say now, and write it down: it's the first draft of their Become line (Growing Your Characters).",
    "later": "S26: she may stand beside the bell weeping rather than fighting. S27: she can argue for her vision with Oum but never decides for the table.",
    "fallback": "If talk breaks down, she retreats down the stairs rather than fight a party that holds the Key.",
    "keywords": "talk, negotiate, maudrin, persuade, surrender, final offer, parley",
@@ -105,7 +105,7 @@
    "response": "A creature reduced to 0 HP by a melee attack can be knocked out instead of killed (2024). Bound, she talks: the diary, the Key, the lullaby. Her Hushmen surrender if she orders it. Haldric, if present and told she is his mother, takes her into custody himself. The Key is in the case at her chest; the party takes it.",
    "rules": "Non-lethal: declare when the melee attack drops her to 0 HP.",
    "consequence": "Maudrin is a prisoner; the Court is leaderless.",
-   "later": "S28: her fate is the party's to decide: trial, exile, or Tithe by her own office (Maudrin is tried). Tristan Vesk moves to fill her chair (They decide who rules the Ninefold Shore).",
+   "later": "S28: her fate is the party's to decide: trial, exile, or Tithe by her own office (Maudrin is tried). Tristan Vesk moves to fill her chair (Tristan takes the chair).",
    "fallback": "If the binding drags, Maudrin holds out her own wrists and tells them where the silence-stone cuffs are kept.",
    "keywords": "capture, knock out, non-lethal, prisoner, arrest maudrin, spare",
    "effects": [
@@ -140,7 +140,7 @@
    "response": "She dies. The Key is on her body (the party takes it). Her Hushmen scatter or surrender. If Haldric is present and knew she was his mother, he chooses what to do with her body; his fate follows play.",
    "rules": "",
    "consequence": "The Chancellor is dead; the Key is free.",
-   "later": "S28: Tristan Vesk becomes Chancellor and wants the Key (They decide who rules the Ninefold Shore). Haldric finds the letters in her case (They find Maudrin's letters in the Key's case).",
+   "later": "S28: Tristan Vesk becomes Chancellor and wants the Key (Tristan takes the chair). Haldric finds the letters in her case (They find Maudrin's letters in the Key's case).",
    "fallback": "If the table goes quiet afterwards, her Hushmen kneel one by one and wait to be told what to do.",
    "keywords": "kill maudrin, death, execute, finish her, dead",
    "effects": [
@@ -205,8 +205,8 @@
    "readAloud": "The stairs go on for a long time. Each step has a memory carved into it, worn smooth by the feet of those who came to listen. Some are your memories. Some are strangers'. You hear a child laughing, a bell tolling, a man telling a joke to someone who isn't there.",
    "response": "Disclose the full price at the first step: the first nineteen steps cost nothing; every full twenty costs one memory; each descender makes one DC 13 Wisdom save the first time they reach step 20, once per character for the whole campaign (earlier visits count). On a failure their total across the whole campaign is capped at five memories, on a success at two. A character who paid part of it at the S18B visit pays only what remains. Players may turn back. Each names their losses briefly, or keeps a private list and shares one. Losses are recollections, never class features, player knowledge or control of the character. Never make an absent player's character pay.",
    "rules": "DC 13 Wisdom saving throw at step 20. Record each loss as Stairs in the Memory ledger. The dead pay nothing.",
-   "consequence": "The descenders reach Ysh, lighter.",
-   "later": "S26: who stands at the bell is who paid the stairs. These losses are not Tolls and are not refunded by any ending. Allies who paid carry it in their epilogue (Sleep, dreams and the Sleeping Hall).",
+   "consequence": "The descenders reach Ysh, lighter. **Growth:** halfway down, each character finds a step carved with their own Want from Act I: the thing they wanted, and who taught them to want it. Ask the player what they'd say to that self now, in one line, and write it beside the Want in their Roster notes.",
+   "later": "S26: who stands at the bell is who paid the stairs. These losses are not Tolls and are not refunded by any ending. Allies who paid carry it in their epilogue (Those who paid the stairs). At step 20 the Quarry-Master's Amulet wakes to Set (Treasure: the Mother Seam).",
    "fallback": "If the price stops the table cold, offer the foundry chute.",
    "keywords": "stairs, descend, hush, memories, cost, walk down, hundred steps"
   },
@@ -244,7 +244,7 @@
    "response": "Let the allies choose in character. Those who stay hold the summit. Those who go pay the stairs like anyone else. Never make an absent player's character pay. Children (Jonah, Ila, Bet) are never asked to descend by an NPC and never go; they wait above with a trusted adult, and a player may not send them down. Ila is in Pellmoor unless the table brought her. If Ilam stays, he presses Jonah's wooden bird into one character's hand to carry down for luck. “It's an owl now,” he says. “It was a heron on Tuesday.” Jonah, from behind his legs: “It's a heron.”",
    "rules": "",
    "consequence": "The party knows who is with them all the way down.",
-   "later": "S28: an ally who paid the stairs carries it in their epilogue (Sleep, dreams and the Sleeping Hall).",
+   "later": "S28: an ally who paid the stairs carries it in their epilogue (Those who paid the stairs).",
    "fallback": "If the choosing drags, each ally gives one line, staying or going, and the descent begins.",
    "keywords": "allies, refuse, stay behind, ila, ilam, rook, yenna, go down, companions"
   },
@@ -333,7 +333,7 @@
    "readAloud": "The bell is vast and blank, its surface like the face of a sleeping god. You stand before it with the Key in your hands. The lullaby is still there, very faint, asking you to be quiet. Your choice is the only one left in the world.",
    "response": "The figure from the Session 11 winter-moment stands at the bell's foot: the character, older, holding the Key, smiling. Ask that player what they feel; don't explain. Then disclose every option and its price before anyone acts (the Forecast tab lists which are open): Concord, Unbound, Second Dawn. Take a table break before an irreversible choice. Maudrin, weeping behind them, offers no resistance. *The Key is the talking stick.* Only whoever holds it may speak; everyone else listens. It grows cold and heavy in the hand, so pass it on after about a minute, or the holder's next sentence comes out hummed, to the tune of the lullaby. Whoever is holding it when the table decides speaks last, and says the last thing anyone says before it happens.",
    "rules": "Concord: seat the Key without striking, a willing Ringer accepts the Great Toll (ask in private). Unbound: strike, the striker pays all six Tolls at Ruinous weight. Second Dawn: one uninterrupted minute to seal the Key in its recess, no Toll. Talking stick: a real object passed round the table works well. Humming is not a failure, only funny.",
-   "consequence": "The campaign's ending is chosen.",
+   "consequence": "The campaign's ending is chosen. **Growth:** before the Key goes round, the older self at the bell's foot says one line to that character about who they became, and the player writes it. It's their Become answer in draft (They return to Pellmoor).",
    "later": "S27 resolves the chosen path. S28 epilogues follow the ring ledger.",
    "fallback": "If the table can't agree, they may postpone: leave with the Key, unsealed, and keep adventuring.",
    "keywords": "choice, key, bell, ysh, ending, decide, seventh, final choice , talking stick, pass the key, hum, last word",
@@ -489,7 +489,7 @@
    "why": "It costs no Toll and keeps every bell they rang.",
    "tells": "Players ask what sealing does and whether it keeps the bells they rang.",
    "readAloud": "You seal the Key into the Hush, unstruck, and the lullaby steadies. Above ground, the bells you rang are still ringing in the world. They are not enough to save everything, but they are enough to begin.",
-   "response": "One minute at the shrine's sealing recess, with one character using their action each turn; in a fight, use the sealing-minute count (Holding the sealing minute). It stabilises only the domains whose bells were rung: name each one from the ring ledger. Unrung domains keep their afflictions. With no bell rung it is a stalemate: say so before they choose it. If Mirel was never rung, the Last Fear comes (The Last Fear at the seal); the seven Sleepless alone (enc-s27-seal-minute) are the lighter version. It's the same count either way. Releasing the Cantor still needs the verse.",
+   "response": "One minute at the shrine's sealing recess, with one character using their action each turn; in a fight, use the sealing-minute count (Holding the sealing minute). It stabilises only the domains whose bells were rung: name each one from the ring ledger. Unrung domains keep their afflictions. With no bell rung it is a stalemate: say so before they choose it. If Mirel was never rung, the Last Fear comes (The Last Fear at the seal); the seven Sleepless alone (fight card: The Sleepless gather during the sealing minute) are the lighter version. It's the same count either way. Releasing the Cantor still needs the verse.",
    "rules": "In a fight, use the sealing-minute count (Holding the sealing minute). With no fight, it's simply a minute.",
    "consequence": "Partial restoration. Oum sleeps on.",
    "later": "S28 epilogues name only what was earned. Dreams return (Dreams return).",
@@ -633,14 +633,14 @@
    "style": "Roleplay",
    "likelihood": "Likely",
    "why": "The story began on a dock with a girl and a humming bundle.",
-   "tells": "Players ask what became of Ila and Mother Sallow, ask after Eld, Ansel or home, or reach the oldest dock.",
+   "tells": "Players ask what became of Ila and Mother Sallow, or reach the oldest dock.",
    "readAloud": "The Mere is so still the ships look painted on it, as always. On the oldest dock, a young woman in a ferry coat that finally fits her is counting the masts.",
-   "response": "Two NPC scenes and a closing question. Ila (if not Tithed; the ila flag tells you) keeps the ledger and may become the ferry-folk's Ringer; Mother Sallow reads Davin's name aloud at last if Ossa rang. *Pellmoor, by its state:* whole, nothing has changed, the party has, and Sallow notices; changed, the chapel boards come down today, whoever holds the bell-rope ties it back on, and the bell rings for the first time since the siege; evacuated, the Old Shore people come home in Brannagh's boats, and the party is asked to carry the first box up the dock. If the Chapel-House is theirs, its last Bastion turn (Coming home to the Chapel-House) happens here too. *Brother Eld:* if he's still at the chapel, he confesses or leaves. If he fled to the ash fields at Kell's Crossing, a letter waits at the chapel: the missing page, and under it, in a hand that shakes, every name he ever sold to the Court and where they are now. The last line is “I am still too much of a coward to bring this.” If he's dead, Mother Sallow has written him into her book of names in the same ink as everyone else: “He's a name like anyone.” *Ansel:* retires to the coast. If he died, someone has dusted his shelf in the palace vault every morning, and nobody will say who: his spectacles, folded, and a card in careful handwriting, “Counted.” If the party carried his route-book, they can put it back. *Tobias Quill* is Tithed by his own office, or is a friend; a friend hands them Form Sixty, Notice of Retirement, already stamped. Close on: \"Who keeps the ledger now?\"",
-   "rules": "No roll. Reading Eld's list aloud at the dock counts as his confession for anyone keeping score.",
-   "consequence": "Act I's threads close: Pellmoor, Eld, Ansel and the ledger.",
-   "later": "The end of Pellmoor's, Eld's and Ansel's threads.",
-   "fallback": "If the scenes drag, Ila closes the ledger and asks the closing question herself. If nobody asks for Eld, Sallow brings him up herself.",
-   "keywords": "pellmoor, return, ila, mother sallow, epilogue, ledger, home , eld, confession, page, kell's crossing, ansel, shelf, spectacles, counted, route-book, chapel, siege, evacuated, old shore, quill, form",
+   "response": "Two NPC scenes and a closing question. Ila (if not Tithed; the ila flag tells you) keeps the ledger and may become the ferry-folk's Ringer; Mother Sallow reads Davin's name aloud at last if Ossa rang. If Brother Eld is still at the chapel, he confesses or leaves. Ansel, if he lives, retires to the coast. *Tobias Quill* is Tithed by his own office, or is a friend; a friend hands them Form Sixty, Notice of Retirement, already stamped. Pellmoor itself, Eld's page and Ansel's shelf have their own cards, and only the true ones show. Close on: \"Who keeps the ledger now?\"",
+   "rules": "No roll. A Title gives Advantage on Charisma checks with anyone who knows the story, and once per Long Rest the character can say it to make a crowd of commoners stop and listen (Growing Your Characters).",
+   "consequence": "Act I's threads close. **Growth:** before she closes the ledger, Ila writes each character into it by name and Title. Offer each player three Titles built from their beats, one of them the deed-name the allies shouted at the Strike; they choose. Then Ila asks the Become question: \"Who are you now, in one line?\" Write the answer down word for word: it's read aloud in the epilogue (Finale Ledger: Who Comes Back).",
+   "later": "The Title is theirs from now on: the ferry-folk use it before the party has left the dock. The end of the ledger's thread.",
+   "fallback": "If the scenes drag, Ila closes the ledger and asks the closing question herself.",
+   "keywords": "ledger, pellmoor, ila, sallow, quill, ending, epilogue, title, become, growing your characters",
    "when": [
     {
      "flag": "oum",
@@ -655,6 +655,84 @@
      ]
     }
    ]
+  },
+  {
+   "id": "p727-act5-s28-pellmoor",
+   "sessionId": "sb-5c4fc37d597122e9",
+   "title": "Pellmoor, home",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "Pellmoor is where they came in, and Session 4 decided what it is now.",
+   "tells": "Scene 2, on the walk down to the oldest dock.",
+   "readAloud": "Pellmoor is where you left it, and not quite the same.",
+   "response": "By Pellmoor's state. *Whole:* nothing has changed, and the party has, and Sallow notices. *Changed:* the chapel boards come down today; whoever holds the bell-rope ties it back on, and the bell rings for the first time since the siege. *Evacuated:* the Old Shore people are coming home in Brannagh's boats, and the party is asked to carry the first box up the dock. Run it once, on the way to the ledger (They return to Pellmoor). If the Chapel-House is theirs, its last Bastion turn (Coming home to the Chapel-House) happens here too.",
+   "rules": "No roll.",
+   "consequence": "Home, as they left it.",
+   "later": "The end of Pellmoor's thread.",
+   "fallback": "If the scene drags, Ila asks the closing question early.",
+   "keywords": "pellmoor, home, chapel, bell-rope, old shore, brannagh, epilogue",
+   "when": [
+    {
+     "flag": "pellmoor",
+     "in": [
+      "whole",
+      "changed",
+      "evacuated"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s28-eld-page",
+   "sessionId": "sb-5c4fc37d597122e9",
+   "title": "Brother Eld's page, without Eld",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "Brother Eld fled to the ash fields at Kell's Crossing, or died.",
+   "tells": "Someone asks after Eld at the oldest dock.",
+   "readAloud": "There's a letter for you at the chapel, from the ash fields at Kell's Crossing. It isn't really a letter. It's the missing page, and under it a list in a hand that shakes: every name he ever sold to the Court, and beside each one, where they are now.",
+   "response": "If Eld is *gone*: the list is his confession, sent instead of himself; the last line is “I am still too much of a coward to bring this.” If Eld is *dead*: there's no letter; Mother Sallow has written him into her book of names in the same ink as everyone else. “He's a name like anyone.”",
+   "rules": "No roll. Reading the list aloud at the dock counts as Eld's confession for anyone keeping score.",
+   "consequence": "Act I's first betrayal closes.",
+   "later": "The end of Eld's thread.",
+   "fallback": "If nobody asks for Eld, Sallow brings it up herself.",
+   "keywords": "eld, page, letter, confession, kell's crossing, sallow, epilogue",
+   "when": [
+    {
+     "flag": "eld",
+     "in": [
+      "gone",
+      "dead"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s28-ansel-shelf",
+   "sessionId": "sb-5c4fc37d597122e9",
+   "title": "Ansel's shelf",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "Ansel Quay, the vault steward, died in Session 5.",
+   "tells": "Scene 1, in the palace vault.",
+   "readAloud": "In the palace vault someone has been dusting Ansel Quay's shelf every morning. Nobody will say who. There's a pair of spectacles on it, folded, and a card in careful handwriting: “Counted.”",
+   "response": "If the party carried his route-book, they can put it back on the shelf. Nobody asks them to.",
+   "rules": "No roll.",
+   "consequence": "The steward is counted too.",
+   "later": "The end of Ansel's thread.",
+   "fallback": "If nobody stops, the spectacles are still there next year.",
+   "keywords": "ansel, shelf, spectacles, counted, vault, route-book, epilogue",
+   "when": [
+    {
+     "flag": "ansel",
+     "in": [
+      "dead"
+     ]
+    }
+   ],
+   "effects": []
   },
   {
    "id": "s28-new-world",
@@ -702,12 +780,12 @@
    "why": "With Maudrin gone or beaten, the Court, the Dawn Order and the Ironhorn all move.",
    "tells": "Players ask what happens in Hallowmere.",
    "readAloud": "Hallowmere’s terraces are full of people looking up, waiting to be told who speaks for them now.",
-   "response": "Rook (if she won the duel and lives) leads a restored Dawn Order; Tristan Vesk wants the Chancellor's chair; Kessa, if alive, wants the Tithe-taxes ended on the steppe. The party's allies and promises decide who gets the party's backing. *If Maudrin is gone,* Tristan sits in the chair a little too carefully. He bargains with whoever holds the Key, keeps the Court running and changes as little as he can; ask the party what he offers them, and whether they take it. *If Lysse Carrow was restored or hid,* she stands at the front with a stack of paper tied in string before anybody votes: “The Court Tithed it from me twice. Then I hid. So this is the third draft.” She reads the first page of her true history of the Quiet Night. Close on: \"Who will rule the Ninefold Shore?\" If the party backs a claimant, run (The shore seats their claimant) with the Claim clock full, or (The chair is still contested).",
-   "rules": "Lysse reads one paragraph about each character (write them from the session log), and anyone the party wronged gets a line too. After this the Ledger can't be rewritten quietly: the new order starts with a public history.",
+   "response": "Rook (if she won the duel and lives) leads a restored Dawn Order; Tristan Vesk wants the Chancellor's chair; Kessa, if alive, wants the Tithe-taxes ended on the steppe. The party's allies and promises decide who gets the party's backing. Close on: \"Who will rule the Ninefold Shore?\" If the party backs a claimant, run (The shore seats their claimant) with the Claim clock full, or (The chair is still contested).",
+   "rules": "No roll. Tristan's bid and Lysse's history have their own cards, and only the true ones show.",
    "consequence": "The Ninefold Shore has new rulers, chosen with the party’s weight behind someone.",
-   "later": "Write Lysse's first page, and who sits in the chair, into the epilogue.",
-   "fallback": "If the table can't agree, the claimants ask for one word of support each, and whoever gets the most goes forward. If Tristan's chair doesn't interest them, his first decree is read in the market and nobody listens.",
-   "keywords": "rule, court, chancellor, tristan, rook, kessa, hallowmere, future, government , chair, lysse carrow, true history, quiet night, read aloud",
+   "later": "Write who sits in the chair into the epilogue.",
+   "fallback": "If the table can't agree, the claimants ask for one word of support each, and whoever gets the most goes forward.",
+   "keywords": "rule, ninefold shore, hallowmere, rook, tristan, kessa, claimant, chair, epilogue",
    "when": [
     {
      "flag": "resistance",
@@ -724,20 +802,48 @@
    ]
   },
   {
+   "id": "s28-tristan-chair",
+   "sessionId": "sb-5c4fc37d597122e9",
+   "title": "Tristan takes the chair",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "With Maudrin gone, the Chancellor's chair is empty, and Tristan Vesk wants it.",
+   "tells": "Maudrin is gone, and the talk turns to who rules (They decide who rules the Ninefold Shore).",
+   "readAloud": "Tristan Vesk sits in the chair a little too carefully.",
+   "response": "He bargains with whoever holds the Key. He keeps the Court running and changes as little as he can. Ask the party what he offers them, and whether they take it.",
+   "rules": "No roll. If the party backs another claimant, he asks for a seat beside them instead, and means it.",
+   "consequence": "Tristan rules, or sits one chair down from whoever does.",
+   "later": "Write his first decree into the epilogue.",
+   "fallback": "If the table doesn't care, Tristan's first decree is read in the market and nobody listens.",
+   "keywords": "tristan, chair, chancellor, court, maudrin gone, epilogue",
+   "when": [
+    {
+     "flag": "maudrin",
+     "in": [
+      "captured",
+      "dead",
+      "exiled",
+      "voice"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
    "id": "s28-return-jars",
    "sessionId": "sb-5c4fc37d597122e9",
    "title": "They return the Tithed memories",
    "style": "Roleplay",
    "likelihood": "Likely",
    "why": "With the Court broken, the vault of jars can finally be opened by their owners.",
-   "tells": "Players ask about the Blanks, Lysse, Bet, Tessa or Mother Sallow's wedding day, or about the grey vault.",
+   "tells": "Players ask about the Blanks, Lysse, Bet or Mother Sallow's wedding day, or about the grey vault.",
    "readAloud": "Bet Ostrow opens a small labelled jar in the grey vault, and smells bread, and finally knows why she has cried at that smell for seventy years.",
-   "response": "Owners who open their own jars get their memories back whole. Jonah remembers his mother's face if she is found; Lysse recovers what was filed under other names; Mother Sallow gets her wedding day back. Jars shipped abroad by the Coster are a thread for another day. A jar smashed or burned in Act III cannot be returned (The smashed jars). *Tessa Caddock (rescued):* she's twelve now and taller than her mother, and in the queue she holds Wren's hand without seeming to notice. Her torn sleeve has been sewn back on in bright red thread, so everyone can see where it was. Her jar is on the shelf, and only she can open it; ask the table whether she does. *On the Old Shore:* a woman stands in the shallows with an open jar, laughing and crying at once. “My wedding. I'd forgotten it rained.” The Blanks at the Chapel-House get theirs back first, and each finds a party member and tells them one thing they remember now. Memories the party sold in Pellmoor were never Tithed, so they don't come back: say so, gently. *Afterwards:* the grey vault is a very large room with forty thousand empty shelves, a chair propping the door, and Lysse Carrow in the chair asking what it's for now. Offer it to the party as a Bastion.",
-   "rules": "No roll: nobody can open a jar for somebody else. The empty vault as a Bastion (2024 rules): the party chooses special facilities at the number their level allows (an Archive, a Library, a Sanctuary or a Storehouse fit); Lysse, Bet or a freed Hushman can be its first hireling; a Bastion turn every 7 days of downtime, one order per facility per turn.",
+   "response": "Owners who open their own jars get their memories back whole. Jonah remembers his mother's face if she is found; Lysse recovers what was filed under other names; Mother Sallow gets her wedding day back. *On the Old Shore:* a woman stands in the shallows with an open jar, laughing and crying at once. “My wedding. I'd forgotten it rained.” The Blanks at the Chapel-House get theirs back first, and each finds a party member and tells them one thing they remember now. Memories the party sold in Pellmoor were never Tithed, so they don't come back: say so, gently. Jars shipped abroad by the Coster are a thread for another day. A jar smashed or burned in Act III cannot be returned (The smashed jars). Tessa's jar and the empty vault have their own cards.",
+   "rules": "No roll: nobody can open a jar for somebody else.",
    "consequence": "The Tithe is undone, one jar at a time.",
-   "later": "A hook for a next campaign: what the party does with a building full of empty shelves.",
-   "fallback": "If the returns drag, cover them in one line each and end on Mother Sallow opening hers. If nobody wants the vault, Lysse turns it into a school and sends them the bill.",
-   "keywords": "jars, tithe, return memories, blanks, vault, restore, bet, lysse, jonah , tessa, wren, sleeve, old shore, wedding, chapel-house, bastion, empty shelves",
+   "later": "When the last jar has gone home, the vault is empty (The grey vault, empty (a Bastion)).",
+   "fallback": "If the returns drag, cover them in one line each and end on Mother Sallow opening hers.",
+   "keywords": "jars, memories, tithe, return, vault, blanks, old shore, sallow, lysse, bet",
    "when": [
     {
      "flag": "jars",
@@ -773,6 +879,56 @@
      "set": "returned"
     }
    ]
+  },
+  {
+   "id": "p727-act5-s28-tessa",
+   "sessionId": "sb-5c4fc37d597122e9",
+   "title": "Tessa's sleeve",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "They got Tessa Caddock out, and she's grown.",
+   "tells": "The jar queue at the grey vault.",
+   "readAloud": "Tessa Caddock is twelve now and taller than her mother, and in the jar queue she holds Wren's hand without seeming to notice. Her sleeve, the one torn on the night you got her out, has been sewn back on in bright red thread, so everyone can see where it was.",
+   "response": "The Court Tithed a memory from her in custody, and her jar is on the shelf. Only she can open it. Ask the table whether she does. Wren asks the party to stand with them while she decides.",
+   "rules": "No roll: nobody can open a jar for somebody else.",
+   "consequence": "A rescued child, choosing for herself.",
+   "later": "The end of Tessa's thread.",
+   "fallback": "If the table can't decide, Tessa puts the jar in her pocket for later.",
+   "keywords": "tessa, wren, sleeve, red thread, jar, queue, epilogue",
+   "when": [
+    {
+     "flag": "tessa",
+     "in": [
+      "rescued"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s28-empty-shelves",
+   "sessionId": "sb-5c4fc37d597122e9",
+   "title": "The grey vault, empty (a Bastion)",
+   "style": "Exploration",
+   "likelihood": "Possible",
+   "why": "The jars went home, and the Court's biggest room is empty.",
+   "tells": "After the jar queue, or in downtime between the epilogue evenings.",
+   "readAloud": "When the last jar has gone home, the grey vault is just a very large room with forty thousand empty shelves in it, and a chair propping the door, and Lysse Carrow sitting in the chair asking what it's for now.",
+   "response": "Offer it to the party as a Bastion: the grey vault under Hallowmere. They choose its special facilities at the number their level allows; an Archive, a Library, a Sanctuary or a Storehouse fit. Lysse, Bet or a freed Hushman can be its first hireling.",
+   "rules": "2024 Bastion rules: a Bastion turn every 7 days of downtime; one order per facility per turn.",
+   "consequence": "The Court's vault becomes something of the party's.",
+   "later": "A hook for a next campaign: what the party does with a building full of empty shelves.",
+   "fallback": "If nobody wants it, Lysse turns it into a school and sends them the bill.",
+   "keywords": "grey vault, bastion, empty shelves, lysse, hireling, facility, downtime",
+   "when": [
+    {
+     "flag": "jars",
+     "in": [
+      "returned"
+     ]
+    }
+   ],
+   "effects": []
   },
   {
    "id": "s24-letters-in-the-case",
@@ -934,7 +1090,7 @@
    "why": "He wants the Key for the Concord and does not trust the party.",
    "tells": "Corin is an enemy and the party holds the Key.",
    "readAloud": "Corin comes over the stones with two Tongue-Hounds at heel, hammer ringing. “Give me the Key. You will not do it right.”",
-   "response": "A three-sided fight: Corin wants the Key, Maudrin wants it too. Corin stops if someone tells him the Concord cost is his own name (he understands). Run enc-s24-summit-corin.",
+   "response": "A three-sided fight: Corin wants the Key, Maudrin wants it too. Corin stops if someone tells him the Concord cost is his own name (he understands). Run the fight card A three-sided fight at the summit (Corin hostile).",
    "rules": "",
    "consequence": "Corin is in the fight.",
    "later": "S26: Corin may race the party to the bell (Corin seats the Key too soon).",
@@ -1020,7 +1176,7 @@
    "why": "They joined Maudrin's column.",
    "tells": "The party marched with Maudrin.",
    "readAloud": "Maudrin stands behind you, small and grey. “Let them come.”",
-   "response": "Corin's Bellwrights and any Ironhorn hold the stones against the Court. The party fights beside Maudrin. After the fight she seals the stairs. Run enc-s24-for-the-court.",
+   "response": "Corin's Bellwrights and any Ironhorn hold the stones against the Court. The party fights beside Maudrin. After the fight she seals the stairs. Run the Corin's line at the stones fight card.",
    "rules": "",
    "consequence": "The Court holds the summit.",
    "later": "S26: help Maudrin seal (They help Maudrin seal the stairs). S27: the Empty Choir.",
@@ -1051,7 +1207,7 @@
    "why": "Maudrin is gone, but her Wardens are not.",
    "tells": "Maudrin was captured or killed.",
    "readAloud": "Tristan Vesk stands at the stones with the Wardens in a silent line. “She was wrong, and she is not here, and I am.”",
-   "response": "The Court remnant under Tristan holds the stairs. They surrender if Tristan yields or the Key is shown. Run enc-s24-remnant. This is the fight when the party has the Key; if they haven't, Tristan holds the ring instead (Tristan holds the ring of stones). For a harder night, run enc-s24-p727-tristan-stand here.",
+   "response": "The Court remnant under Tristan holds the stairs. They surrender if Tristan yields or the Key is shown. Run the Court remnant at the stones fight card. This is the fight when the party has the Key; if they haven't, Tristan holds the ring instead (Tristan holds the ring of stones). For a harder night, run the Tristan holds the ring of stones (legendary) fight card here.",
    "rules": "",
    "consequence": "The Court's remnant is broken or yields.",
    "later": "S25: the stairs. S28: Tristan's chair.",
@@ -1083,7 +1239,7 @@
    "why": "Bloodied, she heads for the bell.",
    "tells": "She is Bloodied.",
    "readAloud": "She turns and goes down, one hand on the wall, and the Hush rises to meet her.",
-   "response": "She walks, does not run. The party can pursue. Her Hushmen seal the stairs behind her (enc-s25-sealers).",
+   "response": "She walks, does not run. The party can pursue. Her Hushmen seal the stairs behind her (fight card: The Court's sealers).",
    "rules": "",
    "consequence": "She is ahead of the party.",
    "later": "S25: the stairs. S26: she is at the bell.",
@@ -1117,7 +1273,7 @@
    "response": "The shrine is reached. The Hush speaks to each in their own voice. The party can now ring or seal Ysh if they hold the Key; Maudrin may be waiting.",
    "rules": "",
    "consequence": "The shrine is reached.",
-   "later": "S26: the Seventh Bell.",
+   "later": "S26: the Seventh Bell. Here, by the bell's light, the Ringers' Mantle's bearer can stitch their own name in after the last one: it wakes to Stitched (Treasure: the first Ringers' bell-chest).",
    "fallback": "If the table doesn't know where to go, the Hush says each character's name in their own voice and the bell hums.",
    "keywords": "bottom, shrine, bell, arrive",
    "sessionId": "sb-8272ccffe0002037",
@@ -1167,7 +1323,7 @@
    "why": "Maudrin sealed the stairs behind her.",
    "tells": "She went down first.",
    "readAloud": "The stairs end in a wall of grey gloves and silence-stone.",
-   "response": "A Court company with Wardens seals the stairs: they want the party to turn back. Run enc-s25-sealers. They surrender if Maudrin is captured or the Key is shown.",
+   "response": "A Court company with Wardens seals the stairs: they want the party to turn back. Run the Court's sealers fight card. They surrender if Maudrin is captured or the Key is shown.",
    "rules": "",
    "consequence": "The sealers are broken or the party turns back.",
    "later": "S26: the bell.",
@@ -1192,7 +1348,7 @@
    "why": "Mirel was never rung.",
    "tells": "The Sleepless stir.",
    "readAloud": "On every step stands someone's fear, patient as a statue.",
-   "response": "Run enc-s25-sleepless. They dissolve if Mirel rings (there is no bell here) or if the Cult hums.",
+   "response": "Run the Sleepless on the stairs fight card. They dissolve if Mirel rings (there is no bell here) or if the Cult hums.",
    "rules": "",
    "consequence": "The Sleepless are dealt with or avoided.",
    "later": "S27: they gather again during the sealing minute.",
@@ -1476,7 +1632,7 @@
    "readAloud": "At the foot of the bell stands one of you, older, with open hands and no Key, waiting.",
    "response": "Ask that player what they feel; don't explain. The promised figure holds the Key and smiles only if the party holds it (The party stands at the bell with the Key); otherwise the hands are empty. If the player asks, the older self has a bad knee, and a better haircut.",
    "rules": "",
-   "consequence": "A vision, an invitation.",
+   "consequence": "A vision, an invitation. **Growth:** the older self speaks once, to that character only: one line about who they became. Let the player write the line. It's their Become answer in draft, and Ila asks for it in the Aftermath (They return to Pellmoor).",
    "later": "S27: the future depends on the Key.",
    "fallback": "If the player has no answer, the figure turns its empty hands palm up and waits.",
    "keywords": "winter moment, figure, vision, empty hands",
@@ -1735,7 +1891,7 @@
    "response": "Ask the table, not the dice. Corin pays the Great Toll himself; nobody remembers his name. The Concord is completed. No PC retires.",
    "rules": "",
    "consequence": "The Concord with Corin as voice.",
-   "later": "S28: nobody remembers Corin, but the workshop rings (Corin's epilogue).",
+   "later": "S28: nobody remembers Corin, but the workshop rings (Corin's workshop, empty).",
    "fallback": "If the table can't decide, Corin asks them to say no out loud if they mean it, and takes silence as a maybe, not a yes.",
    "keywords": "corin, voice, great toll, concord",
    "sessionId": "sb-b2b43775bb66b9c5",
@@ -2227,22 +2383,46 @@
    "title": "The lamp on her tent",
    "style": "Roleplay",
    "likelihood": "Possible",
-   "why": "Garrow's lamp reached Yenna, or went to Kessa's Tongue-Hall when its tether burned away.",
-   "tells": "Yenna or Kessa has the lamp; Kessa's scene, or someone asks after Yenna.",
-   "readAloud": "*Yenna has it:* the lamp hangs on a pole outside her tent, and she laughs. *Kessa has it:* Kessa has hung Old Garrow's lamp in the Tongue-Hall, and when the wind comes through, it laughs: an old man's laugh, every time. Yenna won't come inside. Kessa says he and the lamp are getting on fine.",
-   "response": "*Yenna:* Garrow's laugh is heard once more. Then the blue flame goes still, and she lets it burn out. *Kessa:* the party can carry the lamp out to Yenna. She decides whether to let it burn out; don't decide for her. Either way, if anyone starts Garrow's joke (“Three miners walk into a shaft...”), the lamp laughs before the punchline, and Yenna says it for him: “The fourth one ducks.”",
+   "why": "Old Garrow's lamp reached Yenna.",
+   "tells": "Yenna has the lamp.",
+   "readAloud": "The lamp hangs on a pole outside her tent, and she laughs.",
+   "response": "Garrow's laugh is heard once more, from the lamp on Yenna's tent. Then the blue flame goes still, and she lets it burn out. If anyone starts Garrow's joke (“Three miners walk into a shaft...”), the lamp laughs before the punchline, and Yenna says it for him: “The fourth one ducks.”",
    "rules": "No roll.",
-   "consequence": "Garrow's laugh, and Garrow let go, or kept a little longer.",
+   "consequence": "Garrow's laugh, one last time.",
    "later": "The end of Garrow's thread.",
-   "fallback": "If the scene is too quiet, Yenna laughs back. If nobody carries Kessa's lamp out, he takes it out to her himself.",
-   "keywords": "yenna, lamp, garrow, tent, ghost, laugh, ironhorn, epilogue , kessa, tongue-hall, miners, joke, fourth one ducks",
+   "fallback": "If the scene is too quiet, Yenna laughs back.",
+   "keywords": "lamp, garrow, yenna, tent, laugh, joke, epilogue",
    "sessionId": "sb-5c4fc37d597122e9",
    "when": [
     {
      "flag": "lamp",
      "in": [
-      "kessa",
       "yenna"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s28-kessa-lamp",
+   "sessionId": "sb-5c4fc37d597122e9",
+   "title": "Old Garrow's lamp in the Tongue-Hall",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "Garrow's lamp went to Kessa's Tongue-Hall when its tether burned away.",
+   "tells": "Kessa's scene, or someone asks after Yenna.",
+   "readAloud": "Kessa has hung Old Garrow's lamp in the Tongue-Hall, and when the wind comes through, it laughs: an old man's laugh, every time. Yenna won't come inside. Kessa says he and the lamp are getting on fine.",
+   "response": "The party can carry the lamp out to Yenna. She decides whether to let it burn out. Don't decide for her. If anyone starts Garrow's joke on the way, the lamp laughs before the punchline.",
+   "rules": "No roll.",
+   "consequence": "Garrow is let go, or kept a little longer.",
+   "later": "The end of Garrow's thread.",
+   "fallback": "If nobody moves, Kessa takes it out to her himself.",
+   "keywords": "lamp, garrow, kessa, tongue-hall, yenna, laugh, epilogue",
+   "when": [
+    {
+     "flag": "lamp",
+     "in": [
+      "kessa"
      ]
     }
    ],
@@ -2253,23 +2433,48 @@
    "title": "Corin's epilogue",
    "style": "Roleplay",
    "likelihood": "Possible",
-   "why": "Corin finds peace, or his workshop has to.",
-   "tells": "Corin lives, or someone asks about the bellwrights.",
-   "readAloud": "*He lives:* the workshop is quiet. Corin is asleep in a chair with his apron still on and Edda Thorne's Notes open on his chest, rising and falling. On the bench beside him is a small bell he has been making for months, and it is finished, and it is for you. *He died:* nobody has swept the workshop. Every bell he ever hung on the wall rings a little when the door opens, all of them, out of tune. Then, all together, in tune.",
-   "response": "*He lives:* Corin finds peace. Ask the table what he does with the Notes now: burns them, keeps them, or gives them to an apprentice. *He died:* someone has to decide what happens to the workshop and the Notes: an apprentice, the Bellwrights' guild, a fire. If the party carried his hammer to the bell, they can hang it on the empty hook.",
+   "why": "Corin finds peace, or not.",
+   "tells": "Corin lives.",
+   "readAloud": "The workshop is quiet. Corin is asleep in a chair with his apron still on and Edda Thorne's Notes open on his chest, rising and falling. On the bench beside him is a small bell he has been making for months, and it is finished, and it is for you.",
+   "response": "Corin finds peace. Ask the table what he does with the Notes now: burns them, keeps them, or gives them to an apprentice.",
    "rules": "No roll.",
-   "consequence": "Corin is at rest, or remembered by what he made.",
+   "consequence": "Corin is at rest.",
    "later": "The end.",
-   "fallback": "If the table wants more, Corin rings a small hand-bell at his workshop door, just to hear it. If nobody decides about the empty workshop, the guild locks the door and leaves the bells ringing.",
-   "keywords": "corin, bellwright, peace, notes, workshop, epilogue , dead, hammer, bells, apprentice",
+   "fallback": "If the table wants more, Corin rings a small hand-bell at his workshop door, just to hear it.",
+   "keywords": "corin, workshop, notes, bell, peace, epilogue",
    "sessionId": "sb-5c4fc37d597122e9",
    "when": [
     {
      "flag": "corin",
      "in": [
       "ally",
-      "refused",
-      "dead"
+      "refused"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s28-corin-workshop",
+   "sessionId": "sb-5c4fc37d597122e9",
+   "title": "Corin's workshop, empty",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "Corin Aldeth died before the end, or became the Seventh's voice and nobody remembers him.",
+   "tells": "Scene 4, or someone asks about the bellwrights.",
+   "readAloud": "Corin's workshop is quiet, and nobody has swept it. Every bell he ever hung on the wall rings a little when the door opens, all of them, out of tune. Then, all together, in tune.",
+   "response": "Someone has to decide what happens to the workshop and the Notes: an apprentice, the Bellwrights' guild, a fire. If Corin is the voice, nobody can say whose workshop it was, only that it rings. If the party carried his hammer to the bell, they can hang it on the empty hook.",
+   "rules": "No roll.",
+   "consequence": "The last bellwright is remembered by what he made.",
+   "later": "The end of Corin's thread.",
+   "fallback": "If nobody decides, the guild locks the door and leaves the bells ringing.",
+   "keywords": "corin, workshop, empty, bells, bellwrights, hammer, epilogue",
+   "when": [
+    {
+     "flag": "corin",
+     "in": [
+      "dead",
+      "voice"
      ]
     }
    ],
@@ -2277,25 +2482,63 @@
   },
   {
    "id": "s28-ilam-jonah",
+   "title": "Ilam and Jonah",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "They brought Jonah Bray home, and Ilam is their ally. The family is whole.",
+   "tells": "Ilam is an ally; the jar queue, or the oldest dock.",
+   "readAloud": "Jonah holds a wooden bird. His father carved the eyes. Ilam Bray is standing outside the grey vault in his shirt-sleeves, no gloves, because he didn't want to hope in front of his son, and when Jonah comes out holding the jar, Ilam sits down on the steps as if his legs have gone.",
+   "response": "Ilam stays with his son. Jonah remembers his mother's face if it was found. He has carved a wooden bird for each of the party: terrible birds, with much better eyes, because his father did those. Every bird is a heron. Jonah says so, firmly, about each one, including the one with four legs.",
+   "rules": "No roll. A bird is a keepsake; a character who keeps one has Advantage on their first save in the next campaign, if there is one.",
+   "consequence": "A family.",
+   "later": "The end of Jonah's thread. At the Bell-Fair, a heron is the rowing prize.",
+   "fallback": "If the scene drags, close on Jonah asking his father what his mother sounded like.",
+   "keywords": "ilam, jonah, family, birds, heron, jar, epilogue",
+   "sessionId": "sb-5c4fc37d597122e9",
+   "when": [
+    {
+     "flag": "ilam",
+     "in": [
+      "ally"
+     ]
+    },
+    {
+     "flag": "jonah",
+     "in": [
+      "reunited",
+      "safe"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s28-jonah",
+   "sessionId": "sb-5c4fc37d597122e9",
    "title": "Jonah's birds",
    "style": "Roleplay",
    "likelihood": "Possible",
-   "why": "They brought Jonah Bray home. If Ilam is their ally, the family is whole.",
-   "tells": "The jar queue or the oldest dock, or Ilam is an ally.",
-   "readAloud": "*Ilam is their ally:* Jonah holds a wooden bird. His father carved the eyes. Ilam Bray is standing outside the grey vault in his shirt-sleeves, no gloves, because he didn't want to hope in front of his son, and when Jonah comes out holding the jar, Ilam sits down on the steps as if his legs have gone. *Otherwise:* Jonah Bray has carved a wooden bird for each of you. They are terrible birds. He's very proud of them.",
-   "response": "Every bird is a heron. Jonah says so, firmly, about each one, including the one with four legs. *With Ilam:* Ilam stays with his son, and the birds have much better eyes, because his father did those. *Without Ilam:* Ilam isn't here to do the eyes. If he's dead, Jonah says his father would have done the eyes better, and lets the party decide whether to say anything. Either way, Jonah remembers his mother's face if it was found, and asks them to describe her.",
+   "why": "They brought Jonah Bray home in Act II, and Ilam isn't with him.",
+   "tells": "The jar queue, or the oldest dock.",
+   "readAloud": "Jonah Bray has carved a wooden bird for each of you. They are terrible birds. He's very proud of them.",
+   "response": "Every bird is a heron; Jonah says so, firmly, about each one. Ilam isn't here to do the eyes. If he's dead, Jonah says his father would have done the eyes better, and lets the party decide whether to say anything. If his mother's face was found on the stairs, he asks them to describe her.",
    "rules": "No roll. A bird is a keepsake; a character who keeps one has Advantage on their first save in the next campaign, if there is one.",
    "consequence": "A family, or what's left of one.",
    "later": "The end of Jonah's thread. At the Bell-Fair, a heron is the rowing prize.",
-   "fallback": "If the scene drags, close on Jonah asking his father what his mother sounded like. If nobody takes a bird, he leaves them on the dock in a row.",
-   "keywords": "ilam, jonah, bray, father, son, family, birds, heron, carving, keepsake, mother's face, epilogue",
-   "sessionId": "sb-5c4fc37d597122e9",
+   "fallback": "If nobody takes a bird, he leaves them on the dock in a row.",
+   "keywords": "jonah, birds, heron, ilam, mother, epilogue",
    "when": [
     {
      "flag": "jonah",
      "in": [
       "reunited",
       "safe"
+     ]
+    },
+    {
+     "flag": "ilam",
+     "not": [
+      "ally"
      ]
     }
    ],
@@ -2333,21 +2576,83 @@
    "title": "Ila meets her mother",
    "style": "Roleplay",
    "likelihood": "Possible",
-   "why": "Calla rang and Nessa Harrow remembers, or the Harrow jars went to Nessa and Ila said “Not yet.” Either way, Ila's mother is waiting. And if the party broke the promise one character made to Ila on the first night, she remembers that too.",
-   "tells": "Calla has rung, the Harrow jars went to Nessa, a character broke their promise to Ila, or the party asks what happens to her.",
-   "readAloud": "*Calla rang:* a woman at the ferry-dock stops, mid-step. *The jars went north:* “Not yet,” Ila said, all those months ago. She has her bag packed now, and she has packed it three times. “Will you come with me? Just to the door. I know the way. I want somebody there who knew Dad.”",
-   "response": "*Calla rang:* Ila meets her mother, Nessa Harrow, who has come down from Kell's Crossing to the ferry-dock. Let it be short and awkward, and let Ila decide whether to stay. *The jars went to Nessa:* Ila goes north instead. If someone walks her to the door at Kell's Crossing, play the meeting: Nessa knows her at once, because her memory is back. This is the promise made to Ila in Session 1, paid in full. Either way, they compare counts of “it'll be fine.” Ila is somewhere past three hundred. Nessa stopped counting the day Ila came. *A broken promise:* Ila is polite to everyone and thanks each of them by name. When she comes to the one who promised her, she holds out her hand, palm up, the way she did on the first night, looks at it, and takes it back. Nothing to fix, only to sit with. She asks a different character to walk her north, and doesn't explain.",
-   "rules": "No roll. Skip the meeting if Calla didn't ring and the jars didn't go north. A sincere apology from the one who broke the promise (no check) gets one sentence back: “I know you tried.” She still won't take that character's word again in the epilogue.",
-   "consequence": "A reunion, and the campaign's first promise comes home, or the smallest broken one lands hardest.",
+   "why": "Calla rang, and Nessa Harrow remembers her daughter.",
+   "tells": "Calla has rung, or the party asks what happens to Ila.",
+   "readAloud": "A woman at the ferry-dock stops, mid-step. So does Ila.",
+   "response": "Ila meets her mother, Nessa Harrow, who has come down from Kell's Crossing to the ferry-dock. Let it be short and awkward, and let Ila decide whether to stay. They compare counts of “it'll be fine.” Ila is somewhere past three hundred. Nessa stopped counting the day Ila came.",
+   "rules": "No roll. If a character broke their promise to Ila, that has its own card (Ila remembers a broken promise).",
+   "consequence": "A reunion.",
    "later": "Write it into the epilogue.",
-   "fallback": "If nobody knows what to say, Nessa says Ila's name, and Ila corrects her pronunciation. If nobody walks her north, she goes anyway, and writes.",
-   "keywords": "ila, nessa, mother, kell's crossing, reunion, harrow, calla, epilogue , goes north, tam jar, promise, broken, palm, apology, it'll be fine, count",
+   "fallback": "If nobody knows what to say, Nessa says Ila's name, and Ila corrects her pronunciation.",
+   "keywords": "ila, nessa, mother, harrow, ferry-dock, calla, reunion, epilogue",
    "sessionId": "sb-5c4fc37d597122e9",
    "when": [
+    {
+     "flag": "bell_calla",
+     "in": [
+      "rung"
+     ]
+    },
     {
      "flag": "oum",
      "not": [
       "unmake"
+     ]
+    },
+    {
+     "flag": "a2_harrow",
+     "not": [
+      "given"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s28-ila-goes-north",
+   "sessionId": "sb-5c4fc37d597122e9",
+   "title": "Ila goes north",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "Nessa Harrow has her memory of the day Ila was born, and Tam's jar hums Ossa's hymn on her mantel at Kell's Crossing. Ila said “Not yet.”",
+   "tells": "The Aftermath, when the party asks what happens to Ila.",
+   "readAloud": "“Not yet,” Ila said, all those months ago. She has her bag packed now, and she has packed it three times. “Will you come with me? Just to the door. I know the way. I want somebody there who knew Dad.”",
+   "response": "This is the promise made to Ila in Session 1, paid in full. On the road she tells them her count of “it'll be fine”: somewhere past three hundred.",
+   "rules": "If someone walks her to the door at Kell's Crossing, play the meeting (no checks): Nessa knows her at once, because her memory is back. If a character broke their promise to her, Ila asks a different one, and doesn't explain.",
+   "consequence": "The campaign's first promise comes home.",
+   "later": "Write it into the epilogue.",
+   "fallback": "If nobody goes, she goes anyway, and writes.",
+   "keywords": "ila, north, nessa, kell's crossing, promise, harrow jars, epilogue",
+   "when": [
+    {
+     "flag": "a2_harrow",
+     "in": [
+      "given"
+     ]
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "p727-act5-s28-ila-remembers",
+   "sessionId": "sb-5c4fc37d597122e9",
+   "title": "Ila remembers a broken promise",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "The party broke the promise one character made to Ila, with a hand on her palm, in Session 1.",
+   "tells": "The Aftermath, when Ila is near.",
+   "readAloud": "Ila is polite to everyone. She thanks each of you by name, and she means it. When she comes to the one who promised her, she holds out her hand, palm up, the way she did on the first night, and looks at it, and doesn't say anything, and takes it back.",
+   "response": "Nothing to fix here, only to sit with. The character can say something; she will listen.",
+   "rules": "A sincere apology (no check) gets one sentence back: “I know you tried.” She still won't take that character's word again in the epilogue.",
+   "consequence": "The smallest broken promise lands hardest at the end.",
+   "later": "Write it into the epilogue.",
+   "fallback": "If the character isn't there, Ila asks about them and doesn't wait for the answer.",
+   "keywords": "ila, promise, broken, palm, apology, epilogue",
+   "when": [
+    {
+     "flag": "a1_promise",
+     "in": [
+      "broken"
      ]
     }
    ],
@@ -2695,6 +3000,24 @@
    "effects": []
   },
   {
+   "id": "s28-stairs-payers",
+   "sessionId": "sb-5c4fc37d597122e9",
+   "title": "Those who paid the stairs",
+   "style": "Roleplay",
+   "likelihood": "Possible",
+   "why": "Allies who went down the stairs paid for it like anyone else, and they carry it into the epilogue.",
+   "tells": "An ally paid the stairs (Allies refuse to go down).",
+   "readAloud": "Ilam says nothing about a morning he cannot remember.",
+   "response": "Each ally who paid the stairs names one thing they cannot quite remember. Don't fill in the gap for them: the not quite remembering is the point.",
+   "rules": "No roll. Stairs losses are not Tolls, and no ending refunds them.",
+   "consequence": "The stairs remembered.",
+   "later": "The end.",
+   "fallback": "If an ally's player can't think of anything, the ally can't remember the name of the song they used to hum.",
+   "keywords": "stairs, allies, memory, paid, ilam, epilogue",
+   "when": [],
+   "effects": []
+  },
+  {
    "id": "s24-personal-beat",
    "sessionId": "sb-dce15a8ce35d16ab",
    "title": "Personal beat (Act V): what they want back, at the end",
@@ -2721,9 +3044,9 @@
    "tells": "The summit is settled, or they search the ring of stones while they wait for it.",
    "readAloud": "At the foot of the tallest stone, half under the turf, an iron chest marked with seven small bells. As the one who rang last comes close, the marks hum, and the lid lifts a finger-width on its own.",
    "response": "The chest opens for anyone who has rung a bell. Inside: a staff of dark bronze with a bell-mouth for a head, and a grey mantle with every Ringer's name stitched inside it, the newest stitches still bright. The last name has room after it.",
-   "rules": "**The Storm-bell Staff** (very rare, requires attunement by a spellcaster): a Staff of Thunder and Lightning. **The Ringers' Mantle** (rare, requires attunement): a Mantle of Spell Resistance (Advantage on saving throws against spells).",
+   "rules": "**The Storm-bell Staff** (very rare, requires attunement by a spellcaster): a Staff of Thunder and Lightning. **The Ringers' Mantle** (requires attunement) grows. *Unstitched* (rare): a Mantle of Spell Resistance (Advantage on saving throws against spells). *Stitched* (rare, from S25): also Resistance to Thunder damage, and once per Long Rest, when an ally within 30 feet of you fails a saving throw, you can take a Reaction to let them reroll it. *Named* (very rare, from S27): once per Long Rest, you can say your Title as a Magic action; for 1 minute, allies within 30 feet of you also have Advantage on saving throws against spells.",
    "consequence": "Two more characters have something from the first Ringers. If someone stitches their own name in, the mantle remembers it.",
-   "later": "Next treasure: what the stairs kept (Session 25).",
+   "later": "The mantle grows: S25, Stitched, when its bearer stitches their own name in at the bell (They reach the bottom of the stairs); S27, Named, when someone greets them by their deed-name at the top (Coming back up the stairs). Next treasure: what the stairs kept (Session 25).",
    "fallback": "If they never search the stones, Corin finds the chest the morning after and brings it to them.",
    "keywords": "treasure, loot, magic item, staff, staff of thunder and lightning, mantle of spell resistance, very rare, bell-chest, ringers, top of the tor, summit",
    "effects": []

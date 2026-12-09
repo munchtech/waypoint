@@ -6,7 +6,7 @@
 
 ### Before you start (Session 12)
 
-**Level:** four characters at level 5. **New pages for tonight (7.27):** The Warm House · Boss Fights · Chases, Heists and Contests.
+**Level:** four characters at level 5. **New pages for tonight:** The Warm House · Boss Fights · Chases, Heists and Contests. **Growth:** A Turn step: whoever says out loud what they'll never give up while [resisting the sermon's pull](play:s12-resist-sermon) has answered the Turn question, and its reward is [a room of their own at the Chapel-House](play:p728-dnd-any-arc-room).
 
 **Check the world state first.** Four facts change tonight:
 - **Is Maren awake?** If so, they have one free warning before the glass cracks.

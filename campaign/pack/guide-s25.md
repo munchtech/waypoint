@@ -6,7 +6,7 @@
 
 ### Before you start (Session 25)
 
-**Level:** four characters at level 11. **New pages for tonight (7.27):** Finale Ledger: Who Comes Back · Journeys and Weather.
+**Level:** four characters at level 11. **New pages for tonight:** Finale Ledger: Who Comes Back · Journeys and Weather. **Growth:** halfway down, each character finds their own Want carved in a step and says what they'd tell that self now ([They descend the stairs of the Hush](play:s25-descend)). The Quarry-Master's Amulet wakes to Set at step 20, and the Ringers' Mantle to Stitched at the bell ([They reach the bottom of the stairs](play:s25-reach-the-bottom)).
 
 **Check the world state first.**
 - **Where's Maudrin?** Gone down with the Key: her sealers are on the landing. Coming as a witness: she's beside them. Captured, dead or exiled: nobody's sealed anything.

@@ -6,7 +6,7 @@
 
 ### Before you start (Session 21)
 
-**Level:** four characters at level 8. **New pages for tonight (7.27):** Commander Rushe · Warden Thale · Act IV Battles and Set Pieces.
+**Level:** four characters at level 8. **New pages for tonight:** Commander Rushe · Warden Thale · Act IV Battles and Set Pieces. **Growth:** The second bell gives its boon and a Toll-mark ([they ring Thrane as their second bell](play:s21-ring-thrane-second) or [they ring Mirel as their second bell](play:s21-ring-mirel-second)), and the growing items reach their third tier. Anyone still without a Cost step takes it here: [a blessing for what they gave up](play:p728-dnd-any-arc-blessing).
 
 **Check the world state first.** Six facts decide the night:
 - **Act IV road:** **A** rings **Mirel** tonight, on Vael Tor. **B** rings **Thrane** tonight, in the Lightning Shafts.
@@ -167,7 +167,7 @@
 
 > **SAY:** "Grey riders appear on the ridge, a long line, gloves like mirrors."
 
-**What's really going on.** [It's the biggest patrol they've seen.](play:s21-court-patrol-arrives) It was sent to hold the road, and it was sent two days before Maudrin decided to come herself. They want the Ringer and the Heart. They'd rather not kill anybody. Commander Rushe has been told not to come back without one of the two. New in 7.27: Cinder Ford shapes this line ([empty cases](play:p727-act4-s21-empty-cases), [a hungry column](play:p727-act4-s21-hungry-column), or [Rushe was ready](play:p727-act4-s21-rushe-was-ready)); with allies on the field, run [the battle in the valley](play:p727-act4-s21-valley-battle).
+**What's really going on.** [It's the biggest patrol they've seen.](play:s21-court-patrol-arrives) It was sent to hold the road, and it was sent two days before Maudrin decided to come herself. They want the Ringer and the Heart. They'd rather not kill anybody. Commander Rushe has been told not to come back without one of the two. Cinder Ford shapes this line ([empty cases](play:p727-act4-s21-empty-cases), [a hungry column](play:p727-act4-s21-hungry-column), or [Rushe was ready](play:p727-act4-s21-rushe-was-ready)); with allies on the field, run [the battle in the valley](play:p727-act4-s21-valley-battle).
 
 **Commander Rushe.** Fifty, spare, exact; a scar through one eyebrow. Reads from a paper and hates it. *Lines:* "By order of the Court of Hush: the bell, the Ringer, or the Heart. I'm to ask for all three. I'd settle for the one." · "I've a list of your names. They've spelt yours wrong." · "I'd take a surrender. I'd take it at any point. Please remember that I said so." Rushe learned to read from [Ansel Quay](play:p727-act4-s21-ansels-pupil), and there's [more on the back of the paper](play:p727-act4-s21-a-list-of-nights).
 

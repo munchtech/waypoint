@@ -6,7 +6,7 @@
 
 ### Before you start (Session 16A)
 
-**Level:** four characters at level 7. **New pages for tonight (7.27):** Act IV Battles and Set Pieces · Bellcraft.
+**Level:** four characters at level 7. **New pages for tonight:** Act IV Battles and Set Pieces · Bellcraft. **Growth:** Act IV's ladder step is Cost, and its reward is [a blessing for what they gave up](play:p728-dnd-any-arc-blessing). [Garrow's Pick](play:s16a-treasure-garrows-pick) is a growing item, Spark tonight: Garrow hands it over when they [carry his lamp](play:s16a-carry-lamp).
 
 **Check the world state first.** Five facts change tonight:
 - **The Act IV route.** [They chose Brassfall](play:s16a-brassfall-first): mark the route as A. Vael Tor comes later, shorter, in Sessions 20 and 21. If the party really does split, use [the split card](play:s16a-split-the-party): run the road most of them walk, and give the others one decision each.
@@ -71,7 +71,7 @@
 
 ### Scene 1: The Brass Road
 
-**Where and why.** The last mile, at mid-morning. It's short: it shows them the place and makes them careful. New in 7.27: fresh wheel-ruts ahead mean [the Remembrancer's tithe-wagon](play:p727-act4-s16a-tithe-wagon) is on this road with a load of Court jars. Whether the party [carries the jars to the Ironhorn](play:p727-act4-s16a-jars-carried) or [the wagon burns](play:p727-act4-s16a-jars-burned) comes back in Session 17.
+**Where and why.** The last mile, at mid-morning. It's short: it shows them the place and makes them careful. Fresh wheel-ruts ahead mean [the Remembrancer's tithe-wagon](play:p727-act4-s16a-tithe-wagon) is on this road with a load of Court jars. Whether the party [carries the jars to the Ironhorn](play:p727-act4-s16a-jars-carried) or [the wagon burns](play:p727-act4-s16a-jars-burned) comes back in Session 17.
 
 > **SAY:** "The mountains are veined with bronze. Old lightning-shafts drop into the earth like the throats of bells. Storm-stones glitter in the walls, pale blue and humming. The sky flickers above you, though there are no clouds. Somewhere below, a stone cracks like a whip."
 

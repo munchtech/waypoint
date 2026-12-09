@@ -6,7 +6,7 @@
 
 ### Before you start (Session 20)
 
-**Level:** four characters at level 8. **New pages for tonight (7.27):** Cinder Ford · Commander Rushe · Osk Merrow · Act IV Battles and Set Pieces · The Chapel-House (Bastion). **Growth:** Tonight's personal beat is the Cost step on Growing Your Characters.
+**Level:** four characters at level 8. **New pages for tonight:** Cinder Ford · Commander Rushe · Osk Merrow · Act IV Battles and Set Pieces · The Chapel-House (Bastion). **Growth:** Tonight's personal beat is the Cost step on Growing Your Characters ([someone from the road they came by](play:s20-personal-beat)); on the plain a farmer asks the Ringer what it cost ([three days across the plain](play:p727-act4-s20-crossing-the-plain)). The Bastion grows: [the Chapel-House recruits](play:p727-dnd-s20-bastion-recruit).
 
 **Check the world state first.** Five facts decide the night:
 - **Act IV road:** if they went to **Brassfall first (A)**, tonight's **Vael Tor**. If they went to **Vael Tor first (B)**, tonight's **Brassfall**. Cross out the half of each scene you don't need. That's most of your preparation.
@@ -68,7 +68,7 @@
 
 ### Scene 1: Across the plain
 
-**Where and why.** Three days on the road. Fifteen minutes. It's here so the players can see what they did. New in 7.27, for a fuller trip: [three days across the plain](play:p727-act4-s20-crossing-the-plain) with travel jobs; if Thrane rang, [a flash flood](play:p727-act4-s20-flash-flood); and on day 2, [the heist at Cinder Ford](play:p727-act4-s20-cinder-ford), Rushe's depot (with [Osk Merrow](play:p727-act4-s20-osk-knows-the-depot) if he's with them; [Cobb on the gate](play:p727-act4-s20-cobb-opens-the-gate) or [Warden Cobb with their file](play:p727-act4-s20-cobb-has-your-file); [Imber in the cage-wagon](play:p727-act4-s20-the-cage-wagon) if the Court holds him). It changes Session 21: [clean](play:p727-act4-s20-depot-raided), [burned](play:p727-act4-s20-depot-burned) or [the alarm](play:p727-act4-s20-depot-alarm).
+**Where and why.** Three days on the road. Fifteen minutes. It's here so the players can see what they did. For a fuller trip: [three days across the plain](play:p727-act4-s20-crossing-the-plain) with travel jobs; if Thrane rang, [a flash flood](play:p727-act4-s20-flash-flood); and on day 2, [the heist at Cinder Ford](play:p727-act4-s20-cinder-ford), Rushe's depot (with [Osk Merrow](play:p727-act4-s20-osk-knows-the-depot) if he's with them; [Cobb on the gate](play:p727-act4-s20-cobb-opens-the-gate) or [Warden Cobb with their file](play:p727-act4-s20-cobb-has-your-file); [Imber in the cage-wagon](play:p727-act4-s20-the-cage-wagon) if the Court holds him). It changes Session 21: [clean](play:p727-act4-s20-depot-raided), [burned](play:p727-act4-s20-depot-burned) or [the alarm](play:p727-act4-s20-depot-alarm).
 
 > **SAY:** "You can tell where the bell reached. There's a line across the country, as if somebody'd drawn it. On one side of it people look the way they've always looked. On the other side they keep stopping, in the middle of things, with their heads up."
 
@@ -95,7 +95,7 @@
 
 > **SAY:** "The mountains are veined with bronze, and the sky flickers without clouds. At the mouth of the Old Works, a blue lamp is waiting."
 
-**What's really going on.** [They've come to Brassfall second.](play:s20-brassfall-second) Garrow's been holding that lamp up since he died. He only wants one thing, and it's on the way. New in 7.27: [the Thane slept](play:p727-act4-s20-the-thane-slept) through the first ringing, and if Bree's still a stranger, [she's missing in the dry lightning](play:p727-act4-s20-bree-in-the-dry-lightning).
+**What's really going on.** [They've come to Brassfall second.](play:s20-brassfall-second) Garrow's been holding that lamp up since he died. He only wants one thing, and it's on the way. [The Thane slept](play:p727-act4-s20-the-thane-slept) through the first ringing, and if Bree's still a stranger, [she's missing in the dry lightning](play:p727-act4-s20-bree-in-the-dry-lightning).
 
 - **Old Garrow.** Gruff, impatient, funny. He calls everyone lads and lasses. *Lines:* "Lads and lasses! You took your time. Did you come the long way round, by the sea?" · "It's not heavy. It's only a lamp. It only wants carrying to somebody." · "Tell her I'm sorry about the collapse. Tell her I'm proud. In that order, and don't drop it."
 - **[Run the lamp and Yenna in one scene.](play:s20-lamp-delivered-quick)** He asks, they say yes, and it's dusk at the red horse-skull:
