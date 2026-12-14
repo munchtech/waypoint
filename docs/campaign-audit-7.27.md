@@ -27,6 +27,23 @@ After 7.23, every row was at 8 by the authors' own estimate. For 7.27, two indep
 - **Reviewer 1's penalty was partly our mistake.** It counted 168 empty "()" pointers and 39 cut-off "enc-sNN-" ids as broken references. These were an artifact of the anonymising export, which stripped revision-tagged ids out of the text. In the real pack, every play and encounter reference resolves.
 - **Reviewer 2 read less than asked:** three sessions in full rather than nine. Weigh its scores accordingly.
 
+## Revision 7.33: the 7.32 open items
+
+7.33 closes what 7.32 left open. It changes text only, so it wasn't re-scored.
+
+- **Source codes are out of DM text.**
+  - **Hook tags.** The original book's hook tags are gone from scene titles, Session 12's title and the plays, for example "(H-02)" and "(H-19)". In the plays they become plain words, e.g. "Mother Sallow's missing ferry". In the base session plans, the rename table drops them. The hook list keeps its H-01 to H-24 names.
+  - **"9.2" references.** All 31 "(9.2 Situations and Responses, no. N)" references are removed from anytime plays, cards and ending routes. Each play already holds its response.
+  - **Fight ids.** "enc-s23 (any version)" now reads "the Strike fight in Session 23". Six fight ids in stat blocks became fight-card names.
+- **Session 28 covers all six endings.** The triage, Scene 5 and the Table card now include the Dreamer's Sleep and the Far Shore, with links to their plays.
+- **Two items were export artifacts, not pack errors.**
+  - **Epilogue round.** In the app, the Epilogue round is inserted into the Aftermath plan right before the Session 28 guide, so "just above this guide" is correct.
+  - **Guide position.** The Session 1–3 guides go at the end of the plan, so "near the end of this session's plan" is correct too.
+  
+  The blind export only showed the guide, and put it first.
+
+**Still open:** session files still run long, and both reviewers count that against pacing.
+
 ## Revision 7.32: NPC voices back, no internal codes
 
 7.32 fixes what the 7.31 round 4 reviews left open. Two independent reviewers scored it blind against 7.31, with Opus as R1 and Sonnet as R2. In their files draft M is 7.32 and draft T is 7.31 (`blind-7.32-reviewer-1.md`, `-2.md`).

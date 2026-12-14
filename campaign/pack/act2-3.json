@@ -319,7 +319,7 @@
    "response": "The Assembly ends early: the music stops, Hushmen open the doors, and guests are thanked for coming. Maudrin does not look at the party again tonight. By the time they reach their lodgings, two Hushmen stand at the door and their Tithe records are flagged.",
    "rules": "Insight DC 15 catches the half-second: she was afraid, not angry.",
    "consequence": "The party is the Court's enemy.",
-   "later": "S8: her last word mentions the Key outright. S13: the Sexton tells them what she was afraid of. The Key stays in her palace vault until she leaves Hallowmere (9.2 Situations and Responses, no. 4).",
+   "later": "S8: her last word mentions the Key outright. S13: the Sexton tells them what she was afraid of. The Key stays in her palace vault until she leaves Hallowmere.",
    "fallback": "If nobody pushes further, Isolde catches them on the stairs and says, 'Whatever you said, say it to me next time.'",
    "keywords": "key, tuning key, seventh bell, ysh, mention, reveal, accuse, maudrin, secret",
    "effects": [
@@ -445,7 +445,7 @@
    "response": "Ansel wants enough to retire to the coast, and the coast takes gold: 50 gp, or a Gift (something they value, freely given), or a believable promise of safety, meaning getting him and his cat out of the city when this is over. He opens the door, waits outside with his back turned, and gives them a quarter of an hour. For another 25 gp he sells the copy of the Tithe-Ledger he has been making for the Bellwrights; taking the copy sets off nothing. If anyone threatens him, he agrees to everything and tells Wren Caddock that night.",
    "rules": "Influence DC 15 (Ansel starts Indifferent; a Gift or a safety promise makes him Friendly). Intimidation works and costs Wren's trust.",
    "consequence": "The party is in the vault without a roll, and may hold Ansel's copy of the Ledger.",
-   "later": "S6: Ansel's copy contains the armory-payment entry that can win Rook's hearing, and Wren already knows who the party is when she approaches. Act IV (9.2 Situations and Responses, no. 4): Ansel knows Maudrin's routes from the palace to the Tor.",
+   "later": "S6: Ansel's copy contains the armory-payment entry that can win Rook's hearing, and Wren already knows who the party is when she approaches. Act IV: Ansel knows Maudrin's routes from the palace to the Tor.",
    "fallback": "If they can't afford him, he accepts a promise in writing, which he will hold them to.",
    "keywords": "ansel, quay, bribe, steward, archivist, key, vault, service passage, copy, ledger, gold, pay"
   },
@@ -461,7 +461,7 @@
    "response": "The lock is DC 17 Dexterity (Sleight of Hand) with Thieves' Tools; a failure costs a minute. A Hushman passes every ten minutes (DC 15 Dexterity (Stealth) to wait in shadow). Fixed silence-stones in the frame and walls cover the door and the whole room: Knock fails, and Invisibility and Pass without Trace are suppressed inside (they resume outside if concentration holds). Prying a frame stone loose (AC 12, 10 HP) ends the field at the door, but stone cracking on stone sets off the alarm.",
    "rules": "Thieves' Tools DC 17. Stealth DC 15. Silence-stones (2.6 Bell Magic: Tonework): no spell can be cast in the field or produce an effect inside it. A fixed stone: AC 12, 10 HP. Misty Step from outside lands at the edge of the field; Disguise Self and Invisibility drop at the threshold. Dispel Magic cannot target a stone: it is not a spell.",
    "consequence": "They are in, and no Tonework works anywhere in the vault.",
-   "later": "S7: Ilam Bray's service-passage key makes a second visit easy. Act IV (9.2 Situations and Responses, no. 21): coming back for anything left on these shelves means this door again, with the Tithe Clock running.",
+   "later": "S7: Ilam Bray's service-passage key makes a second visit easy. Act IV: coming back for anything left on these shelves means this door again, with the Tithe Clock running.",
    "fallback": "If the lock beats them, Ansel comes out of the service passage with a lamp and a very guilty look.",
    "keywords": "break in, lockpick, pick lock, thieves tools, knock, invisibility, pass without trace, dispel magic, silence-stone, vault door, sneak"
   },
@@ -954,7 +954,7 @@
    "response": "Bet chatters, then stops mid-sentence and cries without knowing why; she freezes at any small bell. Her hands still know the harvest-bell's tune: if anyone hums a few notes of a harvest-song, her fingers tap the rhythm on the counter. If the party brought her jar from the vault (S5) and she opens it herself, she remembers ringing Calla at nine and asks, very quietly, whether she could do it again.",
    "rules": "Heroic Inspiration: giving Bet back her own memory freely earns it.",
    "consequence": "Bet trusts them, and her bakery becomes a safe house.",
-   "later": "S9: Bet is the natural Gift-recipient when Calla rings, or the Ringer herself if she remembers. Act IV (9.2 Situations and Responses, no. 21): Bet knows which carts leave the city unsearched. S30: Bet cries when she hears a bell, and this time she knows why. Then (Bet remembers ringing Calla), (Bet Ostrow comes north) and (Bet rings Calla herself).",
+   "later": "S9: Bet is the natural Gift-recipient when Calla rings, or the Ringer herself if she remembers. Act IV: Bet knows which carts leave the city unsearched. S30: Bet cries when she hears a bell, and this time she knows why. Then (Bet remembers ringing Calla), (Bet Ostrow comes north) and (Bet rings Calla herself).",
    "fallback": "If nobody engages, Bet sends a loaf to their lodgings with a note: 'You looked hungry.'",
    "keywords": "bet, ostrow, baker, bakery, bread, kind, bell, cry, calla, harvest, jar"
   },
@@ -1306,7 +1306,7 @@
    "response": "Run Session 9 now, on the road. Ask the Hallowmere Ledger questions as they pass the gate. Anything left behind stays: Calla's Tongue on its shelf, Vaer silent, Jonah wherever he is. If they carry Calla's Tongue or the Ledger, the cart searches are still on (Gate Sweep); a night departure gives advantage on the group Stealth check.",
    "rules": "Group Stealth DC 15 at the north gate, with advantage at night.",
    "consequence": "They are on the North Road with whatever they carried out.",
-   "later": "Act IV (9.2 Situations and Responses, no. 21): Calla's Tongue is only in the Court's vault; coming back for it is a clear choice with a cost. S22: if Vaer and Calla are unrung, the Concord needs a return to Hallowmere, where a Silence Warrant or a tighter Tithe Clock may be waiting.",
+   "later": "Act IV: Calla's Tongue is only in the Court's vault; coming back for it is a clear choice with a cost. S22: if Vaer and Calla are unrung, the Concord needs a return to Hallowmere, where a Silence Warrant or a tighter Tithe Clock may be waiting.",
    "fallback": "If they'd rather settle accounts first, play Session 9 in the city instead.",
    "keywords": "leave, depart, tonight, go now, rush, north road, exit, flee city, hurry"
   },

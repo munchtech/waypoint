@@ -9,9 +9,9 @@
 **Level:** four characters at level 11. Nobody'll check. **New pages for tonight:** Finale Ledger: Who Comes Back · The Grey Vault, Area by Area · The Chapel-House (Bastion) · Games, Wagers and Jobs. **Growth:** the Become step: Ila writes each character into the ledger by the Title they choose and asks who they are now, in one line ([They return to Pellmoor](play:s28-ledger)), and heirlooms find their last home ([Where the heirlooms go](play:p727-dnd-s28-heirloom-legacy)). Nothing else to track tonight.
 
 **First, which ending was it?** It changes what you run.
-- **The Concord or the Second Dawn:** all five scenes, as they're written.
+- **The Concord or the Second Dawn:** all five scenes, as they're written. **The Dreamer's Sleep:** Scenes 1 to 4 as the world state says (nothing was mended but the dreams), then [the morning after](play:s28-dreamers-sleep) in Scene 5.
 - **A Remake:** Scenes 1 to 4 in a slightly different world, then [the rebuilt one](play:s28-remake-rebuild) in Scene 5. What each player named is there, whole, in every scene.
-- **An Unmake:** skip to Scene 5. [The last night](play:s28-last-night) is all there is; nothing years later.
+- **An Unmake:** skip to Scene 5. [The last night](play:s28-last-night) is all there is; nothing years later. **The Far Shore:** skip to Scene 5 as well, because they have left Corvane. [The Far Shore](play:s28-far-shore) happens at sea, then on a strange dock.
 - **The Empty Choir:** Scene 2, in whispers, then [the Court rules on](play:s28-court-rules) in Scene 5.
 - **They waited, or the Court has the Key and they're still fighting:** you're not here yet.
 
@@ -209,7 +209,7 @@
 
 ### Scene 5: The last round
 
-**Where and why.** Session 30. Find your ending:
+**Where and why.** Session 30. Find your ending below. *The Dreamer's Sleep:* [the morning after](play:s28-dreamers-sleep), with its own Epilogue round; whoever stayed below to sing gets the last line. *The Far Shore:* [the Epilogue round at sea](play:s28-far-shore), then a strange dock in Waterdeep or Baldur's Gate, and one line for Corvane.
 
 **The Concord, or the Second Dawn.** All in one room, at one fire, or at [the Bell-Fair](play:p729-act5-s28-bell-fair): ask where. Then [the Epilogue round](#epilogue-round-session-30), just above this guide: four steps, and it does the work.
 
@@ -322,7 +322,7 @@
 | **Tristan** | Soft; writes things down | The chair, politely | "I'd do the drains." |
 | **Kessa** (he) | Big laugh; "rider" | The tax gone, and rain | "You can put a goat in it." |
 
-**Which ending?** *Concord, Second Dawn:* everything. *Remake:* plus what they named. *Unmake:* the last night only; a goodbye each. *Empty Choir:* the dock at night, then the Court rules on.
+**Which ending?** *Concord, Second Dawn:* everything. *Remake:* plus what they named. *Unmake:* the last night only; a goodbye each. *Empty Choir:* the dock at night, then the Court rules on. *Dreamer's Sleep:* Scenes 1–4 as they stand, then the morning after. *Far Shore:* Scene 5 only, at sea.
 
 **Split:** one evening, Scenes 2, 3, 5. Two: 1 and 2; 3 and 5. Three: 1 and 2; 3 and 4; 5.
 

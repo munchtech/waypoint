@@ -1542,7 +1542,7 @@
    "tells": "The party plans the Strike, or wonders how the Court always knows.",
    "readAloud": "The list is still stiff with the depot's sealing wax. Past the names to be arrested, on the back, is a shorter column in a clerk's neat hand: “Sources (Hallowmere).” Eleven names. You know four of them. One sold you bread last week.",
    "response": "Each informer is a choice: expose them, feed them false news, or leave them alone and know what they'll say. Feeding them is the clever play.",
-   "rules": "Feeding false news through the informers (Charisma (Deception) DC 15, one check for the party) sends one Court company to the wrong place at the Strike: the party removes one Warden and two Hushmen from enc-s23 (any version). If they expose them instead, Court tick +1 (the Court notices) but the informers are gone for Act V.",
+   "rules": "Feeding false news through the informers (Charisma (Deception) DC 15, one check for the party) sends one Court company to the wrong place at the Strike: the party removes one Warden and two Hushmen from the Strike fight in Session 23, whichever version you run. If they expose them instead, Court tick +1 (the Court notices) but the informers are gone for Act V.",
    "consequence": "Information stolen in Act IV changes the shape of the battle in Act V.",
    "later": "S27: if the Court holds the Key, the list names the grey vault's night clerk.",
    "fallback": "If nobody reads the back, someone in the coalition does, and points at the name they know.",

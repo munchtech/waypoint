@@ -10,9 +10,11 @@ const terms={
   // Revision 7.26: Waypoint's Foresight view is now Prep, and the party ledger lives under Campaign → Party & preferences.
   ['Foresight → Party & ledger','Campaign → Party & preferences'],["Waypoint's Foresight prep brief","Waypoint's Prep brief"],
   ["Foresight's prep brief","the Prep brief"],["Waypoint's Foresight playbook","Waypoint's playbook"],['the Foresight playbook','the playbook'],
-  ['Foresight','Prep']],
+  ['Foresight','Prep'],
+  // Revision 7.33: the original book's hook tags come out of scene titles and Session 12's title; the hook list itself keeps its H-01 to H-24 names.
+  [' (H-02)',''],[' (H-04)',''],[' (H-05)',''],[' (H-06, H-21)',''],[' (H-10)',''],[' (H-14)',''],[' (H-15)',''],[' (H-16)',''],[' (H-17)',''],[' (H-18)',''],[' (H-19)',''],[' (H-20)',''],[' (H-24)',''],[' (H-16A)',''],[' (H-16B)','']],
  keep:['Tongues are now Hearts','Comprehend Languages or Tongues','Tongues spell','casts Tongues','cast Tongues','tip of your tongue','second tongue','mother tongue','hold your tongue'],
- note:'The bells’ clappers are now called Hearts (Ossa’s Heart, Heart-Hound, Kessa’s Heart-Hall). The Tongues spell, “tip of your tongue” and Pellmoor’s “second tongue” are left alone. The session-zero safety words become Off-limits and Off-screen. Waypoint’s Foresight is now Prep, and the party ledger is under Campaign → Party & preferences.'};
+ note:'The bells’ clappers are now called Hearts (Ossa’s Heart, Heart-Hound, Kessa’s Heart-Hall). The Tongues spell, “tip of your tongue” and Pellmoor’s “second tongue” are left alone. The session-zero safety words become Off-limits and Off-screen. Waypoint’s Foresight is now Prep, and the party ledger is under Campaign → Party & preferences. Hook tags such as (H-02) are dropped from scene titles.'};
 const rename=t=>{if(typeof t!=='string'||!t)return t;const keep=terms.keep.filter(k=>t.includes(k));let out=t;keep.forEach((k,i)=>{out=out.split(k).join('§§'+i+'§§')});for(const [a,b] of terms.replace)out=out.split(a).join(b);keep.forEach((k,i)=>{out=out.split('§§'+i+'§§').join(k)});return out};
 // Renames every string in a pack object except ids and the lists of ids or option ids.
 const idKeys=new Set(['id','sessionId','flag','set','statblock','playId','kind','mode','style','likelihood','cr','base']);
