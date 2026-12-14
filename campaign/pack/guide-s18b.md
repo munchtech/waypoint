@@ -6,7 +6,7 @@
 
 ### Before you start (Session 18B)
 
-**Level:** four characters at level 7. **New pages for tonight:** Act IV Battles and Set Pieces · Boss Fights. **Growth:** A Cost step for whoever pays the price at step twenty ([they walk a few steps down to the Hush](play:s18b-few-steps)); Pip counts them back up for free, and the reward is [a blessing for what they gave up](play:p728-dnd-any-arc-blessing).
+**Level:** four characters at level 7. **New pages for tonight:** Act IV Battles and Set Pieces · Boss Fights. **Growth:** A Cost step for whoever pays the price at step twenty ([they walk a few steps down to the Hush](play:s18b-few-steps)); Pip counts them back up for free, and the reward is [a blessing for what they gave up](play:p728-dnd-any-arc-blessing). Nothing else to track tonight.
 
 **Check the world state first.** Five facts change tonight:
 - **The Cult:** ceased or feeding? It decides who's sitting on the top step.

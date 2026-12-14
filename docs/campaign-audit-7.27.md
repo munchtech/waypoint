@@ -27,6 +27,61 @@ After 7.23, every row was at 8 by the authors' own estimate. For 7.27, two indep
 - **Reviewer 1's penalty was partly our mistake.** It counted 168 empty "()" pointers and 39 cut-off "enc-sNN-" ids as broken references. These were an artifact of the anonymising export, which stripped revision-tagged ids out of the text. In the real pack, every play and encounter reference resolves.
 - **Reviewer 2 read less than asked:** three sessions in full rather than nine. Weigh its scores accordingly.
 
+## Revision 7.31: pacing pass
+
+7.31 is a second pacing pass. Pacing was the lowest row after 7.30, at 7.25. It took two blind rounds, each with Opus as R1 and Sonnet as R2.
+
+**Round 1: the first cut lost content.** Three agents cut 78 plays, folded small branch cards into their parents as "If X:" sentences, and shortened guides and cards. Reviewers rated it better on pacing (R1 7.0 against 6.5, R2 8.5 against 7.5) but worse overall:
+
+| | 7.31 first cut | 7.30 |
+|---|---|---|
+| R1 total | 75.5 | 77.5 |
+| R2 total | 73.0 | 74.5 |
+
+Both named what was lost:
+- chases in S2 and S8;
+- travel in S9 and S10;
+- the Spire scenes in S14;
+- the Xorns and the flooding sluice in S22;
+- branches in S23, S27 and S28;
+- treasure plays.
+
+R1 also preferred short gated cards, hidden when they don't apply, to "If X:" sentences inside an always-shown card. The reviews are [blind-7.31-cut-reviewer-1.md](campaign-audit-7.27/blind-7.31-cut-reviewer-1.md) and [blind-7.31-cut-reviewer-2.md](campaign-audit-7.27/blind-7.31-cut-reviewer-2.md); in both, draft Q is the cut and draft T is 7.30.
+
+**What 7.31 keeps:** every 7.30 play is back, and the shortening stays.
+- **All 916 plays are back.** The 47 sentences that had been folded into surviving cards were taken out again, so nothing is said twice.
+- **Shorter guides:** 783 KB in all, down to 731 KB. The biggest cuts are S1 (37 to 23 KB), S2 (36 to 24), S3 (35 to 29), S23 (30 to 25) and S26 (29 to 24). The Session 1 guide goes from about 6,400 words to 4,000.
+- **Shorter cards:** card text falls from 1,016 KB to 939 KB. 92 cards were over 1,800 characters; now 2 are.
+- **What to track tonight:** 26 guides end their **Growth:** note with "Nothing else to track tonight."
+- **Fixes:** Venn's note in S3 is whole again ("A pity. I would have paid."). S1 keeps its Round 1 fight line with the Arrest save, and its Bargain log pointer. Fewer internal state tags leak into the DM's text (R1 counted 11, against 34 in 7.30).
+
+**Round 2: 7.31 as committed, against 7.30.** Reviewers' reports: [blind-7.31-reviewer-1.md](campaign-audit-7.27/blind-7.31-reviewer-1.md) and [blind-7.31-reviewer-2.md](campaign-audit-7.27/blind-7.31-reviewer-2.md). Draft V is 7.31 and draft L is 7.30.
+
+| Row | 7.30: R1 / R2 | 7.30 (avg) | 7.31: R1 / R2 | 7.31 (avg) |
+|---|---|---|---|---|
+| 1. Fun | 8.5 / 7.5 | 8.0 | 8.5 / 7.5 | 8.0 |
+| 2. Proper D&D things to do | 9.0 / 8.0 | 8.5 | 8.5 / 8.0 | 8.25 |
+| 3. Room for improv | 9.0 / 8.5 | 8.75 | 9.0 / 8.0 | 8.5 |
+| 4. Ways to grow | 8.5 / 7.5 | 8.0 | 8.5 / 7.5 | 8.0 |
+| 5. Can it change completely | 9.0 / 8.0 | 8.5 | 9.0 / 8.0 | 8.5 |
+| 6. Pacing | 7.0 / 7.0 | 7.0 | 7.5 / 7.5 | **7.5** |
+| *Emotional impact* | 9.0 / 8.0 | 8.5 | 9.0 / 8.0 | 8.5 |
+| *Callbacks and tie-ins* | 9.5 / 8.5 | 9.0 | 9.0 / 8.0 | 8.5 |
+| *Choices that matter* | 9.0 / 8.0 | 8.5 | 9.0 / 8.0 | 8.5 |
+| **Total (of 90)** | 78.5 / 71.0 | 74.75 | 78.0 / 70.5 | **74.25** |
+
+**The read:**
+- **Pacing rose half a point with both reviewers.** Both credit the shorter guides as quicker to scan.
+- **The shortening cost half a point in three rows:** D&D things to do (R1), improv (R2) and callbacks (both). The trimmed guides keep fewer rules, fight numbers and links back to earlier sessions in the session text. R1's example: S9 7.30 lists three ways to free the bell's chains, while 7.31 says "Once the chains are off".
+- **Net:** 7.31 is half a point under 7.30 in this round. Every other row is level.
+- **This round scored lower than the 7.30 round,** so compare within a round.
+- **R2 read the diffs and parts of sessions,** not every file in full, in both rounds. Weigh its scores accordingly.
+
+**Still open:**
+- Put back the in-scene rules and callback links the guide trims dropped (S9's chain options is one), keeping the shorter guides.
+- Session files still run 12,000–20,000 words, with 27–53 plays. Both reviewers count that against pacing even though the app hides most of them.
+- The S23 guide is 25.1 KB, just over the 25 KB target.
+
 ## Revision 7.30: ways to grow, then pacing
 
 7.30 is a ways-to-grow pass followed by a pacing pass. Two independent reviewers scored it blind against 7.29: Opus as R1, Sonnet as R2. Each got both packs as anonymous drafts, with the same rubric. Their reports are [blind-7.30-reviewer-1.md](campaign-audit-7.27/blind-7.30-reviewer-1.md) and [blind-7.30-reviewer-2.md](campaign-audit-7.27/blind-7.30-reviewer-2.md); in both, draft J is 7.30 and draft M is 7.29.

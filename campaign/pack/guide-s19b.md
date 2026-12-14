@@ -6,7 +6,7 @@
 
 ### Before you start (Session 19B)
 
-**Level:** four characters at level 7. **New pages for tonight:** Warden Thale · Commander Rushe · Act IV Battles and Set Pieces. **Growth:** Ringing Mirel gives Mirel's boon and a Toll-mark, and the Sleeper's Torc wakes to Gold ([they ring Mirel](play:s19b-ring-mirel)). Level 8 at the end, and a Bastion turn ([a quiet letter from the Old Shore](play:p727-dnd-s19b-quiet-letter)).
+**Level:** four characters at level 7. **New pages for tonight:** Warden Thale · Commander Rushe · Act IV Battles and Set Pieces. **Growth:** ringing Mirel gives Mirel's boon and a Toll-mark and wakes the Sleeper's Torc to Gold ([they ring Mirel](play:s19b-ring-mirel)), with a Bastion turn ([a quiet letter from the Old Shore](play:p727-dnd-s19b-quiet-letter)) and level 8 at the end. Nothing else to track tonight.
 
 **Check the world state first.** Five facts change tonight:
 - **Mirel's Heart:** do they have it? If it's still with the courier, the first scene is [the bargain](play:s16b-courier-bargain), again.

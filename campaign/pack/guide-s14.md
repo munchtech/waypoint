@@ -6,7 +6,7 @@
 
 ### Before you start (Session 14)
 
-**Level:** four characters at level 6. If anyone hasn't levelled up yet, do it first. **New pages for tonight:** Glassreach Set Pieces · Hazards and Traps of Corvane · Boss Fights · Journeys and Weather. **Growth:** Ringing Hieme gives Hieme's boon, and the Toll leaves its mark on the Ringer ([they ring Hieme](play:s14-ring-hieme)); Yara packs her scarf away.
+**Level:** four characters at level 6. If anyone hasn't levelled up yet, do it first. **New pages for tonight:** Glassreach Set Pieces · Hazards and Traps of Corvane · Boss Fights · Journeys and Weather. **Growth:** ringing Hieme gives Hieme's boon and leaves a Toll-mark on the Ringer ([they ring Hieme](play:s14-ring-hieme)), and Yara packs her scarf away. Nothing else to track tonight.
 
 **Check the world state first.** Five facts change tonight:
 - **Who carries the Frost Heart?** Ask now, so nobody argues about it at the top.

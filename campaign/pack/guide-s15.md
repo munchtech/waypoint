@@ -6,7 +6,7 @@
 
 ### Before you start (Session 15)
 
-**Level:** four characters at level 6. They reach level 7 at the end, once Glassreach is settled. **New pages for tonight:** The Thaw Tribunal · Sefa Lorne · Osk Merrow · The Warm House · Downtime in Corvane. **Growth:** A Turn step for anyone still without one, and [a Bastion turn at the Thaw](play:p727-dnd-s15-bastion-turn). Imber's tuning fork wakes to Tuned when the verdict is spoken ([the Thaw Tribunal](play:p727-act3-s15-the-tribunal)); level 7 at the end.
+**Level:** four characters at level 6. They reach level 7 at the end, once Glassreach is settled. **New pages for tonight:** The Thaw Tribunal · Sefa Lorne · Osk Merrow · The Warm House · Downtime in Corvane. **Growth:** a Turn step for anyone still without one, [a Bastion turn at the Thaw](play:p727-dnd-s15-bastion-turn), and Imber's tuning fork waking to Tuned at the verdict ([the Thaw Tribunal](play:p727-act3-s15-the-tribunal)), with level 7 at the end. Nothing else to track tonight.
 
 **Check the world state first.** Six facts change tonight:
 - **Did Hieme ring?** If nobody rang it, there's no thaw: the Stilled who are awake are the only ones, Scene 1 is a few people by one fire, and Isolde still comes.
@@ -93,7 +93,7 @@
 
 > **SAY:** "'The *Brightwater* was moored at a river mouth, west of here, under a sky full of weather.' The bosun looks at the clear, still air. 'Where did the weather go?'"
 
-- **[Promise them passage:](play:s15-brightwater-crew)** it'll take Brannagh Wick's pilots and a captain who'll carry them. Influence DC 15 on a Baldurian factor or the Corvane Venture. Venn will ask for nothing and want everything. If they show Vell's badge, it counts as his word; the crew follow whoever holds it. Let the player who's holding it say what they promise. If Pellmoor changed or was evacuated, see [passage for the Brightwater](play:p727-act3-s15-brightwater-passage).
+- **[Promise them passage:](play:s15-brightwater-crew)** it'll take Brannagh Wick's pilots and a captain who'll carry them. Influence DC 15 on a Baldurian factor or the Corvane Venture. Venn will ask for nothing and want everything. If they show Vell's badge, it counts as his word; the crew follow whoever holds it. Let the player who's holding it say what they promise. If Pellmoor changed or was evacuated, see [passage for the Brightwater](play:s15-brightwater-crew).
 - **If somebody offers Venn's agents:** they'd pay well to show the crew in Athkatla. Vell gets to hear that. He says no. "We're not a fair."
 - **Won't take them on:** they set out south alone, and Isolde's Hushmen arrest them at Kell's Crossing. Say so.
 
@@ -131,7 +131,7 @@ Then, unless she's their informant or Tristan came instead, she says the plan's 
 
 > **SAY (Isolde):** "What a lovely thaw. I'm told you have something of ours. The Frost Heart, let us say. Give it to us, and the Court will forget your little interference. Refuse, and the Court will remember it very precisely."
 
-**What's really going on.** She's alone in the north, she doesn't want a fight, and she's frightened of what these people did. She'll leave if they refuse, and remember everything. At noon she may raise [their papers](play:p727-act3-s15-papers), [which of them rang it](play:p727-act3-s15-faces-unknown), or, if the Tithe is running short, [the Stilled as a Tithe](play:p727-act3-s15-tithe-is-short). One of her Hushmen [heard the bell](play:p727-act3-s15-hushman-who-heard); if Ilam died, [his name comes up](play:p727-act3-s15-ilams-name).
+**What's really going on.** She's alone in the north, she doesn't want a fight, and she's frightened of what these people did. She'll leave if they refuse, and remember everything. At noon she may raise [their papers](play:p727-act3-s15-papers), [which of them rang it](play:p727-act3-s15-faces-unknown), or, if the Tithe is running short, [the Stilled as a Tithe](play:p727-act3-s15-tithe-is-short). One of her Hushmen [heard the bell](play:p727-act3-s15-hushman-who-heard); if Ilam died, [his name comes up](play:p727-act3-s15-hushman-who-heard).
 
 **Isolde.** Silk over mail, two sugars in a travelling cup, kind when nobody's looking. *Lines:* "You've made such a mess. It's charming." · "I'm not here to be clever, darling. I'm here because it's *cold*." · "Put it in my hands, and it stops being your problem. I'd love it if it stopped being your problem." · If they mention her son: "Leave my son out of this, or I'll put you in it."
 

@@ -6,7 +6,7 @@
 
 ### Before you start (Session 12)
 
-**Level:** four characters at level 5. **New pages for tonight:** The Warm House · Boss Fights · Chases, Heists and Contests. **Growth:** A Turn step: whoever says out loud what they'll never give up while [resisting the sermon's pull](play:s12-resist-sermon) has answered the Turn question, and its reward is [a room of their own at the Chapel-House](play:p728-dnd-any-arc-room).
+**Level:** four characters at level 5. **New pages for tonight:** The Warm House · Boss Fights · Chases, Heists and Contests. **Growth:** a Turn step: whoever says out loud what they'll never give up while [resisting the sermon's pull](play:s12-resist-sermon) earns [a room of their own at the Chapel-House](play:p728-dnd-any-arc-room). Nothing else to track tonight.
 
 **Check the world state first.** Four facts change tonight:
 - **Is Maren awake?** If so, they have one free warning before the glass cracks.
@@ -159,7 +159,7 @@
 
 - **Talk to him:** he'd like to answer. He opens his mouth and can't think why.
 - **Say a dead friend's name aloud in the chapel:** it breaks the sermon's hold for a minute. Hobb blinks. "Merrin," he says. "My wife's name was Merrin. I hadn't thought of it all week." Then it closes over him again.
-- **[Split up](play:s12-split-lure-hobb)** (some lead them out, some stay to keep the Sexton talking): cut between the two. The walkers make cold saves for the three men. The listeners make their Wisdom saves. Yara or Maren meets the walkers halfway.
+- **[Split up](play:s12-lead-out)** (some lead them out, some stay to keep the Sexton talking): cut between the two. The walkers make cold saves for the three men. The listeners make their Wisdom saves. Yara or Maren meets the walkers halfway.
 - **Leave them:** Yara fetches them out the next morning and charges the party for the cloaks.
 
 **Hobb, once he can talk.** A slow, polite man. *Lines:* "How long have I been sat there? I told Dann ten minutes." · "It's a lovely speech. You'd want to hear the end of it. There isn't one." · "Is it all right to go home? Or should we wait for the winter to finish?"

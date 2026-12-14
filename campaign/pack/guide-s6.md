@@ -6,9 +6,9 @@
 
 ### Before you start (Session 6)
 
-**Level:** four characters at level 3. They reach **level 4 at the end of tonight**, after the city investigation. **New pages for tonight:** Social Contests in Hallowmere · Chases in Hallowmere · Ringers' Heirlooms · Bastion Events. **Growth:** level 4 at the end of tonight. Winning Rook's case raises the Dawn Order one step and puts the Dawn-Steel heirloom in the party's hands ([They present Haldric's payments at the oath-duel](play:s06-present-evidence)).
+**Level:** four characters at level 3. They reach **level 4 at the end of tonight**, after the city investigation. **New pages for tonight:** Social Contests in Hallowmere · Chases in Hallowmere · Ringers' Heirlooms · Bastion Events. **Growth:** level 4 at the end of tonight; winning Rook's case raises the Dawn Order one step and puts the Dawn-Steel heirloom in their hands ([They present Haldric's payments at the oath-duel](play:s06-present-evidence)).
 
-**Check the world state first.** Five facts in Foresight:
+**Check the world state first.** Five facts in Prep:
 - **The Ledger:** do they hold the original, Ansel's copy, or neither? That decides whether Rook can win.
 - **Ossa's Heart:** if it's in the Dawn Order armory, whoever wins the duel holds it.
 - **Wren Caddock:** still the Court's spy. She confesses tonight (Scene 3).

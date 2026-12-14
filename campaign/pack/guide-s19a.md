@@ -6,7 +6,7 @@
 
 ### Before you start (Session 19A)
 
-**Level:** four characters at level 7. **New pages for tonight:** Act IV Battles and Set Pieces · Bree Garrow · Journeys and Weather. **Growth:** Ringing Thrane gives Thrane's boon and a Toll-mark, and Garrow's Pick wakes if the lamp never reached Yenna ([they ring Thrane](play:s19a-ring-thrane)). Level 8 at the end, and a Bastion turn ([the storms reach the Old Shore](play:p727-dnd-s19a-stormwall-letter)).
+**Level:** four characters at level 7. **New pages for tonight:** Act IV Battles and Set Pieces · Bree Garrow · Journeys and Weather. **Growth:** ringing Thrane gives Thrane's boon and a Toll-mark and wakes Garrow's Pick if the lamp never reached Yenna ([they ring Thrane](play:s19a-ring-thrane)), with a Bastion turn ([the storms reach the Old Shore](play:p727-dnd-s19a-stormwall-letter)) and level 8 at the end. Nothing else to track tonight.
 
 **Check the world state first.** Five facts change tonight:
 - **Thrane's Heart:** do they have it? If not, the first scene is getting it. Go back to [Yenna](play:s17a-yenna-smuggles) or [the duel](play:s17a-duel-kessa).

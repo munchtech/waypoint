@@ -42,8 +42,8 @@
    "response": "The lamp holds the storm-stone that tethers Garrow. Carrying it lets his ghost rest near his daughter. In exchange he leads them safely through the Old Works, past the unstable shaft and, if they ask, past the Storm-stone Golems. Tell the table plainly that the lamp holds a stone, and stones attract the Thane (H-20). On the way he starts a joke, \"Three miners walk into a shaft...\", and something always cuts it off: a rockfall, a golem, his own cough. \"Later,\" he says. \"It's a good one.\"",
    "rules": "The lamp is a storm-stone: metal near it sparks. Old Garrow uses the 2024 Specter (CR 1) but rarely fights.",
    "consequence": "A safe path through the mine, and a reason to meet Yenna. At the changing-shed Garrow tells whoever carries the lamp which locker was his: 'Pick's yours. It'll wake up proper once my girl's held this lamp.' (Treasure: Garrow's locker)",
-   "later": "S17A: Yenna takes the lamp, or Kessa demands the storm-stone for his Tongue-Hall (see the lamp plays there). S17A and S19A: the end of the joke. S28: Garrow's laugh is heard once more if the lamp reached Yenna.",
-   "fallback": "If they hesitate, Garrow offers to walk ahead of them as far as the first shaft, lamp or no lamp, so they can see what he's worth.",
+   "later": "S17A: Yenna takes the lamp, or Kessa demands the storm-stone. S17A and S19A: the end of the joke. S28: Garrow's laugh, once more, if the lamp reached Yenna.",
+   "fallback": "If they hesitate, Garrow walks ahead as far as the first shaft, lamp or no lamp, to show what he's worth.",
    "keywords": "garrow, lamp, ghost, yenna, carry, favor, old works, h-20",
    "when": [
     {
@@ -99,11 +99,11 @@
    "why": "A room of glittering storm-stones is irresistible, and guarded.",
    "tells": "Players ask what storm-stones are worth, or pick one up.",
    "readAloud": "A treasure room of storm-stones, pale blue and humming. Every metal thing you carry sings back at them.",
-   "response": "Name the prize before anyone reaches: each stone sells for 800 gp in Pellmoor, to anyone who dares, or covers 500 gp of a Bellcraft item. Picking one up safely takes care; a fumbled stone discharges. Each stone lifted wakes one more Storm-stone Golem (up to three). Storm-stones are illegal to export and smuggled anyway; Mirabar dwarves in Pellmoor pay well, and the Court arrests sellers.",
-   "rules": "Pick up a stone: DC 13 Dexterity check; failure 3d8 Lightning damage, and that character's hair stands on end until dawn (if Garrow is with them, he laughs till the lamp flickers). Encounter: the golems. Prising a golem's shard out (Utilize action, DC 15 Strength (Athletics), once it is Bloodied) deactivates that golem. Wooden weapons do not trigger their Storm-Stone Heart.",
+   "response": "Name the prize first: each stone sells for 800 gp in Pellmoor to anyone who dares, or covers 500 gp of a Bellcraft item. Each stone lifted wakes one more Storm-stone Golem (up to three). Storm-stones are illegal to export: Mirabar dwarves in Pellmoor pay well, and the Court arrests sellers.",
+   "rules": "Picking up a stone: DC 13 Dexterity check; on a failure 3d8 Lightning, and the character's hair stands on end until dawn (if Garrow is there, he laughs till the lamp flickers). Prising out a Bloodied golem's shard (Utilize, Athletics DC 15) deactivates it. Wooden weapons don't trigger their Storm-Stone Heart.",
    "consequence": "Storm-stones in hand and golems to deal with, or a clean retreat.",
    "later": "Anytime: a stone sold in Pellmoor ticks the Landing clock (They sell a storm-stone in Pellmoor). S17A: Kessa wants stones for his Tongue-Hall and notices who carries them.",
-   "fallback": "If the golems are too much, back out of the room: they do not leave the vault. With Garrow's lamp in hand they stand aside (next play). Without the lamp, a Bloodied golem's shard can be prised out.",
+   "fallback": "The golems don't leave the vault: backing out ends it. With Garrow's lamp they stand aside (The golems stand aside for the lamp).",
    "keywords": "storm-stone, vault, treasure, golem, loot, lightning, mine"
   },
   {
@@ -2610,13 +2610,13 @@
    "title": "Treasure: Garrow's locker",
    "style": "Exploration",
    "likelihood": "Possible",
-   "why": "Garrow's crew left their pay in the changing-shed the day the lightning came, and Garrow left something better.",
+   "why": "Garrow's crew left their pay in the changing-shed the day the lightning came; Garrow left something better.",
    "tells": "They search the changing-shed, or Garrow is at peace.",
    "readAloud": "The lockers in the changing-shed still have names chalked on them. In Garrow's, under a pair of boots nobody has worn in thirty years, there's a pick with a head of blue-black stone that crackles when it's lifted.",
    "response": "The lockers hold the crew's pay (600 gp in Brassfall scrip and silver) and a Potion of Resistance (Lightning) for each character. If they carried his lamp, Garrow gives them the pick himself; if not, the ghost swears at whoever takes it.",
-   "rules": "**Garrow's Pick** grows in three tiers and requires attunement. **Spark** (Uncommon; tonight): a war pick (or any melee weapon at your table's choice) with a storm-stone head. Once per Long Rest, as a Bonus Action, it crackles for 1 minute: it sheds Bright Light in a 20-foot radius and deals an extra 1d6 Lightning damage on a hit. **Strike** (Rare; Session 17A, when Yenna takes her father's lamp, or Session 19A, when Thrane rings, if she never does): a Flame Tongue whose flame is lightning: the extra 2d6 damage is Lightning instead of Fire. **Thunderhead** (Rare; Session 21, when the second bell rings): it also has 3 charges, regaining 1d3 at dawn. When you hit with it, you can expend 1 charge: each creature in a 5-foot-wide, 30-foot-long Line beyond the target makes a DC 15 Dexterity saving throw, taking 4d10 Lightning damage on a failure or half as much on a success.",
+   "rules": "**Garrow's Pick** grows in three tiers and requires attunement. **Spark** (Uncommon; tonight): a war pick (or any melee weapon you choose) with a storm-stone head; once per Long Rest, as a Bonus Action, it crackles for 1 minute, shedding Bright Light in a 20-foot radius and dealing an extra 1d6 Lightning damage on a hit. **Strike** (Rare; Session 17A, when Yenna takes her father's lamp, or Session 19A, when Thrane rings, if she never does): a Flame Tongue whose extra 2d6 damage is Lightning. **Thunderhead** (Rare; Session 21, when the second bell rings): also 3 charges (1d3 at dawn); on a hit, expend 1 charge: each creature in a 5-foot-wide, 30-foot Line beyond the target makes a DC 15 Dexterity save, 4d10 Lightning, half on a success.",
    "consequence": "One character carries a growing item. It counts as their Rare item once it reaches Strike (Treasure in the wiki).",
-   "later": "S17A: it wakes to Strike when Yenna takes the lamp (in S19A when Thrane rings, if she never does). S21: Thunderhead, at the second ringing. Next treasure: Session 9, 11, 13, then 16A, 19A or 16B, 17B, 19B, and the bell-charm.",
+   "later": "Next treasure: Session 9, 11, 13, then 16A, 19A or 16B, 17B, 19B, and the bell-charm.",
    "fallback": "If they never search the shed, Garrow's ghost leaves the pick by their camp the night after.",
    "keywords": "treasure, loot, magic item, pick, flame tongue, lightning, garrow, miners, lockers, reward",
    "effects": []

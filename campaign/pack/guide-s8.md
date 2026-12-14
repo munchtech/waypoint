@@ -6,9 +6,9 @@
 
 ### Before you start (Session 8)
 
-**Level:** four characters at level 4. **New pages for tonight:** Chases in Hallowmere · Bellcraft · Downtime in Corvane. **Growth:** tonight's personal beat is the Price step on Growing Your Characters: each letter asks what they would give for their Want and brings a Charm ([the goodbye letters](play:s08-personal-beat)). In [the Tithe-works](play:s08-tithe-works), Annet's Diving Hood and Ashdown's Grey Hat each wake a tier.
+**Level:** four characters at level 4. **New pages for tonight:** Chases in Hallowmere · Bellcraft · Downtime in Corvane. **Growth:** the personal beat is the Price step: each letter asks what they would give for their Want and brings a Charm ([the goodbye letters](play:s08-personal-beat)), and in [the Tithe-works](play:s08-tithe-works) Annet's Diving Hood and Ashdown's Grey Hat each wake a tier.
 
-**Check the world state first.** Four facts in Foresight:
+**Check the world state first.** Four facts in Prep:
 - **Lady Isolde:** still in Hallowmere, with orders to follow them if they leave. If they've already turned or captured her, Scene 2 changes.
 - **Edda Thorne's diary:** if they have it, the Librarian can tell them more about I.V. (Scene 1). If it was lost but read, [rebuild it from memory](play:p727-act2-s08-diary-from-memory).
 - **The Tithe Clock:** every night they stay adds 1. At 6, the sweep; Session 9's gate is harder.

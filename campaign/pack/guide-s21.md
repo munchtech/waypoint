@@ -6,7 +6,7 @@
 
 ### Before you start (Session 21)
 
-**Level:** four characters at level 8. **New pages for tonight:** Commander Rushe · Warden Thale · Act IV Battles and Set Pieces. **Growth:** The second bell gives its boon and a Toll-mark ([they ring Thrane as their second bell](play:s21-ring-thrane-second) or [they ring Mirel as their second bell](play:s21-ring-mirel-second)), and the growing items reach their third tier. Anyone still without a Cost step takes it here: [a blessing for what they gave up](play:p728-dnd-any-arc-blessing).
+**Level:** four characters at level 8. **New pages for tonight:** Commander Rushe · Warden Thale · Act IV Battles and Set Pieces. **Growth:** the second bell gives its boon and a Toll-mark ([they ring Thrane as their second bell](play:s21-ring-thrane-second) or [they ring Mirel as their second bell](play:s21-ring-mirel-second)), the growing items reach their third tier, and anyone still without a Cost step takes it here ([a blessing for what they gave up](play:p728-dnd-any-arc-blessing)). Nothing else to track tonight.
 
 **Check the world state first.** Six facts decide the night:
 - **Act IV road:** **A** rings **Mirel** tonight, on Vael Tor. **B** rings **Thrane** tonight, in the Lightning Shafts.

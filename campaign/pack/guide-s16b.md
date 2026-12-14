@@ -6,7 +6,7 @@
 
 ### Before you start (Session 16B)
 
-**Level:** four characters at level 7. **New pages for tonight:** Bree Garrow · Warden Thale · Act IV Battles and Set Pieces. **Growth:** Act IV's ladder step is Cost, and its reward is [a blessing for what they gave up](play:p728-dnd-any-arc-blessing). [The Sleeper's Torc](play:s16b-treasure-sleepers-torc) is a growing item, Grey tonight: its wearer [rests on the Tor](play:s16b-rest-on-tor) without the Hush.
+**Level:** four characters at level 7. **New pages for tonight:** Bree Garrow · Warden Thale · Act IV Battles and Set Pieces. **Growth:** Act IV's Cost step, rewarded with [a blessing for what they gave up](play:p728-dnd-any-arc-blessing), and [the Sleeper's Torc](play:s16b-treasure-sleepers-torc), a growing item at Grey, whose wearer [rests on the Tor](play:s16b-rest-on-tor) without the Hush. Nothing else to track tonight.
 
 **Check the world state first.** Five facts change tonight:
 - **The route.** Mark **Vael Tor first** (B). You'll run 16B, 17B, 18B and 19B; Brassfall comes later, shorter, in Sessions 20 and 21.

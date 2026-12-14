@@ -6,7 +6,7 @@
 
 ### Before you start (Session 16A)
 
-**Level:** four characters at level 7. **New pages for tonight:** Act IV Battles and Set Pieces · Bellcraft. **Growth:** Act IV's ladder step is Cost, and its reward is [a blessing for what they gave up](play:p728-dnd-any-arc-blessing). [Garrow's Pick](play:s16a-treasure-garrows-pick) is a growing item, Spark tonight: Garrow hands it over when they [carry his lamp](play:s16a-carry-lamp).
+**Level:** four characters at level 7. **New pages for tonight:** Act IV Battles and Set Pieces · Bellcraft. **Growth:** Act IV's Cost step, rewarded with [a blessing for what they gave up](play:p728-dnd-any-arc-blessing), and [Garrow's Pick](play:s16a-treasure-garrows-pick), a growing item at Spark, which Garrow hands over when they [carry his lamp](play:s16a-carry-lamp). Nothing else to track tonight.
 
 **Check the world state first.** Five facts change tonight:
 - **The Act IV route.** [They chose Brassfall](play:s16a-brassfall-first): mark the route as A. Vael Tor comes later, shorter, in Sessions 20 and 21. If the party really does split, use [the split card](play:s16a-split-the-party): run the road most of them walk, and give the others one decision each.

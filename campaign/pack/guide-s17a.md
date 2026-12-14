@@ -6,7 +6,7 @@
 
 ### Before you start (Session 17A)
 
-**Level:** four characters at level 7. **New pages for tonight:** Act IV Battles and Set Pieces · Downtime in Corvane · Games, Wagers and Jobs · Boss Fights. **Growth:** Garrow's Pick wakes to Strike when they [bring the lamp to Yenna Garrow](play:s17a-lamp-to-yenna). The lamp is a real favour, so the Ironhorn move up one step of standing (at Trusted, horses for the whole party).
+**Level:** four characters at level 7. **New pages for tonight:** Act IV Battles and Set Pieces · Downtime in Corvane · Games, Wagers and Jobs · Boss Fights. **Growth:** Garrow's Pick wakes to Strike when they [bring the lamp to Yenna Garrow](play:s17a-lamp-to-yenna), and the Ironhorn move up one step of standing for it (at Trusted, horses for the whole party). Nothing else to track tonight.
 
 **Check the world state first.** Five facts change tonight:
 - **The lamp.** Carried: Kessa sees it first, and wants it. Refused: Yenna has no message and is cooler. Freed by Dispel Magic: they've got a message and no lamp; run the cooler Yenna with Advantage.

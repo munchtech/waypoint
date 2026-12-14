@@ -6,7 +6,7 @@
 
 ### Before you start (Session 3)
 
-**Level:** four characters at level 3. No level-up tonight, even after the big choice. Level 4 comes after the Hallowmere investigation (Session 6). **New pages for tonight:** Ondra's Pearl · Landing House strongroom · Tam's line · The Chapel-House (Bastion) · Ringers' Heirlooms. **Growth:** Act I ends tonight: while the Court's rider waits, each character names their Want and gains Heroic Inspiration, the first step on Growing Your Characters ([They accept the Chancellor's invitation](play:s03-accept-invitation)). The Chapel-House [keys](play:p727-dnd-s03-chapel-keys) and the first heirlooms come in the goodbyes.
+**Level:** four characters at level 3; no level-up tonight (level 4 comes after Session 6). **New pages for tonight:** Ondra's Pearl · Landing House strongroom · Tam's line · The Chapel-House (Bastion) · Ringers' Heirlooms. **Growth:** while the Court's rider waits, each character names their Want and gains Heroic Inspiration ([They accept the Chancellor's invitation](play:s03-accept-invitation)), and the Chapel-House [keys](play:p727-dnd-s03-chapel-keys) and first heirlooms come in the goodbyes.
 
 **Check the world state first.** Open Foresight and look at four facts. They decide which scenes run:
 - **Ossa's Heart:** with Ila or the party (the full choice in Scene 5), with the Court (the choice is how to get it back), at the bell already (they rang Ossa in Session 2: skip Scenes 5 and 6), or sold to Venn (Scene 5 becomes the Gilded Heron).
@@ -24,24 +24,24 @@
 - End on: "What will you carry to Hallowmere?"
 
 **Prepare:**
-- **Tokens or minis:** the four characters; Mother Sallow; Brother Eld; Ila; Quill and one Hushman (if he returns); the Tidewarden and the Cantor (if they go to the bell); three Drowned Singers and two memory-eels (if the stair is guarded); Master Venn, three Coster guards and the ship's mate (only if the Heart was sold).
-- **Maps:** sketch each place on paper, a battle mat or in Foundry. Eld's chapel: one long room with nine stools, and a side room with the desk and a narrow bed. Reuse Session 2's belfry. For the ferry-stair, draw a stone stair 10 feet wide going down from the old ferry landing into the water and along a drowned street to the belfry. For the *Gilded Heron*, a ship's deck with a gangplank, a hatch and a cabin.
-- **Props:**
-  - *The missing page:* write it yourself on a scrap of paper. A heading, "Children questioned, by report of the chapel, 410 to 412," and six to eight names with dates. Put **Ila Harrow, 410** last, in the same tidy hand.
-  - *The Court forms:* two or three copies of the same names on "Court" paper, with a grey thumbprint for a seal.
-  - *The patrol entry:* one line: "Pilot T. Harrow stopped on the Mere. Route memory taken. Released." Dated six weeks ago.
-  - *The Chancellor's letter:* the text is in the plan above. Fold it, and drip grey candle wax or draw a grey seal on it. Hand it over at the end.
-  - *The Heart prop* from Session 1, and the *Toll card* (below).
-- **The Toll card.** Write this on a card and read it aloud, every time, before any ringing:
+- **Tokens:** the party, Sallow, Eld, Ila; Quill and a Hushman (Scene 4); the Tidewarden and the Cantor; three Drowned Singers and two eels (guarded stair); Venn, three guards and the mate (only if the Heart was sold).
+- **Maps:** Eld's chapel (one long room, nine stools, a side room with desk and bed); Session 2's belfry; a 10-foot stone stair down into the water; the *Gilded Heron*'s deck.
+- **Props** (make them yourself):
+  - *The missing page:* "Children questioned, by report of the chapel, 410 to 412," six to eight names with dates, and **Ila Harrow, 410** last, in the same tidy hand.
+  - *The Court forms:* the same names on "Court" paper, with a grey thumbprint seal.
+  - *The patrol entry:* "Pilot T. Harrow stopped on the Mere. Route memory taken. Released." Dated six weeks ago.
+  - *The Chancellor's letter* (text in the plan above), sealed with grey wax.
+  - *The Heart prop* from Session 1.
+- **The Toll card.** Write this on a card and read it aloud before any ringing:
 
 > "Ossa will take a memory of the dead from you, and it will be heavy. You won't know which until it's paid, and it can never be undone or bought back. If you say no, the bell does not ring and nothing is taken. Who will ring it?"
 
-**Rules you'll use tonight, in plain words (D&D 2024):**
-- **The Toll.** Ringing a bell always costs the Ringer something personal, and it lasts. You **warn** of it before the ringing: the kind (for Ossa, a memory of the dead) and the weight (Ossa is the party's first bell, so heavy). Never say exactly what. No means no ringing, no loss and no penalty. After the bell rings, **you** choose the memory, from what the table knows of the character (their session-zero "what I lost" is the natural place to look), and it is gone for good; the player rewrites one belief or bond it held up. It doesn't have to be a loved one. Write it in the Memory ledger as kind "Toll," bell "Ossa." The full rules are in World wiki → **2.7 The Toll**.
-- **Silence** (Brother Eld can cast it once). A 20-foot sphere where no sound exists. Nobody inside can cast spells that need speech. Eld uses it to run away, never to fight.
-- **Influence, Study, Search, Help, Hide:** as in Session 1. Brother Eld is Friendly to anyone gentle and Indifferent to anyone hard.
-- **Breath, Frigid Water, underwater fighting:** as in Session 2. The Tidewarden's air pocket removes the breath clock.
-- **The rule for clues:** the page is found once they get access. The roll only decides how fast, and whether they also find the forms and the patrol entry.
+**Rules you'll use tonight (D&D 2024):**
+- **The Toll.** Ringing a bell always costs the Ringer something personal, and it lasts. Warn of the kind and weight first (Ossa: a memory of the dead, heavy); never say exactly what. No means no ringing and no loss. After it rings, **you** choose the memory, and the player rewrites one belief or bond it held up. Rule: World wiki → **2.7 The Toll**.
+- **Silence** (Eld, once): a 20-foot sphere with no sound and no spoken spells. He uses it to run, never to fight.
+- **Influence, Study, Search, Help, Hide:** as in Session 1. Eld is Friendly to the gentle, Indifferent to the hard.
+- **Breath, Frigid Water, underwater fighting:** as in Session 2; the Tidewarden's air pocket removes the breath clock.
+- **Clues:** once they get access, the page is found. The roll only decides how fast, and whether they also find the forms and the patrol entry.
 
 ### Scene 1: Who was on the ferry
 
@@ -67,13 +67,13 @@
 
 **What's really going on.** Eld is a good man who did a bad thing because the Church told him it was kind. He knows the page is gone from the ledger because he took it, and he's terrified that someone will read it. He wants absolution more than he wants to be safe.
 
-**Brother Eld Marrowby** (Priest Acolyte; can cast Silence once).
-- *Voice:* soft, careful, apologetic. Quotes the Ninefold scripture constantly: "In quiet, peace." "The bell broke the world; the silence mends it."
-- *Mannerism:* rubs his ink-stained fingers together as if they're cold; can't meet anyone's eyes for long.
-- *Wants in this scene:* to not be found out. Then, once found out: forgiveness.
-- *First words* (when they come in): "Peace on you. Are you here for the Tithe? It isn't Ossday."
-- *First words when confronted:* "The page is in my desk, Mother. The Court asked me to keep it. I didn't read it, because I didn't want to. But I know what it says. I copied the names onto the Court's forms myself."
-- *Sample lines:* "They said it was for the children's protection. They said the Court would watch over them." · "I asked no questions. That was the sin, wasn't it. Not the asking. The not asking." · "Will you absolve me? Can you? Can anyone?"
+**Brother Eld Marrowby** (Priest Acolyte; Silence once).
+- *Voice:* soft, apologetic; quotes scripture: "In quiet, peace." "The bell broke the world; the silence mends it."
+- *Mannerism:* rubs his inky fingers as if cold; can't hold anyone's eyes.
+- *Wants:* not to be found out; once found out, forgiveness.
+- *First words:* "Peace on you. Are you here for the Tithe? It isn't Ossday."
+- *Confronted:* "The page is in my desk, Mother. I didn't read it, because I didn't want to. But I copied the names onto the Court's forms myself."
+- *Lines:* "I asked no questions. That was the sin, wasn't it. Not the asking. The not asking." · "Will you absolve me? Can anyone?"
 
 **Getting access** (any of these works):
 - **Mother Sallow's key** (if the bargain held). They walk in.
@@ -89,11 +89,11 @@
 - **[The patrol entry:](play:s03-tam-solved)** "Pilot T. Harrow stopped on the Mere. Route memory taken. Released." This is a source on how Tam died.
 
 **If they…**
-- **[…take the page and confront him privately:](play:s03-take-page-private)** he asks for absolution first. Then he gives them the name of one more child on the list whose family can still be warned, and leaves Pellmoor on the next ferry for the ash fields of Kell's Crossing, to pray among the dead fields. The child is Corwin Lowe, ten, and the Hushmen come for the listed families at noon: [race them to the Lowe house](play:p727-act1-s03-warn-the-lowes) over the reed-stilts (a chase; the fight, if they lose it, is on the card).
-- **[…expose him in front of the village:](play:s03-expose-eld)** the Old Shore turns on him. He flees to Hallowmere that night in shame. The party will see him again at the Quiet Assembly in Session 4, as a Court chaplain who won't meet their eyes. Mother Sallow says nothing kind and nothing cruel.
-- **[…forgive him:](play:s03-forgive-eld)** he cries like a man who has held it in for two years. Then he asks what he can do. The Court has invited him to be a chaplain at a Hallowmere masque; he offers to go and be their inside ear. He still writes to the Court, and tells them what he writes.
-- **[…threaten or hurt him:](play:s03-kill-eld)** he casts Silence and runs for the water. He's no fighter. If anyone means to kill him, ask once, plainly: "You mean to kill him?" If yes, he dies; the ferry-folk say nothing and the chapel stays shut. The page and forms still point at Quill and Hallowmere.
-- **[…use Zone of Truth or Detect Thoughts:](play:any-l3-truth-and-minds)** both work. Detect Thoughts shows a man frozen in fear repeating a prayer. Zone of Truth gets a full confession, which he would have given anyway.
+- **[…take the page and confront him privately:](play:s03-take-page-private)** he asks for absolution, names one child whose family can still be warned, and leaves on the next ferry for Kell's Crossing. The child is Corwin Lowe, ten; the Hushmen come at noon: [race them to the Lowe house](play:p727-act1-s03-warn-the-lowes).
+- **[…expose him in front of the village:](play:s03-expose-eld)** the Old Shore turns on him, and he flees to Hallowmere that night. They'll see him in Session 4 as a Court chaplain who won't meet their eyes.
+- **[…forgive him:](play:s03-forgive-eld)** he cries, then offers to be their inside ear as chaplain at a Hallowmere masque. He still writes to the Court, and tells them what he writes.
+- **[…threaten or hurt him:](play:s03-kill-eld)** he casts Silence and runs for the water. If anyone means to kill him, ask once, plainly: "You mean to kill him?" If yes, he dies, and the chapel stays shut.
+- **[…use Zone of Truth or Detect Thoughts:](play:any-l3-truth-and-minds)** both work; he would have confessed anyway.
 
 **How it ends.** They have the page. Someone has to tell Ila. Go to Scene 3.
 
@@ -116,10 +116,10 @@
 The answer: a Court patrol stopped Tam's boat on the Mere, took his memory of the route to the bell, and left him on the water. Confused, he fell in and drowned. The Choir kept his body safe; they didn't kill him. Let Ila hear it from whoever she trusts most.
 
 **If they…**
-- **[…tell her the truth, plainly and kindly:](play:s03-comfort-ila)** she trusts them. She argues for returning the Heart to the Mere, "where Dad was taking it," and asks if she can come. Give that character Heroic Inspiration.
-- **[…say "don't worry about it":](play:s03-comfort-ila)** she stops talking to that character for the rest of the act.
-- **[…want to hide her:](play:s03-hide-ila)** Brannagh's loft at the Pilots' Hall, with a pilot on the stair, is the safest place on the Mere. The three households (if they filled Quill's quota) also offer one. Ila argues, then accepts it if someone explains why.
-- **[…want to take her with them:](play:s03-take-ila-along)** Mother Sallow allows it only if an adult promises to bring her home. Ila is fourteen. She travels with the party but is never put in a fight or described in harm; give her a quiet place at the edge of every scene.
+- **[…tell her the truth, plainly and kindly:](play:s03-comfort-ila)** she trusts them, argues for returning the Heart "where Dad was taking it," and asks to come. Heroic Inspiration.
+- **[…say "don't worry about it":](play:s03-comfort-ila)** "Forty-one." She stops talking to that character for the rest of the act.
+- **[…want to hide her:](play:s03-hide-ila)** Brannagh's loft at the Pilots' Hall, with a pilot on the stair, is the safest place on the Mere.
+- **[…want to take her with them:](play:s03-take-ila-along)** only if an adult promises Sallow to bring her home. Ila is fourteen: never in a fight, never described in harm.
 
 **How it ends.** Ila folds the page and gives it back. "What are we going to do with the Heart?" Go to Scene 4 or Scene 5.
 
@@ -135,7 +135,7 @@ The answer: a Court patrol stopped Tam's boat on the Mere, took his memory of th
 - **[Master Venn's note](play:s03-sell-to-venn)** (if he knows about the Heart). A Coster clerk delivers it to the Shuttered Bell.
 > **SAY (the note):** "Friend: my offer stands. Six hundred in gold for the humming relic, and a berth home on the *Gilded Heron*, which sails in three days. Discretion assured. With warmest regard, O. Venn."
 
-- **[The three households warn them](play:s03-households-warn)** (if the party filled Quill's quota in Session 1). A ferry-folk woman (pick a name from the list) knocks: "The Hushmen are asking about the Harrow house again. You can hide her with us, or the bundle. Either. Both." Give Heroic Inspiration to a player who thanks her by name. **Or the party knocks first:** [the Landing House heist](play:p727-act1-s03-landing-house-heist), if Sela told them where Tam's route is kept or the Court has the Heart. Silence-stone, a night clerk who hums, and a storm-drain nobody fixed. Afterward they can [give Ila her father's knowing](play:p727-act1-s03-knowing-to-ila) ("He'd turned the boat round.") or [return it to Tam in the Mere](play:p727-act1-s03-knowing-to-the-mere).
+- **[The three households warn them](play:s03-households-warn)** (if the party filled Quill's quota): "The Hushmen are asking about the Harrow house again. You can hide her with us, or the bundle." **Or the party knocks first:** [the Landing House heist](play:p727-act1-s03-landing-house-heist), then [give Ila her father's knowing](play:p727-act1-s03-knowing-to-ila) or [return it to Tam in the Mere](play:p727-act1-s03-knowing-to-the-mere).
 
 **How it ends.** The pressure is clear: decide before the Court does. Go to Scene 5.
 
@@ -151,16 +151,16 @@ The answer: a Court patrol stopped Tam's boat on the Mere, took his memory of th
 - **Brannagh:** "Whatever you do, do it before the Court does. I can get you anywhere on this water. Not past the Hushmen on the road."
 
 **The choices, and what each one does:**
-1. **[Return it to the Mere.](play:s03-return-tongue)** They take it down to Ossa's bell. Go to Scene 6. Whether they also ring it is a separate choice with a Toll. The Court still wants it (Session 4).
-2. **[Carry it to Hallowmere,](play:s03-carry-to-hallowmere)** to the Dawn Order or the Bellwrights. Act II begins early. Brannagh can ferry them across the Mere (three days to the capital instead of six) to a landing that skips the first checkpoint. Faerûnian characters need the Chancellor's letter (Scene 7), which reaches them at the first checkpoint by the Court's own rider.
-3. **[Keep it in Pellmoor and defend the village.](play:s03-keep-and-defend)** Act II begins as a siege. Quill issues a deadline; villagers prepare shelter and an escape route. Show the deadline and the retreat routes before anything else happens. The siege itself is Session 4's opening.
-4. **[Give it to the Court.](play:s03-give-to-maudrin)** Maudrin is delighted. Show the players the arrest order for Ila before anyone acts on it, and give them a chance to warn her, hide her or take her along. If they do nothing, Hushmen come at dawn (Off-screen; she's held in a clean room in Hallowmere, never harmed).
-5. **[Sell it to Master Venn.](play:s03-sell-to-venn)** He pays 600 gp (Influence, Charisma (Persuasion) DC 15 raises it to 900). It goes aboard the *Gilded Heron*, which sails in three days and crosses the Seam in a fourth. Ila learns within the hour. Tell the table plainly: if it leaves Corvane, Ossa can't be rung until it comes back. Brannagh can delay the ship a day by refusing it a pilot.
+1. **[Return it to the Mere.](play:s03-return-tongue)** Go to Scene 6. Ringing it is a separate choice with a Toll. The Court still wants it (Session 4).
+2. **[Carry it to Hallowmere,](play:s03-carry-to-hallowmere)** to the Dawn Order or the Bellwrights. Act II begins early; Brannagh's crossing takes three days instead of six.
+3. **[Keep it in Pellmoor and defend the village.](play:s03-keep-and-defend)** Act II begins as a siege: show Quill's deadline and the retreat routes first.
+4. **[Give it to the Court.](play:s03-give-to-maudrin)** Show the arrest order for Ila before anyone acts, and give them a chance to warn, hide or take her.
+5. **[Sell it to Master Venn.](play:s03-sell-to-venn)** 600 gp (Persuasion DC 15: 900). The *Gilded Heron* sails in three days; tell the table plainly that if it leaves Corvane, Ossa can't be rung until it comes back.
 
 **If the Heart is already gone:**
-- **With the Court** (handed over in Session 1): the choice is how to get it back. Session 4's Assembly is the obvious place. Skip Scene 6. Or sooner: it waits in a lead box in the Landing House strongroom for the Chancellor's rider at dusk, and [taking it back](play:p727-act1-s03-heart-from-the-strongroom) reopens every choice above.
-- **[With Venn:](play:s03-recover-from-venn)** run [the Gilded Heron](#boarding-the-gilded-heron). Three ways: board her at night, have Brannagh deny her a pilot until Venn deals, or buy it back (1,200 gp or a heartkeep; Influence DC 15 brings it to 900).
-- **Already at the bell** (they rang Ossa in Session 2): skip to Scene 7, after a quiet scene with Mother Sallow, who remembers her husband now.
+- **With the Court** (handed over in Session 1): skip Scene 6, or [take it back](play:p727-act1-s03-heart-from-the-strongroom) from the Landing House strongroom before the rider comes at dusk.
+- **[With Venn:](play:s03-recover-from-venn)** run [the Gilded Heron](#boarding-the-gilded-heron): board her, have Brannagh deny her a pilot, or buy it back.
+- **Already at the bell** (rung in Session 2): skip to Scene 7, after a quiet scene with Sallow, who remembers her husband now.
 
 **How it ends.** They choose. Write it down. If they're returning it, go to Scene 6. Otherwise go to Scene 7.
 
@@ -194,9 +194,9 @@ If none of those apply and the Choir is Hunting, see [the ferry-stair guard](#th
 > **SAY (when Ossa rings):** "The bell rings from under the water. It is deep and slow and it makes the whole Mere ripple. Every grey face on the shore lifts toward the sound. The Drowned fall silent, and one voice, very old and very clear, speaks a single name. Then the Mere is only water again, and the reeds bend in a breeze that smells of rain."
 
 **After the ringing:**
-- **[Mother Sallow remembers.](play:s03-ring-ossa)** On the shore, she suddenly remembers her husband Davin's face, and the night of the Wrongweather. She sits down on the stones and laughs and cries at once. Give it time. If anyone knows Tam's line, [sing it as the last note rolls out](play:p727-act1-s03-tams-line-at-the-bell): the Mere sings it back, one voice too loud, and Sallow, holding Ila, says, "There he is."
-- **[The release verse.](play:s03-sing-release)** If anyone learned it from the Cantor (or Mother Sallow reads it from the ledger: an hour's work), singing it now releases the Choir. The singer must sincerely remember someone who has died. The Cantor speaks her own name, "Ondra," and goes quiet. Released spirits may return once, willingly, as allies later: where Ondra was, [her last gift, a grey pearl,](play:p727-act1-s03-ondras-gift) hangs in the water, and crushing it while singing the hymn is that one return.
-- **The Court notices.** The Hushmen pull their collectors back from the newly quiet Mere for a while. The Court still wants the Heart.
+- **[Mother Sallow remembers.](play:s03-ring-ossa)** Her husband Davin's face, and the night of the Wrongweather. She laughs and cries at once; give it time. If anyone knows Tam's line, [sing it as the last note rolls out](play:p727-act1-s03-tams-line-at-the-bell).
+- **[The release verse.](play:s03-sing-release)** If anyone learned it (or Sallow reads it from the ledger: an hour's work), singing it now releases the Choir and leaves Ondra's Pearl.
+- **The Court notices,** and pulls its collectors back from the quiet Mere for a while.
 
 **How it ends.** The party climbs back up the stair into a breeze nobody on the Mere has felt in four hundred years. Go to Scene 7.
 
@@ -219,22 +219,22 @@ Most tables won't fight tonight. These are here if they do. Both are written for
 
 #### The ferry-stair guard
 
-*Three Drowned Singers (each AC 12, 22 HP) and two memory-eels. Only if the Choir is Hunting and the party comes without the hymn or the Tidewarden.*
-- **Setup:** the stair is 10 feet wide underwater, so only two characters can stand side by side. Two Singers block the stair below the party. The third circles above with the eels, coming at anyone at the back.
-- **Each round:** one Singer opens with **Wail of Names** (DC 11 Wisdom save, 2d4 psychic and Frightened on a failure). The others use **Cold Grasp** to grapple and pull divers deeper. The eels bite whoever is treading water at the surface.
-- **When it ends:** at once, if someone sings the response hymn as an action, the Tidewarden arrives, or the Heart is held up and offered to the bell. Make sure a player remembers the hymn; Mother Sallow can shout it from the shore.
-- **Scale on the fly:** three players: two Singers. If Brother Hadrik forced his blessing in Session 2, add a fourth Singer. Struggling party: the Tidewarden appears a round early.
-- **Non-lethal outcomes:** as in Session 2. A diver at 0 HP is lifted to the surface by the Choir. The Singers never follow anyone out of the water.
+*Three Drowned Singers and two memory-eels; see the fight card. Only if the Choir is Hunting and the party comes without the hymn or the Tidewarden.*
+- **Setup:** the stair is 10 feet wide, two abreast; two Singers below, the third and the eels above.
+- **Each round:** one **Wail of Names**, the rest **Cold Grasp** to pull divers deeper; eels bite at the surface.
+- **When it ends:** at once, if someone sings the response hymn, the Tidewarden arrives, or the Heart is offered to the bell. Sallow can shout the hymn from the shore.
+- **Scale:** three players, two Singers; add one if Hadrik forced his blessing in Session 2.
+- **Non-lethal:** a diver at 0 HP is lifted to the surface; Singers never leave the water.
 
 #### Boarding the Gilded Heron
 
-*Three Coster guards (Tough), the ship's mate (Bandit Captain, a Zhentarim hand), and Master Venn (Noble). Only if the Heart was sold.*
-- **Setup:** night, the ship at anchor off the Quays. One guard at the gangplank, one at the cabin hatch, one walking the deck. The mate sleeps near the cabin where the Heart is locked in a chest. The Baldurian crew stay out of it.
-- **[Sneaking aboard:](play:s03-recover-from-venn)** each character makes a Dexterity (Stealth) check, DC 15. If they manage it, only one guard and the mate are awake. Invisibility and Misty Step help, but the deck lamps catch a shimmer on the water; the mate has Passive Perception 14.
-- **Each round, if it's a fight:** the guards fight in pairs (Pack Tactics: Advantage when an ally is next to the target). The mate goes straight for whoever holds the Heart. Venn stays behind them and talks.
-- **When it ends:** Venn negotiates the moment a guard is Bloodied (half HP): "Friends! There's no need. Take it. Take it, and leave my ship, and nobody tells the Court anything." He means it.
-- **Scale on the fly:** if the party arrives with Hold Person and Invisibility ready, add two guards. If they're struggling, Brannagh's pilots row up alongside with lanterns and shout, and the guards lose heart.
-- **Non-lethal outcomes:** the guards would rather throw someone overboard than kill them. A character at 0 HP is put in a rowboat. Venn holds a grudge, and pays Quill to watch the party.
+*Three Coster guards, the ship's mate and Master Venn; see the fight card. Only if the Heart was sold.*
+- **Setup:** night, at anchor; a guard at the gangplank, one at the cabin hatch, one walking the deck. The Heart is in a chest in the cabin.
+- **[Sneaking aboard:](play:s03-recover-from-venn)** Stealth DC 15 each; then only one guard and the mate are awake (Passive Perception 14).
+- **Each round:** guards fight in pairs; the mate goes for whoever holds the Heart; Venn talks.
+- **When it ends:** at the first Bloodied guard: "Friends! There's no need. Take it, and leave my ship." He means it.
+- **Scale:** add two guards against Hold Person and Invisibility; if they struggle, Brannagh's pilots row up with lanterns.
+- **Non-lethal:** a character at 0 HP is put in a rowboat. Venn holds a grudge.
 
 ### Pacing (Session 3)
 
@@ -271,16 +271,16 @@ Most tables won't fight tonight. These are here if they do. Both are written for
 **The closing question:** "What will you carry to Hallowmere?" Then: "Before we wrap up, let's each say one thing we'll remember from tonight."
 
 **Record in Waypoint:**
-- **Plays that happened** (press **The party did this** on each card): "[They search Brother Eld's desk](play:s03-search-eld)," one Eld play ("[They confront Eld privately and take the page](play:s03-take-page-private)," "[They expose Eld in front of the village](play:s03-expose-eld)" or "[They forgive Eld](play:s03-forgive-eld)"), "[They tell Ila the truth about her name on the list](play:s03-comfort-ila)," "[They work out how Tam Harrow died](play:s03-tam-solved)," "[They ask who was on the ferry](play:s03-who-was-on-the-ferry)," the Heart choice ("[They return the Heart to the Mere](play:s03-return-tongue)," "[They ring Ossa](play:s03-ring-ossa)," "[They carry the Heart to Hallowmere](play:s03-carry-to-hallowmere)," "[They keep the Heart in Pellmoor and defend the village](play:s03-keep-and-defend)," "[They send the Heart to the Chancellor](play:s03-give-to-maudrin)" or "[They sell the Heart to Master Venn](play:s03-sell-to-venn)"), any Ila play (hide her, take her along), and "[They accept the Chancellor's invitation](play:s03-accept-invitation)" or "[They refuse the invitation](play:s03-refuse-invitation)."
-- **World-state facts to check:** Brother Eld, Ossa's Heart, Ossa's bell, the Drowned Choir, the release verse, Ila Harrow, the writ (Invited, if they accepted), Maudrin's bargain (Refused, if they refused), Master Venn, Pellmoor (Siege, if they chose to defend), and the Court clock.
-- **Memory ledger:** the Ossa Toll (kind "Toll," bell "Ossa"), in the player's own words.
-- **Bargain log:** mark Mother Sallow's three-day bargain kept or broken.
-- **Player wiki, afterwards:** press **Finish**, then **Send to wiki** on Brother Eld and The Chancellor's Invitation. Send Ossa Rings only if they rang the bell, and Master Orsolo Venn only if they dealt with him.
+- **Plays that happened:** press **The party did this** on each card that ran: the desk, one Eld play, Ila, Tam, the ferry, the Heart choice, any Ila play, and the letter.
+- **World state:** Eld, Ossa's Heart and bell, the Choir, the release verse, Ila, the writ, Maudrin's bargain, Venn, Pellmoor, and the Court clock.
+- **Memory ledger:** the Ossa Toll, in the player's own words.
+- **Bargain log:** Sallow's three-day bargain, kept or broken.
+- **Player wiki:** **Finish**, then **Send to wiki** on Brother Eld and The Chancellor's Invitation; Ossa Rings if they rang it, Master Orsolo Venn if they dealt with him.
 
 **Rewards:**
-- **Level:** none yet. They stay level 3 until after Session 6.
-- **The letter:** a true writ of passage for everyone it names.
-- **Evidence:** the page, the Court forms and the patrol entry. Keep them; the Dawn Order will want them in Session 6.
-- **Coin:** 600 to 900 gp if they sold the Heart. Nothing if they didn't.
-- **Gifts:** if they returned the Heart, Brannagh gives them a pilot-letter: any pilot of the Hall will carry them anywhere on the Mere, free, for as long as she runs it; if they earned [her Weather-Coat](play:p727-dnd-s03-weather-coat), it comes in the same goodbye. If Ossa rang, Mother Sallow gives the Ringer one of Davin's net-needles, carved bone, and says, "So you remember what you paid for." If the Choir is at rest, [Sallow's pitch-pipe](play:p727-dnd-s03-pitch-pipe) goes to a caster in that same goodbye: one goodbye each, not two.
-- **Heroic Inspiration:** to the Ringer who paid the Toll, to whoever told Ila the truth gently, and to anyone who protected Eld or Ila when it cost them something.
+- **Level:** none; they stay level 3 until after Session 6.
+- **The letter:** a true writ for everyone it names.
+- **Evidence:** the page, the Court forms and the patrol entry; the Dawn Order wants them in Session 6.
+- **Coin:** 600 to 900 gp if they sold the Heart.
+- **Gifts:** if they returned the Heart, Brannagh's pilot-letter (free passage on the Mere) and, if earned, [her Weather-Coat](play:p727-dnd-s03-weather-coat). If Ossa rang, Sallow gives the Ringer one of Davin's bone net-needles: "So you remember what you paid for." If the Choir rests, [Sallow's pitch-pipe](play:p727-dnd-s03-pitch-pipe) goes to a caster: one goodbye each.
+- **Heroic Inspiration:** the Ringer who paid the Toll, whoever told Ila the truth gently, and anyone who protected Eld or Ila at a cost.

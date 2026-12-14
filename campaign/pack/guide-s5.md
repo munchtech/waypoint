@@ -8,7 +8,7 @@
 
 **Level:** four characters at level 3. **New pages for tonight:** The Tithe-Ledger Vault, Shelf by Shelf · Chases, Heists and Contests · Downtime in Corvane. **Growth:** [Ashdown's Grey Hat](play:s05-treasure-grey-hat), a growing item, waits in the Inkwell's floor safe, and a character who [opens their own jar](play:s05-open-own-jar) can win back the thing they lost (an Origin feat or a named ally).
 
-**Check the world state first.** Four facts in Foresight:
+**Check the world state first.** Four facts in Prep:
 - **Courtesy memories:** who gave one at the gate. Each has a jar on the vault's newest shelf, near their own oldest jar.
 - **Ossa's Heart:** if it's in the Court vault, it's on a shelf tonight ([taking it](play:s05-take-ossa-from-vault) sets off the alarm). If it's in the Dawn Order armory, that's Session 6's business.
 - **What the Court knows of the party:** "Named enemies" means the keepers are watching Lysse already; Ansel is more frightened and more expensive.

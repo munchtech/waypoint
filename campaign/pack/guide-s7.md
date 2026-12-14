@@ -8,7 +8,7 @@
 
 **Level:** four characters at level 4. **New pages for tonight:** Social Contests in Hallowmere · Pim Rowe · The Chapel-House (Bastion). **Growth:** a Bastion step: Blanks who trust the party can become the Chapel-House's first hirelings and defenders ([They calm the crowd (it works)](play:s07-calm-crowd)), and Ila may tie [her father's ferry-bell](play:p727-dnd-s07-ferry-bell), an heirloom, to someone's wrist.
 
-**Check the world state first.** Four facts in Foresight:
+**Check the world state first.** Four facts in Prep:
 - **The oath-duel:** if Rook won, she can send knights to stand between the line and the crowd (once). If Haldric won, the Dawn Order stands with the Hushmen.
 - **The Tithe Clock:** at 6 or more, the sweep has started and every road has a checkpoint. Getting anyone out tonight is harder.
 - **The export column:** if they found it in Session 5, someone may want to tell the crowd. That's [a play with a cost](play:s07-tell-export). It is also the strongest argument in [the parley with Sergeant Gaunt](play:p727-act2-s07-gaunt-parley).

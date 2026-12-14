@@ -6,16 +6,16 @@
 
 ### Before you start (Session 4)
 
-**Level:** four characters at level 3. No level-up tonight. Level 4 comes after the oath-duel (Session 6). **New pages for tonight:** Vaer's Belfry, Floor by Floor · Social Contests in Hallowmere · Chases in Hallowmere · Journeys and Weather. **Growth:** the Price step begins: Maudrin asks each character what they would give for their Want ([she learns their names](play:p727-act2-s04-maudrin-asks-names) or [quotes Quill's report](play:p727-act2-s04-maudrin-quotes-report)). Write the answer beside the Want for Session 8.
+**Level:** four characters at level 3; no level-up tonight (level 4 comes after Session 6). **New pages for tonight:** Vaer's Belfry, Floor by Floor · Social Contests in Hallowmere · Chases in Hallowmere · Journeys and Weather. **Growth:** the Price step: Maudrin asks each character what they would give for their Want ([she learns their names](play:p727-act2-s04-maudrin-asks-names) or [quotes Quill's report](play:p727-act2-s04-maudrin-quotes-report)); note the answer. Nothing else to track tonight.
 
-**Check the world state first.** Open Foresight and look at five facts. They decide which scenes run:
+**Check the world state first.** Open Prep and look at five facts. They decide which scenes run:
 - **Ossa's Heart:** with the party (Maudrin bargains for it in Scene 3), with Ila (she asks where it is), at the Ossa Belfry (rung or returned: no bargain for it), with the Court (she offers an exemption for Ila instead), or sold to Venn (she knows, and asks what they were paid).
 - **Pellmoor:** "Under Court pressure" means they stayed to defend it. Run Scene 4 first; the city waits for next session.
-- **Writ of passage:** the Court invitation or a true writ gets them through the gate with a nod; a forged writ or none means Sergeant Cole looks closely. [A forged writ](play:p727-act2-s04-forged-wax) · [the invitation](play:p727-act2-s04-invited-letter) · [a true writ in Quill's hand](play:p727-act2-s04-true-writ).
+- **Writ of passage:** the Court invitation or a true writ gets them through with a nod; a forged writ or none means Sergeant Cole looks closely. [A forged writ](play:p727-act2-s04-forged-wax) · [the invitation](play:s04-refuse-courtesy-memory) · [a true writ in Quill's hand](play:p727-act2-s04-true-writ).
 - **Brother Eld:** forgiven (an informant who meets their eyes), exposed and fled to Hallowmere (a frightened Court chaplain at the masque), or neither (use an unnamed chaplain). If he left or died, [a Court priest asks after him](play:p727-act2-s04-eld-chaplain).
 - **Sister Aurelie:** if she's a devoted ally, she wants to come in with them (Scene 1).
 
-**What this session is about.** The party walks into the Quiet Court's own city. The gate takes a small memory from each of them, politely. At a masque in the white palace they meet the woman who runs the Silence, and she is kind, patient and reasonable. Then she makes them an offer. Whatever they answer, they leave knowing they're watched.
+**What this session is about.** The party walks into the Quiet Court's own city. The gate takes a small memory from each, politely. At a masque in the white palace they meet the woman who runs the Silence: kind, patient, reasonable. Then she makes an offer. Whatever they answer, they leave knowing they're watched.
 
 **Your goals tonight:**
 - Hallowmere feels quiet, courteous and wrong. Nobody is ever rude to them.
@@ -36,7 +36,7 @@
 - **The courtesy memory is a Tithe, not a Toll.** It's small, the player picks it and writes one line, and it goes into a labelled jar in the Tithe-Ledger Room. The owner can get it back by opening that jar (Session 5). Tolls, from bells, never come back.
 - **Silence-stone.** A Court stone (on gloves, shields and walls) has a 10-foot field. No spell can be cast inside it or reach into it. Outside a field every spell hums audibly for 30 feet, and the Court notices hums.
 - **Influence:** Court officers start Indifferent. The DC is 15, or the person's Intelligence if it's higher (Maudrin's is 17). Friendly gives Advantage; Hostile gives Disadvantage.
-- **The Tithe Clock.** Each night they sleep inside a Court city adds one tick. At 6 the Court sweeps the city and puts a checkpoint on every road. Keep it in Foresight.
+- **The Tithe Clock.** Each night they sleep inside a Court city adds one tick. At 6 the Court sweeps the city and puts a checkpoint on every road. Keep it in Prep.
 - **Counterspell:** Maudrin can cast it three times a day. She uses it only to stop harm, never to show off.
 
 ### Key people tonight (Session 4)
@@ -77,7 +77,7 @@ Start with a recap: the Chronicler's lines first if you have one, then this shap
 
 - **Name what was lost, plainly.** Then stop.
 - **Then hand it over:** "Ten days later, the road climbs out of the marshes. Who's walking in front?"
-- **In Waypoint:** Foresight's **Last we left off** drafts this from Session 3's record.
+- **In Waypoint:** Prep's **Last we left off** drafts this from Session 3's record.
 
 ### Scene 1: The Gate Office
 
@@ -87,7 +87,7 @@ Start with a recap: the Chronicler's lines first if you have one, then this shap
 
 **What's really going on.** Every visitor gives a courtesy memory. It's a registration: from now on any Hushman can look up who they are and what they gave. Sergeant Cole watches from the door. If Quill sent a report from Pellmoor, Cole already has their names.
 
-**Clerk Oswin Tell.** Kind, blank, a little frightened. *Wants:* the line to keep moving. *Lines:* "It doesn't hurt. Nobody says it hurts." · "Gold? What would I do with that?" (He stares at a coin like a pebble.) · "Someone must." A kindness here can make him [forget his own name in their favour](play:p727-act2-s04-oswin-forgets).
+**Clerk Oswin Tell.** Kind, blank, a little frightened. *Wants:* the line to keep moving. *Lines:* "It doesn't hurt. Nobody says it hurts." · "Gold? What would I do with that?" · "Someone must." A kindness here can make him [forget his own name in their favour](play:p727-act2-s04-oswin-forgets).
 
 **Sergeant Cole.** Clipped, bored, sharp-eyed. *Wants:* no trouble at his gate. *Lines:* "Hands where I can see them." · "Writ." · "Refusing is your right. So is a night in the Belfry." If Quill died in Act I, [Cole asks after him](play:p727-act2-s04-cole-knew-quill).
 
@@ -108,16 +108,16 @@ Start with a recap: the Chronicler's lines first if you have one, then this shap
 
 > **SAY:** "The hall is white stone and white candles, and a hundred guests in grey masks move through it without a sound louder than a glass set down. A woman in a grey lace mask detaches herself from the crowd and comes straight to you, a warm cup in her hand. 'You're the ones from the Mere. Oh, sit with me. Tell me everything. Is it true the water sings?'"
 
-**What's really going on.** Lady Isolde is collecting them for the Chancellor, and for herself. Ser Haldric stands near the side door with four palace guards. Brother Eld is here if he fled. Maudrin arrives late and speaks to each character alone. If Ila came with them, [she is at the masque too](play:p727-act2-s04-ila-at-masque).
+**What's really going on.** Lady Isolde is collecting them for the Chancellor, and for herself. Ser Haldric waits by the side door with four guards. Brother Eld is here if he fled. Maudrin arrives late and speaks to each character alone. If Ila came with them, [she is at the masque too](play:p727-act2-s04-ila-at-masque).
 
-**Lady Isolde.** Flirtatious, cutting, half-truths beautifully told. *Wants:* to know what they carry and who they love. *Lines:* "Everyone here has lost something. The trick is choosing what." · "You're cleverer than they said. I hate that." · "Haldric? A darling. He'll do anything he's told." She offers [her game of three secrets](play:p727-act2-s04-isolde-game), a social contest ([if she wins](play:p727-act2-s04-isolde-game-lost)).
+**Lady Isolde.** Flirtatious, cutting, half-truths beautifully told. *Wants:* to know what they carry and who they love. *Lines:* "Everyone here has lost something. The trick is choosing what." · "Haldric? A darling. He'll do anything he's told." She offers [her game of three secrets](play:p727-act2-s04-isolde-game), a social contest ([if she wins](play:p727-act2-s04-isolde-game-lost)).
 
-**Maudrin, arriving.** Read the "first meeting" box from the plan above. Then go round the table: she speaks to each character by name, about one thing she has read in their record (their courtesy memory, a refusal, their homeland). Let each player answer. She answers any question truthfully and leaves out the most important part. [She learns their names](play:p727-act2-s04-maudrin-asks-names), or if the Court has them already, [she quotes Quill's report back to them](play:p727-act2-s04-maudrin-quotes-report).
+**Maudrin, arriving.** Read the "first meeting" box above, then go round the table: she speaks to each character by name about one thing in their record (their courtesy memory, a refusal, their homeland). Let each player answer. She answers any question truthfully and leaves out the most important part. [She learns their names](play:p727-act2-s04-maudrin-asks-names), or if the Court has them already, [she quotes Quill's report back to them](play:p727-act2-s04-maudrin-quotes-report).
 
 **What they can learn here:**
 - **Haldric takes her orders.** Free, by watching. Insight DC 15 to see that he is afraid of her. [Dance the silent galliard with him](play:p727-act2-s04-silent-galliard) for Advantage in Session 6.
 - **[Eld, if he's here:](play:s04-eld-at-assembly)** forgiven, he whispers that Haldric keeps the city's Hearts in the Dawn Order armory. Exposed, he runs to Haldric.
-- **[Reading Maudrin:](play:s04-read-maudrin)** her gloves are silence-stone, so Detect Thoughts fails within 10 feet of her. Insight DC 15 shows she fears something she carries.
+- **[Reading Maudrin:](play:any-l3-truth-and-minds)** the dais stones stop Zone of Truth; Detect Thoughts reads only her surface. Insight DC 15 shows she fears something she carries.
 - **[If Ossa's Heart is home again:](play:s04-assembly-after-ossa)** she makes no bargain. Insight DC 15: she's relieved it isn't in her city.
 
 **Bring it back.** A servant taps a glass with a silence-stone spoon. It makes no sound, and the whole room turns anyway. The Chancellor has arrived.
@@ -234,7 +234,7 @@ Most tables won't fight tonight. All three are written for four level-3 characte
 
 ## Table card
 
-**Session 4 · The Gray City** · four characters, level 3 · end on **"Who in this city can you trust?"** · first, check Ossa's Heart, Pellmoor, the writ, Eld and Aurelie in Foresight
+**Session 4 · The Gray City** · four characters, level 3 · end on **"Who in this city can you trust?"** · first, check Ossa's Heart, Pellmoor, the writ, Eld and Aurelie in Prep
 
 | Who | Voice and habit | Wants | First words |
 |---|---|---|---|

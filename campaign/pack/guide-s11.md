@@ -6,7 +6,7 @@
 
 ### Before you start (Session 11)
 
-**Level:** four characters at level 5. **New pages for tonight:** The Warm House · Sefa Lorne · Act III Treasures with Stories. **Growth:** Tonight's personal beat is the Turn step on Growing Your Characters ([the glass shows what they lost](play:s11-personal-beat)). Whoever [sees themselves in the glass](play:s11-winter-moment) answers the Turn question, and its reward is [a room of their own at the Chapel-House](play:p728-dnd-any-arc-room).
+**Level:** four characters at level 5. **New pages for tonight:** The Warm House · Sefa Lorne · Act III Treasures with Stories. **Growth:** whoever [sees themselves in the glass](play:s11-winter-moment) answers the Turn question and earns [a room of their own at the Chapel-House](play:p728-dnd-any-arc-room), and tonight's personal beat is [the glass shows what they lost](play:s11-personal-beat). Nothing else to track tonight.
 
 **Check the world state first.** Four facts change tonight:
 - **Yara's map:** do they have it? It gives advantage on Stealth here and Survival everywhere in the glass.
@@ -142,7 +142,7 @@ Choose who sees it before you start: the character whose story is most tied to t
 
 > **SAY:** "The man in the glass is shouting at you with his mouth wide open and no sound. When it breaks, he is already speaking: 'The river! The river is cold!' You say his name."
 
-- **[Go for the wolves instead:](play:s11-hunt-wolves)** every wolf that bursts near a Stilled cracks it. Yara: "Not that one. Not near them." Hold out three rounds and her whistle drives the pack off.
+- **[Go for the wolves instead:](play:s11-crack-adult)** every wolf that bursts near a Stilled cracks it. Yara: "Not that one. Not near them." Hold out three rounds and her whistle drives the pack off.
 - **[Shatter one:](play:s11-shatter-stilled)** stop, and say it out loud: "If you do that, this person dies. Do you want to?" If they do, read the box. The others remember.
 
 > **SAY (if they do):** "The glass comes apart in a sound like a chandelier falling. What was inside does not get up."

@@ -6,7 +6,7 @@
 
 ### Before you start (Session 20)
 
-**Level:** four characters at level 8. **New pages for tonight:** Cinder Ford · Commander Rushe · Osk Merrow · Act IV Battles and Set Pieces · The Chapel-House (Bastion). **Growth:** Tonight's personal beat is the Cost step on Growing Your Characters ([someone from the road they came by](play:s20-personal-beat)); on the plain a farmer asks the Ringer what it cost ([three days across the plain](play:p727-act4-s20-crossing-the-plain)). The Bastion grows: [the Chapel-House recruits](play:p727-dnd-s20-bastion-recruit).
+**Level:** four characters at level 8. **New pages for tonight:** Cinder Ford · Commander Rushe · Osk Merrow · Act IV Battles and Set Pieces · The Chapel-House (Bastion). **Growth:** tonight's personal beat is the Cost step ([someone from the road they came by](play:s20-personal-beat)), a farmer on the plain asks the Ringer what it cost ([three days across the plain](play:p727-act4-s20-crossing-the-plain)), and the Bastion grows ([the Chapel-House recruits](play:p727-dnd-s20-bastion-recruit)). Nothing else to track tonight.
 
 **Check the world state first.** Five facts decide the night:
 - **Act IV road:** if they went to **Brassfall first (A)**, tonight's **Vael Tor**. If they went to **Vael Tor first (B)**, tonight's **Brassfall**. Cross out the half of each scene you don't need. That's most of your preparation.
