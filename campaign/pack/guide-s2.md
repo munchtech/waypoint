@@ -76,8 +76,8 @@
 - *Voice:* low, certain; quotes the Doomguide.
 - *Mannerism:* relights the censer constantly.
 - *Wants:* to "lay the dead to rest," by force.
-- *First words:* "The Lord of the Dead does not permit the dead to linger."
-- *Lines:* "You would leave them singing in the cold forever?" · (if argued well) "...Judged. And remembered. Yes. The Doomguide says both."
+- *First words:* "The Lord of the Dead does not permit the dead to linger. I will give them peace."
+- *Lines:* "These souls are owed judgment, not this endless keening." · "You would leave them singing in the cold forever?" · (if argued well) "...Judged. And remembered. Yes. The Doomguide says both."
 - **[Talking him down:](play:p727-act1-s02-hadrik-sings)** Persuasion DC 15 (Advantage after Religion DC 12). Mocked, he [leaves with a grudge](play:p727-act1-s02-hadrik-shamed).
 - **[If he pours the holy water:](play:s02-hadrik-pours)** a Drowned Singer climbs out for him; the hymn stops it.
 
@@ -108,7 +108,7 @@
 **If they…**
 - **[…go without a pilot:](play:s02-row-to-ferry)** Survival DC 12, or the eels wake early; or run [the crossing](play:p727-act1-s02-crossing-the-drowned-town) as a skill challenge.
 - **[…swim the whole way:](play:s02-row-to-ferry)** half a mile of Frigid Water. Count minutes.
-- **[…ask about the Court:](play:s02-ask-brannagh)** "We're very polite to each other."
+- **[…ask about the Court:](play:s02-ask-brannagh)** "The Court can't cross this water without my people. They know it. I know it. We're very polite to each other."
 
 **How it ends.** They push off.
 
@@ -170,8 +170,8 @@
 - *Voice:* she sings everything, slowly, like an old hymn.
 - *Mannerism:* tilts her head as if listening far away before each line.
 - *Wants:* the truth, and the Heart.
-- *First words:* "Tell me, who are you grieving? Do not lie to me. The dead can tell."
-- *Lines:* "Say the name. Only the name. The water keeps the rest."
+- *First words:* "You have come down to the bell. Good. Tell me, who are you grieving? Do not lie to me. The dead can tell."
+- *Sample lines:* "Say the name. Only the name. The water keeps the rest." · "A man came looking for a path to me. He never arrived." · "The Heart was taken from us. Ask the ferry-folk what they owe the dead."
 
 **What they can learn here:**
 - **Tam came to find a safe path to her and never arrived:** another source on his death.

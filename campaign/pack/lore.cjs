@@ -44,16 +44,19 @@ const diff=(name,old,now)=>{const out=[];if(old.length!==now.length)throw new Er
 // edit with neither its anchor nor its replacement, so each edit also counts as applied once the current wording of its lines is there.
 // A cut that shortens a line can leave a replacement (or current wording) that the older text already contains, which would count the
 // edit as applied too early, so such an edit takes in a neighbouring line on each side (up to three times) until neither is found there.
-const chainEdits=(name,texts)=>{const last=texts[texts.length-1];return texts.slice(1).flatMap((now,k)=>{const old=texts[k],seen=texts.slice(0,k+1).map(t=>t.join('\n'));
+const chainEdits=(name,texts,gap=0)=>{const last=texts[texts.length-1];return texts.slice(1).flatMap((now,k)=>{const old=texts[k],seen=texts.slice(0,k+1).map(t=>t.join('\n'));
  const early=(a,b)=>{const o=old.slice(a,b).join('\n'),r=now.slice(a,b).join('\n'),f=last.slice(a,b).join('\n');return seen.some(t=>t.includes(r)||(f!==o&&f!==r&&t.includes(f)))};
- let rs=diff(name,old,now).map(({at,end})=>[at,end]);
+ let rs=diff(name,old,now).map(({at,end})=>[at,end]).reduce((m,r)=>{const p=m[m.length-1];if(p&&r[0]-p[1]<=gap)p[1]=r[1];else m.push(r);return m},[]);
  for(let n=0;n<3;n++)rs=rs.map(([a,b])=>early(a,b)?[Math.max(0,a-1),Math.min(old.length,b+1)]:[a,b]).reduce((m,r)=>{const p=m[m.length-1];if(p&&r[0]<=p[1])p[1]=Math.max(p[1],r[1]);else m.push(r);return m},[]);
  return rs.map(([a,b])=>{const find=old.slice(a,b).join('\n'),replace=now.slice(a,b).join('\n'),fin=last.slice(a,b).join('\n');if(early(a,b))throw new Error(name+' line '+(a+1)+' still reads as applied');if(old.join('\n').split(find).length!==2)throw new Error(name+' line '+(a+1)+' is not unique');return {find,replace,...(fin!==replace?{unless:fin}:{}),guide:true}})})};
 const versions=(file,list)=>list.map(v=>read(file.replace('.md',v?'-'+v+'.md':'.md')).split('\n'));
 // Revision 7.7 rewords one line of Session 3 (Quill's Influence DC follows the 2024 rule), so its 7.5 to 7.6 text is kept as guide-s3-7.6.md.
-// Revision 7.27 freezes a guide's 7.24-7.26 text as guide-sN-7.26.md (or table-card-sN-7.26.md) before rewording it; late() adds it to the chain. Revision 7.28 does the same with the 7.27 text (guide-sN-7.27.md), 7.29 with 7.28, 7.30 with 7.29 and 7.31 with 7.30.
-const late=(file,list)=>[...list.slice(0,-1),...['7.26','7.27','7.28','7.29','7.30'].filter(v=>fs.existsSync(path.join(__dirname,file+'-'+v+'.md'))),''];
-const links=n=>chainEdits('guide-s'+n,versions('guide-s'+n+'.md',late('guide-s'+n,n===3?['7.1','7.2','7.3','7.4','7.6','7.16','']:n===1?['7.1','7.2','7.3','7.4','7.10','7.16','7.17','']:guideVersions)));
+// Revision 7.27 freezes a guide's 7.24-7.26 text as guide-sN-7.26.md (or table-card-sN-7.26.md) before rewording it; late() adds it to the chain. Revision 7.28 does the same with the 7.27 text (guide-sN-7.27.md), 7.29 with 7.28, 7.30 with 7.29, 7.31 with 7.30 and 7.32 with 7.31.
+// Revision 7.32: the Session 1-3 guides change in many places, so their edits take in changes up to GAP unchanged lines apart (one edit each)
+// to stay within 80 edits a session. The lines between are the same before and after, so every revision still updates.
+const GAP=2;
+const late=(file,list)=>[...list.slice(0,-1),...['7.26','7.27','7.28','7.29','7.30','7.31'].filter(v=>fs.existsSync(path.join(__dirname,file+'-'+v+'.md'))),''];
+const links=n=>chainEdits('guide-s'+n,versions('guide-s'+n+'.md',late('guide-s'+n,n===3?['7.1','7.2','7.3','7.4','7.6','7.16','']:n===1?['7.1','7.2','7.3','7.4','7.10','7.16','7.17','']:guideVersions)),n<=3?GAP:0);
 const s1Guide=guide(1,`**Session 1 end:** The Hushmen raid Ila's house that night, or the party hears the Drowned Choir for the first time. Either way, end on the question: "Who was singing?"`);
 const s2Guide=guide(2,`**Session 2 end:** End on the question: "Who was on the ferry?" Mother Sallow's ledger is missing a page, which opens Session 3.`);
 const s3Guide=guide(3,`**DO (v6):** The letter's grey seal is a writ of passage for everyone it names, Stormborn included.`);
@@ -206,7 +209,7 @@ const pellmoorBody=`- **Read-aloud:**
 - **Atmosphere:** Two towns in one. Loud, bright and foreign on the Quays; quiet, careful and mournful on the Old Shore.`;
 
 const pages=[
- {id:'v6-realms',title:'CORVANE IN THE REALMS (v6 canon)',kind:'Lore',status:'Confirmed',visibility:'DM only',aliases:'Forgotten Realms, Faerun, Faerûn, Sword Coast, Trackless Sea, Stormborn, Loudfolk, revision 6',body:`*Revision 6 canon. Where this page and v5 disagree, this page wins. The Canon Sheet (3.3) still governs every date and family line it lists.*
+ {id:'v6-realms',title:'CORVANE IN THE REALMS (v6 canon)',kind:'Lore',status:'Confirmed',visibility:'DM only',aliases:'Forgotten Realms, Faerun, Faerûn, Sword Coast, Trackless Sea, Stormborn, Loudfolk, revision 6',body:`*Revision 6 canon. Where this page and the original campaign disagree, this page wins. The Canon Sheet (3.3) still governs every date and family line it lists.*
 
 **Where Corvane is.** Corvane is a continent called **Hesk**, far out in the Trackless Sea beyond the last Sword Coast charts, part of the Forgotten Realms. A permanent band of storm circles it at sea, thirty to sixty miles deep: Faerûnian sailors call it **the Stormwall**, Corvanese who know of it call it **Thrane's Hem**. For four centuries no ship crossed it. Sword Coast sailors kept a legend of "the Ringing Land" west of the world; Candlekeep holds one water-stained portolan labelled *the Belled Coast*.
 
@@ -317,10 +320,10 @@ const pages=[
 
 **The Brass Lantern.** The Faerûnian inn. Loud, warm, overpriced, and the only place in Corvane that serves Waterdhavian ale. The *Gull's Wager*'s old first mate drinks in the corner.
 > **SAY:** "The Brass Lantern is warm, crowded and loud: brass lamps, wet cloaks steaming by the fire, and someone singing a Waterdeep drinking song badly. The board over the bar lists prices in gold and, in smaller letters underneath, in motes. In the far corner an old sailor drinks alone with his back to the wall."`},
- {id:'v6-rules-2024',title:'2024 RULES NOTES (v6)',kind:'Ruling',status:'Confirmed',visibility:'DM only',aliases:'2024, 5.5e, rules, Heroic Inspiration, Influence, Extreme Cold, Suffocation, Exhaustion, encounter budget',body:`- **Heroic Inspiration** replaces v5's "Inspiration."
+ {id:'v6-rules-2024',title:'2024 RULES NOTES (v6)',kind:'Ruling',status:'Confirmed',visibility:'DM only',aliases:'2024, 5.5e, rules, Heroic Inspiration, Influence, Extreme Cold, Suffocation, Exhaustion, encounter budget',body:`- **Heroic Inspiration** replaces the old "Inspiration."
 - **Influence** (action): social plays use it. The DC is 15 or the creature's Intelligence score, whichever is higher; its attitude (Friendly, Indifferent, Hostile) decides whether a check is needed at all.
 - **Study** (Intelligence) and **Search** (Wisdom) actions: clue scenes use them. Essential clues are never lost to a failed roll.
-- **Extreme Cold** (Glassreach): end of each hour, DC 10 Constitution save or 1 Exhaustion level. Cold Resistance or Immunity succeeds automatically; so does a warm cloak or cold-weather gear (house rule kept from v5).
+- **Extreme Cold** (Glassreach): end of each hour, DC 10 Constitution save or 1 Exhaustion level. Cold Resistance or Immunity succeeds automatically; so does a warm cloak or cold-weather gear (house rule).
 - **Exhaustion:** each level gives −2 to d20 Tests and −5 feet of Speed; a long rest removes 1 level; level 6 is death.
 - **Suffocation:** hold breath for 1 + Constitution modifier minutes (minimum 30 seconds); out of breath, 1 Exhaustion level at the end of each turn, all removed when breathing again.
 - **Frigid Water:** minutes equal to the Constitution score, then a DC 10 Constitution save each minute or 1 Exhaustion level.

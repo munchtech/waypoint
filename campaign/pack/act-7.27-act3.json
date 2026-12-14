@@ -116,7 +116,7 @@
    "rules": "One use; it hums like any Tonework. A cleric or paladin of Lathander who lights it also regains one expended spell slot of level 2 or lower.",
    "consequence": "They carry a morning in their pack, and Aurelie's friendship has reached the north.",
    "later": "Session 12: lit in the Chapel of Winter, it holds the Sermon off. Session 14: the Dawn Mission itself catches up with the party at the foot of the Spire.",
-   "fallback": "If no courier fits, Edrin Moss had it all along: \"I'm sorry. I've been carrying it for weeks.\"",
+   "fallback": "If no courier fits, Edrin Moss had it all along: \"A priestess in Pellmoor gave me this for you. I'm sorry. I've been carrying it for weeks.\"",
    "keywords": "aurelie, dawn-candle, lathander, morninglord, candle, daylight, dawn mission, gift, magic item",
    "when": [
     {
@@ -397,7 +397,7 @@
    "rules": "Telling him counts as one piece of the confession: the Frost Heart comes free one piece sooner. If he was Hostile, it replaces the DC 15 apology.",
    "consequence": "The man who began the silence learns what it cost. He won't ask for mercy at the tribunal.",
    "later": "S15: at the tribunal he testifies against himself. Act IV: if the Blanks march, he walks at the back of their column.",
-   "fallback": "If nobody brings it up, he asks at the end of the confession: \"Is it still quiet?\"",
+   "fallback": "If nobody brings it up, he asks at the end of the confession: \"Is it still quiet? What did they build on it?\"",
    "keywords": "blanks, tithe, imber, confession, grief, callback, emptied, memory",
    "when": [
     {
@@ -417,7 +417,7 @@
    "style": "Roleplay",
    "likelihood": "Possible",
    "why": "The party read Edda's diary in Session 5 and left it behind. Her words, said aloud to Imber, land as hard as the book.",
-   "tells": "Imber asks who has read Edda's hand.",
+   "tells": "Imber says, \"She wrote it down so I could not say I did not know,\" or asks whether anyone has read her hand.",
    "readAloud": "You don't have the book. You have the words. You say them slowly, the way they were written: a neat hand, a cold room, a warning written twice. Halfway through, the glass around his face fogs from the inside, and you realise he's mouthing along. He knew it by heart. He has always known it.",
    "response": "A character recites a passage with a DC 12 Intelligence (History) check, with Advantage if anyone took notes in Session 5. On a success it works as reading the diary to him (They read Edda's diary to Imber). On a failure they get the gist, he finishes it for them, and one piece of the confession is done.",
    "rules": "Only what they read in Session 5 counts; be generous.",
@@ -607,7 +607,7 @@
    "likelihood": "Possible",
    "why": "They carried Yara's glass rose up the Spire, where her brother went in. She asked them not to open it without her.",
    "tells": "On the crown, Yara climbs up and holds out her hand.",
-   "readAloud": "Yara comes over the lip of the crown on her knees, white-faced. \"Three times I stopped at the first one.\" She holds out her hand for the rose. \"Open it with me. I can't do it on my own.\" And when you snap the stem, out of the glass, across the top of the world, comes a boy's laugh: helpless and delighted, at something you will never know.",
+   "readAloud": "Yara comes over the lip of the crown on her knees, white-faced. \"Didn't think I'd make it. Three times I stopped at the first one.\" She holds out her hand for the rose and turns it over and over. \"Open it with me. I can't do it on my own.\" And when you snap the stem, out of the glass, across the top of the world, comes a boy's laugh: helpless and delighted, at something you will never know.",
    "response": "Give them the silence after. Yara laughs, then cries, then laughs; then she says, \"It does sound like him,\" and that's all she ever says about it. Everyone who heard it gains Heroic Inspiration. If the bell has rung, the laugh rides the thaw down the mountain: the first sound every waking Stilled hears is a child laughing.",
    "rules": "Opening it is a Utilize action. Once opened, the heartkeep is spent and there is nothing left to sell.",
    "consequence": "Yara climbed the Spire for the first time in her life, and her brother's laugh is free. She is the party's for good.",
@@ -903,7 +903,7 @@
    "style": "Mischief",
    "likelihood": "Possible",
    "why": "The envoy camps a mile down the south track the night before the parley, and her satchel holds the Court’s real plan for the Stilled: the sneaky characters’ best scene of the act.",
-   "tells": "Yara spots the camp’s smoke, or a spared snarewright says, “She keeps her orders in a satchel under her pillow.”",
+   "tells": "Yara or a scout spots the camp's smoke the evening before, or a snarewright they spared says, \"She keeps her orders in a satchel under her pillow. She doesn't sleep much.\"",
    "readAloud": "The camp is four tents inside a ring of horse-lines and a fire banked to embers. In the middle tent a lamp burns low behind silk. A big grey hound sleeps across its doorway, and a Hushman sits on a crate beside it, carving something, not looking up.",
    "response": "Three stages; each failure ticks the Envoy's camp alarm clock. Get in: Stealth DC 14 against the Hushmen, or a distraction (spooked horses, Animal Handling DC 13; a false wolf-howl; an illusion). Pass the hound: the Heart-Hound smells the Frost Heart at 60 feet, so leave it behind, wrap it in silence-stone, or feed the hound (Animal Handling DC 14). Lift the satchel: Sleight of Hand DC 15, Disadvantage if the envoy is awake (one hour in three). At 2 the hound is loose; at 4 the camp wakes (The envoy's camp, roused, in the Combat tab).",
    "rules": "The satchel holds her letters home, 40 gp in Court scrip, and orders in Maudrin's own hand: \"The thawed persons of Glassreach are unclaimed and of no parish. Count them to the Tithe at the Hall of Tithes, in such numbers as the Ledger wants this year. M.V.\" If the alarm goes, she runs south with the satchel rather than fight.",
@@ -1115,7 +1115,7 @@
    "likelihood": "Possible",
    "why": "Isolde's agent took the letter in Session 8, so the Court reached Yara's camp first. Losing it should cost something they can see.",
    "tells": "They reach Yara's camp and ask for Wyn, or see her hands wrapped in linen.",
-   "readAloud": "Wyn Talla keeps her hands in her lap. They're wrapped in clean linen, raw at the fingertips. \"Two days ago,\" she says. \"Men in grey, with a lady's seal. They had my letter.\" \"I sat out by Maren's tree all night so they wouldn't find her. They took my vigil-book instead. Four hundred years of names.\" Across the fire, a trapper you haven't met is listening very hard to nothing.",
+   "readAloud": "Wyn Talla keeps her hands in her lap. They're wrapped in clean linen, raw at the fingertips. \"Two days ago,\" she says. \"Men in grey, with a lady's seal. They had my letter. My own words, read back to me in a southern voice.\" She looks at the fire. \"I sat out by Maren's tree all night so they wouldn't find her. They took my vigil-book instead. Four hundred years of names.\" Across the fire, a trapper you haven't met is listening very hard to nothing.",
    "response": "The Hushmen left one of their own behind: Hushman Pell Ashby, in a trapper’s coat that still smells of the shop. Spotting him: Insight DC 14, or Perception DC 13 (Court boots under the furs, no frost scars on his hands). Wyn’s vigil-book is in his pack. Then the party chooses: expose him in front of the camp (Yara would put him out into the snow), turn him (Influence DC 15: a Hallowmere boy in the wrong coat who would very much like to go home), or feed him a lie (Deception DC 14) and let him ride off with it.",
    "rules": "If nobody finds him, he rides out at dawn, and in Session 11 the Hushman Snarewright has their descriptions (Advantage on its first Throw Snare). If he was fed a lie, the Court’s trappers set their line in the wrong wood and the party gets surprise on the snare line. Hushman stat block.",
    "consequence": "Wyn gets her vigil-book back, and she trusts the party completely: Scene 3 needs no persuading.",
@@ -1243,7 +1243,7 @@
    "readAloud": "\"That's them.\" The broad Hushman from the Mere doesn't whisper; outside the silence he doesn't need to. \"That's the ones who watched me go under.\" He's had the Court's file read to him so many times he knows every name in it, and he calls them out, one by one, across the snow.",
    "response": "Cobb leads the snare line. He knows their habits from the file: the snarewright's first snare goes at whoever Cobb points to (the party's loudest spellcaster), and Cobb won't surrender while any Hushman is standing. He can be talked down only by an apology that costs something in front of the other Hushmen: Influence DC 16, or DC 12 if a character admits, in plain words, what they did. Then he walks off the line, and the other Hushman goes with him.",
    "rules": "Cobb uses the Hushman stat block with 10 extra Hit Points. A character he names who answers him with the truth gains Heroic Inspiration.",
-   "consequence": "Talked down: set a1_cobb to mercy (he stops hunting them, unforgiving). Beaten and left alive: the grudge gets worse. Killed: set a1_cobb to dead.",
+   "consequence": "Talked down: mark Cobb as owing them a life (he stops hunting them, unforgiving). Beaten and left alive: the grudge gets worse. Killed: mark Cobb Dead.",
    "later": "Act IV: if the grudge stands, he's a Hushman Warden with their file in his coat. Session 15: if he got away, he calls their names across the snow at noon.",
    "fallback": "If it doesn't fit tonight, he's in the envoy's escort in Session 15 instead.",
    "keywords": "cobb stillwell, grudge, a1_cobb, hushman, names, the court's file, snare line, apology",
@@ -1429,7 +1429,7 @@
      "count": 2
     }
    ],
-   "tactics": "The snarewright throws snares at spellcasters first, then shoots from the trees; the two Hushmen Arrest whoever is silenced. On round 3 the noise outside the silence brings two Glass-Wolves, who attack whoever is nearest, Hushman or not. If a1_cobb is mercy or grudge, one Hushman is Cobb Stillwell: see his play.",
+   "tactics": "The snarewright throws snares at spellcasters first, then shoots from the trees; the two Hushmen Arrest whoever is silenced. On round 3 the noise outside the silence brings two Glass-Wolves, who attack whoever is nearest, Hushman or not. If Cobb was pulled from the Mere or shamed, one Hushman is Cobb Stillwell: see his play.",
    "exit": "The Hushmen withdraw when the snarewright surrenders or both of them are Bloodied. The snarewright surrenders if its lines are cut and it may keep its kit. The wolves leave for a held high note.",
    "scale": "Written for four level 5 characters: 1,050 XP, under the Low budget (2,000), because the silence does the work. Three characters: one Hushman. Five: add a Hushman and a Glass-Wolf. Harder: a second snarewright (1,500 XP)."
   },
@@ -1491,7 +1491,7 @@
      "count": 1
     }
    ],
-   "tactics": "The envoy (Isolde, or Tristan Vesk) runs south with the satchel at once; she doesn't fight. The hound goes straight for whoever carries the Frost Heart. The Sergeant forms the Hushmen into a line between the party and the horses and tries to Arrest, not kill; the snarewright throws snares at spellcasters from the edge of the firelight. If a2_gaunt is shamed, the Sergeant is Orla Gaunt from the Hall of Tithes, and she doesn't withdraw while any of the party is in sight. If Cobb Stillwell holds a grudge and got away in Session 11, he's one of the Hushmen.",
+   "tactics": "The envoy (Isolde, or Tristan Vesk) runs south with the satchel at once; she doesn't fight. The hound goes straight for whoever carries the Frost Heart. The Sergeant forms the Hushmen into a line between the party and the horses and tries to Arrest, not kill; the snarewright throws snares at spellcasters from the edge of the firelight. If Orla Gaunt was shamed in front of her line, the Sergeant is Orla Gaunt from the Hall of Tithes, and she doesn't withdraw while any of the party is in sight. If Cobb Stillwell holds a grudge and got away in Session 11, he's one of the Hushmen.",
    "exit": "Anyone who drops the satchel and runs isn't chased past the horse-lines. The Hushmen withdraw when the Sergeant is Bloodied or the envoy is clear. Surrender means arrest and a long walk south, and the noon parley still happens, with the party as the envoy's guests.",
    "scale": "Written for four level 6 characters: 1,900 XP, under Low (2,400), because the point is to get out, not to win. Three characters: two Hushmen. Five: add a Hushman and a second hound. Harder: the envoy fights too (Court Agent, 2,350 XP)."
   }

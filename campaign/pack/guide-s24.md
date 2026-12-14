@@ -87,7 +87,7 @@
 **At each bend, give them one thing:**
 1. **First bend.** The battlefield below: people from both sides carry poles for a tent for the wounded.
 2. **Second bend.** A folded grey glove on the wall, left by a Hushman. Then another. Eleven by the top.
-3. **Third bend.** Linnet. "She's up there, just standing. I think she's waiting for you to get your breath."
+3. **Third bend.** Linnet. "She's up there. She's just standing there. I think she's waiting for you to get your breath."
 
 **[Their friends come up with them,](play:s24-allies-hold-the-stones)** and each takes a stone:
 
@@ -144,7 +144,7 @@ At **three** on the allies clock, the party picks a side nobody comes from. At *
 > **SAY (Maudrin):** "If it must be a name, then I have more than most to give."
 
   **[She's offering to pay the Great Toll herself.](play:s24-negotiate)** Only for the Concord, only with all six bells rung and the Key in the party's hands. They can say no.
-- **Ask about the Blanks:** "I know all their names. I've written them down. It's the only prayer I know."
+- **Ask about the Blanks:** "I know all of their names. I've got them written down. It's the only prayer I know."
 - **Insight, DC 15:** she believes every word.
 - **Want to just get on with it:** then get on with it.
 
@@ -167,7 +167,7 @@ Read half a line of one, if they open it: *"You came fourth in the tilting today
 
 > **SAY:** "Haldric stops polishing his sword. He looks at Maudrin, and she does not deny it, and that is worse than anything she could have said."
 
-  He lowers the sword; he and his Knights walk out of the fight. *Lines:* "You sent me a *pony.*" · "I thought it was the Order." · "I'll be… I'll be just down there."
+He lowers the sword; he and his Knights walk out of the fight. *Lines:* "You sent me a *pony.*" · "I thought it was the Order." · "I'll be down there. I'll be… I'll be just down there."
 - **Tell her they've told him:** she loses her next turn, for a breath.
 - **Give him the letters unread:** Heroic Inspiration. He puts them inside his breastplate.
 - **[Kill him:](play:s24-kill-haldric)** hard to watch. Ask first if they mean it.
@@ -336,7 +336,7 @@ Read half a line of one, if they open it: *"You came fourth in the tilting today
 2. **A Hushman takes a glove off,** in the line, where everyone can see.
 3. **The lullaby misses a note.** Every stomach on the hill drops.
 
-**If the talk circles:** "I'll ask you once more," says Maudrin, "and then I'm going downstairs."
+**If the talk circles:** "I'll ask you once more," says Maudrin, "and then I'm going to go downstairs."
 
 **If one player won't take the Final Offer:** it isn't taken. It needs all of them. Say so kindly.
 

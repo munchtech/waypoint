@@ -27,6 +27,58 @@ After 7.23, every row was at 8 by the authors' own estimate. For 7.27, two indep
 - **Reviewer 1's penalty was partly our mistake.** It counted 168 empty "()" pointers and 39 cut-off "enc-sNN-" ids as broken references. These were an artifact of the anonymising export, which stripped revision-tagged ids out of the text. In the real pack, every play and encounter reference resolves.
 - **Reviewer 2 read less than asked:** three sessions in full rather than nine. Weigh its scores accordingly.
 
+## Revision 7.32: NPC voices back, no internal codes
+
+7.32 fixes what the 7.31 round 4 reviews left open. Two independent reviewers scored it blind against 7.31, with Opus as R1 and Sonnet as R2. In their files draft M is 7.32 and draft T is 7.31 (`blind-7.32-reviewer-1.md`, `-2.md`).
+
+**What changed:**
+- **NPC voice lines are back.** The trims had cut 60 lines of NPC speech, and they are restored: in the S1–S4, S22–S24, S26 and S28 guides, and in 24 cards. So are the *Voice*, *Mannerism* and *Wants* notes for Sela, Venn, Brannagh and Aurelie (S1) and Eld (S3). Narration and read-aloud trims stay cut. S1's Memory Shore read-aloud is the one exception, put back to keep S1 within its edit limit.
+- **No internal state names in DM text.** About 100 tracker and stat-block ids are now the tracker's own words, in cards, fight cards, stat blocks, Prep briefs, tracker help and the 7.27 wiki pages. Examples:
+  - "Mark the Ringers' Heirlooms Quiet"
+  - "(Court's record: Faces recorded)"
+  - "(Ironhorn Lance stat block)"
+  - "If Cobb was pulled from the Mere or shamed"
+  
+  Search keywords keep the ids.
+- **No version tags in DM text.** "v5" and "v6" are gone from cards, stat blocks, anytime plays, the S5 brief and the rules page. S1 ("v5 ends Session 1…") and S10 ("house rule kept from v5") were among them. Two wiki page titles keep "(v6)".
+- **Table cards for S1–S3, and the "encounters" lines, were export problems.** The app adds the S1–S3 Table cards after the guide, and the Prep brief lists fights by name. The blind export now does both, so both drafts in round 5 show them.
+- **Edits.** The 7.31 guides are frozen as `guide-sN-7.31.md`, so a 7.31 install gets every change. In S1–S3, one edit now covers changes up to two unchanged lines apart. That keeps them at 76, 67 and 77 edits, within Waypoint's 80.
+
+**Round 5 (7.32 = M, 7.31 = T):**
+
+| Row | R1: 7.32 / 7.31 | R2: 7.32 / 7.31 | 7.32 (avg) | 7.31 (avg) |
+|---|---|---|---|---|
+| 1. Fun | 8.5 / 8.5 | 8.0 / 7.5 | **8.25** | 8.0 |
+| 2. Proper D&D things to do | 8.5 / 8.5 | 8.5 / 8.5 | **8.5** | 8.5 |
+| 3. Room for improv | 8.5 / 8.0 | 8.5 / 7.5 | **8.5** | 7.75 |
+| 4. Ways to grow | 8.5 / 8.0 | 8.0 / 8.0 | **8.25** | 8.0 |
+| 5. Can it change completely | 9.0 / 8.5 | 8.0 / 8.0 | **8.5** | 8.25 |
+| 6. Pacing | 7.0 / 7.0 | 7.5 / 7.5 | **7.25** | 7.25 |
+| Main average | 8.33 / 8.08 | 8.08 / 7.83 | **8.21** | 7.96 |
+| *Emotional impact* | 9.0 / 8.5 | 8.0 / 7.5 | **8.5** | 8.0 |
+| *Callbacks and tie-ins* | 9.0 / 9.0 | 8.0 / 8.0 | **8.5** | 8.5 |
+| *Choices that matter* | 9.0 / 9.0 | 8.0 / 8.0 | **8.5** | 8.5 |
+
+**The read:**
+- Both reviewers prefer 7.32, by 0.25 each.
+- Improv gains the most (+0.75 on average), from the restored voice kits.
+- Both counted the leaked codes in 7.31 (R1 found about 100) against it. 7.32 has none of those.
+- Pacing doesn't change. The voice lines did not cost a pacing point.
+
+**Fixed after round 5 (not re-scored):**
+- Ila's "Don't promise. Just do it." had been split, leaving a stray quote mark.
+- Three restored lines repeated their shortened 7.31 form: Sallow's payment, pearl-diving and Wyn Talla's "Men in grey". The repeats are removed.
+- 32 tracker ids without an act prefix are replaced, e.g. `court_eye`, `clock_court` and `stilled_trust`.
+
+**Still open:**
+- Both drafts still contain source references:
+  - "(H-nn)" codes: S1, S12's title, S16a/b, S17a and S22;
+  - "(9.2 Situations and Responses, no. N)" in 33 anytime plays;
+  - "enc-s23 (any version)" in S22.
+- S28 points to an Epilogue round "just above this guide" that isn't there. Its ending triage leaves out the Dreamer's Sleep and the Far Shore.
+- The S1–S3 prep checklists say the new-DM guide is "near the end of this session's plan". It is at the start.
+- Session files still run long, and both reviewers count that against pacing.
+
 ## Revision 7.31: pacing pass
 
 7.31 is a second pacing pass. Pacing was the lowest row after 7.30, at 7.25. It took four blind rounds, each with Opus as R1 and Sonnet as R2. The final scores are in round 4 below.

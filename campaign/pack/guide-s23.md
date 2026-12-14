@@ -63,8 +63,8 @@
 **Rumours (d6)** round the fires, the hour before:
 1. "She's never raised her voice. Not once, not in thirty-eight years." (True.)
 2. "She'll give you one chance to go home. She always does." (True.)
-3. "Hurt her and she'll go." (True: at half her Hit Points.)
-4. "The Wardens are nothing without those stones." (Mauls, though.)
+3. "If she gets hurt, she'll go. She won't die on a hillside." (True. It's half her Hit Points.)
+4. "The Wardens can't do a thing without those stones." (Nearly. They've still got the mauls.)
 5. "The knights don't know what she's carrying." (True, and it matters.)
 6. "The sheep won't go past the second bend." (True. Nobody knows why.)
 
@@ -110,7 +110,7 @@
 
   It's in her wagons by nightfall; Scene 5 can win it back.
 - **[Have Imber with them:](play:s23-bargain-with-haldric)** he asks to speak to the knights. He can't fight, and knows it.
-- **Ask what's up there:** Linnet touched the first stone. "It was *warm.*"
+- **Ask what's up there:** Linnet touched the first stone. "I put my hand on it and it was *warm.*"
 
 **Bring it back.** Someone's the first to see it: each stone up there's the shape of a bell, if you stop looking straight at it.
 
@@ -132,7 +132,7 @@ Put the glove on.
 
 **What's really going on.** She wants the **unrung Hearts,** the **Key** and **the Ringer,** to seal the stairs and keep the lullaby the only way she knows. Nothing she says tonight is a lie.
 
-**Maudrin.** Dove-grey; stone gloves; uses names; never raises her voice. *Lines:* "You've done something very brave, and it's hurt a great many people. Both of those." · "I don't want anyone to be frightened. That's all I've ever wanted. It turned out to be a great deal."
+**Maudrin.** Dove-grey; stone gloves; uses names; never raises her voice. *Lines:* "Please, sit. The grass is dry enough." · "You've done something very brave, and it's hurt a great many people. Both of those." · "I'd like you to go home. I'd like it more than you'd believe." · "I don't want anyone to be frightened. That's all I've ever wanted. It turned out to be a great deal."
 
 **If they…**
 - **[Owe her the favour:](play:s23-favor-called)** she calls it in. Let the player who made the bargain answer.
@@ -201,7 +201,7 @@ The boy's far back with somebody sensible; Ilam holds the south road. Give one p
 - **Fight:** he's taken back to the wagons, out of it, and freed when they win.
 - **Have Ilam:** he goes. The Hushman once shared a watch with him, and opens his hands.
 - **Talk to the Hushman:** Persuasion DC 13. He wants to be told it's all right to let go.
-- **Ask Maudrin how she could:** "He's warm, he's fed, and he's been told the truth. I've done worse to keep people alive. So have you."
+- **Ask Maudrin how she could:** "He's warm, he's fed, and he's been told the truth. I've done worse things to keep people alive. So have you."
 
 **Bring it back.** The bird: his father carved it, one wing short, and the boy holds it like a real one.
 

@@ -112,7 +112,7 @@
    "title": "They notice the storm-stones hum toward the sea",
    "style": "Exploration",
    "likelihood": "Wildcard",
-   "why": "A v6 clue: the dead lightning wants to go where Thrane's storms went.",
+   "why": "A clue: the dead lightning wants to go where Thrane's storms went.",
    "tells": "A Stormborn sailor or an Arcana-trained character studies the stones.",
    "readAloud": "Every storm-stone in the vault hums a little louder when you turn it west, toward the sea, the way a compass needle hums toward north.",
    "response": "A Stormborn character recognises the sound: the same thunder they sailed through in the Stormwall. Let them guess. Garrow says the stones \"always leaned west, since before my time.\" Corin, later, says the storms \"went to the rim and wait.\"",
@@ -2789,7 +2789,7 @@
    "checklist": [
     "Mark the Act IV route in World state (Vael Tor first)",
     "Warn before any long rest on the Tor: DC 13 Wisdom",
-    "Check who holds Mirel's Tongue and set t_mirel",
+    "Check who holds Mirel's Tongue and mark it in the tracker",
     "Written for four level-7 characters"
    ],
    "encounters": [

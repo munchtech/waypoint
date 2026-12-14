@@ -59,7 +59,7 @@
 **Rumours (d6)** along the road:
 1. "She's got a hundred with her." (Near enough.)
 2. "The vault in Hallowmere's standing open." (True.)
-3. "The Blanks have gone. They got up and walked out." (True, if they were helped.)
+3. "The Blanks have gone. All of them. They got up and walked out." (True, if they were helped.)
 4. "There's *glass* people on the north road." (True, if the Stilled trust them.)
 5. "She could stop it all if she wanted. She's only got to ring the thing." (False: the worst idea in the world. Let them find out.)
 6. "The Ringer's dead." (False. They hear this one over dinner.)
@@ -151,7 +151,7 @@
 
 (If Rook won the duel, only Haldric's own few knights ride with the Court, or none.)
 
-**Then Ansel.** Stooped, inky cuffs, wipes his spectacles when nervous. *Lines:* "I counted that shelf every morning for thirty-eight years. I've just dusted it. There's nothing on it." · "I kept the books straight. I thought that was enough." · "Ask me about roads. I do know about roads." · "There's a goat-path to the quarry. The column always stops there." (If he's dead, Linnet brings his route-book.)
+**Then Ansel.** Stooped, inky cuffs, wipes his spectacles when nervous. *Lines:* "I counted that shelf every morning for thirty-eight years. I've just dusted it. There's nothing on it." · "I thought if I kept the books straight, it'd be all right. I'm so sorry." · "Ask me about roads. I do know about roads." · "There's a goat-path to the quarry. The column always stops there." (If he's dead, Linnet brings his route-book.)
 
 [If they ask about the vault:](play:s22-maudrin-moves)
 

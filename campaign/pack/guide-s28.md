@@ -132,7 +132,7 @@
 
 *Lines:*
 - "You got old. I'm allowed to say that. I've been keeping track."
-- "I've got a page for everybody. There's one for people who aren't anybody any more. I don't know who it's for. I just thought there ought to be one."
+- "I've got a page for everybody. There's one for people who aren't anybody any more, as well. I don't know who it's for. I just thought there ought to be one."
 - "Don't cry on it, it's ink."
 
 **Mother Sallow,** dry as ever on an upturned boat, pipe unlit. If Ossa rang, she reads a name from the ledger over the water: "Davin Sallow. Net-maker. He was tall." *She can see his face.* If the verse was never sung, she sings its last line with Ila, and far out something stops being sad.

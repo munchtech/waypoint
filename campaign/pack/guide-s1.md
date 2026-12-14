@@ -53,7 +53,7 @@
 **What they can learn here:**
 - **Ila has a bell-Heart that hums when she holds it.** She shows anyone who asks kindly.
 - **[Her father, Tam, drowned six weeks ago,](play:s01-ask-ila-father)** out at night with no cargo, "which no pilot does."
-- **[It belongs to a bell.](play:s01-detect-magic-tongue)** Study (Religion or History) DC 13 or Detect Magic; otherwise Mother Sallow tells them.
+- **[It belongs to a bell.](play:s01-detect-magic-tongue)** A Study check, Intelligence (Religion or History) DC 13: "This is a Heart: the clapper of one of the Seven Bells. One of them hung in the Mere." On a failure, Mother Sallow tells them in Scene 2.
 - **[Her mother, Nessa,](play:s01-ask-ila-father)** lives far north ([the promise to find her](play:p727-act1-s01-promise-mother)). Ila may ask for a palm-up promise ([Promise you'll take it where Dad was taking it](play:p727-act1-s01-promise-ring)), and gives someone she trusts [her father's knot-cord](play:p727-act1-s01-the-knot-cord).
 
 **If they…**
@@ -84,9 +84,9 @@
 
 **What they can learn here:**
 - **The Heart belongs to Ossa, the Bone Bell,** drowned under the old town.
-- **The Drowned Choir sings at night;** sing back and they're quiet for an hour. She teaches the hymn. If Ila is there she adds [her father's third line](play:p727-act1-s01-tams-line): "Rest your oar. We'll carry you home." It matters in Sessions 2 and 3.
+- **The Drowned Choir sings at night;** sing back and they're quiet for an hour. She teaches the hymn. If Ila is there she says, "That's wrong. There's another line," and sings [her father's third line](play:p727-act1-s01-tams-line), once, quietly: "Rest your oar. We'll carry you home." It matters in Sessions 2 and 3.
 - **The Court taxes memories (the Tithe),** and Quill is short on his quota.
-- **Her husband Davin's name is on the Memory Shore;** she can't remember his face. A Search check, Wisdom (Insight) DC 14, notices she's hiding something bigger (her ancestors are the Choir).
+- **Her husband Davin's name is on the Memory Shore;** she can't remember his face. A Search check, Wisdom (Insight) DC 14, notices she's hiding something bigger (her ancestors are the Choir). Don't reveal that; let her say, "Some things you're told when you've earned them."
 
 **DO:** Ask each player, "What do you want from Mother Sallow?" Let each one ask a question. Answer every one, honestly and briefly, in her voice.
 
@@ -96,8 +96,8 @@
 - **[…accept the three days:](play:s01-sallow-bargain)** she nods once and pours more tea. Record the bargain in the [Bargain log](go:bargains) ("Keep the Heart from the Court for three days"). Session 3 rewards it: she opens the ledger without being asked.
 - **[…charm her:](play:s01-sallow-bargain)** it slides off; honesty about a loss makes her Friendly.
 - **[…offer to keep the Heart:](play:s01-keep-heart-for-ila)** "It's Ila's to give."
-- **[…ask for payment:](play:s01-sallow-bargain)** "Find the eastern ferry and I'll pay you for that." (Session 2's hook.)
-- **[…want to see the Memory Shore:](play:s01-memory-shore)** she walks them to the name-stones.
+- **[…ask for payment:](play:s01-sallow-bargain)** "Gold? I've got some, and it buys nothing I need. Find the eastern ferry and I'll pay you for that." (That's Session 2's hook.)
+- **[…want to see the Memory Shore:](play:s01-memory-shore)** she walks them there. Read: "Stones smoothed by four centuries of water, each scratched with a name. The water whispers them back." Davin Sallow's stone is near the edge. If you like, one stone has a player character's name on it, dated ten years from now. Mother Sallow only says, "The Mere remembers what hasn't happened yet." Use it as foreshadowing; nothing else has to follow.
 
 **How it ends.** The party leaves with the hymn, a promise, and either the Heart or Ila's trust. Ask: "The afternoon's yours. What do you do?" Most tables go to the port (Scene 3). If they want to stay on the Old Shore, skip to Scene 4.
 
@@ -109,13 +109,13 @@
 
 **What's really going on.** Memory is money here. A Reckoner draws a memory with a tuning fork and seals it in a vial: a **mote** (about 1 sp), a **keep** (about 1 gp) or a **heartkeep** (25 gp or more).
 
-**People they can meet** (one or two):
-- **Reckoner Sela Maunt** taps a tuning fork when she thinks: "You can sell the day you learned to swim. Never the swimming." Shown the Heart, her fork goes silent. She [weighed Tam's seized route](play:s01-tongue-to-the-quays), now in the Landing House strongroom.
-- **Master Orsolo Venn** (plum velvet, a silent pocket-clock): "Six hundred gold and a berth home on the *Gilded Heron*. Three days, friend." If he hears of the Heart, Quill comes a night early.
-- **Pilot-Mistress Brannagh Wick** counts tides out loud: "Tam Harrow was mine. Best pilot I had." She won't say more about Tam yet (that's Session 2), but she'll lend a skiff to anyone Ila trusts.
-- **[Sister Aurelie Dawnmantle](play:s01-dawn-mission)** heals anyone free and wants a writ to Hallowmere: "When the sun comes back, I'd like to be standing somewhere it can see me."
-- **[A Harper with a lute](play:s01-brass-lantern)** at the Brass Lantern: "What do you make of the Tithe? Asking for a friend." Insight DC 14 notices she's working.
-- **[The Landing House clerk](play:s01-expedite-writ):** "Landing due, five gold. Anywhere past the Mere road needs a writ. Next." The Court's letter in Session 3 works as one.
+**People they can meet** (each one is a short scene; use one or two, not all):
+- **Reckoner Sela Maunt** (Corvanese, forties) at the Reckoning House. *Voice:* precise, kind, tired. *Mannerism:* taps a tuning fork on the counter when she thinks. *Wants:* honest weights and a quiet life. *First words:* "Buying or selling, love? Selling's the queue on the left." *Lines:* "You can sell the day you learned to swim. Never the swimming." · "That's not a memory. That's a bell. Put it away." If shown the Heart, her fork goes silent mid-note and she refuses to touch it. If asked about Tam Harrow, she [weighed his seized route six weeks ago](play:s01-tongue-to-the-quays), sealed in blue wax, and it sits in the Landing House strongroom.
+- **Master Orsolo Venn** (Amnian, fifties) two stalls from Sela, in plum velvet with a silent pocket-clock. *Voice:* warm, fluent, calls everyone "friend." *Mannerism:* checks the clock before every offer. *Wants:* the humming Heart, the moment he hears of it. *First words:* "Friend! You have the look of someone holding something interesting." *Lines:* "Six hundred gold and a berth home on the *Gilded Heron*. Think about it. Three days." · "I only ever help people sell what they don't need." If he hears the Heart, he tips off Quill, who comes on the first evening instead of the second.
+- **Pilot-Mistress Brannagh Wick** (ferry-folk, about sixty) at the Pilots' Hall. *Voice:* gruff; calls every ship "she" and every captain "lad." *Mannerism:* counts tides out loud. *Wants:* the Hall free of the Court, and Ila safe. *First words:* "Need a pilot, lad, or just lost?" *Lines:* "Tam Harrow was mine. Best pilot I had." · "Every ship on this water goes where my people take her." She won't say more about Tam yet (that's Session 2), but she'll lend a skiff to anyone Ila trusts.
+- **[Sister Aurelie Dawnmantle](play:s01-dawn-mission)** (Waterdhavian, thirties) at the Dawn Mission on Strangers' Row. *Voice:* bright, earnest. *Mannerism:* says "when the sun comes back" like a date in a diary. *Wants:* a writ to go to Hallowmere. *First words:* "When the sun comes back, I'd like to be standing somewhere it can see me." She heals anyone who comes in, free.
+- **[A Harper with a lute](play:s01-brass-lantern)** at the Brass Lantern. She asks, lightly, "What do you make of the Tithe? Asking for a friend who's lost his mother's face." Insight DC 14 notices she's working. Kindness about the Old Shore earns a silver brooch and a cellar address.
+- **[The Landing House clerk](play:s01-expedite-writ):** "Landing due, five gold. Pellmoor and the Mere road only. Anywhere else needs a writ from Hallowmere. They take about a season. Next." The Court's letter in Session 3 works as one.
 
 **What they can learn here:**
 - **How memory money works,** from Sela. Free. Players can sell a memory for coin if they like; the player always chooses the memory and writes one line about it in the Memory Ledger. You never choose it.
@@ -151,11 +151,11 @@
 
 **If they…**
 - **[…hand over the Heart:](play:s01-hand-to-quill)** the hum stops dead; he writes a receipt and leaves. Sessions 3 and 4 have ways back.
-- **[…lie to him:](play:s01-lie-to-quill)** he asks, "Where did the child's coat go?" On a failure, the Hushmen search tonight (Scene 5). If the lie needs a roll, it's Charisma (Deception) DC 16.
-- **[…bribe him:](play:s01-bribe-quill)** he pockets the gold and asks for "A name."
+- **[…lie to him:](play:s01-lie-to-quill)** he asks, "Where did the child's coat go?" If the lie needs a roll, it's Charisma (Deception) DC 16. If it fails, he says, "Then I'll look myself," and the Hushmen search the Old Shore tonight (Scene 5).
+- **[…bribe him:](play:s01-bribe-quill)** he pockets the gold and asks for "A name." If they refuse, he keeps the coin and says, "Then I'll remember you were generous."
 - **[…give memories of their own:](play:p727-act1-s01-quota-hearing)** the honest way out; Heroic Inspiration to each giver.
 - **[…gild the quota:](play:s01-bribe-quill)** Sela stamps stand-in motes (about 40 gp), and Quill must look away: no roll if bribed, otherwise Influence DC 15.
-- **[…attack him:](play:s01-attack-quill)** "You've made yourselves a Tithe-case." See the fight below.
+- **[…attack him:](play:s01-attack-quill)** Quill steps back so neatly it looks rehearsed: "You've made yourselves a Tithe-case. I do hope you understand what that means." See the fight below.
 - **[…use magic on him:](play:any-l3-hold-suggest-charm)** every spell hums; it works, but his report names the caster.
 
 **How it ends.** Quill leaves: satisfied, suspicious, bribed, wounded, or with the Heart. Note which in Foresight (it decides tonight's raid). Go to Scene 5.

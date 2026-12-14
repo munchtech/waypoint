@@ -197,7 +197,7 @@ Ask that player, "What do you feel?" Then read them their Session 11 words, exac
 **If they…**
 - **Ask for the exact price:** the kinds and weight, never the particular thing. (Nobody knows which year.)
 - **Ask what it'd do for someone they love:** say. Be generous with facts now.
-- **Ask Maudrin:** "I'd seal the stairs. But I've never once seen what happens if you don't."
+- **Ask Maudrin:** "I'd seal the stairs. You know that. But I've never once seen what happens if you don't."
 - **Ask Corin:** he's shaking. He tells them the Concord's true.
 - **Ask the Hush:** "Whatever you do, do it gently."
 - **Argue:** good. Nobody gets shouted down: "I'd like to hear from" helps.

@@ -68,12 +68,12 @@
 **What's really going on.** Eld is a good man who did a bad thing because the Church told him it was kind. He knows the page is gone from the ledger because he took it, and he's terrified that someone will read it. He wants absolution more than he wants to be safe.
 
 **Brother Eld Marrowby** (Priest Acolyte; Silence once).
-- *Voice:* soft, apologetic; quotes scripture: "In quiet, peace." "The bell broke the world; the silence mends it."
-- *Mannerism:* rubs his inky fingers as if cold; can't hold anyone's eyes.
-- *Wants:* not to be found out; once found out, forgiveness.
-- *First words:* "Peace on you. Are you here for the Tithe? It isn't Ossday."
-- *Confronted:* "The page is in my desk, Mother. I didn't read it, because I didn't want to. But I copied the names onto the Court's forms myself."
-- *Lines:* "I asked no questions. That was the sin, wasn't it. Not the asking. The not asking." · "Will you absolve me? Can anyone?"
+- *Voice:* soft, careful, apologetic. Quotes the Ninefold scripture constantly: "In quiet, peace." "The bell broke the world; the silence mends it."
+- *Mannerism:* rubs his ink-stained fingers together as if they're cold; can't meet anyone's eyes for long.
+- *Wants in this scene:* to not be found out. Then, once found out: forgiveness.
+- *First words* (when they come in): "Peace on you. Are you here for the Tithe? It isn't Ossday."
+- *First words when confronted:* "The page is in my desk, Mother. The Court asked me to keep it. I didn't read it, because I didn't want to. But I know what it says. I copied the names onto the Court's forms myself."
+- *Sample lines:* "They said it was for the children's protection. They said the Court would watch over them." · "I asked no questions. That was the sin, wasn't it. Not the asking. The not asking." · "Will you absolve me? Can you? Can anyone?"
 
 **Getting access** (any of these works):
 - **Mother Sallow's key** (if the bargain held). They walk in.
@@ -135,7 +135,7 @@ The answer: a Court patrol stopped Tam's boat on the Mere, took his memory of th
 - **[Master Venn's note](play:s03-sell-to-venn)** (if he knows about the Heart). A Coster clerk delivers it to the Shuttered Bell.
 > **SAY (the note):** "Friend: my offer stands. Six hundred in gold for the humming relic, and a berth home on the *Gilded Heron*, which sails in three days. Discretion assured. With warmest regard, O. Venn."
 
-- **[The three households warn them](play:s03-households-warn)** (if the party filled Quill's quota in Session 1): "The Hushmen are asking about the Harrow house again. You can hide her with us, or the bundle." **Or the party knocks first:** [the Landing House heist](play:p727-act1-s03-landing-house-heist), then [give Ila her father's knowing](play:p727-act1-s03-knowing-to-ila) or [return it to Tam in the Mere](play:p727-act1-s03-knowing-to-the-mere).
+- **[The three households warn them](play:s03-households-warn)** (if the party filled Quill's quota in Session 1). A ferry-folk woman knocks: "The Hushmen are asking about the Harrow house again. You can hide her with us, or the bundle. Either. Both." **Or the party knocks first:** [the Landing House heist](play:p727-act1-s03-landing-house-heist), then [give Ila her father's knowing](play:p727-act1-s03-knowing-to-ila) ("He'd turned the boat round.") or [return it to Tam in the Mere](play:p727-act1-s03-knowing-to-the-mere).
 
 **How it ends.** The pressure is clear: decide before the Court does. Go to Scene 5.
 
@@ -194,7 +194,7 @@ If none of those apply and the Choir is Hunting, see [the ferry-stair guard](#th
 > **SAY (when Ossa rings):** "The bell rings from under the water. It is deep and slow and it makes the whole Mere ripple. Every grey face on the shore lifts toward the sound. The Drowned fall silent, and one voice, very old and very clear, speaks a single name. Then the Mere is only water again, and the reeds bend in a breeze that smells of rain."
 
 **After the ringing:**
-- **[Mother Sallow remembers.](play:s03-ring-ossa)** Her husband Davin's face, and the night of the Wrongweather. She laughs and cries at once; give it time. If anyone knows Tam's line, [sing it as the last note rolls out](play:p727-act1-s03-tams-line-at-the-bell).
+- **[Mother Sallow remembers.](play:s03-ring-ossa)** Her husband Davin's face, and the night of the Wrongweather. She laughs and cries at once; give it time. If anyone knows Tam's line, [sing it as the last note rolls out](play:p727-act1-s03-tams-line-at-the-bell): the Mere sings it back, one voice too loud, and Sallow, holding Ila, says, "There he is."
 - **[The release verse.](play:s03-sing-release)** If anyone learned it (or Sallow reads it from the ledger: an hour's work), singing it now releases the Choir and leaves Ondra's Pearl. Released spirits may return once, willingly, as allies later: where Ondra was, [her last gift, a grey pearl,](play:p727-act1-s03-ondras-gift) hangs in the water, and crushing it while singing the hymn is that one return.
 - **The Court notices,** and pulls its collectors back from the quiet Mere for a while.
 
@@ -232,7 +232,7 @@ Most tables won't fight tonight. These are here if they do. Both are written for
 - **Setup:** night, at anchor; a guard at the gangplank, one at the cabin hatch, one walking the deck. The Heart is in a chest in the cabin.
 - **[Sneaking aboard:](play:s03-recover-from-venn)** Stealth DC 15 each; then only one guard and the mate are awake (Passive Perception 14).
 - **Each round:** guards fight in pairs; the mate goes for whoever holds the Heart; Venn talks.
-- **When it ends:** at the first Bloodied guard: "Friends! There's no need. Take it, and leave my ship." He means it.
+- **When it ends:** Venn negotiates the moment a guard is Bloodied (half HP): "Friends! There's no need. Take it. Take it, and leave my ship, and nobody tells the Court anything." He means it.
 - **Scale:** add two guards against Hold Person and Invisibility; if they struggle, Brannagh's pilots row up with lanterns.
 - **Non-lethal:** a character at 0 HP is put in a rowboat. Venn holds a grudge.
 

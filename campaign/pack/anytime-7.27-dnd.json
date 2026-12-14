@@ -58,7 +58,7 @@
    "readAloud": "\"The chapel walls are still standing, black to the roofline. The bell is in the crypt where somebody dragged it. On the door, someone has chalked: WE'RE AT DORRA'S. COME AND GET US.\"",
    "response": "Rebuilding costs half the 2024 cost of each lost facility and takes one Bastion turn per facility. The hirelings come back if the party asks each of them in person (or by a letter that names them). The Court's claim on the building can be fought at the harbour-reeve's court as a social contest.",
    "rules": "Half cost to rebuild; social contest at the harbour-reeve's court (Influence DC 15).",
-   "consequence": "The house comes back. Set dnd_bastion to Open or Grown when it does.",
+   "consequence": "The house comes back. Set the Chapel-House back to Open or Grown when it does.",
    "later": "S28: a rebuilt house is where the homecoming happens.",
    "fallback": "If there is no time, the Old Shore rebuilds it while they are away, roughly, and the letter says so.",
    "keywords": "rebuild, burned, Bastion, Chapel-House, ruin, restore, home",
@@ -189,7 +189,7 @@
    "response": "Use the heist procedure: legwork checks for Edge, Heat from what the Court knows (unknown 0, recorded 1, enemy 2, Tithe Clock 6+ adds 1), 3-5 obstacles, flashbacks for Edge, a getaway chase at Heat 3+. A true writ or invitation is a free flashback; a forged one risks Heat.",
    "rules": "Heist: Heat 3 alert, Heat 6 alarm.",
    "consequence": "The prize, or an alarm and a fight.",
-   "later": "Heat 3 or more: the Court's faces-record improves (court_eye recorded) if it wasn't already.",
+   "later": "Heat 3 or more: the Court's faces-record improves (Court's record: Faces recorded) if it wasn't already.",
    "fallback": "If the plan stalls, spend an Edge for them: \"Didn't we bribe the porter?\"",
    "keywords": "heist, break in, steal, rob, plan, sneak, vault, job"
   },

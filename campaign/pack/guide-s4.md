@@ -110,7 +110,7 @@ Start with a recap: the Chronicler's lines first if you have one, then this shap
 
 **What's really going on.** Lady Isolde is collecting them for the Chancellor, and for herself. Ser Haldric waits by the side door with four guards. Brother Eld is here if he fled. Maudrin arrives late and speaks to each character alone. If Ila came with them, [she is at the masque too](play:p727-act2-s04-ila-at-masque).
 
-**Lady Isolde.** Flirtatious, cutting, half-truths beautifully told. *Wants:* to know what they carry and who they love. *Lines:* "Everyone here has lost something. The trick is choosing what." · "Haldric? A darling. He'll do anything he's told." She offers [her game of three secrets](play:p727-act2-s04-isolde-game), a social contest ([if she wins](play:p727-act2-s04-isolde-game-lost)).
+**Lady Isolde.** Flirtatious, cutting, half-truths beautifully told. *Wants:* to know what they carry and who they love. *Lines:* "Everyone here has lost something. The trick is choosing what." · "You're cleverer than they said. I hate that." · "Haldric? A darling. He'll do anything he's told." She offers [her game of three secrets](play:p727-act2-s04-isolde-game), a social contest ([if she wins](play:p727-act2-s04-isolde-game-lost)).
 
 **Maudrin, arriving.** Read the "first meeting" box above, then go round the table: she speaks to each character by name about one thing in their record (their courtesy memory, a refusal, their homeland). Let each player answer. She answers any question truthfully and leaves out the most important part. [She learns their names](play:p727-act2-s04-maudrin-asks-names), or if the Court has them already, [she quotes Quill's report back to them](play:p727-act2-s04-maudrin-quotes-report).
 
