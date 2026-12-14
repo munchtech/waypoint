@@ -197,7 +197,7 @@ const result = {
   title: 'The Seventh Bell · revision 7.31',
   summary: `Revision 7.31 of The Seventh Bell, for Waypoint 1.48. It installs over revisions 7.30 to 7, revision 6 or the original campaign, and keeps your world state, notes and the wiki entries you have sent.
 
-- **Lighter prep (7.31).** Shorter guides (Act I's by a third) and shorter cards; each guide names what to track tonight.
+- **Lighter prep (7.31).** Shorter guides (Act I's by a quarter) and shorter cards that keep their rules; each guide names what to track tonight.
 - **Growth and fun (7.29, 7.30).** Growth in every session; seven items that grow in three tiers; a laugh and a toy every session; an Aftermath Bell-Fair.
 - **Core tonight (7.28).** Each guide names the plays a session can't do without; one rule per clock; a five-step arc for each character.
 - **Choices come home (7.27).** What the table chose in each act returns later; a 2024 Bastion, downtime, crafting, heirlooms, chases, heists and hazards; boss lair actions.

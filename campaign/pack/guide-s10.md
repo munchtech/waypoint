@@ -174,7 +174,7 @@
 **What's really going on.** Every one of them is alive. The girl heard the Sexton sing, on the first night, and heard him stop.
 
 **If they…**
-- **[Free her:](play:s10-wake-the-child)** any gentle way in the rules above; smashing her free shatters the deer and the fox. When she wakes, read the box. She freezes again within a minute, and never attacks.
+- **[Free her:](play:s10-wake-the-child)** any gentle way in the rules above. When she wakes, read the box. She freezes again within a minute, and never attacks. Glass-cutting tools, Dexterity (Sleight of Hand) DC 14, harms nothing. Smashing it is Strength DC 17, and the cracks run into the deer and the fox, which shatter and die.
 
 > **SAY:** "She lands. She looks at her hands, then at you. 'The man in the tower was sad. He sang to us so we wouldn't be afraid. Then he stopped singing, and the winter kept going, and we couldn't move anymore. Is it still winter out there?'"
 
@@ -202,7 +202,7 @@
 
 **If they…**
 - **Recognise the badge:** Intelligence (History) DC 10. A sailor, or anyone from Tethyr, knows it outright.
-- **Melt him gently:** he wakes swinging for one breath; Influence DC 15, in Common, calms him. After an hour at most the frost takes him again, standing to attention.
+- **Melt him gently:** he wakes swinging for one breath; Influence DC 15, in Common, calms him. After an hour at most the frost takes him again, standing to attention. Tools DC 14, or fire a little at a time.
 - **Tell him the year:** let the player say it. Then: "That's four hundred and—" He stops counting. "My boy would be... no. No, he wouldn't."
 - **Leave him:** that's fine. He'll be one of the Stilled in tomorrow's ambush.
 
@@ -285,8 +285,8 @@
 | **The Stilled child** | Small, polite | To know if it's over | "The man in the tower was sad." |
 | **Corran Vell** | Old sea-words, checks the sky | His crew home | "What year is it?" |
 
-**Cold:** hourly Con DC 10 or 1 Exhaustion; a cloak passes. Cloak 10 gp; tools 5 gp; bed 5 gp. **Map:** Influence DC 15, advantage if honest.
+**Cold:** hourly Con DC 10 or 1 Exhaustion (−2 to d20 rolls, −5 ft Speed); a cloak passes. Cloak 10 gp; tools 5 gp; bed 5 gp. **Map:** Influence DC 15, advantage if honest.
 
-**Waking people:** tools DC 14, warmth, or 20 Fire/Lightning = gentle. Smash, Thunder or a big blast = hurt.
+**Waking people:** tools DC 14, warmth, or 20 Fire/Lightning = gentle. Smash DC 17, Thunder, or a big blast = hurt.
 
-**Off the path:** 6 Glass-Wolves and 2 Stilled (wake rounds 2 and 3). Fire, a whistle, or the red wool ends it. **Break** after Wyn.
+**Off the path:** 6 Glass-Wolves (burst: Dex DC 12 or 1d6) and 2 Stilled (wake rounds 2 and 3; Influence DC 15 as an action calms). Fire, a whistle, or the red wool ends it. **Break** after Wyn.

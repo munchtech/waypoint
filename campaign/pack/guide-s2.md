@@ -8,7 +8,7 @@
 
 **Level:** four characters at level 3; no level-up tonight. **New pages for tonight:** Tam's knot-cord · Pim Rowe · Chases, Heists and Contests · Hazards and Traps of Corvane. **Growth:** answering the Cantor truthfully raises the Drowned Choir one step and starts each character's Want ([They answer the Cantor truthfully](play:s02-truth-to-cantor)), and Annet's Diving Hood wakes to tier 2 at [the drowned belfry](play:s02-dive-belfry). Nothing else to track tonight.
 
-**First, check Ila.** If Prep shows her Arrested, start at dawn with [the Mere road cart](#if-ila-was-taken-the-mere-road-cart). If Quill died, start with [Hollin's inquest](play:p727-act1-s02-quill-inquest); if he recorded them, [their faces are on the board](play:p727-act1-s02-faces-on-the-board). Cobb returns as [a warning](play:p727-act1-s02-cobbs-warning), [a tossed room](play:p727-act1-s02-cobbs-grudge) or [a name on the stones](play:p727-act1-s02-cobbs-name).
+**First, check Ila.** Open Foresight and look at Ila Harrow. If the raid took her (Arrested), start tonight with [the Mere road cart](#if-ila-was-taken-the-mere-road-cart) at dawn, then pick up the rest. If she's free or hidden, start with the Night Song. **Then check what Session 1 left behind:** if Quill died, start at dawn with [Sergeant Hollin's inquest](play:p727-act1-s02-quill-inquest) closing the Old Shore; if Quill recorded their faces, [their sketches are on the Landing House board](play:p727-act1-s02-faces-on-the-board); and Hushman Cobb Stillwell comes back tonight as [a warning at the back door](play:p727-act1-s02-cobbs-warning), [a tossed room](play:p727-act1-s02-cobbs-grudge) or [a name on the Memory Shore](play:p727-act1-s02-cobbs-name).
 
 **What this session is about.** The dead of the Mute Mere sing every night, and the Old Shore sings back. The party finds the missing ferry on a sandbank, its ferryman dead and peaceful, memory-eels circling. If they're brave, they dive to the drowned bell, where the Cantor asks each of them: who are you grieving?
 
@@ -21,11 +21,11 @@
 
 **Prepare:**
 - **Tokens:** the party, Sallow, Ila, Brannagh, a skiff, the ferry, six eels, two Drowned Singers, the Cantor and the Tidewarden.
-- **Maps:** the Memory Shore, a 30-foot sandbank with the ferry on it, and a belfry top marked "40 ft down".
+- **Maps:** the Memory Shore, a 30-foot sandbank with the ferry on it, and a belfry top marked "40 ft down". For the sandbank, a rough oval 30 feet across with the ferry on one end and deep water all round.
 - **Breath cards:** for each character, (1 + Constitution modifier) × 10 rounds, minimum 5.
 - **The Mere Memory table** (Part 11.4) for anyone who stays up all night.
-- **The hymn:** *Call:* "Who walks the water?" *Answer:* "We remember you."
-- **Ask before the dive:** "Is there someone your character grieves?" It's what the Cantor will ask.
+- **The hymn:** from Session 1: *Call:* "Who walks the water?" *Answer:* "We remember you."
+- **Ask the players, privately or aloud, before the dive:** "Is there someone your character grieves?" A one-word answer is fine. It's what the Cantor will ask.
 
 **Rules you'll use tonight (D&D 2024):**
 - **Holding your breath:** 1 + Constitution modifier minutes (minimum 30 seconds); then 1 Exhaustion level at the end of each turn, all lost on surfacing. Warn loudly at 2.
@@ -42,7 +42,7 @@
 
 > **SAY:** "The cart is grey canvas on a black frame. It rolls very slowly along the causeway, and its wheels make no sound at all. Through a gap in the canvas you see a ferry coat, much too big for the person wearing it."
 
-- **Ila is never in danger on-screen.** She stays in the closed cart, unharmed; keep spells off it.
+- **Ila is never in danger on-screen.** She stays inside the closed cart, behind the driver, unharmed. Describe the canvas before anyone casts an area spell, and keep spells off the cart.
 - **[Three plans:](play:s02-intercept-ila-cart)** a false checkpoint (Deception DC 15), an ambush at the ford, or pilots refusing the crossing.
 - **If it comes to a fight:** see [the Mere road cart fight](#the-mere-road-cart-if-ila-was-taken).
 - **How it ends:** Ila climbs out, furious and shaking: "I counted the fence posts. Two hundred and twelve."
@@ -68,7 +68,7 @@
 
 **If they…**
 - **[…sing:](play:s02-sing-response)** the singing stops, all at once. Mark who sang with a dead person in mind.
-- **[…refuse or mock it:](play:s02-refuse-song)** the ferry-folk turn their backs: "Then don't go on the water tonight."
+- **[…refuse or mock it:](play:s02-refuse-song)** the ferry-folk turn their backs: "Then don't go on the water tonight." If they stole the Heart in Session 1 and haven't given it back, Sallow won't teach the hymn at all until they make amends: hand it back to Ila, and speak a dead person's name on the shore.
 - **[…try magic on it:](play:s02-sing-response)** Silence doesn't stop it. The Drowned hear grief, not sound.
 - **[…wade toward the voice:](play:s02-stay-the-night)** Mother Sallow catches a sleeve: "Not at night. Not without the answer."
 
@@ -101,7 +101,7 @@
 - *Sample lines:* "The Mere's got two towns in it, lad. One you can see." · "Tam took her out with an empty hold. No pilot does that. No pilot." · "You bring my skiff back with everyone in it, or don't bring it back."
 
 **What they can learn here:**
-- **A skiff and a pilot** if Ila vouches for them; otherwise Persuasion DC 15, or 5 gp for a skiff alone. A saved Pim [insists on piloting](play:p727-act1-s02-pim-pilots); [the Hall's debt](play:p727-act1-s02-call-in-the-crossing) buys one crossing against the Court.
+- **A skiff and a pilot** if Ila vouches for them or they helped the ferry-folk in Session 1 (filled the quota, defended the raid); otherwise Persuasion DC 15, or 5 gp for a skiff alone. A saved Pim [insists on piloting](play:p727-act1-s02-pim-pilots); [the Hall's debt](play:p727-act1-s02-call-in-the-crossing) buys one crossing against the Court.
 - **[Tam went out with no cargo,](play:s02-ask-brannagh)** heading for the belfry. With his knot-cord, [they read it together](play:p727-act1-s02-read-the-cord): "He meant to come back, lass."
 - **The sandbank** is over the drowned town's old square.
 
@@ -129,7 +129,7 @@
 
 **If they…**
 - **[…step onto the sand or into the shallows:](play:s02-fight-eels)** the eels attack (see [the memory-eels](#memory-eels-at-the-sandbank)).
-- **[…try to slip past in the skiff:](play:s02-fight-eels)** Stealth DC 15 each; if half succeed, the eels never notice.
+- **[…try to slip past in the skiff:](play:s02-sneak-eels)** Stealth DC 15 each; if half succeed, the eels never notice.
 - **[…raise the dead ferryman's oar:](play:s02-raise-oar)** the eels flee. Heroic Inspiration.
 - **[…take the body home:](play:s02-take-ferryman-home)** the Tidewarden remembers this kindness in Session 3.
 
@@ -184,7 +184,7 @@
 - **[…share a real memory of someone who died:](play:s02-grieve-to-cantor)** the release verse too, and Heroic Inspiration.
 - **[…lie, or refuse:](play:s02-lie-to-cantor)** the Choir moves (see [the Drowned Singers](#drowned-singers-at-the-belfry)).
 - **[…swim up to the bell:](play:s02-dive-belfry)** she asks their purpose; touching the bell after that brings a Singer.
-- **[…ring the bell tonight:](play:s02-ring-ossa-early)** let them, after warning the Ringer and waiting for a yes (the card has the words). Ila may not be the Ringer.
+- **[…ring the bell tonight:](play:s02-ring-ossa-early)** let them, after warning the Ringer and waiting for a yes (the card has the words). Ila may not be the Ringer. If they say yes, use the bell-ringing text in Session 3's plan and record the Toll in the Memory ledger.
 - **[…dive in a druid's Wild Shape:](play:s02-dive-belfry)** no breath clock, but the Cantor reads the shape as a lie.
 
 **How it ends.** They surface: with the verse, with a fight behind them, or with the bell rung. Row home. Go to Scene 6.
@@ -207,9 +207,9 @@ All of these are written for four level-3 characters. Foresight shows the diffic
 
 #### Memory-eels at the sandbank
 
-*Six memory-eels; see the fight card.*
+*Six memory-eels; see the fight card.* Each: AC 13, 13 HP, swim 30 ft.*
 - **Setup:** they circle 10 to 20 feet off the sand and ignore anyone sitting still in a boat for the first round.
-- **Bite:** a DC 10 Wisdom save or the player picks a small memory lost until the next long rest. Then the eel **Coils** and drags its target under.
+- **Bite:** an eel swims in and **Bites** (+4 to hit, 1d8 + 2 piercing); on damage, a DC 10 Wisdom save or the player picks a small memory lost until the next long rest. Next turn it **Coils**: a DC 12 Strength save, or 3d4 bludgeoning and Grappled (escape DC 12), dragged 10 feet under.
 - **Describe hits:** "Something like a cold wet rope whips round your calf, and for a moment you can't remember what you had for breakfast."
 - **Retreat:** when only two are left, or someone raises the ferryman's oar.
 - **Scale:** three players, four eels; five players, eight.
@@ -217,10 +217,10 @@ All of these are written for four level-3 characters. Foresight shows the diffic
 
 #### Drowned Singers at the belfry
 
-*Two Drowned Singers and two memory-eels; see the fight card. Only if they lie to the Cantor or attack the bell.*
+*Two Drowned Singers (each AC 12, 22 HP, swim 40 ft, never need to breathe) and two memory-eels. Only if they lie to the Cantor or attack the bell.*
 - **Setup:** the Singers rise one on each side; the eels harry anyone at the surface.
-- **Wail of Names:** a DC 11 Wisdom save or 2d4 psychic and Frightened.
-- **Cold Grasp:** Grappled and pulled 10 feet deeper. That costs breath; say so.
+- **Wail of Names:** in round 1 one Singer wails; everyone within 30 feet who can hear it makes a DC 11 Wisdom save or takes 2d4 psychic and is Frightened until the end of their next turn (half, no fear, on a success). Recharge 5–6.
+- **Cold Grasp:** each round the other Singer strikes the nearest diver (+4 to hit, 1d6 + 2 bludgeoning plus 1d6 cold); on a hit, Grappled (escape DC 12) and pulled 10 feet deeper. That costs breath; say so.
 - **Describe hits:** "Fingers like wet stone close on your wrist, and the cold climbs to your elbow."
 - **When it ends:** the response hymn, sung as an action, stops them for an hour. Going up always works.
 - **Scale:** three players, one Singer; five, a third. At 2 levels of Exhaustion, the Singers pause and watch.
@@ -228,9 +228,9 @@ All of these are written for four level-3 characters. Foresight shows the diffic
 
 #### The Mere road cart (if Ila was taken)
 
-*A Hushman Sergeant and three Hushmen; see the fight card.*
+*A Hushman Sergeant (AC 15, 52 HP) and three Hushmen (AC 12, 32 HP).*
 - **Setup:** two Hushmen beside the cart, one on the tailboard, the Sergeant up front.
-- **Each round:** they keep the cart between them and the party and **Arrest** anyone at the tailboard.
+- **Each round:** the Hushmen keep the cart between themselves and the party, use **Arrest** (DC 12 Strength save or Grappled) on anyone who reaches the tailboard, and shout for the next checkpoint. The Sergeant attacks twice and uses **Command** to give a Hushman an extra attack with +1d4.
 - **Retreat:** the Sergeant yields when two Hushmen drop or the driver unhitches the horse.
 - **Scale:** three players, drop one Hushman; five, add one.
 - **Non-lethal:** a downed character is bound and left at the ford; Ila is never hurt.
@@ -269,7 +269,7 @@ All of these are written for four level-3 characters. Foresight shows the diffic
 **The closing question:** "Who was on the ferry?" Then: "Before we wrap up, let's each say one thing we'll remember from tonight."
 
 **Record in Waypoint:**
-- **Plays that happened:** press **The party did this** on each card that ran, including carrying the ferryman home.
+- **Plays that happened:** (press **The party did this** on each card): "[They sing the response to the Night Song](play:s02-sing-response)," "[They row out to find the missing ferry](play:s02-row-to-ferry)," "[They fight the memory-eels](play:s02-fight-eels)" or "[They slip past the eels](play:s02-sneak-eels)," "[They dive to the drowned belfry](play:s02-dive-belfry)," "[They answer the Cantor truthfully](play:s02-truth-to-cantor)" or "[They lie to the Cantor](play:s02-lie-to-cantor)," "[They share a sincere memory of someone who has died](play:s02-grieve-to-cantor)," "[They take the dead ferryman home](play:s02-take-ferryman-home)," "[They speak with the hooded ferryman](play:s02-hooded-ferryman)," and any Hadrik or cart play. Carrying the ferryman home makes the Tidewarden owe them, which Session 3 turns into an oath, so record it.
 - **World state:** the release verse, the Choir and its clock, Ossa if they rang it, and Ila.
 - **Memory ledger:** eel losses ("Eel", back after a long rest), Mere Memories ("Mere"), and any Toll.
 - **Player wiki:** **Finish**, then **Send to wiki** on Brannagh Wick, The Night Song, and (if they dove) The Cantor and The Ossa Belfry.

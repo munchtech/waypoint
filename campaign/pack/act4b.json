@@ -69,7 +69,7 @@
    "response": "Ask each player which ally they want to bring and which they trust, then run one ally play per company that agrees: each is +1 on the allies clock (it stops at 6) and takes an objective (hold the ridge, cut the retreat, break the line), not a creature count. Hallowmere to the Tor is about four days, Pellmoor six; the Choir's hymn comes in a Mere-glass vial; the Stilled arrive at dusk. When the list is done, whoever keeps it adds one last line in careful capitals: \"SOUP (OWED).\" If Yara is here, she asks who's paying.",
    "rules": "Each ally's action and objective is on its own card. Old debts and missing friends have their own cards, and only the true ones show.",
    "consequence": "The party knows exactly who stands with it. **Growth:** each leader who arrives names one character by a deed they saw or heard about (“the one who held Kell's fields”, “the one who paid for the Old Shore”). Write the deed-names down: they're the first draft of each Title for the Become step (Growing Your Characters).",
-   "later": "S23: the leaders shout the deed-names at the Strike (The allies take their objectives). S28: somebody finally pays for the soup.",
+   "later": "S23: the leaders shout the deed-names at the Strike (The allies take their objectives). S23 and S24: each ally's objective changes the encounter; at 3 allies the party picks which flank to hold; at 6 the Court cannot hold the Tor road and Maudrin must come in person. S28: somebody finally pays for the soup.",
    "fallback": "If the list stalls, go round the table once: each player names one person who owes them, and that's who comes.",
    "keywords": "allies, gather, call in, help, army, friends, ironhorn, dawn order, stilled, blanks, choir, harpers, soup, deed, deed-name, title, Monday, Blanks, Kell's Crossing, wagons, potions, Bet"
   },
@@ -189,7 +189,7 @@
    "response": "Run it from The Quiet Quarry, area by area in the wiki, in place of the ambush: nine areas, the short way (1, 4, 7, 9) about 45 minutes, the long way about 1 hour 15 to 1 hour 30. Break in the pump-room. They arrive by noon; the column arrives at dusk. The foreman has her own card (Dagny Thurl and the silent cutters).",
    "rules": "The ambush or the quarry, not both: the column can't be hit in two places on one day. Raw silence-stone: no spells and no sound beyond 10 feet in the dead galleries. Soaked silence-stone goes dull for a month.",
    "consequence": "If they spoil or steal the fresh stones, the Wardens march to the Strike on dull ones: their Emanations reach only 5 feet. Up to three fights, and a dead quarry-master's amulet (Treasure: the Mother Seam).",
-   "later": "S23: the Strike, on dull stones or fresh ones.",
+   "later": "S23: the Strike, on dull stones or fresh ones. S23: the Wardens' stones reach only 5 feet if the stock was spoiled or stolen.",
    "fallback": "On open ground instead, the ambush on the road is still there (They ambush Maudrin's column on the road).",
    "keywords": "dungeon, side dungeon, crawl, cellar, basement, hideout, traps, trap, treasure, hidden, loot, quiet quarry, quarry, silence-stone, warden's stones, wardens, goat-path, ansel, column, sabotage, spoil, stones",
    "effects": []

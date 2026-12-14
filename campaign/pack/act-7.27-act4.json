@@ -28,7 +28,7 @@
    "tells": "The fight is over or the swap worked, and the jars are in the party’s hands.",
    "readAloud": "The jars are cold, and heavier than they ought to be. Each label is in a neat Court hand: a name, a tent, a season. One says only “Ilin’s mother, Sorrel’s tents: her name.” When you lift that one, a woman’s voice inside it says one word, very quietly, over and over, as if she is practising it.",
    "response": "The party now carries eleven Ironhorn memories: a wedding, a recipe for horse-milk cheese, a father’s face, a song, and Ilin’s mother’s own name (Maret). If Sorrel’s patrol is still on the road, the riders fall silent and then escort the wagon themselves. The Remembrancer, if alive, offers the ledger: every name she has taken since spring.",
-   "rules": "Breaking a jar returns its memory at once to its owner within a mile; unstopping it in front of them returns it gently. A Bell-Touched character holding one hears a few words of it.",
+   "rules": "Breaking a jar returns its memory at once to its owner within a mile; unstopping it in front of them returns it gently. Each jar is an object (AC 10, HP 2). A Bell-Touched character holding one hears a few words of it.",
    "consequence": "The Ironhorn will hear that the party brought their memories home before the party arrives.",
    "later": "S17A: Ilin unstops the jar (Ilin unstops his mother’s jar). S22: the clans remember who carried their Tithe home.",
    "fallback": "If nobody thinks to carry them, Sorrel does, and the credit is the party’s anyway.",

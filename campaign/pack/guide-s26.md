@@ -341,7 +341,7 @@ Ask that player, "What do you feel?" Then read them their Session 11 words, exac
 
 **Stop it:** Grapple; Key from her hand, **DC 17**; stand between; Persuasion **DC 20** (Advantage: Cassia, Ilse, her people, her question). **Key gone: everyone stops.**
 
-**Keeper:** AC 17, 170 HP, four bolts +9 (23), DC 17, Legendary Resistance 3. Line-ups are in the fights.
+**Keeper:** AC 17, 170 HP, four bolts +9 (23), DC 17, Legendary Resistance 3. Line-ups are in the fights. **Corin hostile:** four Wardens, two Sergeants, Corin (AC 14, 81), two Heart-Hounds.
 
 **Corin:** tell him the cost is his own name. Fewer than six rung and he seats it: **it cracks.**
 

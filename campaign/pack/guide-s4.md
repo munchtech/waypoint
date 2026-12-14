@@ -6,7 +6,7 @@
 
 ### Before you start (Session 4)
 
-**Level:** four characters at level 3; no level-up tonight (level 4 comes after Session 6). **New pages for tonight:** Vaer's Belfry, Floor by Floor · Social Contests in Hallowmere · Chases in Hallowmere · Journeys and Weather. **Growth:** the Price step: Maudrin asks each character what they would give for their Want ([she learns their names](play:p727-act2-s04-maudrin-asks-names) or [quotes Quill's report](play:p727-act2-s04-maudrin-quotes-report)); note the answer. Nothing else to track tonight.
+**Level:** four characters at level 3; no level-up tonight (level 4 comes after Session 6). **New pages for tonight:** Vaer's Belfry, Floor by Floor · Social Contests in Hallowmere · Chases in Hallowmere · Journeys and Weather. **Growth:** the Price step: Maudrin asks each character what they would give for their Want ([she learns their names](play:p727-act2-s04-maudrin-asks-names) or [quotes Quill's report](play:p727-act2-s04-maudrin-quotes-report)); note the answer. Write the answer beside the Want for Session 8. Nothing else to track tonight.
 
 **Check the world state first.** Open Prep and look at five facts. They decide which scenes run:
 - **Ossa's Heart:** with the party (Maudrin bargains for it in Scene 3), with Ila (she asks where it is), at the Ossa Belfry (rung or returned: no bargain for it), with the Court (she offers an exemption for Ila instead), or sold to Venn (she knows, and asks what they were paid).
@@ -117,7 +117,7 @@ Start with a recap: the Chronicler's lines first if you have one, then this shap
 **What they can learn here:**
 - **Haldric takes her orders.** Free, by watching. Insight DC 15 to see that he is afraid of her. [Dance the silent galliard with him](play:p727-act2-s04-silent-galliard) for Advantage in Session 6.
 - **[Eld, if he's here:](play:s04-eld-at-assembly)** forgiven, he whispers that Haldric keeps the city's Hearts in the Dawn Order armory. Exposed, he runs to Haldric.
-- **[Reading Maudrin:](play:any-l3-truth-and-minds)** the dais stones stop Zone of Truth; Detect Thoughts reads only her surface. Insight DC 15 shows she fears something she carries.
+- **[Reading Maudrin:](play:any-l3-truth-and-minds)** the dais stones stop Zone of Truth; Detect Thoughts reads only her surface. Insight DC 15 shows she fears something she carries. Her gloves are silence-stone, so Detect Thoughts fails within 10 feet of her.
 - **[If Ossa's Heart is home again:](play:s04-assembly-after-ossa)** she makes no bargain. Insight DC 15: she's relieved it isn't in her city.
 
 **Bring it back.** A servant taps a glass with a silence-stone spoon. It makes no sound, and the whole room turns anyway. The Chancellor has arrived.

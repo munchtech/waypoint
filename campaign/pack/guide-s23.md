@@ -209,7 +209,7 @@ The boy's far back with somebody sensible; Ilam holds the south road. Give one p
 
 ### Scene 4: The Strike
 
-**Where and why.** [The battle.](play:s23-fight) An hour. **By what they've done:** [the board of faces](play:p727-act5-s23-faces-on-the-board) or [walk in unseen](play:p727-act5-s23-nobody-knows-your-faces); [the grey paper](play:p727-act5-s23-grey-paper); [her orders, read aloud](play:p727-act5-s23-orders-read-aloud); ["You were ours"](play:p727-act5-s23-you-were-ours) if they turned on her; [the Blanks as porters](play:p727-act5-s23-blanks-in-column) if they informed. **Earlier faces:** Isolde's [one true answer](play:p727-act5-s23-isolde-pays) or [what she learned](play:p727-act5-s23-isolde-knows); Orla Gaunt [hunting](play:p727-act5-s23-gaunt-hunts) or [opening the line](play:p727-act5-s23-gaunt-deserts); [Cobb Stillwell](play:p727-act5-s23-cobb-hunts); [Bree's signal](play:p727-act5-s23-bree-signal); [Thale's company](play:p727-act5-s23-thale-company).
+**Where and why.** [The battle.](play:s23-fight) An hour. **By what they've done:** [steal the board of faces](play:p727-act5-s23-faces-on-the-board) if the Court recorded them, or [walk in unseen](play:p727-act5-s23-nobody-knows-your-faces) if it never did; [the grey paper from Session 1](play:p727-act5-s23-grey-paper) at the carts; [Maudrin's own orders, read to her column](play:p727-act5-s23-orders-read-aloud); ["You were ours"](play:p727-act5-s23-you-were-ours) if they turned on her; [the Blanks as her porters](play:p727-act5-s23-blanks-in-column) if they informed. **Earlier faces:** Isolde's [one true answer](play:p727-act5-s23-isolde-pays) or [what she learned](play:p727-act5-s23-isolde-knows); Orla Gaunt [hunting](play:p727-act5-s23-gaunt-hunts) or [opening the line](play:p727-act5-s23-gaunt-deserts); [Cobb Stillwell](play:p727-act5-s23-cobb-hunts); [Bree's signal](play:p727-act5-s23-bree-signal); [Thale's company](play:p727-act5-s23-thale-company).
 
 > **SAY:** "The first thing that goes is the wind. You can see the grass moving and you can't hear it. Then the line comes down the hill, all together, like a page turning."
 
@@ -321,7 +321,7 @@ She goes up. Nobody can catch her: she steps from one place to another, and then
 
 #### The Strike (Tristan's column)
 
-*Only if Maudrin's dead. Tristan, Haldric, two Knights, six Wardens, three Sergeants, ten Hushmen. Stock spoiled: stones reach 5 feet.*
+*Only if Maudrin's dead. Tristan (AC 14, HP 38), Haldric, two Knights, six Wardens, three Sergeants, ten Hushmen. Stock spoiled: stones reach 5 feet.*
 
 - **Setup:** he's at the back by the wagons, writing. The Wardens come on in twos.
 - **What happens:** he sends them in pairs and stays back. He's counting.
@@ -330,7 +330,7 @@ She goes up. Nobody can catch her: she steps from one place to another, and then
 
 #### Kessa intercepts
 
-*Only if the oath's broken and they refuse single combat. Kessa, an Ironhorn Champion and five mounted Riders (stats on the fight card). In at round three, or once Maudrin's gone.*
+*Only if the oath's broken and they refuse single combat. Thane Oru Kessa (AC 17, HP 136), an Ironhorn Champion (AC 16, HP 112), five Riders (AC 18, HP 65), five Warhorses. In at round three, or once Maudrin's gone.*
 
 - **What happens:** Kessa rides at the Heart's holder; the Champion wants the best fighter; the Riders ring them.
 - **Kessa's turn:** three greataxes, Advantage while Bloodied; a critical adds 2d6 Lightning.
@@ -399,6 +399,6 @@ She goes up. Nobody can catch her: she steps from one place to another, and then
 
 **The offer:** owed: "Go, before I change my mind." Kept: no Strike. Surrender: **the Ringer's player says yes or no, never a save.** Riding with her ends the resistance.
 
-**Strike:** Maudrin AC 15, HP 110, **leaves at 55**; Silence; Counterspell. Key: beside her, after one hit, Sleight of Hand DC 16. One ally job a round; never kills.
+**Strike:** Maudrin AC 15, HP 110, **leaves at 55**, Silence, Counterspell (Con DC 15). Key: beside her, after one hit, Sleight of Hand DC 16. One ally job a round; never kills.
 
 **Jonah** is never hurt. **Baggage:** Perception DC 12. **Level 10.** **Break** at "Then I'm sorry."

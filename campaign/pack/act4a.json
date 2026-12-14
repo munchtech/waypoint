@@ -2616,7 +2616,7 @@
    "response": "The lockers hold the crew's pay (600 gp in Brassfall scrip and silver) and a Potion of Resistance (Lightning) for each character. If they carried his lamp, Garrow gives them the pick himself; if not, the ghost swears at whoever takes it.",
    "rules": "**Garrow's Pick** grows in three tiers and requires attunement. **Spark** (Uncommon; tonight): a war pick (or any melee weapon you choose) with a storm-stone head; once per Long Rest, as a Bonus Action, it crackles for 1 minute, shedding Bright Light in a 20-foot radius and dealing an extra 1d6 Lightning damage on a hit. **Strike** (Rare; Session 17A, when Yenna takes her father's lamp, or Session 19A, when Thrane rings, if she never does): a Flame Tongue whose extra 2d6 damage is Lightning. **Thunderhead** (Rare; Session 21, when the second bell rings): also 3 charges (1d3 at dawn); on a hit, expend 1 charge: each creature in a 5-foot-wide, 30-foot Line beyond the target makes a DC 15 Dexterity save, 4d10 Lightning, half on a success.",
    "consequence": "One character carries a growing item. It counts as their Rare item once it reaches Strike (Treasure in the wiki).",
-   "later": "Next treasure: Session 9, 11, 13, then 16A, 19A or 16B, 17B, 19B, and the bell-charm.",
+   "later": "Next treasure: Session 9, 11, 13, then 16A, 19A or 16B, 17B, 19B, and the bell-charm. S17A: it wakes to Strike when Yenna takes the lamp (in S19A when Thrane rings, if she never does). S21: Thunderhead, at the second ringing.",
    "fallback": "If they never search the shed, Garrow's ghost leaves the pick by their camp the night after.",
    "keywords": "treasure, loot, magic item, pick, flame tongue, lightning, garrow, miners, lockers, reward",
    "effects": []

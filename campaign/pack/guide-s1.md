@@ -6,7 +6,7 @@
 
 ### Before you start (Session 1)
 
-**Level:** four characters at level 3; nobody levels up tonight. **New pages for tonight:** Pim Rowe · Cobb Stillwell · Games, Wagers and Jobs · Bellcraft. **Growth:** pulling Pim out of the Mere raises the Ferry-folk one step ([Cold open: they pull a drowning pilot out of the Mere](play:p727-act1-s01-man-overboard)), and [Annet's Diving Hood](play:s01-treasure-annet-chest), a growing item, waits in the Undertow's sea-chest. Nothing else to track tonight.
+**Level:** four characters at level 3; nobody levels up tonight. The party reaches level 4 after the Hallowmere investigation (Session 6). **New pages for tonight:** Pim Rowe · Cobb Stillwell · Games, Wagers and Jobs · Bellcraft. **Growth:** pulling Pim out of the Mere raises the Ferry-folk one step ([Cold open: they pull a drowning pilot out of the Mere](play:p727-act1-s01-man-overboard)), and [Annet's Diving Hood](play:s01-treasure-annet-chest), a growing item, waits in the Undertow's sea-chest. Nothing else to track tonight.
 
 **What this session is about.** The party arrives at Pellmoor Landing, a foreign port over a drowned town. On its ferry shore, fourteen-year-old Ila Harrow holds a bell-Heart that hums; her father drowned six weeks ago. Mother Sallow asks the party to keep it from the Court for three days. Then the Court arrives, politely, in grey gloves.
 
@@ -29,9 +29,9 @@
 - **Influence:** Friendly and reasonable, it just works; Hostile, it doesn't. Otherwise Charisma against 15 or the target's Intelligence, whichever is higher.
 - **Study:** Intelligence (Arcana, History, Investigation, Nature or Religion).
 - **Search:** Wisdom (Insight, Medicine, Perception or Survival).
-- **Help:** Advantage on a friend's check or an ally's next attack.
+- **Help:** Advantage on a friend's check or an ally's next attack. In a fight, Help gives an ally Advantage on their next attack against an enemy within 5 feet of the helper.
 - **Hide:** Stealth DC 15 out of sight; the total is what searchers must beat.
-- **Grappled:** Speed 0; escape with Athletics or Acrobatics. The Hushmen's Arrest grapples.
+- **Grappled:** To escape, use an action and roll Strength (Athletics) or Dexterity (Acrobatics) against the escape DC. The Hushmen's Arrest grapples.
 - **Heroic Inspiration:** for a brave, kind or funny moment; spend it to reroll one die.
 - **Clues:** an essential clue is never behind a failed roll.
 
@@ -58,10 +58,10 @@
 
 **If they…**
 - **[…are kind](play:s01-kind-to-ila):** she unwraps the oilskin. Read the box below.
-- **[…are rude or demand the Heart:](play:s01-kind-to-ila)** she pockets it and Mother Sallow steps in: "She's a child. You can be a child too, or you can be useful."
-- **[…try to take it:](play:s01-take-tongue)** nothing is done to Ila on-screen; the Old Shore goes cold on them until they give it back.
+- **[…are rude or demand the Heart:](play:s01-kind-to-ila)** she pockets it and Mother Sallow steps in: "She's a child. You can be a child too, or you can be useful." Sallow gives them one way back: find the eastern-marsh ferry that's been missing a week (that's Session 2).
+- **[…try to take it:](play:s01-take-tongue)** nothing is done to Ila on-screen; the Old Shore goes cold on them until they give it back. A sleight-of-hand attempt is Dexterity (Sleight of Hand) DC 17, and a ferry-folk widow mending nets sees it anyway unless the roll beats 20.
 - **[…ask her along:](play:s01-kind-to-ila)** "Mother Sallow says I'm not allowed to be brave yet."
-- **[…walk past to the Quays:](play:s01-kind-to-ila)** run Scene 3; Ila follows them.
+- **[…walk past to the Quays:](play:s01-rude-to-ila)** run Scene 3; Ila follows them.
 
 > **SAY (when Ila shows the Heart):** "She folds back the oilskin. Inside is a lump of dark bronze the size of a fist, shaped like a teardrop, worn smooth. As her fingers close on it, you hear it: a hum, very low, more in your teeth than your ears. Out on the far shore the still water shivers in a ring. Ila says: 'It's warm. Not like a hot pan. Like something alive that's been asleep. Nobody believes me except Mother Sallow, and she only believes me because she's scared.'"
 
@@ -84,9 +84,9 @@
 
 **What they can learn here:**
 - **The Heart belongs to Ossa, the Bone Bell,** drowned under the old town.
-- **The Drowned Choir sings at night;** sing back and they're quiet for an hour. She teaches the hymn. If Ila is there she adds [her father's third line](play:p727-act1-s01-tams-line): "Rest your oar. We'll carry you home."
+- **The Drowned Choir sings at night;** sing back and they're quiet for an hour. She teaches the hymn. If Ila is there she adds [her father's third line](play:p727-act1-s01-tams-line): "Rest your oar. We'll carry you home." It matters in Sessions 2 and 3.
 - **The Court taxes memories (the Tithe),** and Quill is short on his quota.
-- **Her husband Davin's name is on the Memory Shore;** she can't remember his face.
+- **Her husband Davin's name is on the Memory Shore;** she can't remember his face. A Search check, Wisdom (Insight) DC 14, notices she's hiding something bigger (her ancestors are the Choir).
 
 **DO:** Ask each player, "What do you want from Mother Sallow?" Let each one ask a question. Answer every one, honestly and briefly, in her voice.
 
@@ -112,9 +112,9 @@
 **People they can meet** (one or two):
 - **Reckoner Sela Maunt** taps a tuning fork when she thinks: "You can sell the day you learned to swim. Never the swimming." Shown the Heart, her fork goes silent. She [weighed Tam's seized route](play:s01-tongue-to-the-quays), now in the Landing House strongroom.
 - **Master Orsolo Venn** (plum velvet, a silent pocket-clock): "Six hundred gold and a berth home on the *Gilded Heron*. Three days, friend." If he hears of the Heart, Quill comes a night early.
-- **Pilot-Mistress Brannagh Wick** counts tides out loud: "Tam Harrow was mine. Best pilot I had." She lends a skiff to anyone Ila trusts.
+- **Pilot-Mistress Brannagh Wick** counts tides out loud: "Tam Harrow was mine. Best pilot I had." She won't say more about Tam yet (that's Session 2), but she'll lend a skiff to anyone Ila trusts.
 - **[Sister Aurelie Dawnmantle](play:s01-dawn-mission)** heals anyone free and wants a writ to Hallowmere: "When the sun comes back, I'd like to be standing somewhere it can see me."
-- **[A Harper with a lute](play:s01-brass-lantern)** at the Brass Lantern: "What do you make of the Tithe? Asking for a friend."
+- **[A Harper with a lute](play:s01-brass-lantern)** at the Brass Lantern: "What do you make of the Tithe? Asking for a friend." Insight DC 14 notices she's working.
 - **[The Landing House clerk](play:s01-expedite-writ):** "Landing due, five gold. Anywhere past the Mere road needs a writ. Next." The Court's letter in Session 3 works as one.
 
 **What they can learn here:**
@@ -125,7 +125,7 @@
 **If they…**
 - **[…try to sell the Heart now:](play:s01-tongue-to-the-quays)** Sela refuses; Venn offers 600 gp and three days to think. The real choice is in Session 3.
 - **[…start a fight on the Quays:](play:s01-side-undertow)** six Hushmen sit in the Landing House; give the party a round to walk away.
-- **If they split up,** cut between them every few minutes and bring everyone back for Scene 4.
+- **If they split up,** cut between them every few minutes, ending each cut on a small question, and bring everyone back for Scene 4. Anyone walking alone after dark is followed home by Quill's guard (Perception DC 12 to notice).
 
 **How it ends.** The light goes grey. Lamps come on along the Quays. On the Old Shore, someone is walking from house to house with a ledger. Go to Scene 4.
 
@@ -147,14 +147,14 @@
 **What they can learn here:**
 - **The Court is hunting the Heart,** and Quill knows roughly where it is.
 - **Quill can be bought:** Insight DC 12.
-- **Three households** want to pay in gold, which is illegal for locals (**gilding**). Talkers can [argue the quota on the doorstep](play:p727-act1-s01-quota-hearing); [naming the households](play:p727-act1-s01-name-the-households) gets Quill off the party's back.
+- **Three households** want to pay in gold, which is illegal for locals (**gilding**). Talkers can [argue the quota on the doorstep](play:p727-act1-s01-quota-hearing): three arguments, each Influence DC 15, with Advantage for the Tithe Rolls' mourning exemption (Study DC 13) or Quill's empty locket (Insight DC 12); [naming the households](play:p727-act1-s01-name-the-households) gets Quill off the party's back.
 
 **If they…**
 - **[…hand over the Heart:](play:s01-hand-to-quill)** the hum stops dead; he writes a receipt and leaves. Sessions 3 and 4 have ways back.
-- **[…lie to him:](play:s01-lie-to-quill)** he asks, "Where did the child's coat go?" On a failure, the Hushmen search tonight (Scene 5).
+- **[…lie to him:](play:s01-lie-to-quill)** he asks, "Where did the child's coat go?" On a failure, the Hushmen search tonight (Scene 5). If the lie needs a roll, it's Charisma (Deception) DC 16.
 - **[…bribe him:](play:s01-bribe-quill)** he pockets the gold and asks for "A name."
 - **[…give memories of their own:](play:p727-act1-s01-quota-hearing)** the honest way out; Heroic Inspiration to each giver.
-- **[…gild the quota:](play:s01-bribe-quill)** Sela stamps stand-in motes; Quill looks away if bribed.
+- **[…gild the quota:](play:s01-bribe-quill)** Sela stamps stand-in motes (about 40 gp), and Quill must look away: no roll if bribed, otherwise Influence DC 15.
 - **[…attack him:](play:s01-attack-quill)** "You've made yourselves a Tithe-case." See the fight below.
 - **[…use magic on him:](play:any-l3-hold-suggest-charm)** every spell hums; it works, but his report names the caster.
 
@@ -168,7 +168,7 @@
 
 > **SAY:** "No knock. Just the door, opening very slowly, and two grey gloves catching the lamplight. Somewhere outside, oars dip in the water without a splash."
 
-**What's really going on.** They want the Heart, not a fight. If Ila is taken, it happens Off-screen ("The raid takes Ila").
+**What's really going on.** They want the Heart, not a fight. If she's taken, it happens Off-screen and Foresight's play "The raid takes Ila" handles it: she is held safe in a lamp-lit room at the Landing House, and the party gets a rescue chance on the Mere road in Session 2.
 
 **Hiding Ila:** under the net-racks or at the Pilots' Hall. The character hiding her makes a Dexterity (Stealth) check, DC 14; ferry-folk neighbours take the Help action without being asked, so the roll has Advantage. Even on a failure, give the choice a cost rather than a loss: the Sergeant sees the net-racks move and has to choose between Ila and the Heart, and he chooses the Heart.
 
@@ -182,18 +182,18 @@
 
 Both fights are written for four level-3 characters. Foresight shows the 2024 difficulty for your actual party and suggests a retune. The Hushmen want arrests, not bodies.
 
-**Quill's patrol** (Quill and four Hushmen; see the fight card).
-- **Setup:** Quill and one Hushman face the party; three more arrive in round 2. Net-racks, the handcart and the slick slipway are on the fight card. **Objective:** [the box of vials](play:p727-act1-s01-cobbs-box); free it and the motes fly home.
-- **Round 1:** Quill shouts for witnesses; his guard uses **Arrest** on whoever holds the Heart (Strength save DC 12, or Grappled, escape DC 12). **Round 2 on:** two hold the narrow gap with **Pack Tactics**, two flank.
+**Quill's patrol** (Quill and four Hushmen, all Hushman stat block: AC 12, 32 HP, Bloodied at 16).
+- **Setup:** Quill and one Hushman face the party; three more wait by the handcart at the far end of the lane, about 60 feet away, and arrive in round 2. **Terrain:** the lane is 10 feet wide; net-racks give half cover and can be pulled down on a Hushman (Strength (Athletics) DC 13: Restrained, escape DC 12); the handcart can be shoved 15 feet downhill (DC 12 Dexterity save or 1d6 bludgeoning and Prone); the old slipway is slick Difficult Terrain into the Mere. **Objective:** [the box of vials](play:p727-act1-s01-cobbs-box); free it and the motes fly home.
+- **Round 1:** Quill shouts for witnesses; his guard uses **Arrest** on whoever holds the Heart (Strength save DC 12, or Grappled, escape DC 12). **Round 2 on:** two hold the narrow gap with **Pack Tactics**, two flank, all with the **Silence-Glove Strike** (+4 to hit, 1d6 + 2 bludgeoning plus 1d4 necrotic).
 - **Describe hits:** "The glove lands with no sound at all, and the cold goes into your arm like river water."
 - **Retreat:** when Bloodied, or when the ferry-folk come out. Never onto the water.
 - **Scale:** struggling, the last two arrive late; crushing it, a fifth joins.
 - **Non-lethal:** a character at 0 HP is bound and offered back for the Heart. Killing Quill: ask once, "You mean to kill him?"
-- **Cobb can't swim:** if he goes off the slipway, they can [pull him out](play:p727-act1-s01-cobb-in-the-mere), [leave him to the ferry-folk](play:p727-act1-s01-cobb-shamed) or [kill him](play:p727-act1-s01-kill-cobb).
+- **Cobb can't swim:** if he goes off the slipway, they can [pull him out](play:p727-act1-s01-cobb-in-the-mere), [leave him to the ferry-folk](play:p727-act1-s01-cobb-shamed) or [kill him](play:p727-act1-s01-kill-cobb). Each comes back in Session 2.
 
 **The night raid** (a Sergeant and three Hushmen; see the fight card).
 - **Setup:** one Hushman in the boat under the window, two searching, the Sergeant in the door.
-- **Each round:** the searchers search unless blocked. The Sergeant attacks twice and can **Command** or **Parry**.
+- **Each round:** the searchers search unless blocked. The Sergeant attacks twice (Silence-Glove Strike or hand crossbow, +4) and can swap one attack for **Command**: one Hushman takes a reaction to make an attack with +1d4.
 - **The room:** a lamp, shutters, cold water under the window. Hushmen hate the water.
 - **Retreat:** when one drops, or after two rounds of noise.
 - **Scale:** three players, no Sergeant; five, Quill waits outside.
@@ -232,7 +232,7 @@ Both fights are written for four level-3 characters. Foresight shows the 2024 di
 **The closing question:** "Who was singing?" Then the Session Close Script: "Before we wrap up, let's each say one thing we'll remember from tonight."
 
 **Record in Waypoint:**
-- **Plays that happened:** press **The party did this** on each card that ran. Don't forget the small ones: the rescue, Tam's line, the knot-cord, any promise to Ila, and Cobb's fate.
+- **Plays that happened:** press **The party did this** on each card that ran. Typical tonight: "[They speak gently to Ila](play:s01-kind-to-ila)" or "[They brush Ila off](play:s01-rude-to-ila)," "[They ask Ila about her father](play:s01-ask-ila-father)," "[They accept Mother Sallow's three-day bargain](play:s01-sallow-bargain)," "[They visit the Mere Memory Shore](play:s01-memory-shore)," one Quill play ("[They lie to Quill](play:s01-lie-to-quill)," "[They bribe Quill](play:s01-bribe-quill)," "[They fill the village's memory quota themselves](play:s01-fill-the-quota)," "[They hand the Heart to Quill](play:s01-hand-to-quill)" or "[They attack Quill](play:s01-attack-quill)"), any port plays they did, and "[They defend Ila's house during the night raid](play:s01-defend-the-raid)" if it ran. Don't forget the small ones that Sessions 2 and 3 pay off: the cold-open rescue, Tam's line, the knot-cord, any promise to Ila, and what happened to Cobb Stillwell.
 - **World state:** the Heart, Quill, Ila, and from the port: Venn, Aurelie, the Stormborn contact and any writ.
 - **Ledgers:** the Sallow bargain; any memory given, sold or gilded.
 - **Player wiki:** **Finish**, then **Send to wiki** on Ila, the Heart, Mother Sallow, Quill, Dorra Pell, the Shuttered Bell and Sela Maunt.

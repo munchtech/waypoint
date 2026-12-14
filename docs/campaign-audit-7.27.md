@@ -29,7 +29,7 @@ After 7.23, every row was at 8 by the authors' own estimate. For 7.27, two indep
 
 ## Revision 7.31: pacing pass
 
-7.31 is a second pacing pass. Pacing was the lowest row after 7.30, at 7.25. It took two blind rounds, each with Opus as R1 and Sonnet as R2.
+7.31 is a second pacing pass. Pacing was the lowest row after 7.30, at 7.25. It took four blind rounds, each with Opus as R1 and Sonnet as R2. The final scores are in round 4 below.
 
 **Round 1: the first cut lost content.** Three agents cut 78 plays, folded small branch cards into their parents as "If X:" sentences, and shortened guides and cards. Reviewers rated it better on pacing (R1 7.0 against 6.5, R2 8.5 against 7.5) but worse overall:
 
@@ -50,8 +50,8 @@ R1 also preferred short gated cards, hidden when they don't apply, to "If X:" se
 
 **What 7.31 keeps:** every 7.30 play is back, and the shortening stays.
 - **All 916 plays are back.** The 47 sentences that had been folded into surviving cards were taken out again, so nothing is said twice.
-- **Shorter guides:** 783 KB in all, down to 731 KB. The biggest cuts are S1 (37 to 23 KB), S2 (36 to 24), S3 (35 to 29), S23 (30 to 25) and S26 (29 to 24). The Session 1 guide goes from about 6,400 words to 4,000.
-- **Shorter cards:** card text falls from 1,016 KB to 939 KB. 92 cards were over 1,800 characters; now 2 are.
+- **Shorter guides (as first committed; round 4 has the final sizes):** 783 KB in all, down to 731 KB. The biggest cuts are S1 (37 to 23 KB), S2 (36 to 24), S3 (35 to 29), S23 (30 to 25) and S26 (29 to 24). The Session 1 guide goes from about 6,400 words to 4,000.
+- **Shorter cards (as first committed):** card text falls from 1,016 KB to 939 KB. 92 cards were over 1,800 characters; now 2 are.
 - **What to track tonight:** 26 guides end their **Growth:** note with "Nothing else to track tonight."
 - **Fixes:** Venn's note in S3 is whole again ("A pity. I would have paid."). S1 keeps its Round 1 fight line with the Arrest save, and its Bargain log pointer. Fewer internal state tags leak into the DM's text (R1 counted 11, against 34 in 7.30).
 
@@ -77,10 +77,33 @@ R1 also preferred short gated cards, hidden when they don't apply, to "If X:" se
 - **This round scored lower than the 7.30 round,** so compare within a round.
 - **R2 read the diffs and parts of sessions,** not every file in full, in both rounds. Weigh its scores accordingly.
 
+**Rounds 3 and 4: the dropped rules put back.** A script compared every guide line and card field with 7.30. Where a 7.30 sentence carried a DC, damage dice, HP, AC, a distance, a round, a session callback or a play link that the 7.31 text had lost, it put that sentence back. It either replaced its shortened rewrite or went in beside it. About 200 sentences came back, 120 of them in cards. Hand fixes then put back the S2 eel and Singer attack numbers and the S1 fight's Silence-Glove Strike.
+- **Round 3** scored a first version whose script had spliced sentences into the wrong bullets and repeated rules (R1 75.5 against 76.0 for 7.30; R2 level at 74.5). The script was fixed so each restored sentence keeps its bullet's label and only matches a 7.30 line with the same label. Every flagged line was fixed.
+- **Round 4** scored the fixed build. Draft R is 7.31 and draft H is 7.30: [blind-7.31-restore-reviewer-1.md](campaign-audit-7.27/blind-7.31-restore-reviewer-1.md) and [blind-7.31-restore-reviewer-2.md](campaign-audit-7.27/blind-7.31-restore-reviewer-2.md).
+
+| Row | 7.30: R1 / R2 | 7.30 (avg) | 7.31: R1 / R2 | 7.31 (avg) |
+|---|---|---|---|---|
+| 1. Fun | 8.5 / 8.0 | 8.25 | 8.5 / 8.0 | 8.25 |
+| 2. Proper D&D things to do | 8.5 / 8.5 | 8.5 | 8.0 / 8.5 | 8.25 |
+| 3. Room for improv | 8.5 / 8.5 | 8.5 | 8.0 / 8.0 | 8.0 |
+| 4. Ways to grow | 8.5 / 8.0 | 8.25 | 8.5 / 8.0 | 8.25 |
+| 5. Can it change completely | 8.5 / 8.5 | 8.5 | 8.5 / 8.5 | 8.5 |
+| 6. Pacing | 6.5 / 7.5 | 7.0 | 7.0 / 8.0 | **7.5** |
+| *Emotional impact* | 9.0 / 8.5 | 8.75 | 8.5 / 8.5 | 8.5 |
+| *Callbacks and tie-ins* | 9.0 / 8.5 | 8.75 | 9.0 / 8.5 | **8.75** |
+| *Choices that matter* | 8.5 / 8.5 | 8.5 | 8.5 / 8.5 | 8.5 |
+| **Total (of 90)** | 75.5 / 74.5 | 75.0 | 74.5 / 74.5 | **74.5** |
+
+**The read:**
+- **Callbacks are level with 7.30 again,** and pacing keeps its half-point gain. R2 scores the two drafts level.
+- **R1 still puts 7.31 a point behind.** It took half a point each from D&D things, improv and emotional impact. Its reasons were trimmed NPC voice lines and more than 20 restated or merged sentences in S1–S4, which the restore script had left.
+- **After round 4,** the restated sentences R1 and R2 listed were removed. A script check finds none left beyond different rules that share a DC. The trimmed NPC lines were not put back. The final build was verified but not re-scored.
+- **Final sizes:** guides 739 KB (783 in 7.30); S1 26 KB, S2 27, S3 30, S23 25, S26 25. Cards 948 KB (1,016 in 7.30), with 11 cards over 1,800 characters (92 in 7.30).
+
 **Still open:**
-- Put back the in-scene rules and callback links the guide trims dropped (S9's chain options is one), keeping the shorter guides.
-- Session files still run 12,000–20,000 words, with 27–53 plays. Both reviewers count that against pacing even though the app hides most of them.
-- The S23 guide is 25.1 KB, just over the 25 KB target.
+- Put back NPC voice lines (sample lines, Hadrik, Maudrin, the Cantor) where the trims cut them to one quote. Both reviewers named this as the improv loss.
+- Session files still run 12,000–20,000 words, with 27–53 plays. Both reviewers count that against pacing even though the app hides most of them. S1–S3 still have no Table card.
+- Shared slips in both drafts: empty "encounters: , ," lines and comma-merged checklists in the Prep brief export, a "v5" version leak in S1 and S10, and internal state names in some cards ("a1_cobb = dead").
 
 ## Revision 7.30: ways to grow, then pacing
 

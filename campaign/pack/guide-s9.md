@@ -38,7 +38,7 @@
 - **The chains on the bell:** Rook's chain-key opens them; or Thieves' Tools DC 17; or break three chain-stones (AC 12, 10 HP each), which is loud. The bell chamber has [lair actions](play:p727-act2-s09-belfry-lair) if it comes to a fight.
 - **The Toll warning:** before any ringing, say what kind of thing it takes and how heavy, never exactly what. Weight: 0 to 1 bells already rung is Heavy, 2 to 3 is Grievous, 4 to 5 is Ruinous. Wait for a yes. You choose what's lost after it rings. Children never ring, and an absent player's character never pays.
 - **The Silence Warrant:** any Hushman may arrest the Ringer on sight in a Court city. A bluff about the Ringer is 2 harder.
-- **The gate:** Group Stealth DC 15 through the drains; Deception DC 17 to bluff a search (+2 if Cole remembers them).
+- **The gate:** Group Stealth DC 15 through the drains; Deception DC 17 to bluff a search (+2 if Sergeant Cole remembers them from Session 4).
 - **A Heart hums.** Locate Object finds one within 1,000 feet, unless it's in a silence-stone-lined box. The box itself is contraband.
 - **The Tithe Clock:** +1 a night in the city. At 6, the sweep and checkpoints. At 12, silence-stones go into every street.
 
