@@ -18,6 +18,7 @@ import {
 } from 'react';
 import { type WikiDraft } from '../lib/player-site';
 import { applyChanges, resolveEffects } from '../lib/playbook';
+import { applyStanding, resolveStanding } from '../lib/standing';
 import { tableCard } from '../lib/session-notes';
 import { sceneNotes } from '../lib/scene-now';
 import { type RuleReference } from '../lib/rules';
@@ -585,9 +586,15 @@ export function useDesk() {
           },
         ],
         memory:
-          pb && play.effects?.length
+          pb && (play.effects?.length || play.standing?.length)
             ? {
                 ...m,
+                pages: applyStanding(
+                  m.pages,
+                  resolveStanding(m.pages, play.standing),
+                  { reason: play.title, sessionId: at },
+                  new Date().toISOString(),
+                ),
                 playbook: applyChanges(pb, resolveEffects(pb, play.effects), {
                   sessionId: at,
                   title: play.title,
@@ -605,7 +612,7 @@ export function useDesk() {
   }
   function played(play: Branch, sid?: string) {
     const pb = memoryOf(campaign).playbook;
-    if (pb && (play.effects?.length || play.later)) {
+    if (pb && (play.effects?.length || play.standing?.length || play.later)) {
       setRipplePlay({ play, sessionId: sid || session.id });
       setModal('ripple');
     } else record(play, sid);

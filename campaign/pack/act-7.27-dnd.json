@@ -2,7 +2,7 @@
  "plays": [
   {
    "id": "p727-dnd-s01-mere-regatta",
-   "scene": "Scene 3: The port (optional)",
+   "scene": "Scene 3: The port",
    "sessionId": "sb-ce895de5912506a9",
    "title": "They race skiffs around the drowned belfry",
    "style": "Exploration",
@@ -36,7 +36,7 @@
   },
   {
    "id": "p727-dnd-s02-belfry-dungeon",
-   "scene": "Scene 5: Down to the bell (optional)",
+   "scene": "Scene 5: Down to the bell",
    "sessionId": "sb-7be12e377d5748b4",
    "title": "The drowned belfry as a dungeon",
    "style": "Exploration",

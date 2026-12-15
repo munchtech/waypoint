@@ -224,6 +224,10 @@ run(async (args) => {
         await text('.token-art .book-message'),
       ),
     );
+    // The message shows before the campaign is saved; wait for the save.
+    await waitFor('the pictures saved', async () =>
+      (camp().memory.tokens || []).some((t) => t.name === actor.name),
+    );
     const art = (camp().memory.tokens || []).find((t) => t.name === actor.name);
     assert(
       art && /^data:image\/(webp|png);base64,/.test(art.image),

@@ -1,4 +1,4 @@
-// Assembles the Seventh Bell update pack (revision 7.33) from the authored files and checks every edit anchor against the live campaign.
+// Assembles the Seventh Bell update pack (revision 7.34) from the authored files and checks every edit anchor against the live campaign.
 // node tools/build-pack.cjs  →  waypoint/desktop/data/packs/seventh-bell-v7.json and outputs/The-Seventh-Bell-v7.waypoint-pack.json
 const fs = require('fs'),
   path = require('path');
@@ -55,6 +55,7 @@ const keep = [
   'scene',
   'when',
   'effects',
+  'standing',
 ];
 const required = [
   'id',
@@ -194,10 +195,10 @@ const result = {
   kind: 'waypoint-update-pack',
   version: 1,
   id: 'seventh-bell-v7',
-  title: 'The Seventh Bell · revision 7.33',
-  summary: `Revision 7.33 of The Seventh Bell, for Waypoint 1.48. It installs over revisions 7.32 to 7, revision 6 or the original campaign, and keeps your world state, notes and the wiki entries you have sent.
+  title: 'The Seventh Bell · revision 7.34',
+  summary: `Revision 7.34 of The Seventh Bell, for Waypoint 1.48. It installs over revisions 7.33 to 7, revision 6 or the original campaign, and keeps your world state, notes and the wiki entries you have sent.
 
-- **Lighter prep (7.31–7.33).** Shorter guides and cards that keep their rules and NPC voices; each guide names what to track tonight.
+- **Lighter prep (7.31–7.34).** Shorter guides and cards that keep their rules and NPC voices; each guide names what to track tonight.
 - **Growth and fun (7.29, 7.30).** Growth in every session; seven items that grow in three tiers; a laugh and a toy every session; an Aftermath Bell-Fair.
 - **Core tonight (7.28).** Each guide names the plays a session can't do without; one rule per clock; a five-step arc for each character.
 - **Choices come home (7.27).** What the table chose in each act returns later; a 2024 Bastion, downtime, crafting, heirlooms, chases, heists and hazards; boss lair actions.
@@ -232,7 +233,7 @@ Your notes, chronicle and any world state you have recorded are kept. Replaced w
   playbook: {
     id: 'seventh-bell',
     title: 'The Seventh Bell playbook',
-    version: '7.33',
+    version: '7.34',
     flags,
     anytime,
     encounters,

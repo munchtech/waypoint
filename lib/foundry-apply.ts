@@ -199,6 +199,11 @@ export const foundryApplyCore = String.raw`async function waypointApply(data, op
   const levelId = (meta && meta.defaultLevelId) || 'defaultLevel0000';
   const images = {};
   const scenes = [];
+  // A scene whose new image did not arrive is saved without its hash, so the next sync sends it, and its image, again.
+  const unhashed = (scene) => {
+    const world = Object.assign({}, scene.flags && scene.flags.world, { waypointHash: '' });
+    scene.flags = Object.assign({}, scene.flags, { world });
+  };
   for (const s of data.scenes || []) {
     const scene = Object.assign({}, s);
     delete scene.asset;
@@ -208,6 +213,7 @@ export const foundryApplyCore = String.raw`async function waypointApply(data, op
         src = await opts.asset(s.asset);
       } catch (e) {
         failed.push('Scene "' + s.name + '" image: ' + why(e));
+        unhashed(scene);
       }
     const background = Object.assign({}, s.background, { src });
     const known = game.scenes.has(s._id);
@@ -263,6 +269,11 @@ export const foundryApplyCore = String.raw`async function waypointApply(data, op
             await scene.createEmbeddedDocuments('Level', [{ _id: levelId, name: s.name, background: images[s._id] }], withExtra({ keepId: true }));
         } catch (e) {
           failed.push('Scene "' + s.name + '" image: ' + why(e));
+          try {
+            await scene.update({ flags: { world: { waypointHash: '' } } }, withExtra({}));
+          } catch (e2) {
+            // The failure is reported already; a full resend still brings the image.
+          }
         }
       await embed(scene, 'Note', 'notes', s.notes, 'Scene "' + s.name + '" pins', true);
       // The DM's own pins, as hidden labels. A Waypoint before them sent none, and leaves the DM's own drawings alone.

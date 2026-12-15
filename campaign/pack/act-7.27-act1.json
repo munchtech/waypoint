@@ -16,7 +16,8 @@
    "later": "S2: Pim insists on piloting them. Later: the debt buys one crossing against a Court order. Pim falls in whenever he's on screen, and always says he had it.",
    "fallback": "If nobody moves by the second round, Ila runs past them down the jetty with a boathook.",
    "keywords": "cold open, opening, start, man overboard, rescue, drowning, pim rowe, pilot, dive, swim, skill challenge, brannagh, debt",
-   "effects": [{"flag": "a1_crossing", "set": "owed"}]
+   "effects": [{"flag": "a1_crossing", "set": "owed"}],
+   "standing": [{"page": "sb-bb6db9d171c44c8e", "add": 1}]
   },
   {
    "id": "p727-act1-s01-tams-line",

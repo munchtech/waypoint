@@ -2,6 +2,9 @@
 import { useState } from 'react';
 import { ArrowRight, Check, GitBranch, Lock, Unlock, Compass } from 'lucide-react';
 import type { Campaign, Session } from '../lib/campaign';
+import { memoryOf } from '../lib/memory';
+import { pageName } from '../lib/page-name';
+import { resolveStanding, standingText } from '../lib/standing';
 import {
   blockers,
   flagLabel,
@@ -27,12 +30,24 @@ export default function RippleDialog({
   session: Session;
   pb: Playbook;
   play: Play;
-  onApply: (changes: { flag: string; from: FlagValue; to: FlagValue }[], record: boolean) => void;
+  onApply: (
+    changes: { flag: string; from: FlagValue; to: FlagValue }[],
+    record: boolean,
+    standing: { page: string; from: number; to: number }[],
+  ) => void;
   onCancel: () => void;
 }) {
   const changes = resolveEffects(pb, play.effects),
-    [keep, setKeep] = useState<string[]>(changes.map((c) => c.flag));
+    pages = memoryOf(campaign).pages,
+    moves = resolveStanding(pages, play.standing),
+    [keep, setKeep] = useState<string[]>([
+      ...changes.map((c) => c.flag),
+      ...moves.map((m) => 'standing:' + m.page),
+    ]);
   const chosen = changes.filter((c) => keep.includes(c.flag)),
+    steps = moves.filter((m) => keep.includes('standing:' + m.page)),
+    toggle = (key: string, on: boolean) =>
+      setKeep((k) => (on ? [...k, key] : k.filter((x) => x !== key))),
     index = campaign.sessions.findIndex((s) => s.id === session.id),
     r = ripple(campaign, pb, chosen, index + 1),
     blocked = blockers(pb, play.when);
@@ -58,19 +73,31 @@ export default function RippleDialog({
         <h4>What changes now</h4>
         <p>{play.consequence}</p>
       </div>
-      {changes.length > 0 ? (
+      {changes.length + moves.length > 0 ? (
         <fieldset className="ripple-changes">
           <legend>World changes to record</legend>
+          {moves.map((m) => {
+            const page = pages.find((p) => p.id === m.page);
+            return (
+              <label className="check-label" key={'standing:' + m.page}>
+                <input
+                  type="checkbox"
+                  checked={keep.includes('standing:' + m.page)}
+                  onChange={(e) => toggle('standing:' + m.page, e.target.checked)}
+                />
+                <span>
+                  {page ? pageName(page) : m.page} standing: {standingText(m.from)}{' '}
+                  <ArrowRight size={11} aria-hidden="true" /> <strong>{standingText(m.to)}</strong>
+                </span>
+              </label>
+            );
+          })}
           {changes.map((c) => (
             <label className="check-label" key={c.flag}>
               <input
                 type="checkbox"
                 checked={keep.includes(c.flag)}
-                onChange={(e) =>
-                  setKeep((k) =>
-                    e.target.checked ? [...k, c.flag] : k.filter((x) => x !== c.flag),
-                  )
-                }
+                onChange={(e) => toggle(c.flag, e.target.checked)}
               />
               <span>
                 {flagLabel(pb, c.flag)}: {valueLabel(pb, c.flag, c.from)}{' '}
@@ -136,10 +163,10 @@ export default function RippleDialog({
         <button className="button" onClick={onCancel}>
           Cancel
         </button>
-        <button className="button" onClick={() => onApply(chosen, false)}>
+        <button className="button" onClick={() => onApply(chosen, false, steps)}>
           Apply without a chronicle entry
         </button>
-        <button className="button primary" onClick={() => onApply(chosen, true)}>
+        <button className="button primary" onClick={() => onApply(chosen, true, steps)}>
           <Check size={14} />
           Apply and record the outcome
         </button>

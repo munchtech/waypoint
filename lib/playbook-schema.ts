@@ -15,6 +15,11 @@ const effectSchema = z.object({
   set: text(80).optional(),
   add: z.number().optional(),
 });
+// A step of faction standing a play gives when it happens: the faction's wiki page and how far it moves (lib/standing).
+const standingStepSchema = z.object({
+  page: text(120),
+  add: z.number().int().min(-3).max(3),
+});
 // Optional fields a session path (Branch) can carry when it comes from a playbook.
 export const playFields = {
   origin: z.enum(['playbook', 'ai', 'dm']).optional(),
@@ -25,6 +30,7 @@ export const playFields = {
   keywords: text(1000).optional(),
   when: z.array(condSchema).max(12).optional(),
   effects: z.array(effectSchema).max(12).optional(),
+  standing: z.array(standingStepSchema).max(4).optional(),
 };
 export const playSchema = z.object({
   id: text(120),
@@ -246,6 +252,7 @@ export const bargainSchema = z
   .max(300);
 export type Cond = z.infer<typeof condSchema>;
 export type Effect = z.infer<typeof effectSchema>;
+export type StandingStep = z.infer<typeof standingStepSchema>;
 export type Encounter = z.infer<typeof encounterSchema>;
 export type StatBlock = z.infer<typeof statblockSchema>;
 export type Brief = z.infer<typeof briefSchema>;
@@ -259,6 +266,7 @@ export type PlayFields = Partial<{
   keywords: string;
   when: Cond[];
   effects: Effect[];
+  standing: StandingStep[];
 }>;
 export type PlayerEntry = z.infer<typeof playerEntrySchema>;
 export type RosterMember = z.infer<typeof rosterSchema>[number];

@@ -1,4 +1,5 @@
 import type { WikiPage } from './memory';
+import type { StandingStep } from './playbook-schema';
 
 // How a faction regards the party, from −3 (enemies) to +3 (allies), with a short log of what moved it.
 export const standingLevels = [
@@ -46,3 +47,30 @@ export function shiftStanding(
 // "Friendly (+1)".
 export const standingText = (value: number) =>
   standingLabel(value) + ' (' + signed(clamp(value)) + ')';
+
+// A play's standing steps against the campaign's faction pages, as the review shows them: from and to. A step for a page
+// the campaign does not have, or one that would not move (already at the end of the scale), is left out.
+export function resolveStanding(pages: WikiPage[], steps: StandingStep[] | undefined) {
+  return (steps || []).flatMap((s) => {
+    const page = pages.find((p) => p.id === s.page);
+    if (!page) return [];
+    const from = standingOf(page).value,
+      to = clamp(from + s.add);
+    return from === to ? [] : [{ page: page.id, from, to }];
+  });
+}
+// The pages with those steps made, each logged with the play as its reason.
+export function applyStanding(
+  pages: WikiPage[],
+  moves: { page: string; from: number; to: number }[],
+  meta: { reason: string; sessionId?: string },
+  date: string,
+) {
+  if (!moves.length) return pages;
+  return pages.map((p) => {
+    const m = moves.find((x) => x.page === p.id);
+    return m
+      ? { ...p, standing: shiftStanding(p.standing, { delta: m.to - m.from, ...meta }, date) }
+      : p;
+  });
+}

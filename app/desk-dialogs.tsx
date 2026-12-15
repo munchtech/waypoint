@@ -7,6 +7,7 @@ import { lazy, Suspense } from 'react';
 import AssistantPanel from '../components/assistant-panel';
 import RippleDialog from '../components/ripple-dialog';
 import { applyChanges } from '../lib/playbook';
+import { applyStanding } from '../lib/standing';
 import { memoryOf } from '../lib/memory';
 import { pageName } from '../lib/page-name';
 import { appFetch } from '../lib/transport';
@@ -235,7 +236,7 @@ export function DialogBody() {
           pb={memory.playbook}
           play={ripplePlay.play}
           onCancel={() => setModal('')}
-          onApply={(changes, rec) => {
+          onApply={(changes, rec, standing) => {
             update((c) => {
               const m = memoryOf(c);
               return m.playbook
@@ -243,6 +244,12 @@ export function DialogBody() {
                     ...c,
                     memory: {
                       ...m,
+                      pages: applyStanding(
+                        m.pages,
+                        standing,
+                        { reason: ripplePlay.play.title, sessionId: ripplePlay.sessionId },
+                        new Date().toISOString(),
+                      ),
                       playbook: applyChanges(m.playbook, changes, {
                         sessionId: ripplePlay.sessionId,
                         title: ripplePlay.play.title,
@@ -256,7 +263,7 @@ export function DialogBody() {
             else {
               setModal('');
               setNotice(
-                changes.length
+                changes.length + standing.length
                   ? 'World state updated. Undo it in Prep → World state if needed.'
                   : 'Nothing to change.',
               );

@@ -4,11 +4,18 @@ import os from 'node:os';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { PackFolders } from '../desktop/packs';
-import { validateCampaign, demo, type Campaign } from '../lib/campaign';
+import { validateCampaign, demo, sessionLabel, type Campaign } from '../lib/campaign';
 import { exampleCampaign } from '../lib/example-campaign';
 import { cellCreatures, creatureByName, pageCreatures, statLine } from '../lib/combat';
 import { markerKinds, memoryOf, wikiPage } from '../lib/memory';
-import { shiftStanding, standingLabel, standingOf, standingText } from '../lib/standing';
+import {
+  applyStanding,
+  resolveStanding,
+  shiftStanding,
+  standingLabel,
+  standingOf,
+  standingText,
+} from '../lib/standing';
 import { addBeat, removeBeat, setGoal, threadOf, threadStatus, threadsDue } from '../lib/threads';
 import { rosterSchema } from '../lib/playbook-schema';
 import { bounds, neighborhood, settle, toneOf, webEdges, type Body } from '../lib/relationship-web';
@@ -217,6 +224,21 @@ test('the bundled pack parses and targets the Seventh Bell', () => {
   assert.ok(pack.playbook);
 });
 test('installing produces a valid campaign', () => assert.ok(validateCampaign(installed)));
+test('a session title that names its own session is its label', () => {
+  assert.equal(sessionLabel('The Mere', 2), 'Session 2 · The Mere');
+  assert.equal(sessionLabel('Session 2: The Mere at Night', 2), 'Session 2: The Mere at Night');
+  assert.equal(
+    sessionLabel('Session 16A: The Lightning Shafts', 16),
+    'Session 16A: The Lightning Shafts',
+  );
+  assert.equal(sessionLabel('Sessions 28 to 30: Aftermath', 32), 'Sessions 28 to 30: Aftermath');
+  assert.deepEqual(
+    installed.sessions
+      .map((x, i) => sessionLabel(x.title, i + 1))
+      .filter((l) => /^Session \d+ · Sessions? \d/.test(l)),
+    [],
+  );
+});
 test('packs load from files, and a pack in the packs folder replaces the shipped one', () => {
   const user = fs.mkdtempSync(path.join(os.tmpdir(), 'waypoint-packs-'));
   try {
@@ -366,7 +388,20 @@ if (backup) {
       );
       const next = applyUpdate(c, pack, new Set(plan.map((p) => p.id)));
       const pb7 = memoryOf(next).playbook!;
-      assert.equal(pb7.version, '7.33');
+      assert.equal(pb7.version, '7.34');
+      // The cold open carries its Ferry-folk step, and Session 1's plays name each scene once.
+      const s1 = next.sessions.find((x) => x.id === 'sb-ce895de5912506a9')!;
+      const rescue = s1.branches.find((b) => b.id === 'p727-act1-s01-man-overboard')!;
+      assert.deepEqual(rescue.standing, [{ page: 'sb-bb6db9d171c44c8e', add: 1 }]);
+      assert.deepEqual(resolveStanding(memoryOf(next).pages, rescue.standing), [
+        { page: 'sb-bb6db9d171c44c8e', from: 0, to: 1 },
+      ]);
+      assert.ok(validateCampaign(next));
+      for (const x of next.sessions)
+        assert.deepEqual(
+          x.branches.filter((b) => / \(optional\)$/.test(b.scene || '')).map((b) => b.id),
+          [],
+        );
       const kinds = new Map(memoryOf(next).pages.map((p) => [p.id, p.kind]));
       assert.equal(kinds.get('sb-a3f365d1e9b361a9'), 'Faction');
       assert.equal(kinds.get('sb-efcdea29187495d0'), 'Location');
@@ -539,7 +574,7 @@ if (backup) {
       );
     const next = applyUpdate(c, pack, new Set(ready));
     const pb71 = memoryOf(next).playbook!;
-    assert.equal(pb71.version, '7.33');
+    assert.equal(pb71.version, '7.34');
     assert.equal(stateOf(pb71).quill, 'bribed');
     assert.equal(pb71.log.length, log);
     assert.equal(sentEntries(next).length, sent);
@@ -1755,6 +1790,20 @@ test('faction standing moves along its scale and logs why', () => {
   page.standing = shiftStanding(undefined, { delta: -1, reason: 'Spurned' }, date);
   assert.ok(wikiPage.safeParse(page).success);
   assert.equal(standingOf({}).value, 0);
+  // A play's steps: a faction it names moves and logs the play; a page the campaign lacks, or one at the end of the scale, is left out.
+  const pages = memoryOf(c).pages,
+    moves = resolveStanding(pages, [
+      { page: page.id, add: 1 },
+      { page: 'no-such-page', add: 1 },
+    ]);
+  assert.deepEqual(moves, [{ page: page.id, from: -1, to: 0 }]);
+  const after = applyStanding(pages, moves, { reason: 'The rescue', sessionId: 's1' }, date);
+  const moved = after.find((p) => p.id === page.id)!;
+  assert.equal(moved.standing!.value, 0);
+  assert.equal(moved.standing!.log[0].reason, 'The rescue');
+  assert.equal(applyStanding(pages, [], { reason: 'x' }, date), pages);
+  page.standing = shiftStanding(undefined, { to: 3 }, date);
+  assert.deepEqual(resolveStanding(pages, [{ page: page.id, add: 1 }]), []);
 });
 test('personal threads keep a goal and beats, and name characters who have gone five played sessions without one', () => {
   const date = '2026-11-28T10:00:00.000Z';
@@ -2903,6 +2952,15 @@ await asyncTest(
       [scene.levels.size, scene.initialLevel.background.src],
       [1, 'waypoint/new.png'],
     );
+    // The scene keeps no hash then, so the next sync sends it and its image again; one that works records it.
+    assert.equal(scene.flags.world.waypointHash, '');
+    const seen = [{ id, type: 'Scene', key: 'scene:m1', hash: '', campaign: live.id }];
+    assert.deepEqual(
+      diffBundle(bundle, seen, ['maps']).bundle.scenes.map((s) => s._id),
+      [id],
+    );
+    await apply(bundle, { gen: 14, asset: async () => 'waypoint/new.png' });
+    assert.equal(scene.flags.world.waypointHash, bundle.scenes[0].flags.world.waypointHash);
 
     // Older Foundry keeps the image on the scene, and keeps it too when an upload fails.
     const W13 = mockWorld('http://localhost:30000');

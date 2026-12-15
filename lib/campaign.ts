@@ -66,9 +66,10 @@ export type Campaign = {
 };
 export const styles: Style[] = ['Roleplay', 'Exploration', 'Combat', 'Mischief'];
 export const uid = () => crypto.randomUUID();
-// "Session 3 · The Mere", or the title alone when it already says "Session 3: The Mere".
+// "Session 3 · The Mere", or the title alone when it already names its session: "Session 3: The Mere", and a campaign
+// whose numbers run apart from the list's ("Session 16A: …" as the 17th, "Sessions 28 to 30: …").
 export const sessionLabel = (title: string, n: number) =>
-  title.match(/^session\s+(\d+)\b/i)?.[1] === String(n) ? title : `Session ${n} · ${title}`;
+  /^sessions?\s+\d/i.test(title) ? title : `Session ${n} · ${title}`;
 export const demo: Campaign = {
   id: 'demo',
   name: 'The Hollow Crown',
