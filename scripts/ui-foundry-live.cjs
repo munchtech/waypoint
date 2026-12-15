@@ -299,7 +299,16 @@ run(async (args) => {
     const fight = await text('.foundry-turns');
     assert.match(fight, /Wren/);
     assert.match(fight, /hidden from players/);
-    assert.equal(W.game.combat.started, true);
+    // Round 1 waits for the player's initiative, then starts at the top of the order.
+    assert.equal(W.game.combat.started, false);
+    await waitFor('the wait for initiative', async () =>
+      /Round 1 starts when everyone has rolled initiative \(waiting for Wren\)/.test(
+        await text('.foundry-fight'),
+      ),
+    );
+    const wren = W.game.combat.combatants.contents.find((x) => x.name === 'Wren');
+    await W.game.combat.updateEmbeddedDocuments('Combatant', [{ _id: wren.id, initiative: 2 }]);
+    await waitFor('round 1', async () => W.game.combat.started === true);
     // Its creatures are hidden tokens on the scene the GM is viewing, each with its stat block.
     const tavern = W.store.Scene.get('tavern0000000000');
     const tokens = tavern.tokens.contents.filter((t) => t.flags?.world?.waypointFight);
@@ -310,7 +319,18 @@ run(async (args) => {
     );
     assert.match(
       await text('.foundry-fight'),
-      new RegExp(tokens.length + ' hidden tokens? placed on Tavern\\.'),
+      new RegExp(
+        tokens.length + ' tokens? (is|are) on Tavern, hidden, beside where you were looking\\.',
+      ),
+    );
+    // Reveal them shows the fight's tokens to the players.
+    await click('Reveal them', '.foundry-fight');
+    await waitFor('the reveal', async () =>
+      /revealed: the players see/.test(await text('.foundry-fight')),
+    );
+    assert(
+      tokens.every((t) => !t.hidden),
+      'Revealed in Foundry',
     );
     // Damage and a condition in Foundry show on the turn.
     tokens[0].actor.system.attributes.hp.value = 1;

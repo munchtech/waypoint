@@ -45,9 +45,11 @@ export type LiveState = {
   sync: Record<string, SyncState>;
   // What Foundry did when the scene changed in Waypoint (lib/scene-maps).
   follow: string;
+  // Whether each world's game is paused, as its last word said.
+  paused: Record<string, boolean>;
 };
 
-let state: LiveState = { status: null, error: '', combat: {}, sync: {}, follow: '' };
+let state: LiveState = { status: null, error: '', combat: {}, sync: {}, follow: '', paused: {} };
 const listeners = new Set<() => void>();
 const eventListeners = new Set<(events: BridgeEvent[]) => void>();
 const answers = new Map<string, FoundryAnswer>();
@@ -76,8 +78,11 @@ export async function foundryCall<T = Record<string, unknown>>(
 
 function take(events: BridgeEvent[]) {
   if (!events.length) return;
-  let combat = state.combat;
+  let combat = state.combat,
+    paused = state.paused;
   for (const e of events) {
+    if (e.type === 'pause' && typeof e.paused === 'boolean')
+      paused = { ...paused, [e.pairing]: e.paused };
     if (e.type === 'result' && typeof e.for === 'number') {
       const key = e.pairing + ':' + e.for,
         answer = e as unknown as FoundryAnswer;
@@ -98,7 +103,7 @@ function take(events: BridgeEvent[]) {
       };
   }
   while (answers.size > 200) answers.delete(answers.keys().next().value!);
-  if (combat !== state.combat) set({ combat });
+  if (combat !== state.combat || paused !== state.paused) set({ combat, paused });
   for (const l of eventListeners) l(events);
 }
 
@@ -185,8 +190,53 @@ export async function foundryDo(pairing: string, commands: Record<string, unknow
   void refreshFoundry();
   const out = await Promise.all(seqs.map((s) => foundryAnswer(pairing, s)));
   const refused = out.find((a) => !a.ok);
-  if (refused) throw Error(refused.error || 'Foundry could not do that.');
+  if (refused)
+    throw Error(olderCore(refused.error) || refused.error || 'Foundry could not do that.');
   return out;
+}
+// A command the Foundry page doesn't know yet: it runs the Waypoint Bridge it was installed with, because it opened
+// before Waypoint did, and a reload while Waypoint is open brings the current one.
+function olderCore(error?: string) {
+  return error && /does not know "/.test(error)
+    ? 'Foundry is running an older Waypoint Bridge, because it opened before Waypoint. Reload the Foundry page (F5) while Waypoint is open.'
+    : '';
+}
+// The world a campaign is linked to, when it is open in Foundry now.
+export function openWorld(c: Campaign) {
+  const p = pairingFor(state.status, c);
+  return p && p.online ? p : null;
+}
+// Pauses or unpauses the game in Foundry; nothing when the campaign's world isn't open.
+// Pauses or unpauses Foundry's game; with paused left out, only asks whether it is paused.
+export async function pauseFoundry(c: Campaign, paused?: boolean) {
+  const p = openWorld(c);
+  if (!p) return null;
+  const [r] = await foundryDo(p.id, [
+    paused === undefined ? { type: 'pause' } : { type: 'pause', paused },
+  ]);
+  set({ paused: { ...state.paused, [p.id]: r.paused === true } });
+  return r.paused === true;
+}
+export type FoundrySound = {
+  playlist: string;
+  list: string;
+  board: boolean;
+  id: string;
+  name: string;
+  playing: boolean;
+};
+// The words of a sound's name found in a scene's notes, for putting that scene's sounds first ("Overboard" in "Pim Rowe
+// overboard", "Heart Hum" where the Heart hums). Short words don't count; a word may take an ending (hum, hums).
+export function soundFits(name: string, notes: string) {
+  const words = name
+    .toLowerCase()
+    .split(/[^a-z']+/)
+    .filter((w) => w.length >= 3 && !['the', 'and', 'for', 'sfx', 'loop', 'with'].includes(w));
+  if (!words.length) return false;
+  const text = ' ' + notes.toLowerCase().replace(/[^a-z']+/g, ' ') + ' ';
+  return words.every((w) =>
+    new RegExp(' ' + w.replace(/'/g, "'?") + '(s|es|ed|ing|ings)? ').test(text),
+  );
 }
 
 type SyncReply = {
@@ -288,7 +338,8 @@ export function followScene(c: Campaign, pairing: string, map: { id: string; tit
   set({ follow: 'Switching Foundry to ' + map.title + '…' });
   return showInFoundry(c, pairing, { map: map.id }).then(
     () => set({ follow: 'Players see ' + map.title + '.' }),
-    (e: unknown) => set({ follow: 'Foundry did not switch maps: ' + message(e, 'it did not answer.') }),
+    (e: unknown) =>
+      set({ follow: 'Foundry did not switch maps: ' + message(e, 'it did not answer.') }),
   );
 }
 // The same, dragged onto Foundry: the drag carries only an id, and this syncs and then leaves what to show for the
@@ -309,7 +360,13 @@ export function readyShowDrop(c: Campaign, pairing: string, id: string, what: Sh
 // actor came from (a world that has its own actor for a rules creature uses that one), and what the copilot should
 // know of its stat block: legendary actions and resistances, recharges, lair actions. `extra` carries the encounter's
 // notes for the copilot (tactics, the way out, its XP and the party's size), the scene to place it on, and its music.
-export type FightNotes = { title?: string; tactics?: string; exit?: string; xp?: number; party?: number };
+export type FightNotes = {
+  title?: string;
+  tactics?: string;
+  exit?: string;
+  xp?: number;
+  party?: number;
+};
 export async function fightCommand(
   c: Campaign,
   fight: string,

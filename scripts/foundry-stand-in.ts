@@ -256,6 +256,7 @@ export function mockWorld(
     const c: any = {
       id: 'combat' + ++fights,
       scene: data.scene,
+      flags: data.flags || {},
       round: 0,
       turn: 0,
       started: false,
@@ -275,6 +276,7 @@ export function mockWorld(
           const actor = token ? token.actor : d.actorId ? store.Actor.get(d.actorId) : null;
           const cb = {
             id: 'cb' + (combatants.size + 1),
+            parent: c,
             name: d.name ?? token?.name ?? actor?.name,
             actorId: d.actorId,
             actor,
@@ -418,6 +420,14 @@ export function mockWorld(
     system: { id: 'dnd5e', version: '5.1.0' },
     version: gen >= 14 ? '14.370' : '13.350',
     release: { generation: gen },
+    paused: true,
+    // Foundry 13's way; 12 took (paused, push) instead of options.
+    togglePause: (p?: boolean, opts: any = {}) => {
+      assert.equal(typeof opts, 'object');
+      game.paused = p ?? !game.paused;
+      Hooks.call('pauseGame', game.paused);
+      return game.paused;
+    },
     modules: { get: (id: string) => (id === 'waypoint-bridge' ? mod : undefined) },
     settings: {
       register: (m: string, k: string, cfg: any) =>
@@ -578,6 +588,7 @@ export function mockWorld(
     keybindings,
     game,
     Hooks,
+    CONFIG,
     load: (script: string) =>
       new Function(...Object.keys(globals), script)(...Object.values(globals)),
     setCode: (c: string) => void (code = c),

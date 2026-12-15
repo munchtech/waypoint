@@ -11,6 +11,8 @@ import {
   FileDown,
   Import,
   MapPin,
+  Pause,
+  Play,
   PlugZap,
   RefreshCw,
   Send,
@@ -19,6 +21,8 @@ import {
   Square,
   Swords,
   Unplug,
+  UserPlus,
+  Volume2,
   X,
 } from 'lucide-react';
 import type { BridgeEvent, PairingStatus } from '../desktop/foundry-bridge';
@@ -64,6 +68,9 @@ import {
   foundryFormula,
   onFoundryEvents,
   pairingFor,
+  pauseFoundry,
+  soundFits,
+  type FoundrySound,
   refreshFoundry,
   followScene,
   readyShowDrop,
@@ -187,10 +194,15 @@ export function FoundryKeeper({
       later(async () => {
         try {
           await syncCampaign(next, p);
-          await foundryDo(p, [{ type: 'show', id: foundryDocId(next, 'page:' + id), sound: 'reveal' }]);
+          await foundryDo(p, [
+            { type: 'show', id: foundryDocId(next, 'page:' + id), sound: 'reveal' },
+          ]);
           await sendBrief(next, p);
         } catch (err) {
-          await tell(p, 'Waypoint could not show that page: ' + errorText(err, 'it did not answer.'));
+          await tell(
+            p,
+            'Waypoint could not show that page: ' + errorText(err, 'it did not answer.'),
+          );
         }
       });
       return next;
@@ -222,7 +234,8 @@ export function FoundryKeeper({
     if (e.type === 'ambience-pick' && str(e.map)) {
       const map = str(e.map),
         sound = str(e.sound, 40);
-      const pick = (x: Campaign) => setFoundry(x, { ambience: { ...foundryOf(x).ambience, [map]: sound } });
+      const pick = (x: Campaign) =>
+        setFoundry(x, { ambience: { ...foundryOf(x).ambience, [map]: sound } });
       change(pick, c.id);
       return pick(c);
     }
@@ -233,12 +246,21 @@ export function FoundryKeeper({
           if (!enc) throw Error('that encounter is not in the playbook any more.');
           const party = (memoryOf(c).roster || []).length;
           const cmd = await fightCommand(c, enc.id, enc.creatures, loadBase, {
-            notes: { title: enc.title, tactics: enc.tactics, exit: enc.exit, xp: encounterXP(enc), party },
+            notes: {
+              title: enc.title,
+              tactics: enc.tactics,
+              exit: enc.exit,
+              xp: encounterXP(enc),
+              party,
+            },
             scene: str(e.scene),
           });
           await foundryDo(p, [cmd]);
         } catch (err) {
-          await tell(p, 'Waypoint could not start that fight: ' + errorText(err, 'it did not answer.'));
+          await tell(
+            p,
+            'Waypoint could not start that fight: ' + errorText(err, 'it did not answer.'),
+          );
         }
       });
     }
@@ -636,7 +658,9 @@ export function FoundryLivePanel({
           </div>
         </div>
       )}
-      {pairing && online && <FoundryDirector campaign={campaign} update={update} pairing={pairing} />}
+      {pairing && online && (
+        <FoundryDirector campaign={campaign} update={update} pairing={pairing} />
+      )}
       {pending.length > 0 && (
         <section className="foundry-edits" aria-label="Edits made in Foundry">
           <h4>Changed in Foundry</h4>
@@ -848,28 +872,30 @@ function FoundryDirector({
   const f = foundryOf(campaign),
     m = memoryOf(campaign);
   const version = pairing.hello?.module || '';
-  const has = version && Number(version.split('.')[0]) * 100 + Number(version.split('.')[1] || 0) >= 101;
+  const has =
+    version && Number(version.split('.')[0]) * 100 + Number(version.split('.')[1] || 0) >= 101;
   const s = currentSessionOf(campaign);
   const started = !!s && f.session?.id === s.id;
   const viewing = f.viewing ? m.maps?.find((x) => x.id === f.viewing)?.title : '';
-  const go = (what: string, commands: Record<string, unknown>[], after?: () => void) => async () => {
-    setBusy(what);
-    setNote('');
-    try {
-      await foundryDo(pairing.id, commands);
-      after?.();
-    } catch (e) {
-      setNote(errorText(e, 'Foundry did not answer.'));
-    } finally {
-      setBusy('');
-    }
-  };
+  const go =
+    (what: string, commands: Record<string, unknown>[], after?: () => void) => async () => {
+      setBusy(what);
+      setNote('');
+      try {
+        await foundryDo(pairing.id, commands);
+        after?.();
+      } catch (e) {
+        setNote(errorText(e, 'Foundry did not answer.'));
+      } finally {
+        setBusy('');
+      }
+    };
   if (!has)
     return (
       <p className="muted tiny foundry-director">
-        Update Waypoint Bridge in Foundry (Add-on Modules, then Update) for the Waypoint Director: scene notes,
-        clocks, fights with the copilot, sound and the session, for you alone. After that it updates itself
-        whenever Waypoint does.
+        Update Waypoint Bridge in Foundry (Add-on Modules, then Update) for the Waypoint Director:
+        scene notes, clocks, fights with the copilot, sound and the session, for you alone. After
+        that it updates itself whenever Waypoint does.
       </p>
     );
   return (
@@ -977,6 +1003,146 @@ export function FoundrySceneMap({
   );
 }
 
+// Above the session notes, while Foundry is open: whether the game is paused there, the map for the scene the table is
+// in and whether Foundry follows the scene, and Foundry's own sounds, the ones the scene's notes name first.
+export function FoundryNotesRow({
+  campaign,
+  session,
+  scene,
+  notes,
+  update,
+}: {
+  campaign: Campaign;
+  session: Session;
+  scene: string;
+  // The scene's notes, for its sounds.
+  notes: string;
+  update: (fn: (c: Campaign) => Campaign) => void;
+}) {
+  const { live, pairing, online } = useFoundryWorld(campaign);
+  const [busy, setBusy] = useState(false),
+    [said, setSaid] = useState(''),
+    [sounds, setSounds] = useState<FoundrySound[] | null>(null),
+    [open, setOpen] = useState(false);
+  // Foundry says whether it is paused when it connects; a Waypoint window opened since then asks.
+  const unknown = !!pairing && online && live.paused[pairing.id] === undefined;
+  useEffect(() => {
+    if (unknown) void pauseFoundry(campaign).catch(() => {});
+  }, [unknown, campaign]);
+  if (!pairing || !online) return null;
+  const paused = live.paused[pairing.id];
+  const run = (fn: () => Promise<void>) => {
+    setBusy(true);
+    setSaid('');
+    fn().then(
+      () => setBusy(false),
+      (e) => {
+        setBusy(false);
+        setSaid(errorText(e, 'Foundry did not answer.'));
+      },
+    );
+  };
+  const loadSounds = () =>
+    run(async () => {
+      const [r] = await foundryDo(pairing.id, [{ type: 'sounds' }]);
+      setSounds(Array.isArray(r.sounds) ? (r.sounds as FoundrySound[]) : []);
+    });
+  const play = (snd: FoundrySound) =>
+    run(async () => {
+      const [r] = await foundryDo(pairing.id, [
+        { type: 'playsound', playlist: snd.playlist, id: snd.id },
+      ]);
+      setSounds((all) =>
+        (all || []).map((x) => (x.id === snd.id ? { ...x, playing: r.playing === true } : x)),
+      );
+      setSaid((r.playing ? 'Playing ' : 'Stopped ') + snd.name + ' in Foundry.');
+    });
+  const fits = (sounds || []).filter((x) => notes && soundFits(x.name, notes));
+  const boards = (sounds || []).filter((x) => x.board && !fits.includes(x));
+  const others = (sounds || []).filter((x) => !x.board && !fits.includes(x));
+  const soundButton = (x: FoundrySound) => (
+    <button
+      key={x.playlist + x.id}
+      className={'foundry-sound' + (x.playing ? ' playing' : '')}
+      disabled={busy}
+      title={(x.playing ? 'Stop ' : 'Play ') + x.name + ' (' + x.list + ') for everyone'}
+      onClick={() => play(x)}
+    >
+      {x.playing ? <Square size={11} /> : <Play size={11} />} {x.name}
+    </button>
+  );
+  return (
+    <div className="foundry-notes-row" role="group" aria-label="Foundry">
+      <small className="eyebrow">Foundry</small>
+      {paused !== undefined && (
+        <button
+          className={'text-button foundry-pause' + (paused ? ' paused' : '')}
+          disabled={busy}
+          title={
+            paused
+              ? 'Players cannot move in Foundry until you unpause'
+              : 'Pause the game in Foundry'
+          }
+          onClick={() =>
+            run(async () => {
+              await pauseFoundry(campaign, !paused);
+            })
+          }
+        >
+          {paused ? <Play size={13} /> : <Pause size={13} />}
+          {paused ? 'Paused · Unpause' : 'Pause Foundry'}
+        </button>
+      )}
+      <FoundrySceneMap campaign={campaign} session={session} scene={scene} update={update} />
+      <button
+        className="text-button"
+        aria-expanded={open}
+        disabled={busy && !open}
+        title="Foundry's playlists: play a sound for everyone"
+        onClick={() => {
+          const next = !open;
+          setOpen(next);
+          if (next) loadSounds();
+        }}
+      >
+        <Volume2 size={13} /> Sounds
+      </button>
+      {open && sounds && (
+        <div className="foundry-sounds">
+          {!sounds.length && <span className="muted tiny">Foundry has no playlists.</span>}
+          {fits.length > 0 && (
+            <span className="foundry-sound-group">
+              <small>This scene</small>
+              {fits.map(soundButton)}
+            </span>
+          )}
+          {boards.length > 0 && (
+            <details className="foundry-sound-group" open={!fits.length}>
+              <summary>
+                <small>Soundboards ({boards.length})</small>
+              </summary>
+              {boards.map(soundButton)}
+            </details>
+          )}
+          {others.length > 0 && (
+            <details className="foundry-sound-group">
+              <summary>
+                <small>Playlists ({others.length})</small>
+              </summary>
+              {others.map(soundButton)}
+            </details>
+          )}
+        </div>
+      )}
+      {said && (
+        <small className="muted" role="status">
+          {said}
+        </small>
+      )}
+    </div>
+  );
+}
+
 export function FoundryShowButton({
   campaign,
   handout,
@@ -1057,9 +1223,16 @@ export function FoundryFight({
 }) {
   const { live, pairing, online } = useFoundryWorld(campaign);
   const [busy, setBusy] = useState(false),
-    [said, setSaid] = useState('');
+    [said, setSaid] = useState(''),
+    // What the last step left to do: hidden tokens to show, or party members not on the fight's map.
+    [hiddenOut, setHiddenOut] = useState(false),
+    [away, setAway] = useState<string[]>([]);
   if (!pairing || !online) return null;
   const fight = live.combat[pairing.id];
+  const names = (list: string[]) =>
+    list.length < 2
+      ? list.join('')
+      : list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1];
   // Runs a step in Foundry; what it says when it is done (or why it failed) shows under the fight.
   const act = (fn: () => Promise<string | void>) => {
     setBusy(true);
@@ -1086,18 +1259,42 @@ export function FoundryFight({
       const placed = Number(r.placed) || 0,
         already = Number(r.already) || 0;
       const scene = String(r.scene || '') || 'the scene';
+      const list = (v: unknown) => (Array.isArray(v) ? v.map(String) : []);
+      const waiting = list(r.waiting),
+        gone = place ? [] : list(r.away);
+      setAway(gone);
+      setHiddenOut(Number(r.unseen) > 0);
       return [
         placed
           ? placed +
-            ' hidden token' +
-            (placed === 1 ? '' : 's') +
-            ' placed on ' +
+            (place && r.hidden !== false ? ' hidden' : '') +
+            ' token' +
+            (placed === 1 ? ' is' : 's are') +
+            ' on ' +
             scene +
-            '. Reveal them in Foundry when the party sees them.'
+            (place
+              ? ', side by side where you were looking and clear of other tokens. They are selected in Foundry: drag them where they stand, then Reveal them when the party sees them.'
+              : ', hidden, beside where you were looking.')
           : place && already
             ? 'Their tokens are already on ' + scene + '.'
             : '',
         place && (placed || already) ? 'Run in Foundry uses them when the fight starts.' : '',
+        !place && waiting.length
+          ? 'Round 1 starts when everyone has rolled initiative (waiting for ' +
+            names(waiting) +
+            '), or press Begin.'
+          : '',
+        gone.length
+          ? names(gone) +
+            (gone.length === 1 ? ' has' : ' have') +
+            ' no token on ' +
+            scene +
+            ', so ' +
+            (gone.length === 1 ? 'is' : 'are') +
+            ' not in the fight yet: add them' +
+            (waiting.length ? '' : ', or press Begin to start without them') +
+            '.'
+          : '',
         missing.length
           ? 'No actor in Foundry for ' + missing.join(', ') + ', so they have no stat block.'
           : '',
@@ -1105,8 +1302,59 @@ export function FoundryFight({
         .filter(Boolean)
         .join(' ');
     });
+  const reveal = () =>
+    act(async () => {
+      const [r] = await foundryDo(pairing.id, [{ type: 'reveal', fight: fightId }]);
+      setHiddenOut(false);
+      const n = Number(r.shown) || 0;
+      return n
+        ? n +
+            ' token' +
+            (n === 1 ? '' : 's') +
+            ' revealed: the players see ' +
+            (n === 1 ? 'it' : 'them') +
+            ' now.'
+        : 'Nothing of this fight is hidden in Foundry.';
+    });
+  const addParty = () =>
+    act(async () => {
+      const [r] = await foundryDo(pairing.id, [{ type: 'party' }]);
+      setAway([]);
+      const added = Array.isArray(r.added) ? r.added.map(String) : [];
+      return added.length
+        ? names(added) +
+            ' joined the fight on ' +
+            String(r.scene || 'the map') +
+            ', next to where you were looking; drag them where they stand. They roll their own initiative.'
+        : 'The whole party is on the map already.';
+    });
   const turn = (action: string) =>
-    act(() => foundryDo(pairing.id, [{ type: 'turn', action }]).then(() => ''));
+    act(() =>
+      foundryDo(pairing.id, [{ type: 'turn', action }]).then(([r]) => {
+        if (action !== 'end') return '';
+        setHiddenOut(false);
+        setAway([]);
+        return r?.xp
+          ? 'The fight is over. Foundry opened "' +
+              String(r.xp) +
+              '" for giving out XP: give it there, or close it if your table levels by milestone.'
+          : 'The fight is over.';
+      }),
+    );
+  const followUps = (
+    <>
+      {hiddenOut && (
+        <button className="button" disabled={busy} onClick={reveal}>
+          <Eye size={15} /> Reveal them
+        </button>
+      )}
+      {away.length > 0 && (
+        <button className="button" disabled={busy} onClick={addParty}>
+          <UserPlus size={15} /> Add {names(away)}
+        </button>
+      )}
+    </>
+  );
   return (
     <section className="paper foundry-fight" aria-label={'Foundry fight: ' + title}>
       {fight?.active ? (
@@ -1133,6 +1381,7 @@ export function FoundryFight({
             <button className="text-button" disabled={busy} onClick={() => turn('end')}>
               <Square size={13} /> End the fight
             </button>
+            {followUps}
           </div>
           <ol className="foundry-turns">
             {fight.combatants.map((c) => (
@@ -1186,11 +1435,12 @@ export function FoundryFight({
           >
             <MapPin size={15} /> Tokens to the map
           </button>
+          {followUps}
           <span className="muted">
-            Run in Foundry puts {title}’s creatures on the scene you are viewing as hidden tokens
-            with their stat blocks, rolls their initiative and adds the party’s tokens there. Tokens
-            to the map only puts them out, to arrange before the fight. Or drag one creature’s name
-            onto the Foundry map.
+            Tokens to the map puts {title}’s creatures, hidden, side by side where you are looking
+            in Foundry, for you to drag into place and reveal. Run in Foundry starts the fight with
+            them (or puts them out if you haven’t) and the party’s tokens on that map; round 1
+            starts once everyone has rolled. Or drag one creature’s name onto the Foundry map.
           </span>
         </div>
       )}

@@ -177,6 +177,7 @@ async function loop(run) {
         setOnline(true);
         // Waypoint shows the fight that is running, if one is, and sends what the Director shows.
         reportCombat();
+        queue({ type: 'pause', paused: !!game.paused });
         queue({ type: 'want-brief' });
         sceneView();
         flush();
@@ -453,6 +454,93 @@ async function dropCreature(d, event) {
   return token;
 }
 
+// Whether a straight move from a to b on the scene in view would cross a wall; false when that can't be told.
+function wallBetween(scene) {
+  const backends = CONFIG.Canvas && CONFIG.Canvas.polygonBackends;
+  const move = backends && backends.move;
+  if (!(globalThis.canvas && canvas.scene && canvas.scene.id === scene.id) || !move || !move.testCollision) return () => false;
+  return (a, b) => {
+    try {
+      return !!move.testCollision(a, b, { type: 'move', mode: 'any' });
+    } catch (e) {
+      return false;
+    }
+  };
+}
+// Squares for new tokens near a point, nearest first: on the map, on no other token, and not across a wall from the
+// point, so a fight's tokens land beside each other where the GM is looking instead of on the party or in a house.
+function freeSpots(scene, center, sizes) {
+  const grid = (scene.grid && scene.grid.size) || 100;
+  const d = scene.dimensions;
+  const box = d && d.sceneWidth ? { x: d.sceneX, y: d.sceneY, w: d.sceneWidth, h: d.sceneHeight } : { x: 0, y: 0, w: scene.width || 0, h: scene.height || 0 };
+  const taken = scene.tokens.contents.map((t) => ({ x: t.x, y: t.y, w: (Number(t.width) || 1) * grid, h: (Number(t.height) || 1) * grid }));
+  const overlaps = (r) => taken.some((o) => r.x < o.x + o.w && o.x < r.x + r.w && r.y < o.y + o.h && o.y < r.y + r.h);
+  const walled = wallBetween(scene);
+  const cx = Math.floor(center.x / grid), cy = Math.floor(center.y / grid);
+  const mid = { x: (cx + 0.5) * grid, y: (cy + 0.5) * grid };
+  const rings = [];
+  for (let ring = 0; ring <= 25; ring++) {
+    const cells = [];
+    for (let dx = -ring; dx <= ring; dx++) for (let dy = -ring; dy <= ring; dy++) if (Math.max(Math.abs(dx), Math.abs(dy)) === ring) cells.push([dx, dy]);
+    // Nearest first; at the same distance, in a row (right, then left) before a column (below, then above).
+    const rank = (c) => (c[0] * c[0] + c[1] * c[1]) * 8 + (c[1] ? 4 : 0) + (c[0] < 0 ? 2 : 0) + (c[1] < 0 ? 1 : 0);
+    cells.sort((a, b) => rank(a) - rank(b));
+    rings.push(cells);
+  }
+  return sizes.map((n) => {
+    const size = Math.max(1, n) * grid;
+    let found = null;
+    for (const cells of rings) {
+      for (const [dx, dy] of cells) {
+        const r = { x: (cx + dx) * grid, y: (cy + dy) * grid, w: size, h: size };
+        if (r.x < box.x || r.y < box.y || r.x + r.w > box.x + box.w || r.y + r.h > box.y + box.h) continue;
+        if (overlaps(r) || walled(mid, { x: r.x + size / 2, y: r.y + size / 2 })) continue;
+        found = r;
+        break;
+      }
+      if (found) break;
+    }
+    if (!found) found = { x: cx * grid, y: cy * grid, w: size, h: size };
+    taken.push(found);
+    return { x: found.x, y: found.y };
+  });
+}
+// The point the GM is looking at on a scene, or its middle when it is not the one in view.
+function viewPoint(scene) {
+  if (globalThis.canvas && canvas.scene && canvas.scene.id === scene.id && canvas.stage && canvas.stage.pivot)
+    return { x: canvas.stage.pivot.x, y: canvas.stage.pivot.y };
+  const d = scene.dimensions;
+  return d && d.sceneWidth ? { x: d.sceneX + d.sceneWidth / 2, y: d.sceneY + d.sceneHeight / 2 } : { x: (scene.width || 0) / 2, y: (scene.height || 0) / 2 };
+}
+// The players' characters: those assigned to a player, or else every character a player owns.
+function partyActors() {
+  const assigned = game.users.contents.filter((u) => !u.isGM && u.character).map((u) => u.character);
+  if (assigned.length) return assigned.filter((a, i) => assigned.indexOf(a) === i);
+  return game.actors.contents.filter((a) => a.type === 'character' && a.hasPlayerOwner);
+}
+// Who of the party has no token on a scene.
+function partyAway(scene) {
+  if (!scene) return [];
+  const here = new Set(scene.tokens.contents.map((t) => t.actorId));
+  return partyActors().filter((a) => !here.has(a.id));
+}
+// Selects tokens on the scene in view, so the GM can drag them all at once.
+function selectTokens(scene, docs) {
+  if (!(globalThis.canvas && canvas.scene && canvas.scene.id === scene.id && canvas.tokens)) return;
+  try {
+    canvas.tokens.releaseAll();
+    for (const d of docs) if (d.object) d.object.control({ releaseOthers: false });
+  } catch (e) {
+    // Selecting is only a help.
+  }
+}
+// Every open window, for Foundry's older and newer window kinds.
+function openWindows() {
+  const old = Object.values(ui.windows || {});
+  const apps = foundry.applications && foundry.applications.instances ? Array.from(foundry.applications.instances.values()) : [];
+  return old.concat(apps);
+}
+
 const handlers = {
   async ['__WAYPOINT_SYNC__'](c) {
     const r = await waypointApply(c.bundle, { gen: gen(), options: { waypoint: true }, asset: upload });
@@ -536,28 +624,15 @@ const handlers = {
         else fresh.push(w);
       }
       if (fresh.length) {
-        const grid = (scene.grid && scene.grid.size) || 100;
-        const d = scene.dimensions;
-        const spawn = table.spawnPoint(scene, fight);
-        const view = spawn
-          ? spawn
-          : globalThis.canvas && canvas.scene && canvas.scene.id === scene.id && canvas.stage && canvas.stage.pivot
-            ? { x: canvas.stage.pivot.x, y: canvas.stage.pivot.y }
-            : d && d.sceneWidth
-              ? { x: d.sceneX + d.sceneWidth / 2, y: d.sceneY + d.sceneHeight / 2 }
-              : { x: (scene.width || 0) / 2, y: (scene.height || 0) / 2 };
+        const view = table.spawnPoint(scene, fight) || viewPoint(scene);
         const size = (a) => Math.max(1, Number((a.prototypeToken && a.prototypeToken.width) || 1));
-        const cell = grid * Math.max(...fresh.map((w) => size(w.actor)));
-        const cols = Math.ceil(Math.sqrt(fresh.length));
-        const rows = Math.ceil(fresh.length / cols);
-        const x0 = Math.round((view.x - (cols * cell) / 2) / grid) * grid;
-        const y0 = Math.round((view.y - (rows * cell) / 2) / grid) * grid;
+        const spots = freeSpots(scene, view, fresh.map((w) => size(w.actor)));
         // On a Foundry 14 scene with levels, the tokens go on the level the GM is looking at.
         const level = table.levelFor(scene);
         const data = [];
         for (let i = 0; i < fresh.length; i++) {
           const w = fresh[i];
-          const at = { x: x0 + (i % cols) * cell, y: y0 + Math.floor(i / cols) * cell };
+          const at = spots[i];
           const t = { name: w.name, x: at.x, y: at.y, hidden, flags: { world: { waypointFight: fight, waypointSlot: w.slot } } };
           if (level) t.level = level;
           await tokenPicture(w.cr, t);
@@ -566,17 +641,25 @@ const handlers = {
         }
         const made = await scene.createEmbeddedDocuments('Token', data, { waypoint: true });
         placed = made.length;
+        if (c.place) selectTokens(scene, made);
         made.forEach((t, i) => {
           if (fresh[i]) fresh[i].data = { tokenId: t.id, sceneId: scene.id, actorId: t.actorId, hidden };
         });
       }
     }
-    if (c.place) return { placed, already: want.length - placed, missing, made, reused, scene: scene.name };
+    // How many of this fight's tokens the players can't see yet, for Waypoint's Reveal them.
+    const unseen = () => (scene ? scene.tokens.contents.filter((t) => t.hidden && t.flags && t.flags.world && t.flags.world.waypointFight === fight).length : 0);
+    if (c.place) return { placed, already: want.length - placed, missing, made, reused, scene: scene.name, hidden, unseen: unseen() };
     const tokens = units.filter((u) => u.data).map((u) => u.data);
     if (scene)
       for (const t of scene.tokens.contents)
         if (t.actor && t.actor.hasPlayerOwner) tokens.push({ tokenId: t.id, sceneId: scene.id, actorId: t.actorId, hidden: false });
-    const combat = await CONFIG.Combat.documentClass.create({ scene: scene ? scene.id : null, active: true }, { waypoint: true });
+    // Round 1 starts once everyone has rolled (see listen), so the first turn is the top of the order, not whoever was
+    // first before the players rolled.
+    const combat = await CONFIG.Combat.documentClass.create(
+      { scene: scene ? scene.id : null, active: true, flags: { world: { waypointStart: !!c.start } } },
+      { waypoint: true },
+    );
     // The copilot's notes go with the fight before it starts, so its first turn has them.
     table.remember(combat, Object.assign(notes, c.notes || {}, { fight, music: c.music || '' }));
     if (tokens.length) await combat.createEmbeddedDocuments('Combatant', tokens, { waypoint: true });
@@ -587,8 +670,22 @@ const handlers = {
     } catch (e) {
       rolled = false;
     }
-    if (c.start) await combat.startCombat();
-    return { combatants: tokens.length, missing, rolled, placed, made, scene: scene ? scene.name : '', reused };
+    const unrolled = combat.combatants.contents.filter((x) => x.initiative === null || x.initiative === undefined);
+    // Party members with no token on this map wait to be added (Waypoint offers it) before round 1.
+    const away = partyAway(scene).map((a) => a.name);
+    if (c.start && !unrolled.length && !away.length) await combat.startCombat();
+    return {
+      combatants: tokens.length,
+      missing,
+      rolled,
+      placed,
+      made,
+      scene: scene ? scene.name : '',
+      reused,
+      waiting: unrolled.map((x) => x.name),
+      away,
+      unseen: unseen(),
+    };
   },
   async turn(c) {
     const combat = game.combat;
@@ -596,8 +693,86 @@ const handlers = {
     if (c.action === 'next') await combat.nextTurn();
     else if (c.action === 'previous') await combat.previousTurn();
     else if (c.action === 'start') await combat.startCombat();
-    else if (c.action === 'end') await combat.delete();
+    else if (c.action === 'end') {
+      await combat.delete();
+      // A module (Monk's TokenBar, for one) may open its own window to give out XP when a fight ends.
+      await sleep(700);
+      const xp = openWindows().find((w) => /assign ?xp|award|experience/i.test(String((w.constructor && w.constructor.name) || '') + ' ' + String(w.title || '')));
+      return { xp: xp ? String(xp.title || 'Assign XP').slice(0, 80) : '' };
+    }
     return {};
+  },
+  // Shows a fight's hidden tokens to the players, and their turns in the tracker.
+  async reveal(c) {
+    const fight = String(c.fight || '').slice(0, 80);
+    const mine = (t) => t.hidden && t.flags && t.flags.world && t.flags.world.waypointFight === fight;
+    let shown = 0;
+    for (const scene of list(game.scenes)) {
+      const up = scene.tokens.contents.filter(mine).map((t) => ({ _id: t.id, hidden: false }));
+      if (!up.length) continue;
+      await scene.updateEmbeddedDocuments('Token', up, { waypoint: true });
+      shown += up.length;
+    }
+    const combat = game.combat;
+    if (combat) {
+      const ofFight = (x) => x.hidden && x.token && x.token.flags && x.token.flags.world && x.token.flags.world.waypointFight === fight;
+      const up = combat.combatants.contents.filter(ofFight).map((x) => ({ _id: x.id, hidden: false }));
+      if (up.length) await combat.updateEmbeddedDocuments('Combatant', up, { waypoint: true });
+    }
+    return { shown };
+  },
+  // The party's tokens onto the scene of the fight (or the one in view) beside where the GM is looking, and into the
+  // fight if one runs there. Players roll their own initiative.
+  async party(c) {
+    const combat = game.combat;
+    const fightScene = combat && combat.scene ? (typeof combat.scene === 'object' ? combat.scene : game.scenes.get(combat.scene)) : null;
+    const scene = (c.scene && game.scenes.get(c.scene)) || fightScene || (globalThis.canvas && canvas.scene) || null;
+    if (!scene) throw new Error('Open a scene in Foundry first.');
+    const away = partyAway(scene);
+    if (!away.length) return { added: [], scene: scene.name };
+    const spots = freeSpots(scene, viewPoint(scene), away.map((a) => Math.max(1, Number((a.prototypeToken && a.prototypeToken.width) || 1))));
+    const level = table.levelFor(scene);
+    const data = [];
+    for (let i = 0; i < away.length; i++) {
+      const t = Object.assign({ hidden: false }, spots[i]);
+      if (level) t.level = level;
+      const doc = away[i].getTokenDocument ? await away[i].getTokenDocument(t) : null;
+      data.push(doc ? doc.toObject() : Object.assign({ actorId: away[i].id, name: away[i].name, texture: { src: away[i].img } }, t));
+    }
+    const made = await scene.createEmbeddedDocuments('Token', data, { waypoint: true });
+    if (combat && fightScene && fightScene.id === scene.id && made.length)
+      await combat.createEmbeddedDocuments('Combatant', made.map((t) => ({ tokenId: t.id, sceneId: scene.id, actorId: t.actorId, hidden: false })), { waypoint: true });
+    selectTokens(scene, made);
+    return { added: made.map((t) => t.name), scene: scene.name };
+  },
+  // Pauses or unpauses the game for everyone (Start the game, or the Foundry row above the notes); with no paused,
+  // only says whether it is paused.
+  async pause(c) {
+    const want = typeof c.paused === 'boolean' ? c.paused : !!game.paused;
+    if (!!game.paused !== want) {
+      if (gen() >= 13) await game.togglePause(want, { broadcast: true });
+      else await game.togglePause(want, true);
+    }
+    return { paused: !!game.paused };
+  },
+  // Foundry's own playlists and their sounds, for the Sounds list above Waypoint's notes.
+  async sounds() {
+    const sounds = [];
+    for (const pl of list(game.playlists)) {
+      for (const snd of list(pl.sounds).slice(0, 80))
+        sounds.push({ playlist: pl.id, list: String(pl.name || '').slice(0, 80), board: pl.mode === -1, id: snd.id, name: String(snd.name || '').slice(0, 80), playing: !!snd.playing });
+      if (sounds.length >= 400) break;
+    }
+    return { sounds };
+  },
+  // Plays one of Foundry's own sounds for everyone, or stops it if it is playing.
+  async playsound(c) {
+    const pl = game.playlists.get(c.playlist);
+    const snd = pl && pl.sounds.get(c.id);
+    if (!snd) throw new Error('That sound is not in Foundry any more.');
+    if (snd.playing) await pl.stopSound(snd);
+    else await pl.playSound(snd);
+    return { playing: !!(pl.sounds.get(c.id) || {}).playing, name: snd.name };
   },
   // A note the GM added that Waypoint took as a shared pin: tagged as that pin, so the next sync updates it in place.
   async tag(c) {
@@ -756,6 +931,20 @@ function listen() {
   for (const hook of ['createCombat', 'updateCombat', 'deleteCombat', 'createCombatant', 'updateCombatant', 'deleteCombatant'])
     Hooks.on(hook, reportCombat);
   Hooks.on('createCombat', (combat) => table.fightBegan(combat));
+  Hooks.on('pauseGame', (paused) => queue({ type: 'pause', paused: !!paused }));
+  // A fight Waypoint ran starts round 1 when the last of its combatants has rolled initiative.
+  Hooks.on('updateCombatant', (cb, changed) => {
+    const combat = cb && cb.parent;
+    if (!combat || combat.started || !changed || changed.initiative === undefined) return;
+    if (!(combat.flags && combat.flags.world && combat.flags.world.waypointStart)) return;
+    const gm = game.users.activeGM;
+    if (!game.user.isGM || (gm && gm.id !== game.user.id)) return;
+    if (combat.combatants.contents.some((x) => x.initiative === null || x.initiative === undefined)) return;
+    // Nor while party members are missing from the fight's map: Waypoint offers to add them, or Begin starts it.
+    const scene = combat.scene && typeof combat.scene === 'object' ? combat.scene : game.scenes.get(combat.scene);
+    if (scene && partyAway(scene).length) return;
+    combat.startCombat().catch(() => {});
+  });
   Hooks.on('updateCombat', (combat) => table.turn(combat));
   Hooks.on('deleteCombat', (combat) => table.fightOver(combat));
   // Hit points and conditions in a fight: on the actor, on an unlinked token's own copy, or as an effect.

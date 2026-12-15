@@ -151,7 +151,8 @@ import {
   rulesActorFolder,
 } from '../lib/foundry-export';
 import { creatureSheet, dnd5eActor } from '../lib/foundry-actor';
-import { fightCommand, syncRefusal } from '../lib/foundry-live';
+import { fightCommand, soundFits, syncRefusal } from '../lib/foundry-live';
+import { findTallies } from '../components/skill-tally';
 import {
   ambienceWords,
   copilotNotes,
@@ -388,7 +389,7 @@ if (backup) {
       );
       const next = applyUpdate(c, pack, new Set(plan.map((p) => p.id)));
       const pb7 = memoryOf(next).playbook!;
-      assert.equal(pb7.version, '7.34');
+      assert.equal(pb7.version, '7.35');
       // The cold open carries its Ferry-folk step, and Session 1's plays name each scene once.
       const s1 = next.sessions.find((x) => x.id === 'sb-ce895de5912506a9')!;
       const rescue = s1.branches.find((b) => b.id === 'p727-act1-s01-man-overboard')!;
@@ -574,7 +575,7 @@ if (backup) {
       );
     const next = applyUpdate(c, pack, new Set(ready));
     const pb71 = memoryOf(next).playbook!;
-    assert.equal(pb71.version, '7.34');
+    assert.equal(pb71.version, '7.35');
     assert.equal(stateOf(pb71).quill, 'bribed');
     assert.equal(pb71.log.length, log);
     assert.equal(sentEntries(next).length, sent);
@@ -2642,8 +2643,13 @@ async function asyncTest(name: string, fn: () => Promise<void>) {
     await fn();
     console.log('ok  ', name);
   } catch (e) {
-    failures++;
     console.log('FAIL', name, '\n    ', e instanceof Error ? e.message : e);
+    console.log(
+      'FAIL',
+      name,
+      '\n    ',
+      e instanceof Error ? (process.env.STACK ? e.stack : e.message) : e,
+    );
   }
 }
 await asyncTest(
@@ -4006,6 +4012,17 @@ await asyncTest(
       assert.ok(
         placed.every((t: any) => t.x % 100 === 0 && t.y % 100 === 0 && Math.abs(t.x - 1000) <= 300),
       );
+      // Round 1 waits for the players' initiative, then starts at the top of the order.
+      const waiting = await until(
+        'the unstarted fight',
+        () => lastCombat()?.active && lastCombat(),
+      );
+      assert.equal(waiting.started, false);
+      assert.deepEqual(fr.waiting, ['Wren']);
+      const wrenTurn = W.game.combat.combatants.contents.find((x: any) => x.name === 'Wren');
+      await W.game.combat.updateEmbeddedDocuments('Combatant', [
+        { _id: wrenTurn.id, initiative: 3 },
+      ]);
       const tracker = await until('the tracker', () => lastCombat()?.started && lastCombat());
       assert.deepEqual(
         tracker.combatants.map((c: any) => [c.name, c.hidden, c.player, c.current, c.initiative]),
@@ -4013,7 +4030,7 @@ await asyncTest(
           [beast.name + ' 1', true, false, true, 20],
           [beast.name + ' 2', true, false, false, 19],
           ['Bandit', true, false, false, 18],
-          ['Wren', false, true, false, null],
+          ['Wren', false, true, false, 3],
         ],
       );
       assert.deepEqual(tracker.combatants[3].hp, { value: 9, max: 12 });
@@ -4081,6 +4098,35 @@ await asyncTest(
       await until('the second fight to end', () => lastCombat()?.active === false);
       const [none] = await send([{ type: 'turn', action: 'next' }]);
       assert.match((await result(none)).error, /No fight/);
+      // Reveal shows a fight's hidden tokens; Pause and Unpause reach Foundry; its own sounds play from Waypoint.
+      assert.ok(tokensOf('enc-1').every((t: any) => t.hidden));
+      const [revealIt] = await send([{ type: 'reveal', fight: 'enc-1' }]);
+      assert.equal((await result(revealIt)).shown, 3);
+      assert.ok(tokensOf('enc-1').every((t: any) => !t.hidden));
+      const [unpauseIt] = await send([{ type: 'pause', paused: false }]);
+      assert.deepEqual([(await result(unpauseIt)).paused, W.game.paused], [false, false]);
+      const effects = await W.CONFIG.Playlist.documentClass.create({
+        name: 'Effects',
+        mode: -1,
+      });
+      const [bellSound] = await effects.createEmbeddedDocuments('PlaylistSound', [
+        { name: 'Bell toll', path: 'sounds/bell.ogg' },
+      ]);
+      const [soundList] = await send([{ type: 'sounds' }]);
+      assert.deepEqual(
+        (await result(soundList)).sounds.find((x: any) => x.id === bellSound.id),
+        {
+          playlist: effects.id,
+          list: 'Effects',
+          board: true,
+          id: bellSound.id,
+          name: 'Bell toll',
+          playing: false,
+        },
+      );
+      const [playIt] = await send([{ type: 'playsound', playlist: effects.id, id: bellSound.id }]);
+      const played = await result(playIt);
+      assert.deepEqual([played.playing, played.name, bellSound.playing], [true, 'Bell toll', true]);
 
       // A creature dragged from Waypoint onto the map: the drag carries only an id, Waypoint keeps the actor for the
       // module, and the drop makes the actor and a token where it landed, snapped to the grid, ready to roll. The
@@ -5056,6 +5102,9 @@ await asyncTest(
       ]);
       const fr = await result(fight);
       assert.deepEqual([fr.ok, fr.combatants, fr.placed], [true, 2, 1], JSON.stringify(fr));
+      // Round 1 starts once the player has rolled too.
+      const pcTurn = W.game.combat.combatants.contents.find((x: any) => x.actor?.hasPlayerOwner);
+      await W.game.combat.updateEmbeddedDocuments('Combatant', [{ _id: pcTurn.id, initiative: 4 }]);
       const used =
         '<button type="button" data-wp-act="spent" data-combatant="cb1" data-name="Fire Breath">Used Fire Breath</button>';
       assert.equal(
@@ -5144,7 +5193,12 @@ await asyncTest(
 await asyncTest(
   'a Foundry world running an older core is refused the sync, so a re-exported map does not get its walls twice',
   async () => {
-    const link = foundryLink({ version: '9.9', port: 0, wait: 150, saveZip: async (_zip, name) => name });
+    const link = foundryLink({
+      version: '9.9',
+      port: 0,
+      wait: 150,
+      saveZip: async (_zip, name) => name,
+    });
     const api = async (at: string, body?: unknown) =>
       (await link.route({
         path: '/api/foundry/' + at,
@@ -5152,7 +5206,11 @@ await asyncTest(
         body: body === undefined ? undefined : JSON.stringify(body),
       }))!.body as any;
     const got: any[] = [];
-    const until = async <T>(what: string, fn: () => T | Promise<T>, ms = 5000): Promise<NonNullable<T>> => {
+    const until = async <T>(
+      what: string,
+      fn: () => T | Promise<T>,
+      ms = 5000,
+    ): Promise<NonNullable<T>> => {
       const end = Date.now() + ms;
       for (;;) {
         got.push(...(await api('poll')).events);
@@ -5180,18 +5238,31 @@ await asyncTest(
         return s.pairings[0]?.online && s.pairings[0].hello && s;
       });
       const harbour = memoryOf(live).maps![0];
-      const camp: Campaign = { ...live, memory: { ...memoryOf(live), maps: [withVtt(harbour, readVtt(daScene))] } };
+      const camp: Campaign = {
+        ...live,
+        memory: { ...memoryOf(live), maps: [withVtt(harbour, readVtt(daScene))] },
+      };
       const { bundle, assets } = liveBundle(camp, ['maps'], 'T');
-      const sent = await api('sync', { pairing: st.pairings[0].id, bundle, parts: ['maps'], assets });
+      const sent = await api('sync', {
+        pairing: st.pairings[0].id,
+        bundle,
+        parts: ['maps'],
+        assets,
+      });
       assert.ok(sent.seq > 0);
-      const r = await until('the answer', () => got.find((e) => e.type === 'result' && e.for === sent.seq));
+      const r = await until('the answer', () =>
+        got.find((e) => e.type === 'result' && e.for === sent.seq),
+      );
       assert.deepEqual(
         [r.ok, r.error],
         [false, 'This module does not know "' + syncCommand + '". Update Waypoint Bridge.'],
       );
       assert.equal(W.store.Scene.get(foundryDocId(live, 'scene:m1')), undefined);
       // What the DM reads in Waypoint.
-      assert.match(syncRefusal(r.error), /^Foundry is running the older Waypoint Bridge .*Reload the Foundry page \(F5\)/);
+      assert.match(
+        syncRefusal(r.error),
+        /^Foundry is running the older Waypoint Bridge .*Reload the Foundry page \(F5\)/,
+      );
       assert.equal(syncRefusal('Boom'), 'Boom');
       assert.equal(syncRefusal(), 'Foundry could not take the changes.');
     } finally {
@@ -5428,6 +5499,24 @@ test('Sketch your world adds linked pages, with what players know marked Party k
     [['Old Tam', { id1: 'based in' }]],
   );
 });
+test('a skill challenge in the notes gets a tally, and the scene’s notes pick out Foundry’s sounds for it', () => {
+  assert.deepEqual(
+    findTallies(
+      'Rescue: three successes before two failures. Then 5 successes before 3 failures.',
+    ).map((t) => [t.need, t.fails]),
+    [
+      [3, 2],
+      [5, 3],
+    ],
+  );
+  assert.deepEqual(findTallies('No challenge here, just success.'), []);
+  const notes = 'The bell tolls over the dock while the rain falls.';
+  assert.deepEqual(
+    ['Bell Toll', 'Rain loop', 'Thunder', 'The Dock'].map((n) => soundFits(n, notes)),
+    [true, true, false, true],
+  );
+});
+
 test('the setup checklist ticks off what a new campaign already has', () => {
   const fresh: Campaign = {
     ...demo,

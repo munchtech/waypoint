@@ -9,6 +9,7 @@ import { goPlaces, isGoPlace, type GoPlace } from '../lib/go-links';
 import { markRollTables, type RollMeta } from '../lib/roll-tables';
 import RollableTable, { RollRow } from './roll-table';
 import AbilityScores, { ability, isAbilityHead, type Ability } from './ability-scores';
+import { withTallies } from './skill-tally';
 
 // Parse Markdown, but construct React elements ourselves. Raw HTML and arbitrary
 // token attributes never enter the DOM, and images never load remote resources.
@@ -149,7 +150,7 @@ function render(
               {mention(value.slice(lead[0].length), seen)}
             </Fragment>
           ) : (
-            mention(value, seen)
+            <Fragment key={key}>{withTallies(value, (t) => mention(t, seen))}</Fragment>
           ),
         );
         continue;

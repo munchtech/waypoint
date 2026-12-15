@@ -1,4 +1,6 @@
+import { Fragment } from 'react';
 import { useMentionRenderer } from './campaign-links';
+import { withTallies } from './skill-tally';
 // Text written for the table, such as read-aloud lines, often carries Markdown emphasis. Only bold and italic marks
 // are formatted; nothing else is interpreted, so this stays safe for any text. Every mention links, since it is read mid-scene.
 export default function InlineMarks({ text }: { text: string }) {
@@ -13,7 +15,7 @@ export default function InlineMarks({ text }: { text: string }) {
         ) : part.length > 2 && part.startsWith('*') && part.endsWith('*') ? (
           <em key={i}>{mention(part.slice(1, -1), seen)}</em>
         ) : (
-          mention(part, seen)
+          <Fragment key={i}>{withTallies(part, (t) => mention(t, seen), text)}</Fragment>
         ),
       )}
     </>

@@ -11555,3 +11555,113 @@ fieldset.relation-labels input {
 [data-foundry-drag]:active {
   cursor: grabbing;
 }
+/* A skill challenge's tally, beside its wording in the notes and on play cards (components/skill-tally). */
+.skill-tally {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0.2em;
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+.skill-tally button {
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid light-dark(#d8d2c3, #46505a);
+  background: light-dark(#fffefa, #1a2129);
+  color: inherit;
+  cursor: pointer;
+  line-height: 1.5;
+}
+.skill-tally button:first-child {
+  color: light-dark(#2f6b3a, #9ed3a6);
+}
+.skill-tally button:nth-child(2) {
+  color: light-dark(#8a2f25, #f0a99f);
+}
+.skill-tally button:disabled {
+  cursor: default;
+  opacity: 0.75;
+}
+.skill-tally .tally-reset {
+  padding: 2px 5px;
+  color: light-dark(#5b6870, #a9b4ba);
+}
+.skill-tally strong {
+  font-size: 12px;
+}
+.skill-tally.won strong {
+  color: light-dark(#2f6b3a, #9ed3a6);
+}
+.skill-tally.lost strong {
+  color: light-dark(#8a2f25, #f0a99f);
+}
+/* Foundry's row in the notes bar: pause, the scene's map and follow, and Foundry's own sounds (FoundryNotesRow). */
+.foundry-notes-row {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  font-size: 12.5px;
+}
+.foundry-notes-row .scene-foundry {
+  margin-left: 0;
+  flex-wrap: nowrap;
+}
+.foundry-notes-row .scene-foundry select {
+  flex: 0 1 240px;
+  width: auto;
+  max-width: 240px;
+}
+.foundry-notes-row .eyebrow {
+  letter-spacing: 0.08em;
+}
+.foundry-notes-row .foundry-pause.paused {
+  color: light-dark(#8a2f25, #f0a99f);
+  font-weight: 600;
+}
+.foundry-sounds {
+  flex-basis: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.foundry-sound-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+.foundry-sound-group summary {
+  cursor: pointer;
+}
+.foundry-sound-group small {
+  min-width: 80px;
+  color: light-dark(#5b6870, #a9b4ba);
+}
+.foundry-sound {
+  font: inherit;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid light-dark(#d8d2c3, #46505a);
+  background: light-dark(#fffefa, #1a2129);
+  color: inherit;
+  cursor: pointer;
+}
+.foundry-sound.playing {
+  border-color: light-dark(#347580, #86c7d2);
+  color: light-dark(#1f5a63, #a9dde6);
+}
+.foundry-notes-row [role='status'] {
+  text-transform: none;
+  letter-spacing: normal;
+}

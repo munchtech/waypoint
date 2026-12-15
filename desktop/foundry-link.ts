@@ -35,6 +35,12 @@ const commandTypes = [
   'sound',
   'session',
   'request',
+  // A fight's hidden tokens shown, the party's tokens brought to it, the game paused or not, and Foundry's own sounds.
+  'reveal',
+  'party',
+  'pause',
+  'sounds',
+  'playsound',
 ];
 
 export function moduleFiles(base: string) {

@@ -23,7 +23,7 @@
 - **The response hymn:** *Call:* "Who walks the water?" *Answer:* "We remember you."
 - **Quill's question,** on a card: "Where did the child's coat go?"
 - **Names:** the list at the end of this guide.
-- **Ask before play:** how each character arrived, and one thing each has lost (Session 2 and the Toll use it).
+- **Ask before play:** how each character arrived, and one thing each has lost. Write each loss in the [Memory ledger](go:memory-ledger) (Session 2 and the Toll use it).
 
 **Rules you'll use tonight (D&D 2024):**
 - **Influence:** Friendly and reasonable, it just works; Hostile, it doesn't. Otherwise Charisma against 15 or the target's Intelligence, whichever is higher.

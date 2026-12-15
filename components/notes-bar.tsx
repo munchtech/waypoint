@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { CornerUpLeft, Pause, Play, PenLine, Printer, RotateCcw, Timer } from 'lucide-react';
 import BookText from './book-text';
 
@@ -47,6 +47,7 @@ export default function NotesBar({
   focus,
   onJump,
   onRecord,
+  foundry,
 }: {
   sessionId: string;
   plan: string;
@@ -55,6 +56,8 @@ export default function NotesBar({
   focus: string;
   onJump: (title: string) => void;
   onRecord: () => void;
+  // Foundry's row (components/foundry-live FoundryNotesRow), while a Foundry world is linked.
+  foundry?: ReactNode;
 }) {
   const key = 'waypoint-clock:' + sessionId,
     spotKey = 'waypoint-spotlight:' + sessionId,
@@ -273,6 +276,7 @@ export default function NotesBar({
           )}
         </div>
       )}
+      {foundry}
       {printing && (
         <div className="table-card-print">
           <BookText text={card} />

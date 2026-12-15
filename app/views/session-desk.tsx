@@ -14,7 +14,8 @@ import LastTime from '../../components/last-time';
 import Welcome from '../../components/welcome';
 import SetupChecklist from '../../components/setup-checklist';
 import IdeaStarters, { sceneName } from '../../components/idea-starters';
-import { sessionScenes, useNowScene } from '../../lib/scene-now';
+import { sceneNotes, sessionScenes, useNowScene } from '../../lib/scene-now';
+import { pauseFoundry } from '../../lib/foundry-live';
 import { draftPage, memoryOf } from '../../lib/memory';
 import { pageName } from '../../lib/page-name';
 import { trackerStatus } from '../../lib/trackers';
@@ -43,7 +44,7 @@ import { count } from '../../lib/plural';
 import { ViewLoading } from '../desk-shared';
 import { useDeskContext } from '../use-desk';
 import { useDeskPlace } from '../use-desk-place';
-import { FoundryTableLog } from '../../components/foundry-live';
+import { FoundryNotesRow, FoundryTableLog } from '../../components/foundry-live';
 const SessionCombat = lazy(() => import('../../components/session-combat'));
 
 // The session desk: the current session’s notes, plays, table tools and history.
@@ -217,6 +218,16 @@ export function SessionDeskView() {
                     onClick={() => {
                       setLive(true);
                       document.getElementById('main')?.scrollTo({ top: 0 });
+                      // The players can move in Foundry once the game starts here.
+                      void pauseFoundry(campaign, false).then(
+                        (paused) =>
+                          paused === false && setNotice('Foundry is unpaused for the players.'),
+                        (e: unknown) =>
+                          setNotice(
+                            'Foundry is still paused: ' +
+                              (e instanceof Error ? e.message : 'it did not answer.'),
+                          ),
+                      );
                     }}
                   >
                     <Play size={14} />
@@ -532,6 +543,15 @@ export function SessionDeskView() {
                 focus={jumped.session === session.id ? jumped.title : ''}
                 onJump={jump}
                 onRecord={() => record()}
+                foundry={
+                  <FoundryNotesRow
+                    campaign={campaign}
+                    session={session}
+                    scene={nowScene}
+                    notes={sceneNotes(session.plan, nowScene || sessionScenes(session)[0] || '')}
+                    update={update}
+                  />
+                }
               />
               {planBook ? (
                 <>
