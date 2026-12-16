@@ -44,18 +44,24 @@ const diff=(name,old,now)=>{const out=[];if(old.length!==now.length)throw new Er
 // edit with neither its anchor nor its replacement, so each edit also counts as applied once the current wording of its lines is there.
 // A cut that shortens a line can leave a replacement (or current wording) that the older text already contains, which would count the
 // edit as applied too early, so such an edit takes in a neighbouring line on each side (up to three times) until neither is found there.
+// Where the newest revision rewords such lines again, a table on the revision before it has neither: the longest wording both
+// of those share, and no text up to this edit had, stands for the lines instead.
+const settled=(texts,k,a,b,fin)=>{const last=texts[texts.length-1],prev=texts[texts.length-2];if(k>=texts.length-2||prev.slice(a,b).join('\n')===fin)return fin;
+ const seen=texts.slice(0,k+1).map(t=>t.join('\n')),whole=[last,prev].map(t=>t.join('\n')),out=[];
+ for(let i=a;i<b;i++){const x=prev[i],y=last[i];let p=0,q=0;while(p<x.length&&x[p]===y[p])p++;while(q<x.length-p&&q<y.length-p&&x[x.length-1-q]===y[y.length-1-q])q++;out.push(x.slice(0,p),x.slice(x.length-q))}
+ return out.filter(t=>t.length>=20&&whole.every(w=>w.includes(t))&&!seen.some(w=>w.includes(t))).sort((x,y)=>y.length-x.length)[0]||fin};
 const chainEdits=(name,texts,gap=0)=>{const last=texts[texts.length-1];return texts.slice(1).flatMap((now,k)=>{const old=texts[k],seen=texts.slice(0,k+1).map(t=>t.join('\n'));
  const early=(a,b)=>{const o=old.slice(a,b).join('\n'),r=now.slice(a,b).join('\n'),f=last.slice(a,b).join('\n');return seen.some(t=>t.includes(r)||(f!==o&&f!==r&&t.includes(f)))};
  let rs=diff(name,old,now).map(({at,end})=>[at,end]).reduce((m,r)=>{const p=m[m.length-1];if(p&&r[0]-p[1]<=gap)p[1]=r[1];else m.push(r);return m},[]);
  for(let n=0;n<3;n++)rs=rs.map(([a,b])=>early(a,b)?[Math.max(0,a-1),Math.min(old.length,b+1)]:[a,b]).reduce((m,r)=>{const p=m[m.length-1];if(p&&r[0]<=p[1])p[1]=Math.max(p[1],r[1]);else m.push(r);return m},[]);
- return rs.map(([a,b])=>{const find=old.slice(a,b).join('\n'),replace=now.slice(a,b).join('\n'),fin=last.slice(a,b).join('\n');if(early(a,b))throw new Error(name+' line '+(a+1)+' still reads as applied');if(old.join('\n').split(find).length!==2)throw new Error(name+' line '+(a+1)+' is not unique');return {find,replace,...(fin!==replace?{unless:fin}:{}),guide:true}})})};
+ return rs.map(([a,b])=>{const find=old.slice(a,b).join('\n'),replace=now.slice(a,b).join('\n'),fin=last.slice(a,b).join('\n');if(early(a,b))throw new Error(name+' line '+(a+1)+' still reads as applied');if(old.join('\n').split(find).length!==2)throw new Error(name+' line '+(a+1)+' is not unique');return {find,replace,...(fin!==replace?{unless:settled(texts,k,a,b,fin)}:{}),guide:true}})})};
 const versions=(file,list)=>list.map(v=>read(file.replace('.md',v?'-'+v+'.md':'.md')).split('\n'));
 // Revision 7.7 rewords one line of Session 3 (Quill's Influence DC follows the 2024 rule), so its 7.5 to 7.6 text is kept as guide-s3-7.6.md.
-// Revision 7.27 freezes a guide's 7.24-7.26 text as guide-sN-7.26.md (or table-card-sN-7.26.md) before rewording it; late() adds it to the chain. Revision 7.28 does the same with the 7.27 text (guide-sN-7.27.md), 7.29 with 7.28, 7.30 with 7.29, 7.31 with 7.30, 7.32 with 7.31, 7.33 with 7.32 and 7.35 with the 7.32-7.34 text (guide-sN-7.34.md).
+// Revision 7.27 freezes a guide's 7.24-7.26 text as guide-sN-7.26.md (or table-card-sN-7.26.md) before rewording it; late() adds it to the chain. Revision 7.28 does the same with the 7.27 text (guide-sN-7.27.md), 7.29 with 7.28, 7.30 with 7.29, 7.31 with 7.30, 7.32 with 7.31, 7.33 with 7.32, 7.35 with the 7.32-7.34 text (guide-sN-7.34.md) and 7.36 with 7.35.
 // Revision 7.32: the Session 1-3 guides change in many places, so their edits take in changes up to GAP unchanged lines apart (one edit each)
-// to stay within 80 edits a session. The lines between are the same before and after, so every revision still updates.
+// to stay within the edits a session takes (120, 80 before 1.51.33). The lines between are the same before and after, so every revision still updates.
 const GAP=2;
-const late=(file,list)=>[...list.slice(0,-1),...['7.26','7.27','7.28','7.29','7.30','7.31','7.32','7.34'].filter(v=>fs.existsSync(path.join(__dirname,file+'-'+v+'.md'))),''];
+const late=(file,list)=>[...list.slice(0,-1),...['7.26','7.27','7.28','7.29','7.30','7.31','7.32','7.34','7.35'].filter(v=>fs.existsSync(path.join(__dirname,file+'-'+v+'.md'))),''];
 const links=n=>chainEdits('guide-s'+n,versions('guide-s'+n+'.md',late('guide-s'+n,n===3?['7.1','7.2','7.3','7.4','7.6','7.16','']:n===1?['7.1','7.2','7.3','7.4','7.10','7.16','7.17','']:guideVersions)),n<=3?GAP:0);
 const s1Guide=guide(1,`**Session 1 end:** The Hushmen raid Ila's house that night, or the party hears the Drowned Choir for the first time. Either way, end on the question: "Who was singing?"`);
 const s2Guide=guide(2,`**Session 2 end:** End on the question: "Who was on the ferry?" Mother Sallow's ledger is missing a page, which opens Session 3.`);

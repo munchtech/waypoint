@@ -239,6 +239,26 @@ export function soundFits(name: string, notes: string) {
   );
 }
 
+// The sound a `sound:<name>` link in the notes plays: its name in lower case with dashes ("sound:heart-hum").
+const soundSlug = (name: string) =>
+  name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+export const soundNamed = (sounds: readonly FoundrySound[], name: string) =>
+  sounds.find((x) => soundSlug(x.name) === soundSlug(name));
+// Plays a sound for everyone in Foundry, found by its name in the world's playlists; with stop, stops it.
+export async function playNamedSound(pairing: string, name: string, stop = false) {
+  const [r] = await foundryDo(pairing, [{ type: 'sounds' }]);
+  const snd = soundNamed(Array.isArray(r.sounds) ? (r.sounds as FoundrySound[]) : [], name);
+  if (!snd) throw Error('Foundry has no sound called ' + name + '.');
+  const toggle = { type: 'playsound', playlist: snd.playlist, id: snd.id };
+  // The command turns a sound on or off, so one Foundry still lists as playing is turned off before it plays again.
+  if (snd.playing) await foundryDo(pairing, [toggle]);
+  if (stop) return;
+  await foundryDo(pairing, [toggle]);
+}
+
 type SyncReply = {
   offline?: boolean;
   need?: string[];

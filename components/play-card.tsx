@@ -1,6 +1,5 @@
 'use client';
 import {
-  Zap,
   Check,
   ChevronRight,
   GitBranch,
@@ -12,7 +11,10 @@ import {
   ArrowRight,
   Scale,
 } from 'lucide-react';
+import { useEffect, useEffectEvent } from 'react';
 import InlineMarks from './inline-marks';
+import { useCampaignLinks } from './campaign-links';
+import { playFights, sessionEncounters } from '../lib/combat';
 import { plainPreview } from '../lib/plain-text';
 import {
   blockers,
@@ -61,7 +63,8 @@ function TollWeight({ pb }: { pb: Playbook }) {
 }
 
 // One prepared play: what to say, what to do, the 2024 rules involved, and what it changes now and later.
-// `onQuick` records the play at once (its world changes and a chronicle line) without the review dialog.
+// "The party did this" records it at once (`onQuick`: its world changes and a chronicle line); "Review first" opens the
+// dialog that shows its changes (`onPlayed`). A play that names a fight has a button that opens the fight.
 export default function PlayCard({
   play,
   pb,
@@ -84,7 +87,17 @@ export default function PlayCard({
   onAdapt?: () => void;
 }) {
   const Icon = icons[play.style],
-    blocked = pb ? blockers(pb, play.when) : [];
+    blocked = pb ? blockers(pb, play.when) : [],
+    links = useCampaignLinks(),
+    home = open
+      ? links?.campaign?.sessions.find((s) => s.branches.some((b) => b.id === play.id))
+      : undefined,
+    fights = links?.onFight && home ? playFights(play, sessionEncounters(pb, home.id), pb) : [],
+    quick = !!onQuick && !blocked.length;
+  const opened = useEffectEvent(() => links?.onPlayOpen?.(play.id));
+  useEffect(() => {
+    if (open) opened();
+  }, [open, play.id]);
   return (
     <article
       className={'branch play-card ' + (open ? 'open ' : '') + (blocked.length ? 'blocked' : '')}
@@ -159,6 +172,22 @@ export default function PlayCard({
               </p>
             </div>
           </div>
+          {fights.length > 0 && (
+            <div className="play-fights">
+              {fights.map((f) => (
+                <button
+                  key={f.id}
+                  type="button"
+                  className="button primary"
+                  title="Opens it in the Combat tab, ready to run"
+                  onClick={() => links!.onFight!(f.id, play.id)}
+                >
+                  <Swords size={15} />
+                  Run this fight: {f.title}
+                </button>
+              ))}
+            </div>
+          )}
           {play.rules && (
             <p className="play-rules">
               <Scale size={14} />
@@ -193,22 +222,37 @@ export default function PlayCard({
                   Adapt response
                 </button>
               )}
-              {onQuick && (
-                <button
-                  className="button small quick-record"
-                  title="Record it now: apply its world changes and add a chronicle line, no review"
-                  onClick={() => onQuick(play)}
-                >
-                  <Zap size={14} />
-                  Quick record
+              {quick && !recorded ? (
+                <>
+                  <button
+                    className="text-button review-first"
+                    title="See its world changes and choose which to keep before you record it"
+                    onClick={() => onPlayed(play)}
+                  >
+                    Review first
+                  </button>
+                  <button
+                    className="button small primary quick-record"
+                    onClick={() => onQuick(play)}
+                  >
+                    <Check size={14} />
+                    The party did this
+                  </button>
+                </>
+              ) : (
+                <button className="button small" onClick={() => onPlayed(play)}>
+                  <Check size={14} />
+                  {recorded ? 'Add another outcome' : 'The party did this'}
                 </button>
               )}
-              <button className="button small" onClick={() => onPlayed(play)}>
-                <Check size={14} />
-                {recorded ? 'Add another outcome' : 'The party did this'}
-              </button>
             </span>
           </div>
+          {quick && !recorded && (
+            <p className="tiny muted play-record-hint">
+              Press The party did this as soon as it happens. It records the play and its changes,
+              for your wrap-up and next session’s recap.
+            </p>
+          )}
         </div>
       )}
     </article>

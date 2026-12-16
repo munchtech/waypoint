@@ -17,10 +17,15 @@ type Links = {
   pages: WikiPage[];
   onOpen: (id: string) => void;
   onGo?: (place: GoPlace) => void;
+  // Opens an encounter in the Combat tab, ready to run; from a play's card, with the play to come back to.
+  onFight?: (encounterId: string, playId?: string) => void;
+  // Told each time a play's card opens, so one that was never recorded can be asked about later.
+  onPlayOpen?: (playId: string) => void;
   creatures?: string[];
 };
 export const CampaignLinks = createContext<Links | null>(null);
 export const useGo = () => useContext(CampaignLinks)?.onGo;
+export const useCampaignLinks = () => useContext(CampaignLinks);
 export function useCreatureOpener() {
   const links = useContext(CampaignLinks);
   return links ? (name: string) => links.onOpen('creature:' + name) : undefined;

@@ -1,7 +1,7 @@
 import { createElement, Fragment, useId, useMemo, type ReactNode } from 'react';
 import MarkdownIt from 'markdown-it';
-import { CircleHelp } from 'lucide-react';
-import { useCreatureOpener, useGo, useMentionRenderer } from './campaign-links';
+import { CircleHelp, Swords } from 'lucide-react';
+import { useCampaignLinks, useCreatureOpener, useGo, useMentionRenderer } from './campaign-links';
 import { cellCreatures } from '../lib/combat';
 type Token = ReturnType<typeof markdown.parse>[number];
 import { safeWebLink } from '../lib/safe-web-link';
@@ -10,6 +10,8 @@ import { markRollTables, type RollMeta } from '../lib/roll-tables';
 import RollableTable, { RollRow } from './roll-table';
 import AbilityScores, { ability, isAbilityHead, type Ability } from './ability-scores';
 import { withTallies } from './skill-tally';
+import SoundLink from './sound-link';
+import type { Campaign } from '../lib/campaign';
 
 // Parse Markdown, but construct React elements ourselves. Raw HTML and arbitrary
 // token attributes never enter the DOM, and images never load remote resources.
@@ -89,12 +91,15 @@ function plain(tokens: Token[]): string {
     .join('');
 }
 // A link to `play:<id>` names a prepared play. Where the page knows its plays (session notes), the link becomes a button that opens
-// the play's card in place; elsewhere (the book, the wiki) it reads as plain text.
+// the play's card in place; elsewhere (the book, the wiki) it reads as plain text. Several links can name one play, so
+// `open` is the link itself ("<id>#2", its second in the text), and only that one opens.
 export type PlayLinks = {
   open: string | null;
-  toggle: (id: string) => void;
+  toggle: (link: string) => void;
   render: (id: string) => ReactNode;
 };
+// What `fight:` and `sound:` links need: somewhere to open the fight, and the campaign whose Foundry plays the sound.
+type Live = { campaign?: Campaign; fight?: (id: string) => void };
 function render(
   tokens: Token[],
   prefix: string,
@@ -104,6 +109,7 @@ function render(
   skipMentions = false,
   go?: (place: GoPlace) => void,
   creature?: (name: string) => void,
+  at: Live = {},
 ): ReactNode[] {
   let index = 0;
   function walk(skip = false): ReactNode[] {
@@ -116,7 +122,7 @@ function render(
         token.nesting === 1
           ? walk(skip || token.type === 'link_open' || token.type === 'heading_open')
           : token.children
-            ? render(token.children, prefix, mention, seen, plays, skip, go, creature)
+            ? render(token.children, prefix, mention, seen, plays, skip, go, creature, at)
             : [];
       if (token.hidden) {
         nodes.push(<Fragment key={key}>{children}</Fragment>);
@@ -181,7 +187,8 @@ function render(
       }
       if (token.type === 'link_open' && String(token.attrGet('href') || '').startsWith('play:')) {
         const id = String(token.attrGet('href')).slice(5),
-          open = plays?.open === id;
+          link = id + '#' + ((token.meta as { nth?: number } | null)?.nth || 1),
+          open = plays?.open === link;
         nodes.push(
           plays ? (
             <Fragment key={key}>
@@ -189,12 +196,44 @@ function render(
                 type="button"
                 className={'play-link' + (open ? ' open' : '')}
                 aria-expanded={open}
-                onClick={() => plays.toggle(id)}
+                onClick={() => plays.toggle(link)}
               >
                 {children}
               </button>
               {open && plays.render(id)}
             </Fragment>
+          ) : (
+            <Fragment key={key}>{children}</Fragment>
+          ),
+        );
+        continue;
+      }
+      // `fight:<encounter id>` opens the fight in Combat, ready to run; `sound:<name>` plays a sound in Foundry.
+      if (
+        token.type === 'link_open' &&
+        /^(fight|sound):/.test(String(token.attrGet('href') || ''))
+      ) {
+        const href = String(token.attrGet('href')),
+          what = href.slice(href.indexOf(':') + 1);
+        nodes.push(
+          href.startsWith('sound:') ? (
+            at.campaign ? (
+              <SoundLink key={key} campaign={at.campaign} name={what}>
+                {children}
+              </SoundLink>
+            ) : (
+              <Fragment key={key}>{children}</Fragment>
+            )
+          ) : at.fight ? (
+            <button
+              type="button"
+              key={key}
+              className="fight-link"
+              title="Opens it in the Combat tab, ready to run"
+              onClick={() => at.fight!(what)}
+            >
+              <Swords size={13} aria-hidden="true" /> {children}
+            </button>
           ) : (
             <Fragment key={key}>{children}</Fragment>
           ),
@@ -338,7 +377,8 @@ export default function BookText({
   const prefix = useId() + '-';
   const mention = useMentionRenderer(excludePageId, linkEvery),
     go = useGo(),
-    creature = useCreatureOpener();
+    creature = useCreatureOpener(),
+    links = useCampaignLinks();
   const tokens = useMemo(() => {
     const tokens = markdown.parse(text, {}),
       counts = new Map<string, number>();
@@ -350,6 +390,7 @@ export default function BookText({
         tokens[i].attrSet('id', prefix + name + (count ? '-' + count : ''));
       }
     // Table columns: a "Stat block" column's cells link their creatures, and the headings in `headNotes` get a "?".
+    const named = new Map<string, number>();
     let columns: string[] = [],
       column = 0,
       table = -1,
@@ -383,6 +424,14 @@ export default function BookText({
         column++;
       }
       const kids = token.type === 'inline' ? token.children || [] : [];
+      // Which of the text's links to a play each one is.
+      for (const kid of kids) {
+        const href = kid.type === 'link_open' ? String(kid.attrGet('href') || '') : '';
+        if (!href.startsWith('play:')) continue;
+        const nth = (named.get(href) || 0) + 1;
+        named.set(href, nth);
+        kid.meta = { nth };
+      }
       for (let j = 0; j + 3 < kids.length; j++)
         if (
           kids[j].type === 'strong_open' &&
@@ -397,7 +446,10 @@ export default function BookText({
   }, [text, prefix]);
   return (
     <div className="book-text">
-      {render(tokens, prefix, mention, new Set(), plays, false, go, creature)}
+      {render(tokens, prefix, mention, new Set(), plays, false, go, creature, {
+        campaign: links?.campaign,
+        fight: links?.onFight,
+      })}
     </div>
   );
 }

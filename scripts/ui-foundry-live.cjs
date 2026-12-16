@@ -28,6 +28,10 @@ function fixture() {
   // One page the party knows, to show from the reader.
   const told = c.memory.pages.find((p) => p.status === 'Confirmed');
   told.visibility = 'Party knows';
+  // Notes with two scenes, for moving the table (and the players' map) and playing a sound where the notes call for it.
+  const session = c.sessions.find((x) => x.id === base.sessionId);
+  session.plan =
+    '## Running this session\n\n### Scene 1: The dock\n\nFog.\n\n### Scene 2: The quays\n\nPlay [Bell Toll](sound:bell-toll) as they land.\n';
   c.memory = {
     ...c.memory,
     playbook: { ...pack.playbook, state: pack.playbook.state || {}, log: pack.playbook.log || [] },
@@ -290,6 +294,9 @@ run(async (args) => {
 
     // An encounter runs in Foundry's combat tracker, with the party's token, and the DM steps through it.
     await click('Combat');
+    await waitFor('where to look first', async () =>
+      /Look there first\./.test(await text('.foundry-fight .fight-where')),
+    );
     await click('Run in Foundry', '.foundry-fight');
     await waitFor(
       'the fight in Foundry',
@@ -385,6 +392,46 @@ run(async (args) => {
     assert.equal(droppedToken.name, drag.name + ' 2');
     assert(W.store.Actor.get(droppedToken.actorId)?.items?.size > 0, 'With its stat block');
     W.setCanvas(null);
+
+    // Reading ahead in the notes leaves the players' map alone; Show players is what changes it.
+    await click('Notes', '.desk-main .tabs');
+    await waitFor('the scene step', async () =>
+      /No scene started yet/.test(await text('.scene-step')),
+    );
+    assert.match(await text('.scene-step button'), /Start Scene 1$/);
+    assert.equal(await s.clickSelector('.scene-step button'), 'ok');
+    await s.run(
+      "(()=>{const l=[...document.querySelectorAll('.foundry-notes-row label')].find(l=>/Foundry follows/.test(l.textContent)),i=l?.querySelector('input');if(i&&!i.checked)i.click()})()",
+    );
+    const sent = W.activated.length;
+    await waitFor('a jump to Scene 2', () =>
+      s.run(
+        "(()=>{const b=[...document.querySelectorAll('.plan-outline nav button')].find(b=>b.textContent.startsWith('Scene 2'));if(!b)return false;b.click();return true})()",
+      ),
+    );
+    await waitFor('the note that the map has not changed', async () =>
+      /Show players Scene 2Reading only\. The players’ map hasn’t changed\./.test(
+        await text('.scene-step'),
+      ),
+    );
+    await sleep(800);
+    assert.equal(W.activated.length, sent, 'Reading ahead moves nothing in Foundry');
+    // As it stands: scrolling it into view would change the scene being read.
+    if (out) await s.shot(path.join(out, 'scene-step.png'));
+    assert.match(await text('.scene-step button'), /Show players Scene 2$/);
+    assert.equal(await s.clickSelector('.scene-step button'), 'ok');
+    await waitFor('Scene 2 on the players’ map', () => W.activated.length > sent);
+    assert.match(await text('.scene-step-now'), /^Scene 2/);
+    // A sound named in the notes plays in Foundry from its button, and stops from it.
+    const effects = await W.CONFIG.Playlist.documentClass.create({ name: 'Effects', mode: -1 });
+    const [toll] = await effects.createEmbeddedDocuments('PlaylistSound', [
+      { name: 'Bell Toll', path: 'bell.ogg', volume: 1 },
+    ]);
+    await click('Bell Toll', '.plan-guide');
+    await waitFor('the sound', () => toll.playing);
+    await waitFor('its stop button', async () => /Stop Bell Toll/.test(await text('.sound-link')));
+    await click('Stop Bell Toll', '.plan-guide');
+    await waitFor('the sound to stop', () => !toll.playing);
 
     // A handout and a map shown to the players.
     assert.equal(await doStep(s, ['nav', 'Player handouts']), 'ok');

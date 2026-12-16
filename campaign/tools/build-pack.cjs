@@ -1,4 +1,4 @@
-// Assembles the Seventh Bell update pack (revision 7.35) from the authored files and checks every edit anchor against the live campaign.
+// Assembles the Seventh Bell update pack (revision 7.36) from the authored files and checks every edit anchor against the live campaign.
 // node tools/build-pack.cjs  →  waypoint/desktop/data/packs/seventh-bell-v7.json and outputs/The-Seventh-Bell-v7.waypoint-pack.json
 const fs = require('fs'),
   path = require('path');
@@ -179,7 +179,7 @@ for (const b of briefs)
 // Waypoint's update-pack limits (lib/update-pack.ts, lib/playbook-schema.ts).
 for (const s of sessions) {
   if ((s.plays || []).length > 60) warn('session ' + s.id + ' has ' + s.plays.length + ' plays; Waypoint accepts 60');
-  if ((s.edits || []).length > 80) warn('session ' + s.id + ' has ' + s.edits.length + ' edits; Waypoint accepts 80');
+  if ((s.edits || []).length > 120) warn('session ' + s.id + ' has ' + s.edits.length + ' edits; Waypoint accepts 120');
 }
 for (const x of pageEdits) if (x.edits.length > 40) warn('page ' + x.id + ' has ' + x.edits.length + ' edits; Waypoint accepts 40');
 for (const p of lore.pages) if (p.body.length > 12000) warn('page ' + p.id + ' body is ' + p.body.length + ' characters; Waypoint accepts 12000');
@@ -195,20 +195,21 @@ const result = {
   kind: 'waypoint-update-pack',
   version: 1,
   id: 'seventh-bell-v7',
-  title: 'The Seventh Bell · revision 7.35',
-  summary: `Revision 7.35 of The Seventh Bell, for Waypoint 1.48. It installs over revisions 7.34 to 7, revision 6 or the original campaign, and keeps your world state, notes and the wiki entries you have sent.
+  title: 'The Seventh Bell · revision 7.36',
+  summary: `Revision 7.36 of The Seventh Bell, for Waypoint 1.51.33. It installs over revisions 7.35 to 7, revision 6 or the original campaign, and keeps your world state, notes and the wiki entries you have sent.
 
+- **Buttons in the notes (7.36).** Session 1's notes start its fights and play its sounds in Foundry.
 - **Lighter prep (7.31–7.35).** Shorter guides and cards that keep their rules and NPC voices; each guide names what to track tonight.
 - **Growth and fun (7.29, 7.30).** Growth in every session; seven items that grow in three tiers; a laugh and a toy every session; an Aftermath Bell-Fair.
 - **Core tonight (7.28).** Each guide names the plays a session can't do without; one rule per clock; a five-step arc for each character.
 - **Choices come home (7.27).** What the table chose in each act returns later; a 2024 Bastion, downtime, crafting, heirlooms, chases, heists and hazards; boss lair actions.
-- **Polish and audit (7.24 to 7.26).** If it stalls lines on every play; read-alouds and epilogues; three Very Rare items in Act V.
-- **Shapes and threads (7.23).** Skip Glassreach, or run Sessions 10 and 11 in one evening; a Shapes of the campaign page; personal threads on the Roster; Prep names who is due a beat.
+- **Polish and audit (7.24 to 7.26).** If it stalls lines on every play; read-alouds and epilogues.
+- **Shapes and threads (7.23).** Skip Glassreach, or run Sessions 10 and 11 in one evening; a Shapes of the campaign page; personal threads on the Roster.
 - **Dungeons, roads and markets (7.21 to 7.23).** Seven side dungeons and big dungeons in Sessions 8, 14 and 22; road tables, random magic, wayshrines, a peddler, puzzles and every trader's stock.
 - **Pacing, treasure and growth (7.20).** A Glassreach clock; Sessions 12 and 13 in one evening; a fight in each talking session; two Rare items each by level 9; a personal beat per character per act; Toll-marks and bell boons.
 - **Reshape and quick wins (7.18, 7.19).** Work for or reform the Court, back a claimant, open the Seam or swear to the Hush; faction clocks act at 6; Act I debts return in Sessions 22 and 23.
-- **Plain speech (7.12, 7.17).** Guides, plays, wiki and handouts say each thing once, plainly; each NPC page gains a first look and lines to say.
-- **Pop-outs (7.16).** Wiki pages for the bells, the endings, the campaign's words and seventeen people; names in plans open their pages.
+- **Plain speech (7.12, 7.17).** Guides, plays, wiki and handouts say each thing once; each NPC page gains a first look and lines to say.
+- **Pop-outs (7.16).** Wiki pages for the bells, the endings and seventeen people; names in plans open their pages.
 - **Run Acts II to V from the page (7.9 to 7.15).** Sessions 4 to 30 gain the full new-DM guide and table card; their plans match the play cards.
 - **Silly and serious (7.8).** **Bring it back** lines for jokes that run on, **Where to break**, recaps that name what was lost, session zero's **Silly and serious**, and an **Epilogue round**.
 - **Know who is in the room (7.7).** **Key people tonight**, **Places at a glance**, a rumour table and **Table jobs**.
@@ -233,7 +234,7 @@ Your notes, chronicle and any world state you have recorded are kept. Replaced w
   playbook: {
     id: 'seventh-bell',
     title: 'The Seventh Bell playbook',
-    version: '7.35',
+    version: '7.36',
     flags,
     anytime,
     encounters,

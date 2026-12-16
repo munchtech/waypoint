@@ -12,7 +12,7 @@ import { memoryOf } from '../lib/memory';
 import { pageName } from '../lib/page-name';
 import { appFetch } from '../lib/transport';
 import { BookOpen, Sparkles, ArrowUpRight, Check, Download, Upload, Copy } from 'lucide-react';
-import { uid } from '../lib/campaign';
+import { uid, type Branch } from '../lib/campaign';
 import { trackerName, trackerStatus } from '../lib/trackers';
 import { count } from '../lib/plural';
 import { ViewLoading } from './desk-shared';
@@ -77,6 +77,7 @@ export function DialogBody() {
     createCampaign,
     manualCampaign,
     record,
+    quickRecord,
     saveOutcome,
     exportData,
     memory,
@@ -443,6 +444,7 @@ export function DialogBody() {
           recording={recordingActive}
           update={update}
           onRecord={() => record()}
+          onRecordPlay={(p) => quickRecord(p as Branch)}
           onPlan={() => {
             setModal('');
             setView('Next session');

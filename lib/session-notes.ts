@@ -192,6 +192,10 @@ export function fightSections(fights: string) {
 export function fightNotes(fights: string, title: string) {
   const { intro, fights: each } = fightSections(fights);
   if (!each.length) return fights;
+  const hit = fightNamed(each, title);
+  return hit ? [intro, hit.text].filter(Boolean).join('\n\n') : '';
+}
+function fightNamed<T extends { name: string }>(each: T[], title: string) {
   const plain = (s: string) =>
     s
       .toLowerCase()
@@ -200,11 +204,37 @@ export function fightNotes(fights: string, title: string) {
       .replace(/[^\p{L}\p{N}' ]/gu, '')
       .trim();
   const want = plain(title);
-  const hit = each.find((f) => {
+  return each.find((f) => {
     const name = plain(f.name);
     return name && (want.startsWith(name) || name.startsWith(want));
   });
-  return hit ? [intro, hit.text].filter(Boolean).join('\n\n') : '';
+}
+// The guide with a way to start each fight (`fight:<id>`, opened in Combat): on the first line of the fight's own notes,
+// and above them all for the fights its notes don't name.
+export function withFightLinks(
+  guide: string,
+  encounters: readonly { id: string; title: string }[],
+) {
+  const section = fightPlan(guide),
+    each = fightSections(section).fights;
+  let out = section;
+  for (const f of each) {
+    const its = encounters.filter((e) => fightNamed(each, e.title) === f);
+    if (!its.length) continue;
+    const links = its
+      .map((e) => `[${its.length > 1 ? 'Run ' + e.title : 'Run this fight'}](fight:${e.id})`)
+      .join(' ');
+    const first = f.text.split('\n')[0];
+    out = out.replace(f.text, () => first + ' ' + links + f.text.slice(first.length));
+  }
+  const rest = section ? encounters.filter((e) => !fightNamed(each, e.title)) : [];
+  if (rest.length)
+    out =
+      (each.length ? '**More fights:** ' : '**Run a fight:** ') +
+      rest.map((e) => `[${e.title}](fight:${e.id})`).join(' ') +
+      '\n\n' +
+      out;
+  return out === section ? guide : guide.replace(section, () => out);
 }
 // Under the guide's "Running the fights" heading, the night's stat blocks by name, so each one opens from there.
 export function withFightRoster(guide: string, names: string[]): string {

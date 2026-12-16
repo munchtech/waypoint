@@ -1,4 +1,4 @@
-import type { Playbook, Encounter } from './playbook';
+import { isPossible, type Playbook, type Encounter, type Play } from './playbook';
 import type { WikiPage } from './memory';
 import { isHomebrew, type Bestiary } from './homebrew';
 
@@ -21,6 +21,30 @@ const inOrder = (want: string[], words: string[]) => {
   for (const w of words) if (w === want[at]) at++;
   return at === want.length;
 };
+// The fights a prepared play runs: the encounters its rules or response name ("Encounter: Quill's patrol."). Where it says
+// "Encounter:" or points at the fight card, the name may be short ("The night raid" for The night raid on the Harrow
+// house). Of several versions of one fight, the ones the world state allows.
+export function playFights(
+  play: Pick<Play, 'rules' | 'response'>,
+  encounters: readonly Encounter[],
+  pb?: Playbook,
+) {
+  const bare = (title: string) => normalized(title).replace(/^(the|a) /, ''),
+    has = (text: string, name: string) => !!name && (' ' + text + ' ').includes(' ' + name + ' '),
+    said = [play.rules, play.response].filter(Boolean).join(' '),
+    text = normalized(said);
+  let hits = encounters.filter((e) => has(text, bare(e.title)));
+  if (!hits.length) {
+    const named = [...said.matchAll(/\bencounters?:([^.;]*)/gi)].map((m) => m[1]).join(' '),
+      where = normalized(/\bfight card\b/i.test(said) ? said : named);
+    if (where)
+      hits = encounters.filter((e) =>
+        has(where, bare(e.title.split(/\s+(?:at|on|in|of|during)\s|\s*\(/)[0])),
+      );
+  }
+  const open = hits.filter((e) => isPossible(pb, e));
+  return (open.length ? open : hits).slice(0, 3);
+}
 // The campaign's stat block a name points to: its exact name first, then (when only one block fits) the name without its
 // bracket or its epithet ("The Glass Sexton", "Keeper of the Seventh"), then a shortened name ("Captain Rook" for
 // Captain Dessa Rook). A one-word name only ever matches exactly, so "Mage" stays the library's Mage. A homebrew copy

@@ -6,7 +6,14 @@ import assert from 'node:assert/strict';
 import { PackFolders } from '../desktop/packs';
 import { validateCampaign, demo, sessionLabel, type Campaign } from '../lib/campaign';
 import { exampleCampaign } from '../lib/example-campaign';
-import { cellCreatures, creatureByName, pageCreatures, statLine } from '../lib/combat';
+import {
+  cellCreatures,
+  creatureByName,
+  pageCreatures,
+  playFights,
+  sessionEncounters,
+  statLine,
+} from '../lib/combat';
 import { markerKinds, memoryOf, wikiPage } from '../lib/memory';
 import {
   applyStanding,
@@ -118,8 +125,10 @@ import {
   ruleUses,
   tableCard,
   timeline,
+  withFightLinks,
   withFightRoster,
 } from '../lib/session-notes';
+import { corePlays, missedPlays } from '../lib/opened-plays';
 import { carryOver, lastWeLeftOff, recapEmpty, recapText } from '../lib/recap';
 import { influenceDc, intelligenceOf } from '../lib/influence';
 import { trackerStatus } from '../lib/trackers';
@@ -151,7 +160,7 @@ import {
   rulesActorFolder,
 } from '../lib/foundry-export';
 import { creatureSheet, dnd5eActor } from '../lib/foundry-actor';
-import { fightCommand, soundFits, syncRefusal } from '../lib/foundry-live';
+import { fightCommand, soundFits, soundNamed, syncRefusal } from '../lib/foundry-live';
 import { findTallies } from '../components/skill-tally';
 import {
   ambienceWords,
@@ -389,7 +398,7 @@ if (backup) {
       );
       const next = applyUpdate(c, pack, new Set(plan.map((p) => p.id)));
       const pb7 = memoryOf(next).playbook!;
-      assert.equal(pb7.version, '7.35');
+      assert.equal(pb7.version, '7.36');
       // The cold open carries its Ferry-folk step, and Session 1's plays name each scene once.
       const s1 = next.sessions.find((x) => x.id === 'sb-ce895de5912506a9')!;
       const rescue = s1.branches.find((b) => b.id === 'p727-act1-s01-man-overboard')!;
@@ -575,7 +584,7 @@ if (backup) {
       );
     const next = applyUpdate(c, pack, new Set(ready));
     const pb71 = memoryOf(next).playbook!;
-    assert.equal(pb71.version, '7.35');
+    assert.equal(pb71.version, '7.36');
     assert.equal(stateOf(pb71).quill, 'bribed');
     assert.equal(pb71.log.length, log);
     assert.equal(sentEntries(next).length, sent);
@@ -5515,6 +5524,66 @@ test('a skill challenge in the notes gets a tally, and the scene’s notes pick 
     ['Bell Toll', 'Rain loop', 'Thunder', 'The Dock'].map((n) => soundFits(n, notes)),
     [true, true, false, true],
   );
+});
+
+test('every fight can be started from its session’s notes, and a play that runs one names it', () => {
+  const pb = memoryOf(installed).playbook!;
+  for (const s of installed.sessions) {
+    const fights = sessionEncounters(pb, s.id),
+      guide = withFightLinks(planParts(s.plan).guide, fights),
+      linked = [...guide.matchAll(/\]\(fight:([^)]+)\)/g)].map((m) => m[1]);
+    assert.deepEqual(
+      fights.map((e) => e.id).filter((id) => !linked.includes(id)),
+      [],
+      s.title + ' has a fight its notes can’t start',
+    );
+    assert.deepEqual(
+      linked.filter((id) => !fights.some((e) => e.id === id)),
+      [],
+      s.title + ' links a fight it doesn’t have',
+    );
+  }
+  const one = installed.sessions[0],
+    fights = sessionEncounters(pb, one.id),
+    of = (id: string) =>
+      playFights(one.branches.find((b) => b.id === id)!, fights, pb).map((e) => e.id);
+  assert.deepEqual(of('s01-attack-quill'), ['enc-s01-quill-patrol']);
+  assert.deepEqual(of('s01-defend-the-raid'), ['enc-s01-night-raid']);
+  assert.deepEqual(of('s01-kind-to-ila'), []);
+  assert(fights.find((e) => e.id === 'enc-s01-night-raid')!.where);
+});
+
+test('leaving a scene asks about its opened and core plays that were never recorded', () => {
+  const one = installed.sessions[0],
+    core = corePlays(one.plan),
+    dock = one.branches.find((b) => b.id === 's01-kind-to-ila')!,
+    ids = (opened: string[], scene = '', c: Campaign = installed) =>
+      missedPlays(c, one, opened, scene).map((p) => p.id);
+  assert(core.includes(dock.id));
+  assert(ids([], dock.scene).includes(dock.id));
+  assert(
+    ids([], dock.scene).every((id) => one.branches.find((b) => b.id === id)!.scene === dock.scene),
+  );
+  // The cards opened tonight come first, a link to nothing is ignored, and what is recorded isn't asked about.
+  const rude = one.branches.find((b) => b.id === 's01-rude-to-ila')!;
+  assert.equal(ids(['gone', rude.id], rude.scene)[0], rude.id);
+  const recorded = {
+    ...installed,
+    events: [{ ...installed.events[0], id: 'e1', branchId: dock.id }],
+  } as Campaign;
+  assert(!ids([dock.id], dock.scene, recorded).includes(dock.id));
+  // One the DM said didn't happen isn't asked about again.
+  assert(!ids(['-' + dock.id], dock.scene).includes(dock.id));
+});
+
+test('a sound link finds Foundry’s sound by its name', () => {
+  const sounds = [
+    { name: 'Heart Hum', id: 'a' },
+    { name: 'Door Creak', id: 'b' },
+  ].map((x) => ({ ...x, playlist: 'p', list: 'Effects', board: false, playing: false }));
+  assert.equal(soundNamed(sounds, 'heart-hum')?.id, 'a');
+  assert.equal(soundNamed(sounds, 'Door Creak')?.id, 'b');
+  assert.equal(soundNamed(sounds, 'heart'), undefined);
 });
 
 test('the setup checklist ticks off what a new campaign already has', () => {

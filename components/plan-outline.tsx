@@ -1,8 +1,8 @@
 'use client';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { ListTree } from 'lucide-react';
 import { guideSections } from '../lib/session-notes';
-import { guideHeadings } from '../lib/plan-jump';
+import { useReadingSection } from './use-reading-section';
 
 // The session guide's sections beside the notes: always in view, the one you're reading marked, one click to each.
 const openKey = 'waypoint-outline-open';
@@ -20,40 +20,17 @@ const shortTitle = (title: string) =>
   );
 export default function PlanOutline({
   plan,
+  jumped,
   onJump,
 }: {
   plan: string;
+  // The section last jumped to.
+  jumped: string;
   onJump: (title: string) => void;
 }) {
   const sections = useMemo(() => guideSections(plan), [plan]),
-    [reading, setReading] = useState(''),
+    reading = useReadingSection(sections, jumped),
     [open, setOpen] = useState(wasOpen);
-  useEffect(() => {
-    let frame = 0;
-    const read = () => {
-      frame = 0;
-      let at = '';
-      for (const h of guideHeadings()) {
-        // Just below where a jump leaves a heading.
-        if (h.getBoundingClientRect().top > parseFloat(getComputedStyle(h).scrollMarginTop) + 25)
-          break;
-        const title = h.textContent?.trim() || '';
-        if (sections.includes(title)) at = title;
-      }
-      setReading(at);
-    };
-    const queue = () => {
-      frame ||= requestAnimationFrame(read);
-    };
-    queue();
-    window.addEventListener('scroll', queue, { passive: true });
-    window.addEventListener('resize', queue);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', queue);
-      window.removeEventListener('resize', queue);
-    };
-  }, [sections]);
   if (sections.length < 2) return null;
   return (
     <details

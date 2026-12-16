@@ -71,6 +71,7 @@ Must parse as strict JSON (no comments, no trailing commas). Use straight double
   "creatures": [{"name":"Hushman Tobias Quill","statblock":"sb_hushman","base":"Tough","cr":"1/2","count":1},{"name":"Hushman","statblock":"sb_hushman","base":"Tough","cr":"1/2","count":1}],
   "tactics": "How they fight, what they want (arrest, not kill).",
   "exit": "How it ends without a kill: retreat, surrender, a bargain, an objective.",
+  "where": "Optional: the spot on its map where the fight starts. The DM looks there in Foundry before the tokens go out.",
   "scale": "How to scale up or down for the party (add/remove which creature). Waypoint computes 2024 difficulty from the roster."
 }
 ```

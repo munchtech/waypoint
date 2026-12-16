@@ -1,4 +1,5 @@
 import QuickNavigation from '../components/quick-navigation';
+import { markOpened } from '../lib/opened-plays';
 import { CampaignLinks } from '../components/campaign-links';
 import ReferencePanel from '../components/reference-panel';
 import { Suspense, useMemo } from 'react';
@@ -104,6 +105,7 @@ function HomeScreen() {
     goBack,
     showReference,
     goTo,
+    openFight,
     toggleReference,
     openHit,
     openElsewhere,
@@ -143,7 +145,17 @@ function HomeScreen() {
     <DeskContext.Provider value={desk}>
       <FoundryKeeper campaign={campaign} session={session} setCampaigns={setCampaigns} />
       <CampaignLinks.Provider
-        value={{ campaign, pages: memory.pages, onOpen: showReference, onGo: goTo, creatures: creatureNames }}
+        value={{
+          campaign,
+          pages: memory.pages,
+          onOpen: showReference,
+          onGo: goTo,
+          onFight: openFight,
+          onPlayOpen: (id) => {
+            if (live && view === 'Session desk') markOpened(session.id, id);
+          },
+          creatures: creatureNames,
+        }}
       >
         <div className={'app ' + (live ? 'live' : '')}>
           <a

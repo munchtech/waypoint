@@ -37,7 +37,7 @@
 
 ### Scene 1: The old dock
 
-**Where and why.** The Old Shore's oldest ferry-dock, mid-morning; Ila stands at the end of it. **Cold open:** first, pilot Pim Rowe goes over the side of a pilot-boat and snags on a drowned weathervane. [The rescue](play:p727-act1-s01-man-overboard) is a short skill challenge for everyone.
+**Where and why.** The Old Shore's oldest ferry-dock, mid-morning; Ila stands at the end of it. **Cold open:** first, pilot Pim Rowe goes over the side of a pilot-boat and snags on a drowned weathervane. Play [Overboard](sound:overboard) as he goes in. [The rescue](play:p727-act1-s01-man-overboard) is a short skill challenge for everyone.
 
 > **SAY:** "The fog lifts off the Mute Mere in long grey ribbons. Forty masts stand over water so still the ships look painted on it, and just under the surface you can see rooftops, a whole drowned town, asleep. Behind you the Quays shout in a dozen languages. Ahead, past the last warehouse, the old reed-roofed ferry village leans toward the water as if none of that were happening. On the end of the oldest dock stands a thin girl in a man's ferry coat, much too big for her. She is holding a bundle of oilskin against her chest. She doesn't turn round. She says: 'Are you here for the Heart, or for the bell?'"
 
@@ -57,8 +57,8 @@
 - **[Her mother, Nessa,](play:s01-ask-ila-father)** lives far north ([the promise to find her](play:p727-act1-s01-promise-mother)). Ila may ask for a palm-up promise ([Promise you'll take it where Dad was taking it](play:p727-act1-s01-promise-ring)), and gives someone she trusts [her father's knot-cord](play:p727-act1-s01-the-knot-cord).
 
 **If they…**
-- **[…are kind](play:s01-kind-to-ila):** she unwraps the oilskin. Read the box below.
-- **[…are rude or demand the Heart:](play:s01-kind-to-ila)** she pockets it and Mother Sallow steps in: "She's a child. You can be a child too, or you can be useful." Sallow gives them one way back: find the eastern-marsh ferry that's been missing a week (that's Session 2).
+- **[…are kind](play:s01-kind-to-ila):** she unwraps the oilskin. Play [Heart Hum](sound:heart-hum) and read the box below.
+- **[…are rude or demand the Heart:](play:s01-rude-to-ila)** she pockets it and Mother Sallow steps in: "She's a child. You can be a child too, or you can be useful." Sallow gives them one way back: find the eastern-marsh ferry that's been missing a week (that's Session 2).
 - **[…try to take it:](play:s01-take-tongue)** nothing is done to Ila on-screen; the Old Shore goes cold on them until they give it back. A sleight-of-hand attempt is Dexterity (Sleight of Hand) DC 17, and a ferry-folk widow mending nets sees it anyway unless the roll beats 20.
 - **[…ask her along:](play:s01-kind-to-ila)** "Mother Sallow says I'm not allowed to be brave yet."
 - **[…walk past to the Quays:](play:s01-rude-to-ila)** run Scene 3; Ila follows them.
@@ -155,7 +155,7 @@
 - **[…bribe him:](play:s01-bribe-quill)** he pockets the gold and asks for "A name." If they refuse, he keeps the coin and says, "Then I'll remember you were generous."
 - **[…give memories of their own:](play:p727-act1-s01-quota-hearing)** the honest way out; Heroic Inspiration to each giver.
 - **[…gild the quota:](play:s01-bribe-quill)** Sela stamps stand-in motes (about 40 gp), and Quill must look away: no roll if bribed, otherwise Influence DC 15.
-- **[…attack him:](play:s01-attack-quill)** Quill steps back so neatly it looks rehearsed: "You've made yourselves a Tithe-case. I do hope you understand what that means." See the fight below.
+- **[…attack him:](play:s01-attack-quill)** Quill steps back so neatly it looks rehearsed: "You've made yourselves a Tithe-case. I do hope you understand what that means." Run the fight: [Quill's patrol](fight:enc-s01-quill-patrol).
 - **[…use magic on him:](play:any-l3-hold-suggest-charm)** every spell hums; it works, but his report names the caster.
 
 **How it ends.** Quill leaves: satisfied, suspicious, bribed, wounded, or with the Heart. Note which in Foresight (it decides tonight's raid). Go to Scene 5.
@@ -164,7 +164,7 @@
 
 **Where and why.** The same night. Either the Hushmen come back for the Heart, or the Drowned Choir sings for the first time. Run the raid only if Quill left **suspicious** or the party made themselves a **Tithe-case**. Otherwise skip straight to the song.
 
-- **[The raid.](play:s01-defend-the-raid)** The Harrow house, after midnight. A Sergeant and three Hushmen come quietly by boat to search for the Heart and Tam's papers.
+- **[The raid.](play:s01-defend-the-raid)** The Harrow house, after midnight. A Sergeant and three Hushmen come quietly by boat to search for the Heart and Tam's papers. Play [Door Creak](sound:door-creak) and read the box. If the party stands in their way, run the fight: [The night raid](fight:enc-s01-night-raid).
 
 > **SAY:** "No knock. Just the door, opening very slowly, and two grey gloves catching the lamplight. Somewhere outside, oars dip in the water without a splash."
 
@@ -217,7 +217,7 @@ Both fights are written for four level-3 characters. Foresight shows the 2024 di
 ### If you get stuck (Session 1)
 
 **Three quick moves:**
-1. **The Heart hums.** Out of nowhere, in someone's pocket or Ila's hands. Ask, "What does your character do?"
+1. **The Heart hums.** Play [Heart Hum](sound:heart-hum). Out of nowhere, in someone's pocket or Ila's hands. Ask, "What does your character do?"
 2. **Someone knocks.** Ila, a ferry-folk neighbour with news, Venn's messenger with a polite note, or a grey glove on the door.
 3. **Ask a player a question.** "What did you lose, that you'd want back?" "Who does Ila remind you of?" Then let them act on the answer.
 

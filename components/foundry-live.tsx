@@ -986,7 +986,7 @@ export function FoundrySceneMap({
           ))}
         </select>
       )}
-      <label title="When the scene changes here, Foundry shows its map to every player">
+      <label title="When you move the table to a scene (Show players, here or in Paths), Foundry shows its map to every player. Reading or jumping around the notes never moves it.">
         <input
           type="checkbox"
           checked={!!f.follow}
@@ -1214,11 +1214,14 @@ export function FoundryFight({
   campaign,
   fight: fightId,
   title,
+  where,
   creatures,
 }: {
   campaign: Campaign;
   fight: string;
   title: string;
+  // Where on its map the fight starts, so the DM looks there before the tokens land.
+  where?: string;
   creatures: EncounterCreature[];
 }) {
   const { live, pairing, online } = useFoundryWorld(campaign);
@@ -1233,7 +1236,7 @@ export function FoundryFight({
     list.length < 2
       ? list.join('')
       : list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1];
-  // Runs a step in Foundry; what it says when it is done (or why it failed) shows under the fight.
+  // Runs a step in Foundry; what it says when it is done (or why it failed) shows right under the buttons.
   const act = (fn: () => Promise<string | void>) => {
     setBusy(true);
     setSaid('');
@@ -1355,13 +1358,18 @@ export function FoundryFight({
       )}
     </>
   );
+  const message = (
+    <p className={'fight-said' + (said ? '' : ' empty')} role="status">
+      {said}
+    </p>
+  );
   return (
     <section className="paper foundry-fight" aria-label={'Foundry fight: ' + title}>
       {fight?.active ? (
         <>
           <div className="foundry-fight-head">
             <strong>
-              <Swords size={15} /> In Foundry · round {fight.round || 0}
+              <Swords size={15} /> {title} in Foundry · round {fight.round || 0}
             </strong>
             <button
               className="icon-button"
@@ -1383,6 +1391,7 @@ export function FoundryFight({
             </button>
             {followUps}
           </div>
+          {message}
           <ol className="foundry-turns">
             {fight.combatants.map((c) => (
               <li
@@ -1424,30 +1433,38 @@ export function FoundryFight({
           </ol>
         </>
       ) : (
-        <div className="book-actions">
-          <button className="button" disabled={busy || !creatures.length} onClick={() => start()}>
-            <Swords size={15} /> {busy ? 'Setting up…' : 'Run in Foundry'}
-          </button>
-          <button
-            className="button"
-            disabled={busy || !creatures.length}
-            onClick={() => start(true)}
-          >
-            <MapPin size={15} /> Tokens to the map
-          </button>
-          {followUps}
-          <span className="muted">
-            Tokens to the map puts {title}’s creatures, hidden, side by side where you are looking
-            in Foundry, for you to drag into place and reveal. Run in Foundry starts the fight with
-            them (or puts them out if you haven’t) and the party’s tokens on that map; round 1
-            starts once everyone has rolled. Or drag one creature’s name onto the Foundry map.
-          </span>
-        </div>
-      )}
-      {said && (
-        <p className="muted tiny" role="status">
-          {said}
-        </p>
+        <>
+          <strong className="fight-name">
+            <Swords size={15} aria-hidden="true" /> Run {title} in Foundry
+          </strong>
+          <p className="fight-where">
+            <MapPin size={15} aria-hidden="true" />
+            <span>
+              <strong>Look there first.</strong> In Foundry, move your view to{' '}
+              {where || 'the spot where this fight starts'}. The tokens land where you are looking.
+            </span>
+          </p>
+          <div className="book-actions">
+            <button
+              className="button"
+              disabled={busy || !creatures.length}
+              onClick={() => start(true)}
+            >
+              <MapPin size={15} /> Tokens to the map
+            </button>
+            <button className="button" disabled={busy || !creatures.length} onClick={() => start()}>
+              <Swords size={15} /> {busy ? 'Setting up…' : 'Run in Foundry'}
+            </button>
+            {followUps}
+          </div>
+          {message}
+          <p className="muted tiny">
+            Tokens to the map puts {title}’s creatures out hidden, side by side, for you to drag
+            into place and reveal. Run in Foundry starts the fight with them (or puts them out if
+            you haven’t) and the party’s tokens on that map; round 1 starts once everyone has
+            rolled. Or drag one creature’s name onto the Foundry map.
+          </p>
+        </>
       )}
     </section>
   );

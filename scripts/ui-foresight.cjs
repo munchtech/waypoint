@@ -238,7 +238,7 @@ run(async (args) => {
   await s.clickSelector('.book-text .quick-record');
   await s.settle(600);
   check(
-    'Quick record adds a chronicle line without a dialog',
+    'The party did this adds a chronicle line without a dialog',
     s.state.snapshot.campaigns.find((c) => c.memory?.playbook).events.length === before + 1 &&
       !(await s.run(`!!document.querySelector('.modal')`)),
   );
@@ -277,6 +277,37 @@ run(async (args) => {
       landing.now.startsWith('Scene 4'),
     JSON.stringify(landing),
   );
+  // Reading ahead leaves the table where it is; the bar's button moves it.
+  check(
+    'reading ahead does not move the table',
+    /No scene started yet/.test(await text('.scene-step')),
+    await text('.scene-step'),
+  );
+  check(
+    'a button starts the scene being read',
+    /Start Scene 4$/.test(await text('.scene-step button')) &&
+      (await s.clickSelector('.scene-step button')) === 'ok',
+  );
+  await s.settle(300);
+  check(
+    'and the bar says the table is there',
+    /^Scene 4/.test(await text('.scene-step-now')) &&
+      !(await s.run("!!document.querySelector('.scene-step button')")),
+  );
+  // A fight named in the notes opens in Combat, ready to run, with the way back.
+  await s.clickSelector('.book-text .fight-link');
+  await s.settle(1200);
+  check(
+    'a fight link opens the fight in Combat, with the way back',
+    /Back to your notes/i.test(await text('.fight-from')),
+    await text('.fight-from'),
+  );
+  await s.clickText('Back to your notes');
+  await s.settle(1200);
+  await s.run(
+    "[...document.querySelectorAll('.plan-outline nav button')].find(b=>b.textContent.startsWith('Scene 4')).click()",
+  );
+  await s.settle(1800);
   // Looking something up on another tab, or another screen, comes back to the same place in the notes.
   const scene = await s.run('window.scrollY');
   await s.clickText('Combat', { within: '.desk-main .tabs' });
@@ -318,7 +349,7 @@ run(async (args) => {
       ),
   );
   check(
-    'the scene jumped to in the notes is the Now scene, first and open',
+    'the scene started from the notes is the Now scene, first and open',
     /^Scene 4/.test(
       await s.run('document.querySelector("[aria-label=\\"Current scene\\"]")?.value'),
     ) &&
@@ -332,15 +363,16 @@ run(async (args) => {
     'live-mode markers take one row',
     !!(await s.run('document.querySelector(".table-markers.compact")')),
   );
-  // Earlier steps may already have recorded a play (Quick record on the guide's first link), so count from here.
-  const logBefore = s.state.snapshot.campaigns.find((c) => c.memory?.playbook).memory.playbook.log.length;
+  // Earlier steps may already have recorded a play (the guide's first link), so count from here.
+  const logBefore = s.state.snapshot.campaigns.find((c) => c.memory?.playbook).memory.playbook.log
+    .length;
   await s.setValue('.live-lookup input', 'bribe quill');
   await s.settle(400);
   check('live lookup answers', (await text('.live-lookup')).includes('They bribe Quill'));
   await shot('10-live-lookup');
   await s.clickSelector('.live-lookup .branch-head');
   await s.settle(300);
-  await s.clickText('The party did this', { within: '.live-lookup' });
+  await s.clickText('Review first', { within: '.live-lookup' });
   await s.settle(500);
   check('the ripple dialog opens', (await text('.modal')).includes('World changes to record'));
   await shot('11-ripple');

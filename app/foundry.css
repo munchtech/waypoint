@@ -239,6 +239,40 @@
   font-size: 12px;
   max-width: 60ch;
 }
+/* First on the Combat tab, above the fight's notes and stat blocks. */
+.session-combat > .foundry-fight {
+  margin-bottom: 20px;
+}
+.fight-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+/* Before the tokens go out: where to be looking in Foundry. */
+.fight-where {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 10px;
+}
+.fight-where svg {
+  flex: none;
+  margin-top: 3px;
+}
+/* What the last step did and what it leaves to do, right under the buttons it talks about. */
+.fight-said {
+  margin: 10px 0;
+  padding: 9px 12px;
+  border-left: 3px solid light-dark(#347580, #86c7d2);
+  border-radius: 4px;
+  background: light-dark(#e9f3f1, #16232a);
+  font-weight: 600;
+}
+.fight-said.empty {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
 .foundry-fight-head {
   display: flex;
   flex-wrap: wrap;

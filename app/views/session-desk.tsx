@@ -14,13 +14,22 @@ import LastTime from '../../components/last-time';
 import Welcome from '../../components/welcome';
 import SetupChecklist from '../../components/setup-checklist';
 import IdeaStarters, { sceneName } from '../../components/idea-starters';
-import { sceneNotes, sessionScenes, useNowScene } from '../../lib/scene-now';
+import { sceneNotes, sceneShort, sessionScenes, useNowScene } from '../../lib/scene-now';
+import { missedPlays, notPlayed, useOpenedPlays } from '../../lib/opened-plays';
+import SceneStep from '../../components/scene-step';
+import MissedPlays from '../../components/missed-plays';
 import { pauseFoundry } from '../../lib/foundry-live';
 import { draftPage, memoryOf } from '../../lib/memory';
 import { pageName } from '../../lib/page-name';
 import { trackerStatus } from '../../lib/trackers';
-import { importNote, planParts, ruleUses, withFightRoster } from '../../lib/session-notes';
-import { jumpToHeading } from '../../lib/plan-jump';
+import {
+  importNote,
+  planParts,
+  ruleUses,
+  withFightLinks,
+  withFightRoster,
+} from '../../lib/session-notes';
+import { holdHeading, jumpToHeading } from '../../lib/plan-jump';
 import { sessionEncounters } from '../../lib/combat';
 import {
   Sparkles,
@@ -88,6 +97,8 @@ export function SessionDeskView() {
     deskTab,
     deskCard,
     planPlays,
+    bookPlays,
+    fightFrom,
     quickRecord,
     played,
     coachPrompt,
@@ -111,8 +122,42 @@ export function SessionDeskView() {
   const { guide: guideText, book: planBook } = planParts(session.plan);
   const pb = memory.playbook;
   const pinnedPages = memory.pages.filter((page) => memory.pins?.includes(page.id)).slice(0, 5);
-  // The scene Create an idea writes for: the same "Now" the Paths tab keeps.
+  // The scene the table is in: the notes bar's and the Paths tab's "Now", and the map Foundry shows.
   const [nowScene, setNowScene] = useNowScene(session.id);
+  // The scene Create an idea writes for: the table's, unless the DM picks another there (which moves nothing).
+  const [ideaPick, setIdeaPick] = useState({ session: '', now: '', scene: '' }),
+    ideaScene =
+      ideaPick.session === session.id && ideaPick.now === nowScene ? ideaPick.scene : nowScene;
+  // The scene the table just left: its cards opened but never recorded are asked about.
+  const scenes = sessionScenes(session),
+    [was, setWas] = useState({ session: session.id, now: nowScene, left: '' });
+  if (was.session !== session.id || was.now !== nowScene) {
+    const onward = scenes.indexOf(nowScene) > scenes.indexOf(was.now);
+    setWas({
+      session: session.id,
+      now: nowScene,
+      left: was.session === session.id && onward ? was.now : '',
+    });
+  }
+  const openedTonight = useOpenedPlays(session.id),
+    missed =
+      live && was.left && was.session === session.id
+        ? missedPlays(campaign, session, openedTonight, was.left)
+        : [];
+  const reminder = (
+    <MissedPlays
+      title={'Did any of these happen in ' + sceneShort(was.left) + '? Click the ones that did.'}
+      plays={missed}
+      onRecord={(p) => quickRecord(p as Branch)}
+      onDone={() => {
+        notPlayed(
+          session.id,
+          missed.map((p) => p.id),
+        );
+        setWas((w) => ({ ...w, left: '' }));
+      }}
+    />
+  );
   const openPlay =
     deskTab === 'Paths'
       ? [...session.branches, ...(pb?.anytime || [])].find((p) => p.id === expanded)
@@ -120,26 +165,26 @@ export function SessionDeskView() {
   const tabs = useRef<HTMLDivElement>(null);
   useDeskPlace(campaign.id, session.id, deskTab, targetHit, tabs);
   // The scene last jumped to, from the notes bar or the outline beside the notes.
-  const [jumped, setJumped] = useState({ session: '', title: '' });
+  const [jumped, setJumped] = useState({ session: '', title: '' }),
+    jumpedTo = jumped.session === session.id ? jumped.title : '';
   const jump = (title: string) => {
+    // Looking ahead in the notes moves nothing at the table: SceneStep, in the notes bar, does that.
     setJumped({ session: session.id, title });
     jumpToHeading(title);
-    // Jumping to a scene in the notes makes it the scene you're in, for Paths and Create an idea too.
-    // ("Scene 3: The port (optional)" is the heading of the plays' "Scene 3: The port".)
-    const scene = sessionScenes(session).find((s) => title === s || title.startsWith(s + ' ('));
-    if (scene) setNowScene(scene);
   };
+  const fightPlay = session.branches.find((b) => b.id === fightFrom?.playId);
   const planGuide = useMemo(() => {
+    const fights = sessionEncounters(pb, session.id);
     const names = [
       ...new Set(
-        sessionEncounters(pb, session.id).flatMap((e) =>
+        fights.flatMap((e) =>
           e.creatures.map(
             (c) => pb?.statblocks.find((b) => b.id === c.statblock)?.name || c.base || c.name,
           ),
         ),
       ),
     ];
-    return withFightRoster(ruleUses(guideText), names);
+    return withFightRoster(withFightLinks(ruleUses(guideText), fights), names);
   }, [guideText, pb, session.id]);
   return (
     <>
@@ -450,6 +495,7 @@ export function SessionDeskView() {
                   </button>
                 </div>
               </div>
+              {reminder}
               <SessionPaths
                 key={campaign.id + session.id}
                 campaign={campaign}
@@ -482,6 +528,23 @@ export function SessionDeskView() {
                 campaign={campaign}
                 session={session}
                 target={targetHit}
+                from={
+                  fightFrom
+                    ? {
+                        encounterId: fightFrom.encounterId,
+                        play: fightPlay?.title,
+                        recorded: campaign.events.some((e) => e.branchId === fightPlay?.id),
+                        back:
+                          fightFrom.tab === 'Notes'
+                            ? 'your notes'
+                            : fightFrom.tab && 'the ' + fightFrom.tab + ' tab',
+                        onBack: () => setTab(fightFrom.tab || 'Notes'),
+                        onRecord: () => {
+                          if (fightPlay) quickRecord(fightPlay);
+                        },
+                      }
+                    : undefined
+                }
                 onBrowse={(name) =>
                   openWorkspace({
                     id: '',
@@ -540,15 +603,30 @@ export function SessionDeskView() {
                 sessionId={session.id}
                 plan={session.plan}
                 roster={memoryOf(campaign).roster || []}
-                focus={jumped.session === session.id ? jumped.title : ''}
+                focus={jumpedTo}
                 onJump={jump}
                 onRecord={() => record()}
+                scene={
+                  <>
+                    <SceneStep
+                      campaign={campaign}
+                      session={session}
+                      now={nowScene}
+                      jumped={jumpedTo}
+                      onStart={(scene) => {
+                        setNowScene(scene);
+                        holdHeading(jumpedTo);
+                      }}
+                    />
+                    {reminder}
+                  </>
+                }
                 foundry={
                   <FoundryNotesRow
                     campaign={campaign}
                     session={session}
                     scene={nowScene}
-                    notes={sceneNotes(session.plan, nowScene || sessionScenes(session)[0] || '')}
+                    notes={sceneNotes(session.plan, nowScene || scenes[0] || '')}
                     update={update}
                   />
                 }
@@ -562,7 +640,7 @@ export function SessionDeskView() {
                         The same opening scenes in brief. The guide below runs them in full.
                       </small>
                     </summary>
-                    <BookText text={planBook} plays={planPlays} linkEvery />
+                    <BookText text={planBook} plays={bookPlays} linkEvery />
                   </details>
                   <div className="plan-guide">
                     <BookText text={planGuide} plays={planPlays} linkEvery />
@@ -657,7 +735,9 @@ export function SessionDeskView() {
             </button>
           </section>
           {helpOpen && <TableCoach campaign={campaign} onPrompt={coachPrompt} />}
-          {deskTab === 'Notes' && <PlanOutline plan={session.plan} onJump={jump} />}
+          {deskTab === 'Notes' && (
+            <PlanOutline plan={session.plan} jumped={jumpedTo} onJump={jump} />
+          )}
           {live && deskCard && (
             <section className="paper rail-card" aria-label="Table card">
               <BookText text={deskCard} />
@@ -731,8 +811,8 @@ export function SessionDeskView() {
                 campaign={campaign}
                 session={session}
                 kind={kind}
-                scene={nowScene}
-                onScene={setNowScene}
+                scene={ideaScene}
+                onScene={(scene) => setIdeaPick({ session: session.id, now: nowScene, scene })}
                 play={openPlay}
                 onPick={setQuick}
               />
@@ -747,7 +827,7 @@ export function SessionDeskView() {
                 placeholder={
                   kind === 'NPC'
                     ? 'A nervous apothecary who knows more than they let on…'
-                    : `What kind of ${kind.toLowerCase()} do you need${nowScene ? ' for ' + sceneName(nowScene) : ''}?`
+                    : `What kind of ${kind.toLowerCase()} do you need${ideaScene ? ' for ' + sceneName(ideaScene) : ''}?`
                 }
                 rows={4}
               />
@@ -770,7 +850,7 @@ export function SessionDeskView() {
               <button
                 className="button primary full"
                 disabled={!!busy || !quick.trim() || !ai}
-                onClick={() => improvise(nowScene)}
+                onClick={() => improvise(ideaScene)}
               >
                 <Sparkles size={15} />
                 {busy === 'improvise'

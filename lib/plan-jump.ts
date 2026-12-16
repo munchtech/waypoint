@@ -13,3 +13,16 @@ export function jumpToHeading(title: string, tries = 60) {
     heading.scrollIntoView({ block: 'start', behavior: 'smooth' });
   } else if (tries > 0) setTimeout(() => jumpToHeading(title, tries - 1), 50);
 }
+// Starting a scene can make the bar above the notes ask about the last one, and grow over the heading just jumped to:
+// puts that heading back under it. Once the DM has scrolled on from it, nothing moves.
+export function holdHeading(title: string) {
+  const heading = guideHeadings().find((h) => h.textContent?.trim() === title),
+    off = () =>
+      heading!.getBoundingClientRect().top - parseFloat(getComputedStyle(heading!).scrollMarginTop);
+  if (!heading || Math.abs(off()) > 40) return;
+  setTimeout(() => {
+    if (Math.abs(off()) < 4) return;
+    jumped();
+    heading.scrollIntoView({ block: 'start' });
+  }, 120);
+}

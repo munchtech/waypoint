@@ -1,11 +1,12 @@
 'use client';
-import { useState } from 'react';
-import { BookOpen, Swords } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowLeft, BookOpen, Check, Swords } from 'lucide-react';
 import type { Campaign, Session } from '../lib/campaign';
 import { memoryOf } from '../lib/memory';
 import { bestiaryOf, isHomebrew } from '../lib/homebrew';
 import { difficulty, encounterXP, partyLevels } from '../lib/playbook';
 import { sessionEncounters } from '../lib/combat';
+import { jumped } from '../lib/scroll-place';
 import { fightNotes, fightPlan, fightSections } from '../lib/session-notes';
 import BookText from './book-text';
 import type { SearchHit } from '../lib/campaign-search';
@@ -19,12 +20,22 @@ export default function SessionCombat({
   campaign,
   session,
   target,
+  from,
   onBrowse,
   onEdit,
 }: {
   campaign: Campaign;
   session: Session;
   target: SearchHit | null;
+  // The play or notes this fight was started from: the way back, and recording it when it is over.
+  from?: {
+    encounterId: string;
+    play?: string;
+    recorded?: boolean;
+    back?: string;
+    onBack: () => void;
+    onRecord: () => void;
+  };
   onBrowse: (name?: string) => void;
   // Opens a homebrew creature in the Rules library to edit.
   onEdit?: (id: string) => void;
@@ -51,11 +62,46 @@ export default function SessionCombat({
       encounters.some((e) => fightNotes(fights, e.title)),
     shown = !fights ? '' : split && encounter ? fightNotes(fights, encounter.title) : fights;
   const drag = useFoundryDrag(campaign);
+  const top = useRef<HTMLElement>(null),
+    started = !!from && target?.kind === 'Encounter' && from.encounterId === target.id;
+  // A fight started from the notes lands on the fight, not at the top of the desk.
+  useEffect(() => {
+    if (!started) return;
+    const frame = requestAnimationFrame(() => {
+      jumped();
+      top.current?.scrollIntoView({ block: 'start' });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [started]);
   const pinned = (session.ruleReferences || []).filter(
     (reference) => reference.kind === 'Creature',
   );
   return (
-    <section className="session-combat">
+    <section className="session-combat" ref={top}>
+      {from && from.encounterId === encounter?.id && (from.back || from.play) && (
+        <div className="fight-from" role="group" aria-label="Where this fight started">
+          {from.back && (
+            <button className="button small" onClick={from.onBack}>
+              <ArrowLeft size={14} />
+              Back to {from.back}
+            </button>
+          )}
+          {from.play && (
+            <>
+              <span>
+                {from.recorded ? 'Recorded: ' : 'When the fight is over, record it: '}
+                <strong>{from.play}</strong>
+              </span>
+              {!from.recorded && (
+                <button className="button small primary" onClick={from.onRecord}>
+                  <Check size={14} />
+                  The party did this
+                </button>
+              )}
+            </>
+          )}
+        </div>
+      )}
       <div className="section-title">
         <div>
           <h3>
@@ -69,6 +115,16 @@ export default function SessionCombat({
           Find a creature
         </button>
       </div>
+      {encounter && (
+        <FoundryFight
+          key={'foundry-' + encounter.id}
+          campaign={campaign}
+          fight={encounter.id}
+          title={encounter.title}
+          where={encounter.where}
+          creatures={encounter.creatures}
+        />
+      )}
       <div className="combat-columns">
         {fights && (
           <details className="paper fight-plan" open key={split ? encounter?.id : 'all'}>
@@ -96,7 +152,12 @@ export default function SessionCombat({
               <h3
                 {...(drag
                   ? {
-                      ...drag({ name: block.name, statblock: block.id, base: block.base, cr: block.cr }),
+                      ...drag({
+                        name: block.name,
+                        statblock: block.id,
+                        base: block.base,
+                        cr: block.cr,
+                      }),
                       title: dragHint,
                     }
                   : {})}
@@ -161,15 +222,6 @@ export default function SessionCombat({
                   campaign={campaign}
                 />
               )}
-              {encounter && (
-                <FoundryFight
-                  key={'foundry-' + encounter.id}
-                  campaign={campaign}
-                  fight={encounter.id}
-                  title={encounter.title}
-                  creatures={encounter.creatures}
-                />
-              )}
             </>
           )}
           {pinned.length > 0 && (
@@ -177,9 +229,7 @@ export default function SessionCombat({
               <h3>Pinned creature references</h3>
               {pinned.map((reference) => (
                 <details key={reference.id} open>
-                  <summary
-                    {...(drag ? { ...drag(ruleCreature(reference)), title: dragHint } : {})}
-                  >
+                  <summary {...(drag ? { ...drag(ruleCreature(reference)), title: dragHint } : {})}>
                     {reference.name} · {reference.edition}
                   </summary>
                   <RuleBody body={reference.body} />

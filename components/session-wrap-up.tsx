@@ -3,6 +3,9 @@ import { useState } from 'react';
 import MentionTextarea from './mention-textarea';
 import { asDraft, sendManyToWiki } from './player-site';
 import { dueAfter } from '../lib/player-site';
+import MissedPlays from './missed-plays';
+import { forgetOpened, missedPlays, notPlayed, useOpenedPlays } from '../lib/opened-plays';
+import type { Play } from '../lib/playbook';
 import { count } from '../lib/plural';
 import { memoryOf } from '../lib/memory';
 import { carryOver, lastWeLeftOff } from '../lib/recap';
@@ -14,6 +17,8 @@ type Props = {
   recording: boolean;
   update: (fn: (c: Campaign) => Campaign) => void;
   onRecord: () => void;
+  // Records a play in one click, for the ones that happened but were never recorded.
+  onRecordPlay?: (play: Play) => void;
   onPlan: () => void;
   // Finishing ends the game night (live mode off) before moving on.
   onFinish?: () => void;
@@ -30,6 +35,7 @@ export default function SessionWrapUp({
   recording,
   update,
   onRecord,
+  onRecordPlay,
   onPlan,
   onFinish,
   onSite,
@@ -39,6 +45,8 @@ export default function SessionWrapUp({
   next,
 }: Props) {
   const [sending, setSending] = useState(false);
+  const opened = useOpenedPlays(session.id),
+    missed = onRecordPlay && !session.done ? missedPlays(campaign, session, opened, '', 12) : [];
   async function sendDue() {
     setSending(true);
     try {
@@ -97,6 +105,7 @@ export default function SessionWrapUp({
       ...c,
       sessions: c.sessions.map((s) => (s.id === session.id ? { ...s, done: true } : s)),
     }));
+    forgetOpened(session.id);
     onFinish?.();
     if (next) next.go();
     else onPlan();
@@ -152,6 +161,19 @@ export default function SessionWrapUp({
         <p className="muted">
           No outcomes recorded for this session yet. You can catch up now or later.
         </p>
+      )}
+      {missed.length > 0 && onRecordPlay && (
+        <MissedPlays
+          title="Not recorded yet. Did any of these happen? Click the ones that did."
+          plays={missed}
+          onRecord={onRecordPlay}
+          onDone={() =>
+            notPlayed(
+              session.id,
+              missed.map((p) => p.id),
+            )
+          }
+        />
       )}
       <button className="text-button" onClick={onRecord}>
         Record what happened <ArrowRight size={14} />

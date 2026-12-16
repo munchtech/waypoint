@@ -47,6 +47,7 @@ export default function NotesBar({
   focus,
   onJump,
   onRecord,
+  scene,
   foundry,
 }: {
   sessionId: string;
@@ -56,6 +57,8 @@ export default function NotesBar({
   focus: string;
   onJump: (title: string) => void;
   onRecord: () => void;
+  // The scene the table is in and the step to the next (components/scene-step), and what the last one left unrecorded.
+  scene?: ReactNode;
   // Foundry's row (components/foundry-live FoundryNotesRow), while a Foundry world is linked.
   foundry?: ReactNode;
 }) {
@@ -276,6 +279,7 @@ export default function NotesBar({
           )}
         </div>
       )}
+      {scene}
       {foundry}
       {printing && (
         <div className="table-card-print">

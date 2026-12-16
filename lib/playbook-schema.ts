@@ -75,6 +75,8 @@ const encounterSchema = z.object({
   tactics: text(),
   exit: text(),
   scale: text(),
+  // The spot on its map where the fight starts, for the DM to look at before putting its tokens out.
+  where: text(200).optional(),
   when: z.array(condSchema).max(12).optional(),
 });
 export const statblockSchema = z.object({

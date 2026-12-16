@@ -21,6 +21,7 @@ import { applyChanges, resolveEffects } from '../lib/playbook';
 import { applyStanding, resolveStanding } from '../lib/standing';
 import { tableCard } from '../lib/session-notes';
 import { sceneNotes } from '../lib/scene-now';
+import { playById } from '../lib/opened-plays';
 import { type RuleReference } from '../lib/rules';
 import PlayCard from '../components/play-card';
 import {
@@ -77,6 +78,12 @@ export function useDesk() {
   const [commandOpen, setCommandOpen] = useState(false);
   const [recordingActive, setRecordingActive] = useState(false);
   const [planPlay, setPlanPlay] = useState<string | null>(null);
+  // Where the fight open in Combat was started from, for the way back and for recording the play that led to it.
+  const [fightFrom, setFightFrom] = useState<{
+    encounterId: string;
+    playId?: string;
+    tab?: string;
+  } | null>(null);
   const [planTitle, setPlanTitle] = useState('');
   const [eventSession, setEventSession] = useState('');
   const [view, setViewState] = useState<View>('Session desk');
@@ -542,14 +549,16 @@ export function useDesk() {
   // A prepared play with tracked effects or later consequences opens the ripple review first; others go straight to the outcome editor.
   const deskTab = tab || (session.plan.includes('## Running this session') ? 'Notes' : 'Paths'),
     deskCard = tableCard(session.plan);
-  // A play a session plan links to (`play:<id>`) opens in place in the notes. Ids may have been renamed with the DM's text (Tongue → Heart).
-  const planPlays = {
-    open: planPlay,
-    toggle: (id: string) => setPlanPlay((p) => (p === id ? null : id)),
+  // A play a session plan links to (`play:<id>`) opens in place in the notes, under the link that was clicked. The book's
+  // short plan and the guide are separate texts, so each has its own links.
+  const playLinks = (part: string) => ({
+    open: planPlay?.startsWith(part) ? planPlay.slice(part.length) : null,
+    toggle: (link: string) => setPlanPlay((p) => (p === part + link ? null : part + link)),
     render: (id: string) => {
-      const all = [...session.branches, ...(memoryOf(campaign).playbook?.anytime || [])],
-        play =
-          all.find((b) => b.id === id) || all.find((b) => b.id === id.replace(/heart/g, 'tongue'));
+      const play = playById(
+        [...session.branches, ...(memoryOf(campaign).playbook?.anytime || [])],
+        id,
+      );
       return play ? (
         <PlayCard
           play={play}
@@ -564,7 +573,9 @@ export function useDesk() {
         <span className="tiny muted"> (This play isn’t in this campaign.)</span>
       );
     },
-  };
+  });
+  const planPlays = playLinks('guide:'),
+    bookPlays = playLinks('book:');
   // Records a play in one click: its world changes, as the ripple dialog would apply them, and a chronicle line (enjoyment Neutral).
   function quickRecord(play: Branch, sid?: string) {
     const at = sid || session.id;
@@ -804,6 +815,29 @@ export function useDesk() {
       if (hit.kind === 'Play') setExpanded(hit.id);
     }
   }
+  // A fight named in the notes or on a play's card opens in the Combat tab, ready to run.
+  function openFight(encounterId: string, playId?: string) {
+    const enc = memoryOf(campaign).playbook?.encounters.find((e) => e.id === encounterId);
+    if (!enc) {
+      setNotice('That fight isn’t in this campaign.');
+      return;
+    }
+    setFightFrom({
+      encounterId,
+      playId,
+      tab: view === 'Session desk' && deskTab !== 'Combat' ? deskTab : undefined,
+    });
+    openWorkspace({
+      id: enc.id,
+      kind: 'Encounter',
+      title: enc.title,
+      body: '',
+      status: '',
+      date: '',
+      score: 0,
+      sessionId: enc.sessionId,
+    });
+  }
   const nav: [View, typeof BookOpen][] = [
     ['Session desk', BookOpen],
     ['Foresight', Telescope],
@@ -1013,6 +1047,9 @@ export function useDesk() {
     deskTab,
     deskCard,
     planPlays,
+    bookPlays,
+    fightFrom,
+    openFight,
     quickRecord,
     played,
     pinRule,

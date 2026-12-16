@@ -218,6 +218,25 @@ assert.doesNotMatch(
   /<button|<a |Unsupported/,
   'Without a handler, go links read as plain text',
 );
+// Two links to one play: only the one clicked is open. Fight and sound links need somewhere to go.
+const twice = renderToStaticMarkup(
+  <BookText
+    text={'[First](play:p1), then [second](play:p1).'}
+    plays={{ open: 'p1#2', toggle: () => {}, render: (id) => <i>card {id}</i> }}
+  />,
+);
+assert.match(twice, /aria-expanded="false"[^>]*>First/);
+assert.match(twice, /aria-expanded="true"[^>]*>second/);
+assert.equal((twice.match(/card p1/g) || []).length, 1, 'One card opens');
+const fightText = 'Play [Overboard](sound:overboard). Run [the raid](fight:enc-raid).';
+const fighting = renderToStaticMarkup(
+  <CampaignLinks.Provider value={{ pages: [], onOpen: () => {}, onFight: () => {} }}>
+    <BookText text={fightText} />
+  </CampaignLinks.Provider>,
+);
+assert.match(fighting, /class="fight-link"[^>]*>[\s\S]*?the raid[\s\S]*?<\/button>/);
+assert.match(fighting, /Play Overboard\./, 'With no Foundry, a sound link reads as plain text');
+assert.doesNotMatch(renderToStaticMarkup(<BookText text={fightText} />), /<button|<a |Unsupported/);
 console.log(
   'Table links passed: every mention, exact three-letter names, go links to known places only.',
 );

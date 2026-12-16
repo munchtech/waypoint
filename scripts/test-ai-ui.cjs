@@ -472,7 +472,7 @@ app.whenReady().then(async () => {
     );
 
     await tab('Paths');
-    await run("document.querySelector('.branch-bottom .button:not(.quick-record)').click()");
+    await run("document.querySelector('.branch-bottom .review-first').click()");
     await wait("document.querySelector('#modal-title')?.textContent==='What actually happened?'");
     assert.equal(
       await run("document.querySelector('.modal textarea').value"),

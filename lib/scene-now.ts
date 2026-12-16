@@ -52,6 +52,12 @@ export function sessionScenes(session: Session) {
   if (fromPlays.length) return fromPlays.sort(byPlan(session.plan));
   return guideSections(session.plan).filter((t) => /^(scene|part|act)\b/i.test(t));
 }
+// The scene a guide heading belongs to: "Scene 3: The port (optional)" is the heading of the plays' "Scene 3: The port".
+export const sceneTitled = (scenes: readonly string[], title: string) =>
+  title ? scenes.find((s) => title === s || title.startsWith(s + ' (')) || '' : '';
+// "Scene 3" for "Scene 3: The port", where a button has no room for the whole name.
+export const sceneShort = (scene: string) =>
+  scene.match(/^(?:scene|part|act)\s+[\dA-Z]+/i)?.[0] || scene;
 // A scene's own notes from the plan: its heading down to the next one.
 export function sceneNotes(plan: string, scene: string, max = 6000) {
   const at = headingAt(plan, scene);

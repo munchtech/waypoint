@@ -7003,6 +7003,135 @@ input:focus {
   outline: 2px solid light-dark(#8a6420, #dbb271);
   outline-offset: 2px;
 }
+/* A fight the notes name: opens it in Combat, ready to run. */
+.book-text .fight-link {
+  font: inherit;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #fff;
+  background: light-dark(#8f3b2c, #9a4433);
+  border: 1px solid light-dark(#75301f, #c57a68);
+  border-radius: 6px;
+  padding: 0 0.6em;
+  margin: 0 0.1em;
+  cursor: pointer;
+  line-height: 1.6;
+}
+.book-text .fight-link:hover {
+  background: light-dark(#75301f, #ab5341);
+}
+/* A sound the notes call for: plays it in Foundry, for everyone. */
+.book-text .sound-link {
+  font: inherit;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: light-dark(#4a3a78, #d3c6f5);
+  background: light-dark(#f0ecfa, #1b1a27);
+  border: 1px solid light-dark(#cfc4ea, #57507a);
+  border-radius: 999px;
+  padding: 0 0.7em;
+  margin: 0 0.1em;
+  cursor: pointer;
+  line-height: 1.5;
+}
+.book-text .sound-link:hover {
+  background: light-dark(#e2dbf5, #282539);
+}
+.book-text .sound-link.playing {
+  background: light-dark(#4a3a78, #57488c);
+  border-color: light-dark(#4a3a78, #d3c6f5);
+  color: #fff;
+}
+.book-text :is(.fight-link, .sound-link):focus-visible {
+  outline: 2px solid light-dark(#347580, #86c7d2);
+  outline-offset: 2px;
+}
+/* A play's card: the fight it starts, and what pressing The party did this does. */
+.play-fights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 12px;
+}
+.play-record-hint {
+  margin: 6px 0 0;
+}
+/* Where the fight on the Combat tab was started from: the way back, and recording it. */
+.fight-from {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border: 1px solid light-dark(#bcd9d5, #3c4a48);
+  border-radius: 8px;
+  background: light-dark(#eef6f4, #141d22);
+}
+.session-combat {
+  scroll-margin-top: 140px;
+}
+/* The scene the table is in, in the notes bar. Its row is always one line, so scrolling past a scene moves nothing. */
+.notes-bar .scene-step {
+  flex: 1 1 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 32px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.scene-step .eyebrow {
+  letter-spacing: 0.08em;
+}
+.scene-step-now {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+.scene-step .button {
+  flex: none;
+}
+.notes-bar .scene-step-note {
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 0 10 auto;
+}
+/* Plays that may have happened but were never recorded, asked about on leaving a scene and in the wrap-up. */
+.missed-plays {
+  flex: 1 1 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid light-dark(#e2cf9f, #50472e);
+  border-radius: 8px;
+  background: light-dark(#fbf5e6, #1c1b16);
+}
+.notes-bar .missed-plays {
+  margin: 0;
+}
+.missed-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+.missed-list .button {
+  text-align: left;
+  white-space: normal;
+}
 .ledger-anchor {
   scroll-margin-top: 90px;
 }
@@ -9050,6 +9179,8 @@ fieldset.relation-labels input {
     font-size: 11.5pt;
   }
   .campaign-book .wiki-mention,
+  .campaign-book .fight-link,
+  .campaign-book .sound-link,
   .campaign-book .go-link {
     all: unset;
     color: inherit;

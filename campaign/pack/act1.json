@@ -358,7 +358,7 @@
    "tells": "A wizard, cleric or bard asks to cast a ritual on it.",
    "readAloud": "The spell doesn't find an aura so much as an answer. The Tongue hums back at you, one clean note, the way a glass rings when you speak near it.",
    "response": "Detect Magic shows a faint aura that belongs to no school. Identify (or a minute's Study) reveals: 'Ossa's Tongue. It belongs to a bell under water.' Nothing about Tolls, and nothing about the Key. A Bell-Touched character recognises it without magic.",
-   "rules": "Detect Magic (ritual) or Identify. Study, Intelligence (Arcana or Religion) DC 14, gives the same answer without a spell.",
+   "rules": "Detect Magic (ritual) or Identify. Study, Intelligence (Religion or History) DC 13, gives the same answer without a spell.",
    "consequence": "The party knows what it is and where it belongs.",
    "later": "S2: they may think to bring it on the dive. S3: returning it to the Mere is an informed choice.",
    "fallback": "If no one has the spell, Mother Sallow tells them.",
@@ -1983,6 +1983,7 @@
      "count": 4
     }
    ],
+   "where": "Shore Lane outside the Harrow house, where Quill faces the party (three of the Hushmen go down by the handcart)",
    "tactics": "Quill walks the Old Shore with one Hushman; the other three wait by the handcart at the end of the lane and arrive at the start of round two. Two Hushmen hold the gap with Pack Tactics while two flank through the net-racks and Quill backs toward witnesses. They Arrest whoever holds the Heart rather than strike to kill. Terrain: net-racks give half cover, and a character can pull one down on a Hushman (Strength (Athletics) DC 13: Restrained, escape DC 12). Shove the handcart 15 feet downhill: each creature in its path makes a DC 12 Dexterity save or takes 1d6 bludgeoning damage and falls Prone. The old slipway is Difficult Terrain and runs into the Mere. Objective: Cobb Stillwell's box of vials (They go for Cobb's box of vials).",
    "exit": "Quill retreats toward the Landing House when his guard is Bloodied or a ferry-folk crowd gathers. He wants an arrest, never a death; a downed PC is bound, not killed.",
    "scale": "Written for four level-3 characters. Three: drop two Hushmen. Five, or Hold Person on Quill in round one: a Hushman Sergeant arrives in round two. The six Hushmen at the Landing House come only if the party chases Quill onto the Quays."
@@ -2007,6 +2008,7 @@
      "count": 3
     }
    ],
+   "where": "the Harrow house on Shore Lane: the Sergeant goes in the doorway, one Hushman in the boat under the window",
    "tactics": "They search for the Tongue first and fight only if blocked. The sergeant watches the door and uses Command; two search; one waits by the boat.",
    "exit": "They withdraw when one drops or the Old Shore wakes (two rounds of noise). They never pursue onto the water.",
    "scale": "Written for four level-3 characters. Three PCs: no sergeant. Five PCs: add Quill outside, who flees at the first blow."
