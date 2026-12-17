@@ -37,6 +37,11 @@ export type WorldHello = {
   systemVersion: string;
   foundry: string;
   module: string;
+  // Where the world's running core came from: 'waypoint' (fetched from here at startup) or 'module' (the one its
+  // installed module was built with, because the world opened before Waypoint did).
+  core: string;
+  // The world runs a built-in core older than the one Waypoint serves: reloading Foundry fixes it.
+  behind: boolean;
   user: string;
   docs: ReportedDoc[];
   at: number;
@@ -98,6 +103,11 @@ const withoutDocs = (h: WorldHello): Omit<WorldHello, 'docs'> => {
   return out as Omit<WorldHello, 'docs'>;
 };
 const text = (v: unknown, max: number) => (typeof v === 'string' ? v.slice(0, max) : '');
+// A world runs an older core than Waypoint's when it booted the core its module was built with (it opened before
+// Waypoint) and that module is another version than the core Waypoint serves.
+export function coreBehind(hello: { core?: string; module?: string }, current?: string) {
+  return hello.core === 'module' && !!current && !!hello.module && hello.module !== current;
+}
 
 const ASSET_BYTES = 300 * 1024 * 1024;
 
@@ -423,10 +433,13 @@ export class FoundryBridge {
         systemVersion: text(b.systemVersion, 30),
         foundry: text(b.foundry, 30),
         module: text(b.module, 30),
+        core: text(b.core, 20),
+        behind: false,
         user: text(b.user, 120),
         docs,
         at: this.now(),
       };
+      hello.behind = coreBehind(hello, this.opts.core?.(this.base).version);
       this.hellos.set(p.id, hello);
       if (b.fresh === true) this.push(p, { type: 'hello', title: hello.title });
       return this.reply(req, res, 200, { seq: this.seq });
@@ -479,12 +492,18 @@ export class FoundryBridge {
     }
     if (get && at === '/v1/sounds') {
       const list = this.sounds();
-      return this.reply(req, res, list ? 200 : 404, list ? { sounds: list } : { error: 'No sounds.' });
+      return this.reply(
+        req,
+        res,
+        list ? 200 : 404,
+        list ? { sounds: list } : { error: 'No sounds.' },
+      );
     }
     const sound = /^\/v1\/sound\/([a-z0-9-]{1,40})$/.exec(at);
     if (get && sound) {
       const known = (this.sounds() || []).some((x) => x.id === sound[1]);
-      const file = known && this.opts.soundDir ? path.join(this.opts.soundDir, sound[1] + '.mp3') : '';
+      const file =
+        known && this.opts.soundDir ? path.join(this.opts.soundDir, sound[1] + '.mp3') : '';
       if (!file || !fs.existsSync(file))
         return this.reply(req, res, 404, { error: 'Waypoint has no sound called that.' });
       return this.reply(req, res, 200, fs.readFileSync(file), 'audio/mpeg');
@@ -492,7 +511,10 @@ export class FoundryBridge {
     const drop = /^\/v1\/drop\/([\w-]{1,40})$/.exec(at);
     if (get && drop) {
       const d = this.drops.get(drop[1]);
-      if (!d) return this.reply(req, res, 404, { error: 'Waypoint is still getting that creature ready.' });
+      if (!d)
+        return this.reply(req, res, 404, {
+          error: 'Waypoint is still getting that creature ready.',
+        });
       return this.reply(req, res, 200, { drop: d.drop });
     }
     const asset = /^\/v1\/asset\/([\w-]{1,40})$/.exec(at);
@@ -511,7 +533,9 @@ export class FoundryBridge {
     try {
       const file = this.opts.soundDir ? path.join(this.opts.soundDir, 'catalog.json') : '';
       const list = file ? JSON.parse(fs.readFileSync(file, 'utf8')).sounds : null;
-      this.soundList = Array.isArray(list) ? list.filter((x) => x && typeof x.id === 'string') : null;
+      this.soundList = Array.isArray(list)
+        ? list.filter((x) => x && typeof x.id === 'string')
+        : null;
     } catch {
       this.soundList = null;
     }

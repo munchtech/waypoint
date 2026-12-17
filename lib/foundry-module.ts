@@ -12,7 +12,10 @@ import { tableCore } from './foundry-module-table';
 // updates the module too without reinstalling it in Foundry; without Waypoint it runs the core it was built with. Both
 // are JavaScript for Foundry 12 and newer, not Waypoint code.
 export const bridgeModuleId = 'waypoint-bridge';
-export const bridgeModuleVersion = '1.1.1';
+// Raise it whenever the core changes. A world opened before Waypoint runs the core its module was built with, and
+// Waypoint tells the DM to reload Foundry only when that module's version is older than this one. The playbook tests
+// hold the core's fingerprint at this version, so a changed core with the same version fails them.
+export const bridgeModuleVersion = '1.1.2';
 // The name of the sync command. It changes whenever an older core would get a newer bundle wrong, so that core answers
 // that it does not know the command instead of applying it. A world opened before Waypoint runs the core its module was
 // built with, and Waypoint Bridge 1.1.1's own core put a re-exported map's walls and lights next to the old ones.
@@ -23,7 +26,7 @@ export function bridgeManifest(base: string) {
     id: bridgeModuleId,
     title: 'Waypoint Bridge',
     description:
-      'Links this world to the Waypoint DM companion on the same computer: live sync of the wiki, handouts, maps, roll tables and creatures; the Waypoint Director (scene notes, plays, clocks, encounters, the session); a combat copilot; Waypoint\'s sound library; chat commands and tagged regions. Nothing leaves the computer.',
+      "Links this world to the Waypoint DM companion on the same computer: live sync of the wiki, handouts, maps, roll tables and creatures; the Waypoint Director (scene notes, plays, clocks, encounters, the session); a combat copilot; Waypoint's sound library; chat commands and tagged regions. Nothing leaves the computer.",
     version: bridgeModuleVersion,
     compatibility: { minimum: '12', verified: '14' },
     authors: [{ name: 'Waypoint' }],
@@ -34,7 +37,17 @@ export function bridgeManifest(base: string) {
 }
 
 // What the core is given, so the same code runs in Foundry and in the stand-in (scripts/foundry-stand-in.ts).
-export const coreParams = ['game', 'ui', 'Hooks', 'foundry', 'CONFIG', 'ChatMessage', 'Roll', 'fetch', 'console'];
+export const coreParams = [
+  'game',
+  'ui',
+  'Hooks',
+  'foundry',
+  'CONFIG',
+  'ChatMessage',
+  'Roll',
+  'fetch',
+  'console',
+];
 
 const fill = (s: string, base: string) =>
   s

@@ -338,6 +338,8 @@ export function FoundryStatusButton({
   const s = live.status;
   if (!s || (!s.on && !s.pairings.length)) return null;
   const sync = pairing ? live.sync[pairing.id] : undefined;
+  // Foundry opened before Waypoint and runs its add-on's older built-in copy (desktop/foundry-bridge.ts, coreBehind).
+  const behind = online && !!pairing?.hello?.behind;
   const label = !s.on
     ? 'Live link off'
     : !pairing
@@ -349,15 +351,24 @@ export function FoundryStatusButton({
           ? 'Syncing…'
           : sync?.error
             ? 'Sync problem'
-            : pairing.title || pairing.world
+            : behind
+              ? 'Reload Foundry (F5)'
+              : pairing.title || pairing.world
         : (pairing.title || pairing.world) + ' is closed';
   return (
     <button
       className={
-        'navitem foundry-status' + (online ? ' online' : '') + (sync?.error ? ' problem' : '')
+        'navitem foundry-status' +
+        (online ? ' online' : '') +
+        (sync?.error || behind ? ' problem' : '')
       }
       aria-label={'Foundry VTT: ' + label}
-      title={sync?.error || 'Foundry VTT live link'}
+      title={
+        sync?.error ||
+        (behind
+          ? 'Foundry opened before Waypoint, so it runs the older Waypoint Bridge it was installed with. Reload the Foundry page (F5) while Waypoint is open.'
+          : 'Foundry VTT live link')
+      }
       onClick={onOpen}
     >
       <span className="foundry-dot" aria-hidden="true" />

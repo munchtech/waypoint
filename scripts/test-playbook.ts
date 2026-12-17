@@ -1,4 +1,5 @@
 // Playbook and update-pack checks: run `node .sites-runtime/playbook-tests/test-playbook.mjs [campaign-backup.json]` after build-desktop.
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -180,7 +181,7 @@ import { artFor, tokenName, withArt, type TokenArt } from '../lib/token-art';
 import { guessMap, linkSceneMap, sceneMapFor } from '../lib/scene-maps';
 import { foundryApplyCore } from '../lib/foundry-apply';
 import { bridgeCore, bridgeModuleVersion, syncCommand } from '../lib/foundry-module';
-import { FoundryBridge, crc32, type BridgeSaved } from '../desktop/foundry-bridge';
+import { FoundryBridge, coreBehind, crc32, type BridgeSaved } from '../desktop/foundry-bridge';
 import { foundryLink, moduleFiles } from '../desktop/foundry-link';
 import { diffBundle, keyPart, type LiveBundle } from '../lib/foundry-diff';
 import { htmlToMarkdown } from '../lib/foundry-html';
@@ -2652,7 +2653,7 @@ async function asyncTest(name: string, fn: () => Promise<void>) {
     await fn();
     console.log('ok  ', name);
   } catch (e) {
-    console.log('FAIL', name, '\n    ', e instanceof Error ? e.message : e);
+    failures++;
     console.log(
       'FAIL',
       name,
@@ -2988,6 +2989,29 @@ await asyncTest(
     // answers false (as The Forge's does) is a failure rather than a path to a missing image.
     // The module's core: the code Waypoint serves at /v1/core.js and the module carries too.
     const script = bridgeCore('http://127.0.0.1:30120').code;
+    // Its fingerprint at this module version. A changed core needs a new bridgeModuleVersion: a world opened before
+    // Waypoint runs the core its module was built with, and Waypoint asks for a reload only when the versions differ.
+    const coreSeal = {
+      version: '1.1.2',
+      sha256: '6084985c794a3a882ad9bac288b754320ed03ae61529fec3135ca17874262b24',
+    };
+    const coreSha = crypto.createHash('sha256').update(script).digest('hex');
+    if (bridgeModuleVersion === coreSeal.version)
+      assert.equal(
+        coreSha,
+        coreSeal.sha256,
+        "Waypoint Bridge's core changed: raise bridgeModuleVersion in lib/foundry-module.ts",
+      );
+    else
+      assert.fail(
+        'Waypoint Bridge is now ' +
+          bridgeModuleVersion +
+          ": set coreSeal to { version: '" +
+          bridgeModuleVersion +
+          "', sha256: '" +
+          coreSha +
+          "' }",
+      );
     scene.initialLevel.background.src = forge;
     assert.equal(await W.load(script).upload(asset), forge);
     assert.equal(W.uploads.length, 0);
@@ -3464,6 +3488,17 @@ await asyncTest(
         [true, 'bell', 1, 'dnd5e', false],
       );
       assert.equal(bridge.hello(p.id)!.docs[0].key, 'page:x:text');
+      // A world that booted its module's own core is behind only when that module is another version than Waypoint's.
+      assert.deepEqual(
+        [
+          coreBehind({ core: 'module', module: '1.1.1' }, '1.1.2'),
+          coreBehind({ core: 'module', module: '1.1.2' }, '1.1.2'),
+          coreBehind({ core: 'waypoint', module: '1.1.1' }, '1.1.2'),
+          coreBehind({ core: 'module', module: '1.1.1' }),
+          bridge.hello(p.id)!.behind,
+        ],
+        [true, false, false, false, false],
+      );
       // Commands wait for the world, which long-polls for them.
       const waiting = bridgeCall(port, 'GET', '/v1/next?after=0', { headers: auth() });
       await pause(15);
@@ -4816,6 +4851,10 @@ await asyncTest(
       });
       pairing = st.pairings[0].id;
       assert.equal(W1.game.modules.get('waypoint-bridge').api.status().from, 'module');
+      assert.deepEqual(
+        [st.pairings[0].hello?.core, st.pairings[0].hello?.behind],
+        ['module', false],
+      );
       const token = W1.game.settings.get('waypoint-bridge', 'token');
 
       // What Waypoint serves a paired browser: its current core and its sound library.
