@@ -252,6 +252,26 @@ export const bargainSchema = z
     }),
   )
   .max(300);
+// Prep the table didn't get to, kept at Wrap up for a later session (lib/kept-plays): a play of the session it came from.
+export const keptSchema = z
+  .array(z.object({ playId: text(120), from: text(120), date: text(40) }))
+  .max(400);
+// What each character got in a session, from Wrap up (lib/rewards): gold, items and Heroic Inspiration, and when it
+// went to the Foundry sheets.
+export const rewardSchema = z
+  .array(
+    z.object({
+      id: text(80),
+      sessionId: text(120),
+      character: text(80),
+      name: text(120),
+      gp: z.number().int().min(-1000000).max(1000000),
+      items: text(600),
+      inspiration: z.enum(['', 'Gained', 'Used']),
+      sent: text(40).optional(),
+    }),
+  )
+  .max(2000);
 export type Cond = z.infer<typeof condSchema>;
 export type Effect = z.infer<typeof effectSchema>;
 export type StandingStep = z.infer<typeof standingStepSchema>;

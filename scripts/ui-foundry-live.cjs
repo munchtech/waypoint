@@ -615,6 +615,66 @@ run(async (args) => {
       ['Tavern rumours', 'Party knows', 'The mayor owes the smugglers.'],
     );
 
+    // Wrap up: what Wren got goes onto the Foundry sheet in one click, and only once.
+    await s.key('Escape');
+    assert.equal(await doStep(s, ['nav', 'Session desk']), 'ok');
+    assert.equal(await s.clickSelector('.session-guide li:nth-child(3) button'), 'ok');
+    const gotBox = '[aria-label="What they got"]';
+    await waitFor('the rewards', async () => /Wren/.test(await text(gotBox)));
+    const wrenSheet = W.game.actors.get('pcWren0000000000'),
+      gold = wrenSheet.system.currency.gp;
+    assert.equal(await s.setValue('[aria-label="Gold for Wren"]', '12'), 'ok');
+    assert.equal(
+      await s.setValue('[aria-label="Items for Wren"]', 'Potion of Healing, a brass key'),
+      'ok',
+    );
+    assert.equal(await s.setValue('[aria-label="Heroic Inspiration for Wren"]', 'Gained'), 'ok');
+    await waitFor('the row saved', () =>
+      (camp().memory.rewards || []).some((r) => r.name === 'Wren' && r.inspiration === 'Gained'),
+    );
+    await shot('rewards', gotBox);
+    await click('Update the Foundry sheets', gotBox);
+    await waitFor('the gold on the sheet', () => wrenSheet.system.currency.gp === gold + 12);
+    assert.equal(wrenSheet.system.attributes.inspiration, true);
+    assert.deepEqual(
+      wrenSheet.items.contents
+        .filter((i) => i.flags?.world?.waypointReward)
+        .map((i) => [i.name, i.type]),
+      [
+        ['Potion of Healing', 'consumable'],
+        ['a brass key', 'loot'],
+      ],
+    );
+    await waitFor('the row marked sent', async () =>
+      /Everything here is on the sheets/.test(await text(gotBox)),
+    );
+    assert.equal(
+      await s.run('document.querySelector(\'[aria-label="Gold for Wren"]\').disabled'),
+      true,
+    );
+    // A scene they never reached is kept for the next session, where it waits at the top of Paths.
+    const keepBox = '[aria-label="Keep for a later session"]';
+    await waitFor('the keep list', () => s.run(`!!document.querySelector('${keepBox} input')`));
+    const keptScene = await s.run(
+      `(()=>{const l=document.querySelector('${keepBox} label');l.querySelector('input').click();return l.querySelector('span').firstChild.textContent})()`,
+    );
+    await waitFor('the scene kept', () => (camp().memory.kept || []).length > 0);
+    await shot('keep-for-later', keepBox);
+    await s.key('Escape');
+    const at = camp().sessions.findIndex((x) => x.id === fx.sessionId);
+    assert.equal(await doStep(s, ['nav', 'Campaign']), 'ok');
+    assert.equal(await s.clickSelector('.session-list-item', at + 1), 'ok');
+    await s.settle(300);
+    await click('Paths');
+    const keptBox = '[aria-label="Kept from earlier sessions"]';
+    await waitFor('the kept cards in Paths', async () => (await text(keptBox)).includes(keptScene));
+    await shot('kept-in-paths', keptBox);
+    const keptCount = camp().memory.kept.length;
+    await click('Not needed any more', keptBox);
+    await waitFor('one dropped', () => camp().memory.kept.length === keptCount - 1);
+    assert.equal(await s.clickSelector('.foundry-status'), 'ok');
+    await waitFor('the Foundry window', () => s.run("!!document.querySelector('.foundry-worlds')"));
+
     // Unpairing forgets the world; turning the link off closes it.
     await click('Unpair', '.foundry-worlds');
     await waitFor(
@@ -633,7 +693,7 @@ run(async (args) => {
       async () => !(await s.run("!!document.querySelector('.foundry-status')")),
     );
     console.log(
-      'Foundry live UI passed: turning on, the module zip, pairing with a code, a sync that keeps DM-only pages and pins GM-only, Foundry chat in the table log and a line back, a GM roll, an encounter as hidden tokens with hit points and conditions coming back, a handout, a map and a wiki page shown, a Foundry edit reviewed and synced back, token pictures imported and put on their actor, a pin moved and a note pinned for the party, the party and a Foundry journal brought in, unpairing and turning off.',
+      'Foundry live UI passed: turning on, the module zip, pairing with a code, a sync that keeps DM-only pages and pins GM-only, Foundry chat in the table log and a line back, a GM roll, an encounter as hidden tokens with hit points and conditions coming back, a handout, a map and a wiki page shown, a Foundry edit reviewed and synced back, token pictures imported and put on their actor, a pin moved and a note pinned for the party, the party and a Foundry journal brought in, wrap-up rewards on the sheet, a scene kept for the next session, unpairing and turning off.',
     );
   } finally {
     s.close();

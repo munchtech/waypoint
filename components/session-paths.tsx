@@ -8,6 +8,8 @@ import PlayCard from './play-card';
 import { jumped } from '../lib/scroll-place';
 import { byPlan as planOrder, useNowScene } from '../lib/scene-now';
 import { FoundrySceneMap } from './foundry-live';
+import { keptFor, setKept, type KeptGroup } from '../lib/kept-plays';
+import { count } from '../lib/plural';
 
 type Props = {
   campaign: Campaign;
@@ -108,6 +110,37 @@ export default function SessionPaths({
     campaign.sessions.flatMap((x) => x.branches.map((p) => [p.id, x.id] as const)),
   );
   const wide = scope === 'All sessions' && !query.trim();
+  // Prep kept at an earlier wrap-up, waiting at the top until it is played (here, so it records to tonight) or dropped.
+  const kept = scope === 'This session' && !query.trim() ? keptFor(campaign, session) : [];
+  const keptCard = (play: Play, g: KeptGroup) => (
+    <div key={play.id} data-play-id={play.id}>
+      <PlayCard
+        play={play}
+        pb={pb}
+        label={g.from.title}
+        open={expanded === play.id}
+        recorded={false}
+        onToggle={() => onExpand(expanded === play.id ? null : play.id)}
+        onPlayed={(p) => onPlayed(p, session.id)}
+        onQuick={(p) => onQuick(p, session.id)}
+        onAdapt={() =>
+          onAdapt(
+            `Help me bring back this card from ${g.from.title}: ${play.title}.
+Prepared response: ${play.response}
+Where the party is now: `,
+          )
+        }
+      />
+      {update && (
+        <button
+          className="text-button kept-drop"
+          onClick={() => update((c) => setKept(c, g.from.id, [play.id], false))}
+        >
+          Not needed any more
+        </button>
+      )}
+    </div>
+  );
   const card = (play: Play) => {
     const at = campaign.sessions.find((x) => x.id === owner.get(play.id));
     return (
@@ -209,7 +242,12 @@ Treat this as hypothetical until I record an outcome.`,
             <ChevronRight size={16} />
           </button>
           {update && (
-            <FoundrySceneMap campaign={campaign} session={session} scene={nowScene} update={update} />
+            <FoundrySceneMap
+              campaign={campaign}
+              session={session}
+              scene={nowScene}
+              update={update}
+            />
           )}
         </div>
       )}
@@ -219,6 +257,30 @@ Treat this as hypothetical until I record an outcome.`,
           ? ' · ' + plays.filter((p) => (p.scene || '') === nowScene).length + ' in this scene'
           : ''}
       </p>
+      {kept.length > 0 && (
+        <section className="kept-plays" aria-label="Kept from earlier sessions">
+          <h4>
+            Kept from earlier{' '}
+            <small className="muted">
+              ·{' '}
+              {count(
+                kept.reduce((n, g) => n + g.plays.length, 0),
+                'card',
+              )}
+            </small>
+          </h4>
+          {kept.map((g) => (
+            <Group
+              key={g.from.id + ':' + g.scene}
+              title={(g.scene || 'Cards with no scene') + ' · from ' + g.from.title}
+              size={g.plays.length}
+              open={true}
+            >
+              {() => g.plays.map((p) => keptCard(p, g))}
+            </Group>
+          ))}
+        </section>
+      )}
       {!plays.length && (
         <div className="empty">
           <p>

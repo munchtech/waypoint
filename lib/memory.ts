@@ -2,7 +2,9 @@ import { z } from 'zod';
 import type { Campaign } from './campaign';
 import {
   bargainSchema,
+  keptSchema,
   ledgerSchema,
+  rewardSchema,
   playbookSchema,
   rosterSchema,
   wikiKinds,
@@ -200,6 +202,10 @@ export const memorySchema = z.object({
   roster: rosterSchema.optional(),
   ledger: ledgerSchema.optional(),
   bargains: bargainSchema.optional(),
+  // Plays and scenes kept at Wrap up for a later session (lib/kept-plays).
+  kept: keptSchema.optional(),
+  // What each character got, session by session (lib/rewards).
+  rewards: rewardSchema.optional(),
   pins: z.array(z.string()).optional(),
   handouts: z.array(handoutSchema).optional(),
   table: tableSchema.optional(),

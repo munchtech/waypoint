@@ -4,6 +4,8 @@ import MentionTextarea from './mention-textarea';
 import { asDraft, sendManyToWiki } from './player-site';
 import { dueAfter } from '../lib/player-site';
 import MissedPlays from './missed-plays';
+import KeepForLater from './keep-for-later';
+import SessionRewards from './session-rewards';
 import { forgetOpened, missedPlays, notPlayed, useOpenedPlays } from '../lib/opened-plays';
 import type { Play } from '../lib/playbook';
 import { count } from '../lib/plural';
@@ -72,6 +74,7 @@ export default function SessionWrapUp({
     preview = (
       [
         ['What happened', recap.happened],
+        ['What they got', recap.got],
         ['What it cost', recap.lost],
         ['Still owed', recap.owed],
         ['Your follow-ups (not read aloud)', carried.followUps],
@@ -184,6 +187,14 @@ export default function SessionWrapUp({
           the players enjoyed it.
         </p>
       )}
+      <SessionRewards
+        campaign={campaign}
+        session={session}
+        update={update}
+        notify={notify}
+        fail={fail}
+      />
+      <KeepForLater campaign={campaign} session={session} opened={opened} update={update} />
       <label>
         DM reflections · what worked?
         <MentionTextarea

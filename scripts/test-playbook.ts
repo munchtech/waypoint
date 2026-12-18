@@ -131,6 +131,15 @@ import {
 } from '../lib/session-notes';
 import { corePlays, missedPlays } from '../lib/opened-plays';
 import { carryOver, lastWeLeftOff, recapEmpty, recapText } from '../lib/recap';
+import { keepable, keptFor, keptLines, setKept } from '../lib/kept-plays';
+import {
+  markSent,
+  rewardCommand,
+  rewardHints,
+  rewardLines,
+  rewardRows,
+  setReward,
+} from '../lib/rewards';
 import { influenceDc, intelligenceOf } from '../lib/influence';
 import { trackerStatus } from '../lib/trackers';
 import { atQuery, backlinks, creatureEncounters, linkOptions, sharedIndex } from '../lib/backlinks';
@@ -2992,8 +3001,8 @@ await asyncTest(
     // Its fingerprint at this module version. A changed core needs a new bridgeModuleVersion: a world opened before
     // Waypoint runs the core its module was built with, and Waypoint asks for a reload only when the versions differ.
     const coreSeal = {
-      version: '1.1.2',
-      sha256: '6084985c794a3a882ad9bac288b754320ed03ae61529fec3135ca17874262b24',
+      version: '1.1.3',
+      sha256: 'e6b3b08081de61ab81fbff1290dcf31164575737e13745acc23482657ed0b845',
     };
     const coreSha = crypto.createHash('sha256').update(script).digest('hex');
     if (bridgeModuleVersion === coreSeal.version)
@@ -4443,6 +4452,70 @@ await asyncTest(
           assigned: false,
         },
       ]);
+      // What the party got at wrap-up goes onto the sheets: gold added, items given (the world's copy when there is
+      // one), Heroic Inspiration ticked; a name with no sheet is reported, not guessed.
+      const reward = rewardCommand([
+        {
+          id: 'r1',
+          sessionId: 's1',
+          character: 'fvtt-pcWren0000000000',
+          name: 'Wren',
+          gp: 12,
+          items: 'potion of healing, the ferryman’s oar',
+          inspiration: 'Gained',
+        },
+        {
+          id: 'r2',
+          sessionId: 's1',
+          character: 'x',
+          name: 'Nobody',
+          gp: 3,
+          items: '',
+          inspiration: '',
+        },
+        {
+          id: 'r3',
+          sessionId: 's1',
+          character: 'y',
+          name: 'Sent',
+          gp: 3,
+          items: '',
+          inspiration: '',
+          sent: 'yesterday',
+        },
+      ]);
+      assert.equal(reward.list.length, 2);
+      const [given] = await send([reward]);
+      const gave = await result(given);
+      assert.equal(gave.ok, true, gave.error);
+      assert.deepEqual(gave.done, [
+        { name: 'Wren', gp: 17, items: 2, inspiration: true },
+        { name: 'Nobody', missing: true },
+      ]);
+      const wrenSheet = W.game.actors.get('pcWren0000000000');
+      assert.equal(wrenSheet.system.currency.gp, 17);
+      assert.equal(wrenSheet.system.attributes.inspiration, true);
+      assert.equal(wrenSheet.system.attributes.hp.value, 9);
+      const newItems = wrenSheet.items.contents.filter((i: any) => i.flags?.world?.waypointReward);
+      assert.deepEqual(
+        newItems.map((i: any) => [i.name, i.type, i.folder]),
+        [
+          ['Potion of Healing', 'consumable', undefined],
+          ['the ferryman’s oar', 'loot', undefined],
+        ],
+      );
+      assert.ok(newItems.every((i: any) => /^[A-Za-z0-9]{16}$/.test(i._id)));
+      const [spend] = await send([
+        {
+          type: 'rewards',
+          list: [{ actor: '', name: 'wren', gp: -40, items: [], inspiration: false }],
+        },
+      ]);
+      assert.deepEqual((await result(spend)).done, [
+        { name: 'Wren', gp: 0, items: 0, inspiration: false },
+      ]);
+      assert.equal(wrenSheet.system.attributes.inspiration, false);
+
       // Waypoint ticks only the players' own characters; an older module doesn't say, so all of its count.
       const mine = foundryCharacters(heroes).filter((h) => h.assigned);
       assert.deepEqual(
@@ -5613,6 +5686,111 @@ test('leaving a scene asks about its opened and core plays that were never recor
   assert(!ids([dock.id], dock.scene, recorded).includes(dock.id));
   // One the DM said didn't happen isn't asked about again.
   assert(!ids(['-' + dock.id], dock.scene).includes(dock.id));
+});
+
+// 1.52: Wrap up keeps the scenes the table never reached, and the cards that didn't happen, for a later session.
+test('prep the table didn’t get to waits at the top of the next session until it is played', () => {
+  const [one, two] = installed.sessions,
+    dock = one.branches.find((b) => b.id === 's01-kind-to-ila')!,
+    rude = one.branches.find((b) => b.id === 's01-rude-to-ila')!,
+    played = {
+      ...installed,
+      events: [{ id: 'e1', sessionId: one.id, branchId: dock.id }],
+    } as unknown as Campaign;
+  const offer = keepable(played, one, ['-' + rude.id, '-' + rude.id, 'other']);
+  // The dock was played, so only its unplayed card is offered; every scene offered had nothing recorded.
+  assert(!offer.scenes.some((g) => g.scene === dock.scene));
+  assert(offer.scenes.length > 0);
+  assert(offer.scenes.every((g) => g.plays.every((p) => (p.scene || '') === g.scene)));
+  assert.deepEqual(
+    offer.cards.map((p) => p.id),
+    [rude.id],
+  );
+  const later = offer.scenes.at(-1)!,
+    ids = [...later.plays.map((p) => p.id), rude.id];
+  let c = setKept(played, one.id, ids, true, 'now');
+  c = setKept(c, one.id, ids, true, 'now');
+  assert.equal(memoryOf(c).kept!.length, ids.length);
+  // Kept in session 1, it shows in session 2 (and later ones), never in session 1 itself.
+  assert.deepEqual(keptFor(c, one), []);
+  const waiting = keptFor(c, two);
+  assert.deepEqual(waiting.flatMap((g) => g.plays.map((p) => p.id)).sort(), [...ids].sort());
+  assert(waiting.every((g) => g.from.id === one.id));
+  assert.equal(keptLines(waiting).length, waiting.length);
+  assert.ok(keptLines(waiting).some((l) => l.startsWith((later.scene || one.title) + ': ')));
+  // Played next session (recorded there), it stops waiting; dropped, it goes.
+  const playedLater = {
+    ...c,
+    events: [...c.events, { id: 'e2', sessionId: two.id, branchId: rude.id }],
+  } as unknown as Campaign;
+  assert(!keptFor(playedLater, two).some((g) => g.plays.some((p) => p.id === rude.id)));
+  assert.deepEqual(keptFor(setKept(c, one.id, ids, false), two), []);
+  // Nothing opened, nothing recorded: every scene with a card that can still happen is offered.
+  assert.equal(keepable(installed, one, []).cards.length, 0);
+});
+
+// 1.52: what each character got, noted at Wrap up, recapped next time and sent to the Foundry sheets once.
+test('rewards are kept per character, recapped, and sent to Foundry only once', () => {
+  const party = [
+      { id: 'fvtt-a1', name: 'Ila', player: 'Sam', level: 3, notes: '' },
+      { id: 'b2', name: 'Bo', player: '', level: 3, notes: '' },
+    ],
+    base = { ...demo, memory: { ...memoryOf(demo), roster: party } } as Campaign;
+  assert.deepEqual(
+    rewardRows(base, 's1').map((r) => [r.name, r.gp, r.items, r.inspiration]),
+    [
+      ['Ila', 0, '', ''],
+      ['Bo', 0, '', ''],
+    ],
+  );
+  let c = setReward(base, 's1', party[0], { gp: 12, items: 'rope; Potion of healing,' });
+  c = setReward(c, 's1', party[0], { inspiration: 'Gained' });
+  c = setReward(c, 's1', party[1], { gp: -5 });
+  c = setReward(c, 's2', party[1], { items: 'later' });
+  assert.equal(memoryOf(c).rewards!.length, 3);
+  assert.deepEqual(rewardLines(c, 's1'), [
+    'Ila: +12 gp, rope, Potion of healing, Heroic Inspiration',
+    'Bo: \u22125 gp',
+  ]);
+  // Cleared back to nothing, a row is forgotten.
+  assert.equal(memoryOf(setReward(c, 's1', party[1], { gp: 0 })).rewards!.length, 2);
+  const cmd = rewardCommand(rewardRows(c, 's1'));
+  assert.deepEqual(cmd, {
+    type: 'rewards',
+    list: [
+      { actor: 'a1', name: 'Ila', gp: 12, items: ['rope', 'Potion of healing'], inspiration: true },
+      { actor: '', name: 'Bo', gp: -5, items: [], inspiration: null },
+    ],
+  });
+  const sent = markSent(c, 's1', ['Ila'], 'now');
+  assert.deepEqual(
+    rewardCommand(rewardRows(sent, 's1')).list.map((r) => r.name),
+    ['Bo'],
+  );
+  assert.equal(setReward(sent, 's1', party[0], { gp: 99 }), sent);
+  // A character who left the party keeps their row.
+  const left = { ...sent, memory: { ...memoryOf(sent), roster: [party[1]] } } as Campaign;
+  assert.deepEqual(
+    rewardRows(left, 's1').map((r) => r.name),
+    ['Bo', 'Ila'],
+  );
+  const recap = lastWeLeftOff(c, 's1');
+  assert.deepEqual(recap.got, rewardLines(c, 's1'));
+  assert.ok(!recapEmpty(recap));
+  assert.match(recapText(recap), /What they got\n- Ila: \+12 gp/);
+  // Hints come from tonight's recorded cards that hand something out.
+  const all = installed.sessions.flatMap((s) => s.branches.map((p) => ({ s, p }))),
+    giving = all.find(({ p }) => /\b\d+ gp\b/.test(p.response + p.consequence + p.readAloud))!;
+  assert(giving, 'a card that pays out');
+  const tonight = {
+    ...installed,
+    events: [{ id: 'e1', sessionId: giving.s.id, branchId: giving.p.id }],
+  } as unknown as Campaign;
+  const hints = rewardHints(tonight, giving.s);
+  assert(hints.length > 0);
+  assert(hints.every((h) => h.play === giving.p.title));
+  assert(hints.some((h) => /\b\d+ gp\b/.test(h.text)));
+  assert.deepEqual(rewardHints(installed, giving.s), []);
 });
 
 test('a sound link finds Foundry’s sound by its name', () => {

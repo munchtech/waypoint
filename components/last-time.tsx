@@ -3,6 +3,7 @@ import { Copy } from 'lucide-react';
 import { carryOver, lastWeLeftOff, recapEmpty, recapText } from '../lib/recap';
 import type { Campaign, Session } from '../lib/campaign';
 import { count } from '../lib/plural';
+import { keptFor, keptLines } from '../lib/kept-plays';
 
 type Props = {
   campaign: Campaign;
@@ -19,9 +20,10 @@ function lastTimeOf(campaign: Campaign, session: Session) {
     prev = index > 0 ? campaign.sessions[index - 1] : undefined;
   if (!prev) return null;
   const recap = lastWeLeftOff(campaign, prev.id),
-    carried = carryOver(campaign, prev.id),
+    carried = { ...carryOver(campaign, prev.id), kept: keptLines(keptFor(campaign, session)) },
     hasRecap = !recapEmpty(recap),
-    hasCarried = carried.notes.length > 0 || carried.followUps.length > 0;
+    hasCarried =
+      carried.notes.length > 0 || carried.followUps.length > 0 || carried.kept.length > 0;
   return hasRecap || hasCarried
     ? { prev, recap: hasRecap ? recap : null, carried: hasCarried ? carried : null }
     : null;
@@ -53,6 +55,7 @@ export default function LastTime({ campaign, session, notify, fail, card, open }
       {(
         [
           ['What happened', recap.happened],
+          ['What they got', recap.got],
           ['What it cost', recap.lost],
           ['Still owed', recap.owed],
         ] as const
@@ -84,6 +87,17 @@ export default function LastTime({ campaign, session, notify, fail, card, open }
           <p>{text}</p>
         </div>
       ))}
+      {carried.kept.length > 0 && (
+        <div>
+          <h4>Kept for later</h4>
+          <ul>
+            {carried.kept.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+          <p className="tiny muted">Their cards are at the top of Paths.</p>
+        </div>
+      )}
       {carried.followUps.length > 0 && (
         <div>
           <h4>Follow up</h4>
@@ -104,8 +118,10 @@ export default function LastTime({ campaign, session, notify, fail, card, open }
       </>
     );
   // Open before play starts; once the table has recorded something tonight it folds away.
-  const n = recap ? recap.happened.length + recap.lost.length + recap.owed.length : 0,
-    f = carried ? carried.notes.length + carried.followUps.length : 0;
+  const n = recap
+      ? recap.happened.length + recap.got.length + recap.lost.length + recap.owed.length
+      : 0,
+    f = carried ? carried.notes.length + carried.followUps.length + carried.kept.length : 0;
   return (
     <details className="last-time-card" open={open} key={session.id}>
       <summary>

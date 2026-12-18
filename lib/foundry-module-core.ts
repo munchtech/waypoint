@@ -852,7 +852,51 @@ const handlers = {
   async request(c) {
     return table.request(c);
   },
+  // What the party got, from Waypoint's wrap-up: gold added (or spent, never below 0), items given (a copy of the
+  // world's item of that name, or plain loot), and Heroic Inspiration ticked or cleared, on each character's sheet.
+  async rewards(c) {
+    const done = [];
+    for (const r of (Array.isArray(c.list) ? c.list : []).slice(0, 12)) {
+      const name = String(r.name || '').slice(0, 120);
+      const actor = (r.actor && game.actors.get(String(r.actor))) ||
+        game.actors.contents.find((a) => a.type === 'character' && String(a.name).toLowerCase() === name.toLowerCase());
+      if (!actor) {
+        done.push({ name, missing: true });
+        continue;
+      }
+      const s = actor.system || {};
+      const sys = {};
+      const gp = Math.trunc(Number(r.gp) || 0);
+      if (gp) sys.currency = { gp: Math.max(0, (Number(s.currency && s.currency.gp) || 0) + gp) };
+      if (typeof r.inspiration === 'boolean') sys.attributes = { inspiration: r.inspiration };
+      if (Object.keys(sys).length)
+        await CONFIG.Actor.documentClass.updateDocuments([{ _id: actor.id, system: sys }], { waypoint: true });
+      const names = (Array.isArray(r.items) ? r.items : []).map((x) => String(x).trim().slice(0, 120)).filter(Boolean).slice(0, 12);
+      if (names.length) {
+        const worldItems = game.items ? list(game.items) : [];
+        const data = names.map((n) => {
+          const known = worldItems.find((i) => String(i.name).toLowerCase() === n.toLowerCase());
+          const base = known && known.toObject ? known.toObject() : { name: n, type: 'loot', system: { quantity: 1 } };
+          delete base.folder;
+          delete base.ownership;
+          delete base._stats;
+          const world = Object.assign({}, base.flags && base.flags.world, { waypointReward: true });
+          return Object.assign(base, { _id: newId(), flags: Object.assign({}, base.flags, { world }) });
+        });
+        await actor.createEmbeddedDocuments('Item', data, { keepId: true, waypoint: true });
+      }
+      done.push({ name: actor.name, gp: sys.currency ? sys.currency.gp : null, items: names.length, inspiration: typeof r.inspiration === 'boolean' ? r.inspiration : null });
+    }
+    return { done };
+  },
 };
+// A new document id, as Foundry makes them.
+function newId() {
+  const abc = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+  let id = '';
+  for (let i = 0; i < 16; i++) id += abc[Math.floor(Math.random() * abc.length)];
+  return id;
+}
 async function perform(c) {
   let out;
   try {

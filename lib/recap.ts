@@ -3,8 +3,9 @@
 // Everything here is the DM's own record: recorded outcomes, table markers, the Memory ledger and the Bargain log.
 import type { Campaign } from './campaign';
 import { memoryOf } from './memory';
+import { rewardLines } from './rewards';
 
-type Recap = { happened: string[]; lost: string[]; owed: string[] };
+type Recap = { happened: string[]; got: string[]; lost: string[]; owed: string[] };
 const clock = (iso: string) =>
   new Date(iso).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 const unique = (list: string[]) => [...new Set(list.map((t) => t.trim()).filter(Boolean))];
@@ -18,6 +19,7 @@ export function lastWeLeftOff(campaign: Campaign, sessionId: string): Recap {
       ...campaign.events.filter((e) => e.sessionId === sessionId).map((e) => e.text),
       ...noted('Important moment').map((k) => k.text),
     ]),
+    got: rewardLines(campaign, sessionId),
     lost: unique([
       ...(m.ledger || [])
         .filter((l) => l.sessionId === sessionId)
@@ -40,7 +42,8 @@ export function lastWeLeftOff(campaign: Campaign, sessionId: string): Recap {
   };
 }
 
-export const recapEmpty = (r: Recap) => !r.happened.length && !r.lost.length && !r.owed.length;
+export const recapEmpty = (r: Recap) =>
+  !r.happened.length && !r.got.length && !r.lost.length && !r.owed.length;
 
 // Plain text to read from or paste into the player handouts.
 export function recapText(r: Recap) {
@@ -48,6 +51,7 @@ export function recapText(r: Recap) {
     list.length ? title + '\n' + list.map((t) => '- ' + t).join('\n') : '';
   return [
     part('Last we left off', r.happened),
+    part('What they got', r.got),
     part('What it cost', r.lost),
     part('Still owed', r.owed),
   ]

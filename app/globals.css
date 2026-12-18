@@ -11796,3 +11796,82 @@ fieldset.relation-labels input {
   text-transform: none;
   letter-spacing: normal;
 }
+/* Wrap up: what each character got, and the prep the table didn't get to (lib/rewards, lib/kept-plays). */
+.session-rewards,
+.keep-later {
+  margin: 22px 0 6px;
+}
+.session-rewards h3,
+.keep-later h3 {
+  margin-bottom: 8px;
+}
+.reward-hints ul,
+.keep-later ul {
+  list-style: none;
+  margin: 6px 0 10px;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.reward-hints li {
+  font-size: 12px;
+  line-height: 1.6;
+  padding: 6px 10px;
+  border-left: 3px solid light-dark(#d8c17e, #8a7440);
+  background: light-dark(#fbf5e6, #1c1b16);
+  border-radius: 0 6px 6px 0;
+}
+.reward-hints li strong {
+  margin-right: 6px;
+}
+.reward-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.reward-table th,
+.reward-table td {
+  text-align: left;
+  padding: 6px 8px 6px 0;
+  vertical-align: middle;
+}
+.reward-table thead th {
+  font-size: 11px;
+  font-weight: 600;
+  color: light-dark(#616f56, #bbc1b6);
+}
+.reward-table input[type='number'] {
+  width: 84px;
+}
+.reward-table input:not([type]) {
+  width: 100%;
+  min-width: 160px;
+}
+.reward-table select {
+  margin-top: 0;
+}
+.session-rewards .reward-send {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+.keep-later .check-label {
+  font-size: 13px;
+  align-items: flex-start;
+}
+.kept-plays {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border: 1px solid light-dark(#e2cf9f, #50472e);
+  border-radius: 8px;
+  background: light-dark(#fbf5e6, #1c1b16);
+}
+.kept-plays h4 {
+  margin: 0 0 6px;
+}
+.kept-drop {
+  margin: 2px 0 10px;
+  font-size: 12px;
+}

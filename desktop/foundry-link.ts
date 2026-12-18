@@ -41,6 +41,8 @@ const commandTypes = [
   'pause',
   'sounds',
   'playsound',
+  // What the party got at wrap-up, onto the character sheets.
+  'rewards',
 ];
 
 export function moduleFiles(base: string) {

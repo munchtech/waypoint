@@ -212,7 +212,11 @@ export function mockWorld(
     name: 'Wren',
     type: 'character',
     flags: {},
-    system: { details: { level: 3 }, attributes: { hp: { value: 9, max: 12 }, ac: { value: 15 } } },
+    system: {
+      details: { level: 3 },
+      attributes: { hp: { value: 9, max: 12 }, ac: { value: 15 }, inspiration: false },
+      currency: { gp: 5 },
+    },
     items: [{ _id: 'clsRogue00000000', name: 'Rogue', type: 'class', system: { levels: 3 } }],
   });
   pc.hasPlayerOwner = true;
@@ -457,6 +461,24 @@ export function mockWorld(
     journal: store.JournalEntry,
     tables: store.RollTable,
     actors: store.Actor,
+    // The world's item directory: one item, copied onto a sheet when a reward has its name.
+    items: new Docs<any>([
+      [
+        'potHealing000000',
+        {
+          id: 'potHealing000000',
+          name: 'Potion of Healing',
+          toObject: () => ({
+            _id: 'potHealing000000',
+            name: 'Potion of Healing',
+            type: 'consumable',
+            folder: 'fld0000000000000',
+            system: { quantity: 1, rarity: 'common' },
+            flags: {},
+          }),
+        },
+      ],
+    ]),
     playlists,
     scenes: Object.assign(store.Scene, {
       viewed: tavern,
