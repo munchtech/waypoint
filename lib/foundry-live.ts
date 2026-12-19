@@ -10,6 +10,7 @@ import { copilotNotes } from './foundry-director';
 import { foundryRulesCreature, rulesActorFolder, type FoundryCreature } from './foundry-export';
 import { foundryDocId, foundryOf, liveBundle, tokenArtFor } from './foundry-sync';
 import type { RuleEntry } from './rules';
+import { safeWebLink } from './safe-web-link';
 import { appFetch } from './transport';
 
 export type FoundryCombatant = {
@@ -158,6 +159,11 @@ export function pairingFor(status: BridgeStatus | null, c: Campaign): PairingSta
   const list = status?.pairings || [];
   const world = foundryOf(c).world;
   return (world ? list.find((p) => p.world === world) : list.length === 1 ? list[0] : null) || null;
+}
+
+// A paired world's game page, from the address of the Foundry page that paired it (the Forge or the DM's own server).
+export function gameLink(p: { origin: string } | null | undefined) {
+  return p?.origin ? safeWebLink(p.origin.replace(/\/+$/, '') + '/game') : null;
 }
 
 // Waits for a world's answer to a command. Commands sent while a world is closed are dropped when it opens again.

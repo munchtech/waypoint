@@ -20,6 +20,10 @@
 .sidebar .side-bottom .navitem.foundry-status {
   align-items: center;
 }
+/* Open game, under the Foundry button while the game is closed. */
+.navitem.foundry-open {
+  padding-block: 7px;
+}
 .navitem.foundry-status > span:last-child {
   display: grid;
   min-width: 0;
@@ -147,7 +151,7 @@
 }
 .foundry-world {
   display: grid;
-  grid-template-columns: minmax(0, auto) auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, auto) auto minmax(0, 1fr) auto auto;
   align-items: center;
   gap: 8px;
   font-size: 13px;

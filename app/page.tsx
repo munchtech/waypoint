@@ -47,7 +47,7 @@ import { DialogBody } from './desk-dialogs';
 import SessionGuide from './session-guide';
 import { useTheme, themeLabel } from '../components/use-theme';
 import { useUpdate } from '../components/use-update';
-import { FoundryKeeper, FoundryStatusButton } from '../components/foundry-live';
+import { FoundryGameLink, FoundryKeeper, FoundryStatusButton } from '../components/foundry-live';
 
 // The session desk's tabs, as Ctrl K lists them.
 // [what Ctrl K shows, the desk tab it opens, what it holds]
@@ -351,6 +351,7 @@ function HomeScreen() {
                 </button>
               )}
               <FoundryStatusButton campaign={campaign} onOpen={() => setModal('foundry')} />
+              <FoundryGameLink campaign={campaign} className="navitem foundry-open" closedOnly />
               <button
                 className={'navitem' + (ai ? '' : ' ai-off')}
                 aria-label={'AI & backups' + (ai ? '' : ' (AI off)')}

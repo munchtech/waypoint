@@ -164,6 +164,16 @@ run(async (args) => {
       'Foundry VTT: The Seventh Bell',
     );
     assert.match(await text('.foundry-world'), /Open now · Foundry 13\.350 · dnd5e/);
+    // Open game goes to the world's game page in the browser; the sidebar offers it only while the game is closed.
+    assert.equal(
+      await s.run("document.querySelector('.foundry-world a')?.getAttribute('href')"),
+      'http://localhost:30000/game',
+    );
+    assert.equal(
+      await s.run("document.querySelector('.foundry-world a')?.getAttribute('target')"),
+      '_blank',
+    );
+    assert.equal(await s.run("!!document.querySelector('.sidebar .foundry-open')"), false);
 
     // The first sync sends the campaign; the map image goes over once, when the bridge asks for it.
     await click('Sync now', '.foundry-live');

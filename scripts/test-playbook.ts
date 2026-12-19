@@ -171,7 +171,7 @@ import {
   rulesActorFolder,
 } from '../lib/foundry-export';
 import { creatureSheet, dnd5eActor } from '../lib/foundry-actor';
-import { fightCommand, soundFits, soundNamed, syncRefusal } from '../lib/foundry-live';
+import { fightCommand, gameLink, soundFits, soundNamed, syncRefusal } from '../lib/foundry-live';
 import { findTallies } from '../components/skill-tally';
 import {
   ambienceWords,
@@ -5820,6 +5820,17 @@ test('the scene bar starts on Scene 1 and moves on to the next numbered scene', 
   assert.equal(firstScene(['The dock', 'The tavern']), 'The dock');
   assert.equal(nextScene(['The dock', 'The tavern'], 'The dock'), 'The tavern');
   assert.equal(firstScene([]), '');
+});
+
+test('Open game goes to the paired world’s game page', () => {
+  assert.equal(
+    gameLink({ origin: 'https://dnd-z.forge-vtt.com' }),
+    'https://dnd-z.forge-vtt.com/game',
+  );
+  assert.equal(gameLink({ origin: 'http://localhost:30000/' }), 'http://localhost:30000/game');
+  assert.equal(gameLink({ origin: '' }), null);
+  assert.equal(gameLink({ origin: 'javascript:alert(1)' }), null);
+  assert.equal(gameLink(null), null);
 });
 
 test('the setup checklist ticks off what a new campaign already has', () => {

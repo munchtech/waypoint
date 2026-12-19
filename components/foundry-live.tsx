@@ -4,6 +4,7 @@
 // table log, and the keeper that turns what comes back from Foundry into campaign changes.
 import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from 'react';
 import {
+  ArrowUpRight,
   Check,
   Copy,
   Dices,
@@ -66,6 +67,7 @@ import {
   foundryCall,
   foundryDo,
   foundryFormula,
+  gameLink,
   onFoundryEvents,
   pairingFor,
   pauseFoundry,
@@ -327,6 +329,32 @@ function sameContent(a: Campaign, b: Campaign) {
 }
 
 // The sidebar's Foundry button: shown once the live link is on or a world is paired.
+// Opens this campaign's Foundry game in the browser. In the sidebar it shows while the game is closed.
+export function FoundryGameLink({
+  campaign,
+  className = 'text-button',
+  closedOnly = false,
+}: {
+  campaign: Campaign;
+  className?: string;
+  closedOnly?: boolean;
+}) {
+  const { pairing, online } = useFoundryWorld(campaign);
+  const href = gameLink(pairing);
+  if (!href || (closedOnly && online)) return null;
+  return (
+    <a
+      className={className}
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      title={'Opens ' + href + ' in your browser'}
+    >
+      <ArrowUpRight size={15} /> Open game
+    </a>
+  );
+}
+
 export function FoundryStatusButton({
   campaign,
   onOpen,
@@ -589,6 +617,18 @@ export function FoundryLivePanel({
                 {p.hello ? ' · Foundry ' + p.hello.foundry + ' · ' + p.hello.system : ''}
                 {' · ' + p.docs + ' from Waypoint'}
               </small>
+              {gameLink(p) && (
+                <a
+                  className="text-button"
+                  href={gameLink(p)!}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={'Open ' + (p.title || p.world) + ' in your browser'}
+                  title={'Opens ' + gameLink(p) + ' in your browser'}
+                >
+                  <ArrowUpRight size={13} /> Open game
+                </a>
+              )}
               <button
                 className="text-button"
                 disabled={!!busy}
