@@ -403,6 +403,15 @@ run(async (args) => {
     await s.run(
       "(()=>{const l=[...document.querySelectorAll('.foundry-notes-row label')].find(l=>/Foundry follows/.test(l.textContent)),i=l?.querySelector('input');if(i&&!i.checked)i.click()})()",
     );
+    // With the table in Scene 1, Scene 2 sits ready to show, quieter than a scene read ahead to.
+    await waitFor('the next scene offered', async () =>
+      /^Show players Scene 2$/.test(await text('.scene-step button')),
+    );
+    assert.doesNotMatch(await text('.scene-step'), /Reading only/);
+    assert.equal(
+      await s.run("document.querySelector('.scene-step button').classList.contains('primary')"),
+      false,
+    );
     const sent = W.activated.length;
     await waitFor('a jump to Scene 2', () =>
       s.run(
@@ -672,6 +681,13 @@ run(async (args) => {
     const keptCount = camp().memory.kept.length;
     await click('Not needed any more', keptBox);
     await waitFor('one dropped', () => camp().memory.kept.length === keptCount - 1);
+    // Starting the game opens the session's notes, whichever tab the desk was left on.
+    await click('Start the game', '.session-toolbar');
+    await waitFor('the notes tab', () =>
+      s.run(
+        "document.querySelector('.desk-main .tabs button[aria-pressed=\"true\"]')?.textContent==='Notes'",
+      ),
+    );
     assert.equal(await s.clickSelector('.foundry-status'), 'ok');
     await waitFor('the Foundry window', () => s.run("!!document.querySelector('.foundry-worlds')"));
 

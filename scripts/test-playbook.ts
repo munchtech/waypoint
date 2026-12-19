@@ -130,6 +130,7 @@ import {
   withFightRoster,
 } from '../lib/session-notes';
 import { corePlays, missedPlays } from '../lib/opened-plays';
+import { firstScene, nextScene } from '../lib/scene-now';
 import { carryOver, lastWeLeftOff, recapEmpty, recapText } from '../lib/recap';
 import { keepable, keptFor, keptLines, setKept } from '../lib/kept-plays';
 import {
@@ -5801,6 +5802,24 @@ test('a sound link finds Foundry’s sound by its name', () => {
   assert.equal(soundNamed(sounds, 'heart-hum')?.id, 'a');
   assert.equal(soundNamed(sounds, 'Door Creak')?.id, 'b');
   assert.equal(soundNamed(sounds, 'heart'), undefined);
+});
+
+test('the scene bar starts on Scene 1 and moves on to the next numbered scene', () => {
+  const scenes = [
+    'If Ila was taken: the Mere road cart',
+    'Scene 1: The Night Song',
+    'Scene 2: The Pilots’ Hall',
+    'Scene 3: The sandbank',
+  ];
+  assert.equal(firstScene(scenes), 'Scene 1: The Night Song');
+  assert.equal(nextScene(scenes, 'Scene 1: The Night Song'), 'Scene 2: The Pilots’ Hall');
+  // The side branch, if run, leads into Scene 1; the last scene has none after it.
+  assert.equal(nextScene(scenes, scenes[0]), 'Scene 1: The Night Song');
+  assert.equal(nextScene(scenes, 'Scene 3: The sandbank'), '');
+  // Scenes with no numbers run in their own order.
+  assert.equal(firstScene(['The dock', 'The tavern']), 'The dock');
+  assert.equal(nextScene(['The dock', 'The tavern'], 'The dock'), 'The tavern');
+  assert.equal(firstScene([]), '');
 });
 
 test('the setup checklist ticks off what a new campaign already has', () => {

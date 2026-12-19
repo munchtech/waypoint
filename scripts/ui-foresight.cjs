@@ -290,9 +290,23 @@ run(async (args) => {
   );
   await s.settle(300);
   check(
-    'and the bar says the table is there',
+    'and the bar says the table is there, with the next scene ready',
     /^Scene 4/.test(await text('.scene-step-now')) &&
-      !(await s.run("!!document.querySelector('.scene-step button')")),
+      !/Reading only/.test(await text('.scene-step')) &&
+      /Scene 5$/.test(await text('.scene-step button')),
+    await text('.scene-step'),
+  );
+  // When the scene ends, one press moves the table on and takes the notes to the next scene.
+  await s.clickSelector('.scene-step button');
+  await s.settle(1500);
+  const movedOn = {
+    now: await text('.scene-step-now'),
+    reading: await s.run("document.querySelector('.plan-outline [aria-current]')?.textContent||''"),
+  };
+  check(
+    'the next scene is one press, and the notes follow',
+    /^Scene 5/.test(movedOn.now) && movedOn.reading.startsWith('Scene 5'),
+    JSON.stringify(movedOn),
   );
   // A fight named in the notes opens in Combat, ready to run, with the way back.
   await s.clickSelector('.book-text .fight-link');
@@ -349,12 +363,12 @@ run(async (args) => {
       ),
   );
   check(
-    'the scene started from the notes is the Now scene, first and open',
-    /^Scene 4/.test(
+    'the scene the notes moved the table to is the Now scene, first and open',
+    /^Scene 5/.test(
       await s.run('document.querySelector("[aria-label=\\"Current scene\\"]")?.value'),
     ) &&
       (await s.run('document.querySelector(".scene-group")?.open')) === true &&
-      /^Scene 4/.test(await text('.scene-group summary')),
+      /^Scene 5/.test(await text('.scene-group summary')),
   );
   await shot('09g-possibilities-scenes');
   await s.clickText('Live mode');

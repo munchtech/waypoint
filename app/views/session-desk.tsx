@@ -14,7 +14,13 @@ import LastTime from '../../components/last-time';
 import Welcome from '../../components/welcome';
 import SetupChecklist from '../../components/setup-checklist';
 import IdeaStarters, { sceneName } from '../../components/idea-starters';
-import { sceneNotes, sceneShort, sessionScenes, useNowScene } from '../../lib/scene-now';
+import {
+  firstScene,
+  sceneNotes,
+  sceneShort,
+  sessionScenes,
+  useNowScene,
+} from '../../lib/scene-now';
 import { missedPlays, notPlayed, useOpenedPlays } from '../../lib/opened-plays';
 import SceneStep from '../../components/scene-step';
 import MissedPlays from '../../components/missed-plays';
@@ -23,6 +29,7 @@ import { draftPage, memoryOf } from '../../lib/memory';
 import { pageName } from '../../lib/page-name';
 import { trackerStatus } from '../../lib/trackers';
 import {
+  guideSections,
   importNote,
   planParts,
   ruleUses,
@@ -262,6 +269,8 @@ export function SessionDeskView() {
                     className="button primary small start-game"
                     onClick={() => {
                       setLive(true);
+                      // The desk keeps the tab last used, often the last session's Table log: the game starts on its notes.
+                      if (session.plan.trim()) setTab('Notes');
                       document.getElementById('main')?.scrollTo({ top: 0 });
                       // The players can move in Foundry once the game starts here.
                       void pauseFoundry(campaign, false).then(
@@ -613,9 +622,16 @@ export function SessionDeskView() {
                       session={session}
                       now={nowScene}
                       jumped={jumpedTo}
-                      onStart={(scene) => {
+                      onStart={(scene, ahead) => {
                         setNowScene(scene);
-                        holdHeading(jumpedTo);
+                        // Moving on to the next scene takes the notes there; starting the one being read keeps them.
+                        const heading = ahead
+                          ? guideSections(session.plan).find(
+                              (t) => t === scene || t.startsWith(scene + ' ('),
+                            )
+                          : '';
+                        if (heading) jump(heading);
+                        else holdHeading(jumpedTo);
                       }}
                     />
                     {reminder}
@@ -626,7 +642,7 @@ export function SessionDeskView() {
                     campaign={campaign}
                     session={session}
                     scene={nowScene}
-                    notes={sceneNotes(session.plan, nowScene || scenes[0] || '')}
+                    notes={sceneNotes(session.plan, nowScene || firstScene(scenes))}
                     update={update}
                   />
                 }
