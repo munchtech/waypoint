@@ -6,13 +6,7 @@
 export type AbilityKey = 'str' | 'dex' | 'con' | 'int' | 'wis' | 'cha';
 export type Size = 'tiny' | 'sm' | 'med' | 'lg' | 'huge' | 'grg';
 export type ActionSection =
-  | 'trait'
-  | 'action'
-  | 'bonus'
-  | 'reaction'
-  | 'legendary'
-  | 'mythic'
-  | 'lair';
+  'trait' | 'action' | 'bonus' | 'reaction' | 'legendary' | 'mythic' | 'lair';
 type Movement = 'walk' | 'burrow' | 'climb' | 'fly' | 'swim';
 type Sense = 'darkvision' | 'blindsight' | 'tremorsense' | 'truesight';
 export type SheetAction = {

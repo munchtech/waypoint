@@ -5692,7 +5692,11 @@ test('every fight can be started from its session’s notes, and a play that run
   const one = installed.sessions[0],
     fights = sessionEncounters(pb, one.id),
     of = (id: string) =>
-      playFights(one.branches.find((b) => b.id === id)!, fights, pb).map((e) => e.id);
+      playFights(
+        one.branches.find((b) => b.id === id)!,
+        fights,
+        pb,
+      ).map((e) => e.id);
   assert.deepEqual(of('s01-attack-quill'), ['enc-s01-quill-patrol']);
   assert.deepEqual(of('s01-defend-the-raid'), ['enc-s01-night-raid']);
   assert.deepEqual(of('s01-kind-to-ila'), []);

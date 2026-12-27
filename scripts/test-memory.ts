@@ -959,9 +959,7 @@ console.log(
     text: 'Observed action ' + i,
     style: 'Roleplay' as const,
     enjoyment: (i === 24 ? 'Loved it' : i === 23 ? 'Less of this' : 'Neutral') as
-      | 'Loved it'
-      | 'Less of this'
-      | 'Neutral',
+      'Loved it' | 'Less of this' | 'Neutral',
     date: new Date().toISOString(),
   }));
   const result = partySignals(fixture),

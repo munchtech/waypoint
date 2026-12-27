@@ -229,8 +229,7 @@ const migrations: ((db: DatabaseSync) => void)[] = [
     const snapshot = (id: number) =>
       (
         db.prepare('SELECT content FROM snapshots WHERE id=?').get(id) as
-          | { content: string }
-          | undefined
+          { content: string } | undefined
       )?.content;
     const current = snapshot(1),
       before = snapshot(2);
@@ -323,8 +322,7 @@ function addPictures(db: DatabaseSync, taken: Map<string, string>) {
 }
 function pictureFrom(db: DatabaseSync, id: string) {
   const row = db.prepare('SELECT data FROM pictures WHERE id=?').get(id) as
-    | { data: string }
-    | undefined;
+    { data: string } | undefined;
   if (!row) throw new Error('The saved campaign is missing one of its map pictures.');
   return row.data;
 }
@@ -584,8 +582,7 @@ export class CampaignStore {
   }
   restorePoint(id: number) {
     const row = this.db.prepare('SELECT content FROM restore_points WHERE id=?').get(id) as
-      | { content: Uint8Array }
-      | undefined;
+      { content: Uint8Array } | undefined;
     if (!row) throw new Error('That restore point is no longer available.');
     return this.whole(JSON.parse(zlib.gunzipSync(row.content).toString('utf8')));
   }

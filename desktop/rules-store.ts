@@ -63,8 +63,7 @@ export class RulesStore {
   }
   private meta(key: string) {
     const row = this.db.prepare('SELECT value FROM meta WHERE key=?').get(key) as
-      | { value: string }
-      | undefined;
+      { value: string } | undefined;
     return row?.value;
   }
   private setMeta(key: string, value: string) {
@@ -231,8 +230,7 @@ export class RulesStore {
   }
   get(id: string) {
     const row = this.db.prepare('SELECT content FROM entries WHERE id=?').get(id) as
-      | { content: string }
-      | undefined;
+      { content: string } | undefined;
     if (!row) throw new Error('Reference not found. Refresh the library.');
     return JSON.parse(row.content) as RuleEntry;
   }

@@ -3,7 +3,7 @@
 //   node scripts/verify.mjs [--skip-build] [--quick] [--tour] [--only name,name] [--jobs n] [--logs dir]
 //   --quick skips the Electron steps; --tour adds the 29-state screenshot tour; --only runs steps whose name contains any given text.
 //   --jobs sets how many steps run at once (a third of the processor's threads, up to 6, unless given); --jobs 1 runs them in turn.
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
@@ -152,7 +152,7 @@ function runStep(step) {
 // during this run are removed once every step has finished. The logs of this run and the two before it are kept.
 const runStarted = Date.now();
 const scratch =
-  /^(seventh-bell-ui|waypoint-(ui|ui-packs|ui-rules|ui-store|ai-ui|editor-ui|history-ui|migration-test|packs|pdf-test|restore|rows|rules-test|rules-upgrade|save-audit))-[A-Za-z0-9]{6}$/;
+  /^(seventh-bell-ui|waypoint-(ui|ui-foundry|ui-packs|ui-rules|ui-store|ai-ui|editor-ui|history-ui|migration-test|packs|pdf-test|pictures|restore|rows|rules-legacy|rules-test|rules-upgrade|save-audit))-[A-Za-z0-9]{6}$/;
 function removeScratch() {
   let removed = 0;
   for (const name of fs.readdirSync(os.tmpdir())) {
@@ -180,6 +180,15 @@ function removeOldLogs() {
     } catch {
       // Open in another program: leave it for the next run.
     }
+}
+
+// npm installs Electron without its program, which comes the first time it is asked for.
+if (selected.some((s) => s.electron) && !fs.existsSync(electron)) {
+  console.log('Fetching Electron…');
+  spawnSync(process.execPath, ['node_modules/electron/install.js'], {
+    cwd: root,
+    stdio: 'inherit',
+  });
 }
 
 const results = new Map();
