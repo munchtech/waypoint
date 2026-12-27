@@ -2,6 +2,7 @@
 import { app, dialog, shell } from 'electron';
 import fs from 'node:fs';
 import path from 'node:path';
+import { PictureMissing } from '../campaign-store';
 import { dataDir, routeTable, state, type LocalRequest } from '../runtime';
 
 // The last campaign book saved, the only file the window may ask to open.
@@ -153,9 +154,19 @@ export const campaignsRoute = routeTable({
       },
     };
   },
-  'GET /api/campaigns': async () => ({ status: 200, body: campaignStore().read() }),
+  // `keepsPictures` tells the window its next save may leave out the pictures it has loaded or saved (lib/pictures.ts).
+  'GET /api/campaigns': async () => {
+    const saved = campaignStore().read() as object | null;
+    return { status: 200, body: saved && { ...saved, keepsPictures: true } };
+  },
   'POST /api/campaigns': async (req) => {
-    campaignStore().save(JSON.parse(req.body || '{}'));
-    return { status: 200, body: { saved: true } };
+    const store = campaignStore();
+    try {
+      store.save(JSON.parse(req.body || '{}'));
+    } catch (e) {
+      if (e instanceof PictureMissing) return { status: 409, body: { error: e.message } };
+      throw e;
+    }
+    return { status: 200, body: { saved: true, keepsPictures: true } };
   },
 });

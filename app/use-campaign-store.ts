@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 import { type Campaign, type Session, uid, campaignsProblem } from '../lib/campaign';
 import { exampleCampaign } from '../lib/example-campaign';
+import { HeldPictures } from '../lib/pictures';
 import { SaveQueue } from '../lib/save-queue';
 import { appFetch } from '../lib/transport';
 
 type SaveSnapshot = { campaigns: Campaign[]; active: string; sessionId: string };
+type StoreReply = { keepsPictures?: boolean };
 
 // The campaign state store: the campaigns, which campaign and session are open, loading them on start, saving changes,
 // and the save status the shell shows. `onError` must keep one identity (a state setter), because the load runs once.
@@ -18,16 +20,22 @@ export function useCampaignStore(onError: (message: string) => void) {
     null,
   );
   // Edits are saved once typing pauses, so a burst of keystrokes is one write. Only a failure of the newest write is
-  // reported: an older one is replaced by the write after it.
+  // reported: an older one is replaced by the write after it. A save leaves out the map pictures the store already has,
+  // and goes again with all of them if the store finds one missing.
+  const [held] = useState(() => new HeldPictures());
   const [saves] = useState(
     () =>
       new SaveQueue<SaveSnapshot>(
         async (snapshot) => {
-          const r = await appFetch('/api/campaigns', {
-            method: 'POST',
-            body: JSON.stringify({ version: 2, ...snapshot }),
-          });
+          const send = (body: SaveSnapshot) =>
+            appFetch('/api/campaigns', {
+              method: 'POST',
+              body: JSON.stringify({ version: 2, ...body }),
+            });
+          let r = await send(held.leaveOut(snapshot));
+          if (r.status === 409) r = await send(snapshot);
           if (!r.ok) throw new Error('Save failed');
+          if (((await r.json()) as StoreReply | null)?.keepsPictures) held.hold(snapshot);
         },
         (snapshot, failed, latest) => {
           setLastSave({ snapshot, failed });
@@ -59,7 +67,7 @@ export function useCampaignStore(onError: (message: string) => void) {
           throw new Error(
             'Campaign file could not be loaded. Restore a backup from app data before continuing.',
           );
-        const saved = (await r.json()) as SaveSnapshot | null;
+        const saved = (await r.json()) as (SaveSnapshot & StoreReply) | null;
         if (saved) {
           const problem = campaignsProblem(saved.campaigns);
           if (problem)
@@ -71,6 +79,7 @@ export function useCampaignStore(onError: (message: string) => void) {
             active: saved.active || saved.campaigns[0].id,
             sessionId: saved.sessionId || '',
           };
+          if (saved.keepsPictures) held.hold(snapshot);
           setCampaigns(snapshot.campaigns);
           setActive(snapshot.active);
           setSessionId(snapshot.sessionId);
@@ -83,7 +92,7 @@ export function useCampaignStore(onError: (message: string) => void) {
         setLoadFailed(true);
       }
     })();
-  }, [onError]);
+  }, [onError, held]);
   useEffect(() => {
     if (ready) saves.push({ campaigns, active, sessionId });
   }, [campaigns, active, sessionId, ready, saves]);

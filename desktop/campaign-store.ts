@@ -1,13 +1,18 @@
 import { DatabaseSync } from 'node:sqlite';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { promisify } from 'node:util';
 import zlib from 'node:zlib';
 import { campaignsProblem } from '../lib/campaign';
+import { isKept, swapPictures } from '../lib/pictures';
 
 // Campaigns are saved as rows: one per campaign, session, event, saved card, wiki page and note, and one per part of a
 // campaign's memory and playbook. A save writes only the rows that changed, so an edit to one note rewrites that note
 // rather than the whole save. A row holds its value with each child row replaced by a reference, so reading the rows
 // back rebuilds the saved document exactly, key order included.
+// Map and token pictures are nearly all of a campaign's size, so each is kept once, in a table of its own under its
+// hash. Rows and restore points hold that hash, and the pictures go back in when a save or a restore point is read.
 
 type RestoreReason = 'opened' | 'autosave' | 'update';
 type RestorePoint = {
@@ -18,6 +23,8 @@ type RestorePoint = {
   bytes: number;
 };
 type StoreHit = { campaign: string; kind: string; id: string; title: string; text: string };
+const gzip = promisify(zlib.gzip),
+  gunzip = promisify(zlib.gunzip);
 const RESTORE_INTERVAL = 15 * 60 * 1000;
 export const RESTORE_RECENT = 24,
   RESTORE_DAYS = 14;
@@ -143,6 +150,46 @@ function documentOf(rows: Map<string, { kind: string; content: string }>) {
   return resolve(JSON.parse(root.content));
 }
 
+// A stored picture's place in a row or restore point: its hash.
+const PICTURE = '$picture';
+const pictureOf = (image: unknown) =>
+  isObject(image) && typeof image[PICTURE] === 'string' ? image[PICTURE] : '';
+// The document with its pictures taken out, those pictures by hash, and the hash in each place. A picture the window
+// left out of a save is the one `held` has for its place.
+function takePictures<T>(document: T, held?: Map<string, string>) {
+  const taken = new Map<string, string>(),
+    places = new Map<string, string>();
+  const slim = swapPictures(document, (image, at) => {
+    let id: string | undefined;
+    if (isKept(image)) {
+      id = held?.get(at);
+      if (!id) throw new PictureMissing();
+    } else if (typeof image === 'string' && image) {
+      id = crypto.hash('sha256', image);
+      taken.set(id, image);
+    } else return image;
+    if (at) places.set(at, id);
+    return { [PICTURE]: id };
+  });
+  return { slim, taken, places };
+}
+// Goes through a document whose pictures are out, with each one's hash and place.
+function eachPicture(document: unknown, visit: (id: string, at: string) => void) {
+  swapPictures(document, (image, at) => {
+    const id = pictureOf(image);
+    if (id) visit(id, at);
+    return image;
+  });
+}
+// Stands for a stored picture while a save is checked: it was checked in full when it was first saved.
+const CHECKED = 'data:image/webp;base64,AAAA';
+// A save left out a picture this store does not have, so the window must send all of them.
+export class PictureMissing extends Error {
+  constructor() {
+    super('That save needs its map pictures too.');
+  }
+}
+
 // What the search index holds for a row: its title, and every other piece of text except ids, dates and fixed labels
 // (an event's style and rating, a page's kind, status and visibility), which would only clutter the match snippets.
 const searchable = new Set(['session', 'event', 'card', 'page', 'note']);
@@ -162,7 +209,7 @@ function indexOf(content: string) {
 }
 
 // Each step takes the database from one schema version to the next, inside one transaction.
-const SCHEMA = 2;
+const SCHEMA = 3;
 const migrations: ((db: DatabaseSync) => void)[] = [
   // 1: the whole save as one snapshot, with the one before it, and restore points.
   (db) =>
@@ -198,7 +245,108 @@ const migrations: ((db: DatabaseSync) => void)[] = [
     }
     db.exec('DROP TABLE snapshots');
   },
+  // 3: each picture once, under its hash. The maps and tokens of both saves point at it, and so does the newest restore
+  // point, which the next open compares with. Older points still hold their pictures until slimOldPoint reaches them:
+  // `pictures` lists the ones a point needs, and is empty for those.
+  (db) => {
+    db.exec(
+      'CREATE TABLE pictures (id TEXT PRIMARY KEY, data TEXT NOT NULL);' +
+        'ALTER TABLE restore_points ADD COLUMN pictures TEXT;' +
+        // What is asked of every point at once, so that their contents need not be read for it.
+        'CREATE INDEX points_by_time ON restore_points(created, id, pictures);',
+    );
+    for (const table of ['rows', 'previous_rows']) {
+      const change = db.prepare('UPDATE ' + table + ' SET content=? WHERE key=?');
+      const rows = db
+        .prepare(
+          'SELECT key,content FROM ' +
+            table +
+            " WHERE kind IN ('map','token') AND content IS NOT NULL",
+        )
+        .all() as { key: string; content: string }[];
+      for (const { key, content } of rows) {
+        const item = JSON.parse(content) as { image?: unknown };
+        if (typeof item.image !== 'string' || !item.image) continue;
+        const id = crypto.hash('sha256', item.image);
+        addPictures(db, new Map([[id, item.image]]));
+        change.run(JSON.stringify({ ...item, image: { [PICTURE]: id } }), key);
+        if (JSON.stringify({ ...item, image: pictureFrom(db, id) }) !== content)
+          throw new Error(
+            'The campaign upgrade could not be verified. Your data has not been changed.',
+          );
+      }
+    }
+    const newest = newestPoint(db);
+    if (newest) {
+      const { text, taken } = slimPoint(zlib.gunzipSync(newest.content).toString('utf8'));
+      addPictures(db, taken);
+      writePoint(db, newest.id, zlib.gzipSync(text), [...taken.keys()]);
+    }
+  },
 ];
+
+// A copy of an older database, without its restore points: they come along in the upgrade, and each of them holds every
+// picture again. It has the name `copy` only once it is complete.
+function copySaves(file: string, copy: string, version: number) {
+  const part = copy + '.part';
+  fs.rmSync(part, { force: true });
+  const db = new DatabaseSync(part);
+  try {
+    for (const step of migrations.slice(0, version)) step(db);
+    db.exec('PRAGMA user_version=' + version);
+    db.exec("ATTACH '" + file.replace(/'/g, "''") + "' AS old");
+    db.exec(
+      version === 1
+        ? 'INSERT INTO snapshots SELECT * FROM old.snapshots;'
+        : 'INSERT INTO rows(rowid,key,campaign,kind,item,content) SELECT rowid,key,campaign,kind,item,content FROM old.rows;' +
+            'INSERT INTO previous_rows SELECT * FROM old.previous_rows;' +
+            'INSERT INTO search(rowid,title,body) SELECT rowid,title,body FROM old.search;',
+    );
+  } finally {
+    db.close();
+  }
+  fs.renameSync(part, copy);
+}
+
+// Sorting whole rows reads every point's contents, seconds of work, so the newest is found first and read after.
+const newestPoint = (db: DatabaseSync, where = '') =>
+  db
+    .prepare(
+      'SELECT id,content FROM restore_points WHERE id=(SELECT id FROM restore_points ' +
+        where +
+        ' ORDER BY created DESC, id DESC LIMIT 1)',
+    )
+    .get() as { id: number; content: Uint8Array } | undefined;
+function addPictures(db: DatabaseSync, taken: Map<string, string>) {
+  const add = db.prepare('INSERT OR IGNORE INTO pictures(id,data) VALUES(?,?)');
+  for (const [id, image] of taken) add.run(id, image);
+}
+function pictureFrom(db: DatabaseSync, id: string) {
+  const row = db.prepare('SELECT data FROM pictures WHERE id=?').get(id) as
+    | { data: string }
+    | undefined;
+  if (!row) throw new Error('The saved campaign is missing one of its map pictures.');
+  return row.data;
+}
+// A restore point's text without its pictures. One that would not read back exactly keeps them inside it.
+function slimPoint(whole: string) {
+  const document = JSON.parse(whole) as unknown,
+    { slim, taken } = takePictures(document);
+  const text = JSON.stringify(slim);
+  const back = JSON.stringify(
+    swapPictures(JSON.parse(text) as unknown, (image) => {
+      const id = pictureOf(image);
+      return id ? taken.get(id) : image;
+    }),
+  );
+  return back === whole || back === JSON.stringify(document)
+    ? { text, taken }
+    : { text: whole, taken: new Map<string, string>() };
+}
+const writePoint = (db: DatabaseSync, id: number, content: Uint8Array, pictures: string[]) =>
+  db
+    .prepare('UPDATE restore_points SET content=?, pictures=? WHERE id=?')
+    .run(content, JSON.stringify(pictures), id);
 
 // Write the rows that differ from `old`, delete the ones that are gone, and keep the search index in step.
 function writeRows(db: DatabaseSync, rows: Map<string, Row>, old: Map<string, Row>) {
@@ -244,12 +392,17 @@ function keepPrevious(db: DatabaseSync, before: Map<string, Row>, after: Map<str
 
 export class CampaignStore {
   private db: DatabaseSync;
+  // The saved rows, which hold no pictures.
   private rows = new Map<string, Row>();
+  // The hash of each saved picture, by its place (lib/pictures.ts).
+  private held = new Map<string, string>();
   /** How many rows the last save wrote or deleted. */
   lastWrite = 0;
   constructor(
     directory: string,
     private now: () => number = Date.now,
+    // The free space in the file, in bytes, worth rewriting it to give back.
+    private spare = 50_000_000,
   ) {
     fs.mkdirSync(directory, { recursive: true });
     const file = path.join(directory, 'waypoint.sqlite');
@@ -273,6 +426,7 @@ export class CampaignStore {
         item: row.item,
         content: row.content,
       });
+    eachPicture(documentOf(this.rows), (id, at) => at && this.held.set(at, id));
     if (!this.rows.has('root')) {
       const legacy = path.join(directory, 'campaigns.json');
       if (fs.existsSync(legacy)) {
@@ -286,6 +440,7 @@ export class CampaignStore {
           throw new Error('Campaign migration verification failed. Original JSON is preserved.');
       }
     }
+    this.tidy();
     const current = this.currentContent();
     if (current) this.addPoint(current, 'opened');
   }
@@ -293,7 +448,7 @@ export class CampaignStore {
   private migrate(from: number, directory: string) {
     if (from > 0) {
       const copy = path.join(directory, 'waypoint-before-v' + SCHEMA + '.sqlite');
-      if (!fs.existsSync(copy)) this.db.exec("VACUUM INTO '" + copy.replace(/'/g, "''") + "'");
+      if (!fs.existsSync(copy)) copySaves(path.join(directory, 'waypoint.sqlite'), copy, from);
     }
     for (let version = from; version < SCHEMA; version++) {
       this.db.exec('BEGIN IMMEDIATE');
@@ -307,32 +462,88 @@ export class CampaignStore {
         throw e;
       }
     }
-    // Give back the space the old snapshots used.
-    if (from > 0) this.db.exec('VACUUM');
+    // The upgrade's own log goes into the file now, rather than during the DM's first save.
+    this.db.exec('PRAGMA wal_checkpoint(TRUNCATE)');
   }
+  // Clears pictures that no save or restore point has any more, then gives the disk back what they and old restore
+  // points took up, once it is enough to be worth rewriting the file.
+  private tidy() {
+    const used = new Set<string>();
+    eachPicture(documentOf(this.rows), (id) => used.add(id));
+    for (const { content } of this.db
+      .prepare(
+        "SELECT content FROM previous_rows WHERE kind IN ('map','token') AND content IS NOT NULL",
+      )
+      .all() as { content: string }[])
+      used.add(pictureOf((JSON.parse(content) as { image?: unknown }).image));
+    const points = this.db.prepare('SELECT pictures FROM restore_points').all() as {
+      pictures: string | null;
+    }[];
+    for (const { pictures } of points)
+      for (const id of JSON.parse(pictures || '[]') as string[]) used.add(id);
+    const remove = this.db.prepare('DELETE FROM pictures WHERE id=?');
+    for (const { id } of this.db.prepare('SELECT id FROM pictures').all() as { id: string }[])
+      if (!used.has(id)) remove.run(id);
+    if (points.some((p) => p.pictures === null)) return;
+    const pragma = (name: string) =>
+      Object.values(this.db.prepare('PRAGMA ' + name).get() as Record<string, number>)[0];
+    if (pragma('freelist_count') * pragma('page_size') > this.spare)
+      this.db.exec('VACUUM; PRAGMA wal_checkpoint(TRUNCATE);');
+  }
+  // The current save's text, without its pictures.
   private currentContent() {
     const document = documentOf(this.rows);
     return document === null ? undefined : JSON.stringify(document);
   }
+  // A document with its pictures back in, as the window knows it.
+  private whole<T>(document: T) {
+    return swapPictures(document, (image) => {
+      const id = pictureOf(image);
+      return id ? pictureFrom(this.db, id) : image;
+    });
+  }
   // Keep the state as it was before a burst of edits: on open, and on the first save after a quiet interval.
   private addPoint(content: string, reason: RestoreReason) {
-    const newest = this.db
-      .prepare('SELECT content FROM restore_points ORDER BY created DESC, id DESC LIMIT 1')
-      .get() as { content: Uint8Array } | undefined;
+    const newest = newestPoint(this.db);
     if (newest && zlib.gunzipSync(newest.content).toString('utf8') === content) return;
-    const campaigns =
-      (JSON.parse(content) as { campaigns?: { name?: unknown; sessions?: unknown[] }[] })
-        .campaigns || [];
+    const saved = JSON.parse(content) as {
+      campaigns?: { name?: unknown; sessions?: unknown[] }[];
+    };
+    const campaigns = saved.campaigns || [];
     const summary = JSON.stringify(
       campaigns.map((c) => ({
         name: String(c.name || 'Untitled campaign'),
         sessions: Array.isArray(c.sessions) ? c.sessions.length : 0,
       })),
     );
+    const pictures = new Set<string>();
+    eachPicture(saved, (id) => pictures.add(id));
     this.db
-      .prepare('INSERT INTO restore_points(created,reason,summary,content) VALUES(?,?,?,?)')
-      .run(this.now(), reason, summary, zlib.gzipSync(content));
+      .prepare(
+        'INSERT INTO restore_points(created,reason,summary,content,pictures) VALUES(?,?,?,?,?)',
+      )
+      .run(this.now(), reason, summary, zlib.gzipSync(content), JSON.stringify([...pictures]));
     this.prune();
+  }
+  // Restore points from before version 3 each hold every picture. This makes the newest of them small and says whether
+  // there was one. Packing runs off the main thread, so the window stays quick while the points are gone through.
+  async slimOldPoint() {
+    const old = newestPoint(this.db, 'WHERE pictures IS NULL');
+    if (!old) return false;
+    const { text, taken } = slimPoint((await gunzip(old.content)).toString('utf8'));
+    const content = await gzip(text);
+    if (!this.db.isOpen) return false;
+    this.db.exec('BEGIN IMMEDIATE');
+    try {
+      // Nothing changes when the point was dropped in the meantime.
+      if (writePoint(this.db, old.id, content, [...taken.keys()]).changes)
+        addPictures(this.db, taken);
+      this.db.exec('COMMIT');
+    } catch (e) {
+      this.db.exec('ROLLBACK');
+      throw e;
+    }
+    return true;
   }
   private prune() {
     const rows = this.db
@@ -376,7 +587,7 @@ export class CampaignStore {
       | { content: Uint8Array }
       | undefined;
     if (!row) throw new Error('That restore point is no longer available.');
-    return JSON.parse(zlib.gunzipSync(row.content).toString('utf8'));
+    return this.whole(JSON.parse(zlib.gunzipSync(row.content).toString('utf8')));
   }
   private validate(value: unknown, check?: (campaign: unknown) => boolean) {
     const problem = campaignsProblem((value as { campaigns?: unknown } | null)?.campaigns, check);
@@ -386,10 +597,11 @@ export class CampaignStore {
       );
   }
   read() {
-    return documentOf(this.rows);
+    return this.whole(documentOf(this.rows));
   }
   save(value: unknown) {
-    const rows = rowsOf(value),
+    const { slim, taken, places } = takePictures(value, this.held);
+    const rows = rowsOf(slim),
       old = this.rows;
     // Only the campaigns with a changed row are validated again: the others are exactly what was saved before.
     const touched = new Set<string>();
@@ -398,7 +610,10 @@ export class CampaignStore {
     for (const [key, row] of old) if (!rows.has(key)) touched.add(row.campaign);
     this.lastWrite = 0;
     if (!touched.size) return;
-    this.validate(value, (c) => touched.has(idOf(c)));
+    this.validate(
+      swapPictures(value, (image) => (isKept(image) ? CHECKED : image)),
+      (c) => touched.has(idOf(c)),
+    );
     this.db.exec('BEGIN IMMEDIATE');
     try {
       const newest = this.db
@@ -407,6 +622,7 @@ export class CampaignStore {
       if (old.has('root') && (!newest || this.now() - newest.created >= RESTORE_INTERVAL))
         this.addPoint(this.currentContent()!, 'autosave');
       keepPrevious(this.db, old, rows);
+      addPictures(this.db, taken);
       this.lastWrite = writeRows(this.db, rows, old);
       this.db.exec('COMMIT');
     } catch (e) {
@@ -414,6 +630,7 @@ export class CampaignStore {
       throw e;
     }
     this.rows = rows;
+    this.held = places;
   }
   // The save before the latest one: the current rows with the ones that save replaced put back.
   previous() {
@@ -427,7 +644,7 @@ export class CampaignStore {
       if (row.content === null) rows.delete(row.key);
       else rows.set(row.key, { campaign: '', kind: row.kind, item: '', content: row.content });
     }
-    return documentOf(rows);
+    return this.whole(documentOf(rows));
   }
   // Full-text search over sessions, events, saved cards, wiki pages and notes in every campaign. Each word matches as a
   // prefix, and all of them must appear.

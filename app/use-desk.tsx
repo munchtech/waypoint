@@ -33,6 +33,7 @@ import {
   type WikiPage,
 } from '../lib/memory';
 import { type GoPlace } from '../lib/go-links';
+import { SAVE_LIMIT } from '../lib/pictures';
 import { appFetch } from '../lib/transport';
 import {
   FileText,
@@ -663,7 +664,8 @@ export function useDesk() {
   async function importData(file?: File) {
     if (!file) return;
     try {
-      if (file.size > 50000000) throw new Error('Please use a backup smaller than 50 MB.');
+      if (file.size > SAVE_LIMIT)
+        throw new Error('Please use a backup smaller than ' + SAVE_LIMIT / 1e6 + ' MB.');
       addCopies(JSON.parse(await file.text()), 'imported');
       setNotice('Backup imported as separate campaigns.');
     } catch (e) {

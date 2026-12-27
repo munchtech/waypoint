@@ -12,11 +12,19 @@ import { searchCampaign, composePlayerHandout, playerFacts } from '../lib/campai
 import { playerDocument } from '../lib/player-display';
 import { generationContext } from '../lib/ai-context';
 import { progressOf } from '../lib/generation-contract';
+import { HeldPictures } from '../lib/pictures';
 import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { demo, validateCampaign, campaignProblem, campaignsProblem } from '../lib/campaign';
+import {
+  demo,
+  validateCampaign,
+  campaignProblem,
+  campaignsProblem,
+  type Campaign,
+} from '../lib/campaign';
 import {
   emptyMemory,
   groundedProposals,
@@ -30,6 +38,7 @@ import {
 } from '../lib/memory';
 import {
   CampaignStore,
+  PictureMissing,
   prunedPoints,
   RESTORE_RECENT,
   RESTORE_DAYS,
@@ -519,7 +528,7 @@ recoveryStore.close();
   const db = new DatabaseSync(path.join(dir, 'waypoint.sqlite'));
   assert.equal(
     (db.prepare('PRAGMA user_version').get() as { user_version: number }).user_version,
-    2,
+    3,
   );
   db.close();
   const day = 24 * 3600 * 1000,
@@ -602,10 +611,10 @@ recoveryStore.close();
   assert.equal(points.length, 2, 'The old point is kept and the opened state added');
   assert.deepEqual(store.restorePoint(points[1].id), before);
   assert(
-    fs.existsSync(path.join(dir, 'waypoint-before-v2.sqlite')),
+    fs.existsSync(path.join(dir, 'waypoint-before-v3.sqlite')),
     'A copy of the old file is kept',
   );
-  const copy = new DatabaseSync(path.join(dir, 'waypoint-before-v2.sqlite'));
+  const copy = new DatabaseSync(path.join(dir, 'waypoint-before-v3.sqlite'));
   assert.equal(
     (copy.prepare('PRAGMA user_version').get() as { user_version: number }).user_version,
     1,
@@ -688,11 +697,199 @@ recoveryStore.close();
   store.close();
   // A database from a newer Waypoint is left alone.
   const newer = new DatabaseSync(file);
-  newer.exec('PRAGMA user_version=3');
+  newer.exec('PRAGMA user_version=4');
   newer.close();
   assert.throws(() => new CampaignStore(dir), /newer Waypoint/);
   console.log(
     'Campaign rows passed: version 1 upgrade with both saves and restore points kept, a copy of the old file, single-row saves, previous save, full-text search, newer databases refused.',
+  );
+}
+{
+  // Pictures: the store keeps each once, saves leave out the ones it has, and restore points point at them.
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'waypoint-pictures-'));
+  const file = path.join(dir, 'waypoint.sqlite');
+  const picture = (type = 'webp') =>
+    'data:image/' + type + ';base64,' + crypto.randomBytes(30_000).toString('base64');
+  const map = (id: string, image: string) => ({
+    id,
+    title: 'Map ' + id,
+    image,
+    width: 40,
+    height: 30,
+    pins: [],
+    updated: '2026-12-26',
+  });
+  const [harbour, reef, vault, eel] = [picture(), picture('jpeg'), picture('png'), picture()];
+  let now = Date.UTC(2026, 11, 26, 12);
+  let doc: { version: number; campaigns: Campaign[]; active: string; sessionId: string } = {
+    version: 2,
+    campaigns: [
+      {
+        ...demo,
+        memory: {
+          ...memory,
+          maps: [map('harbour', harbour), map('reef', reef)],
+          tokens: [{ id: 't1', name: 'Memory-Eel', image: eel, updated: '2026-12-26' }],
+        },
+      },
+    ],
+    active: demo.id,
+    sessionId: '',
+  };
+  const change = (fn: (m: NonNullable<Campaign['memory']>, c: Campaign) => void) => {
+    doc = structuredClone(doc);
+    fn(doc.campaigns[0].memory!, doc.campaigns[0]);
+  };
+  const peek = <T>(sql: string) => {
+    const db = new DatabaseSync(file);
+    const rows = db.prepare(sql).all() as T[];
+    db.close();
+    return rows;
+  };
+  const pictures = () => peek<{ data: string }>('SELECT data FROM pictures').map((r) => r.data);
+  let store = new CampaignStore(dir, () => now, 0);
+  store.save(doc);
+  assert.equal(
+    JSON.stringify(store.read()),
+    JSON.stringify(doc),
+    'Pictures go back in their place',
+  );
+  assert.deepEqual(pictures().sort(), [harbour, reef, eel].sort());
+  assert(
+    !peek<{ content: string }>('SELECT content FROM rows').some((r) =>
+      r.content.includes('data:image'),
+    ),
+    'Rows hold no pictures',
+  );
+  // The window leaves out what the store has, and sends a new or changed picture whole.
+  const held = new HeldPictures();
+  assert.equal(held.leaveOut(doc), doc, 'Nothing is left out before the store has answered');
+  held.hold(doc);
+  change((m) => {
+    m.maps![0].title = 'The harbour at night';
+    m.maps![1].image = vault;
+    m.maps!.push(map('cellar', harbour));
+  });
+  const sent = held.leaveOut(doc);
+  const images = sent.campaigns[0].memory!.maps!.map((m) => m.image as unknown);
+  assert.deepEqual(images, [{ $kept: true }, vault, harbour]);
+  assert.deepEqual(sent.campaigns[0].memory!.tokens![0].image as unknown, { $kept: true });
+  store.save(JSON.parse(JSON.stringify(sent)));
+  assert.equal(JSON.stringify(store.read()), JSON.stringify(doc));
+  assert.equal(pictures().length, 4, 'Two maps with one picture share it');
+  assert.equal(
+    (store.previous() as typeof doc).campaigns[0].memory!.maps![1].image,
+    reef,
+    'The save before still has the picture this one replaced',
+  );
+  // Two items with one id can't be told apart, so neither side takes the second for the first.
+  held.hold({ campaigns: [{ id: 'c', memory: { maps: [map('x', reef), map('x', vault)] } }] });
+  const twins = { campaigns: [{ id: 'c', memory: { maps: [map('x', vault), map('x', vault)] } }] };
+  assert.deepEqual(held.leaveOut(twins), twins);
+  // A picture the store never had, and one that is not a picture, change nothing.
+  const unknown = structuredClone(sent) as typeof doc;
+  unknown.campaigns[0].memory!.maps![0].id = 'never-saved';
+  assert.throws(() => store.save(unknown), PictureMissing);
+  const forged = structuredClone(doc);
+  (forged.campaigns[0].memory!.maps![0] as { image: unknown }).image = { $picture: 'abc' };
+  assert.throws(() => store.save(forged), /maps\[0\]\.image/);
+  assert.equal(JSON.stringify(store.read()), JSON.stringify(doc));
+  // A restore point holds the text alone, and brings its pictures back after the campaign has dropped them.
+  now += 16 * 60 * 1000;
+  const withAll = structuredClone(doc);
+  change((m) => {
+    m.maps = [];
+    delete m.tokens;
+  });
+  store.save(doc);
+  now += 1000;
+  change((_, c) => (c.party = 'Four and a goat'));
+  store.save(doc);
+  store.close();
+  store = new CampaignStore(dir, () => now, 0);
+  const point = store.restorePoints().find((p) => p.reason === 'autosave')!;
+  assert.equal(JSON.stringify(store.restorePoint(point.id)), JSON.stringify(withAll));
+  assert(point.bytes < harbour.length, 'A point of ' + point.bytes + ' bytes holds no picture');
+  // Once nothing has a picture any more, the next open clears it.
+  for (let i = 0; i < 60; i++) {
+    now += 24 * 3600 * 1000;
+    change((_, c) => (c.party = 'Day ' + i));
+    store.save(doc);
+  }
+  store.close();
+  store = new CampaignStore(dir, () => now, 0);
+  assert.deepEqual(pictures(), []);
+  assert.deepEqual(store.read(), doc);
+  // A version 2 database, where rows and restore points each held every picture.
+  store.save(withAll);
+  change((m) => (m.maps = [map('reef', reef)]));
+  store.save(doc);
+  store.close();
+  const v2 = new DatabaseSync(file);
+  const image = v2.prepare('SELECT data FROM pictures WHERE id=?');
+  for (const table of ['rows', 'previous_rows'])
+    for (const r of v2
+      .prepare('SELECT key,content FROM ' + table + " WHERE kind IN ('map','token')")
+      .all() as { key: string; content: string | null }[]) {
+      if (!r.content) continue;
+      const item = JSON.parse(r.content);
+      item.image = (image.get(item.image.$picture) as { data: string }).data;
+      v2.prepare('UPDATE ' + table + ' SET content=? WHERE key=?').run(JSON.stringify(item), r.key);
+    }
+  v2.exec(
+    'DROP INDEX points_by_time; DROP TABLE pictures; DELETE FROM restore_points; ALTER TABLE restore_points DROP COLUMN pictures; PRAGMA user_version=2;',
+  );
+  const old = [withAll, { ...withAll, active: 'x' }, doc, withAll].map((d, i) => {
+    // The second was written with spaces, as an outside tool would.
+    const text = JSON.stringify(d, null, i === 1 ? 1 : undefined);
+    v2.prepare('INSERT INTO restore_points(created,reason,summary,content) VALUES(?,?,?,?)').run(
+      now + i,
+      'autosave',
+      '[]',
+      zlib.gzipSync(text),
+    );
+    return d;
+  });
+  v2.close();
+  now += 1000;
+  const wholeSize = fs.statSync(file).size;
+  store = new CampaignStore(dir, () => now, 0);
+  assert.equal(JSON.stringify(store.read()), JSON.stringify(doc), 'The upgrade keeps the save');
+  assert.deepEqual(store.previous(), withAll, 'and the one before it');
+  const copy = new DatabaseSync(path.join(dir, 'waypoint-before-v3.sqlite'));
+  assert.equal(
+    (copy.prepare('SELECT count(*) AS n FROM restore_points').get() as { n: number }).n,
+    0,
+    'The copy of the old file leaves out its restore points',
+  );
+  assert(
+    (
+      copy.prepare("SELECT content FROM rows WHERE kind='map'").get() as { content: string }
+    ).content.includes(reef),
+  );
+  copy.close();
+  // The old points read the same before and after they are made small.
+  const read = () =>
+    store
+      .restorePoints()
+      .filter((p) => p.reason === 'autosave')
+      .reverse()
+      .map((p) => JSON.stringify(store.restorePoint(p.id)));
+  const expected = old.map((d) => JSON.stringify(d));
+  assert.deepEqual(read(), expected);
+  let small = 0;
+  while (await store.slimOldPoint()) small++;
+  assert.equal(small, 3, 'The newest was made small in the upgrade');
+  assert.deepEqual(read(), expected);
+  store.close();
+  store = new CampaignStore(dir, () => now, 0);
+  assert.deepEqual(read(), expected);
+  assert(store.restorePoints().every((p) => p.bytes < harbour.length));
+  assert(fs.statSync(file).size < wholeSize / 2, 'The disk gets the space back');
+  store.close();
+  assert.equal(await store.slimOldPoint().catch(() => 'closed'), 'closed');
+  console.log(
+    'Pictures passed: kept once, left out of saves that need not send them, back in restore points and the previous save, cleared when unused, version 2 upgraded with every restore point intact.',
   );
 }
 console.log(

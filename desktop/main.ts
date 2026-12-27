@@ -25,6 +25,7 @@ import {
 } from 'electron';
 import path from 'node:path';
 import fs from 'node:fs';
+import { setTimeout as sleep } from 'node:timers/promises';
 
 protocol.registerSchemesAsPrivileged([
   {
@@ -77,6 +78,14 @@ ipcMain.handle('waypoint:request', async (event, req) => {
     };
   }
 });
+// The first time Waypoint opens after storage version 3, the older restore points are made small one at a time.
+async function slimOldPoints() {
+  try {
+    while (await state.store?.slimOldPoint()) await sleep(1000);
+  } catch (e) {
+    console.error('An old restore point could not be made smaller', e);
+  }
+}
 ipcMain.handle('waypoint:cancel', (event) => {
   trusted(event);
   cancelGeneration();
@@ -302,6 +311,7 @@ else {
     win.webContents.on('did-finish-load', () => {
       console.log('Waypoint desktop renderer loaded.');
       if (smoke) void runSmokeTest(win);
+      else void sleep(10_000).then(slimOldPoints);
     });
     win.loadFile(path.join(__dirname, 'renderer', 'index.html'));
     startUpdates();
