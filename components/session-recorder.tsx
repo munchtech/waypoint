@@ -26,6 +26,7 @@ type Recording = {
   markers: { seconds: number; label: string }[];
 };
 const stamp = timestamp;
+const reason = (e: unknown) => (e instanceof Error ? e.message : String(e)).replace(/\.$/, '');
 // The microphone and capture chosen last time, kept on this computer. Everyone's agreement is asked for again each time
 // Waypoint opens.
 const setupKey = 'waypoint-recorder';
@@ -117,7 +118,7 @@ export default function SessionRecorder({
           `${data.invalidRecordings} recording metadata file(s) could not be read. Their audio is preserved in the app data folder.`,
         );
     } catch (e) {
-      setError(String(e));
+      setError(reason(e) + '.');
     }
   }
   const [reviewCampaign, setReviewCampaign] = useState(campaign.id);
@@ -254,7 +255,9 @@ export default function SessionRecorder({
           })
           .catch((err) => {
             failure.current = true;
-            setFailed('Audio save failed: ' + String(err));
+            setFailed(
+              'The audio could not be saved: ' + reason(err) + '. What was saved before is kept.',
+            );
             if (mr.state !== 'inactive') mr.stop();
           });
       };
@@ -264,7 +267,7 @@ export default function SessionRecorder({
         try {
           await api('stop', { id: meta.id, failed: failure.current });
         } catch (e) {
-          setFailed(String(e));
+          setFailed('The recording did not close: ' + reason(e) + '. Its saved audio is kept.');
         }
         setActive('');
         onActive(false);
@@ -311,7 +314,7 @@ export default function SessionRecorder({
       await fn();
       await refresh();
     } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
+      setError(reason(e) + '.');
     }
   }
   async function addTranscript(r: Recording) {

@@ -67,6 +67,7 @@ const steps = [
   ui('maps', 'ui-maps.cjs', ['--out', path.join(logs, 'maps')]),
   ui('homebrew', 'ui-homebrew.cjs', ['--out', path.join(logs, 'homebrew')]),
   ui('restore points', 'ui-restore.cjs'),
+  ui('recorder', 'ui-recorder.cjs', ['--out', path.join(logs, 'recorder')]),
   ui('foundry export', 'ui-foundry.cjs'),
   ui('foundry live', 'ui-foundry-live.cjs', ['--out', path.join(logs, 'foundry-live')], long),
   ui(
