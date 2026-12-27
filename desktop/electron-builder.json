@@ -11,7 +11,8 @@
     "speech-worker.py",
     "data/**/*",
     "renderer/**/*",
-    "package.json"
+    "package.json",
+    "!node_modules/**/*"
   ],
   "win": {
     "target": [
