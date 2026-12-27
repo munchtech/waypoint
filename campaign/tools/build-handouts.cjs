@@ -44,6 +44,7 @@ const page = (title, body, here) =>
     `<title>${title}</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n<style>\n${css}</style>\n\n<main>\n${body.replace('<!--SET-->', setBox(here)).trim()}\n ${footer}\n</main>\n`,
   );
 const read = (f) => fs.readFileSync(path.join(dir, f), 'utf8');
+fs.mkdirSync(out, { recursive: true });
 fs.writeFileSync(
   path.join(out, 'the-seventh-bell.html'),
   page('The Seventh Bell', read('seventh-bell.body.html'), 'bell'),

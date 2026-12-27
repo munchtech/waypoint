@@ -10,7 +10,7 @@ A desktop companion for running a D&D campaign. Waypoint is an Electron app for 
 - **Library**: saved ideas and the rules library (an SRD 5.1 and 5.2 subset, plus JSON import).
 - **Players**: handouts, the player site (one `site.html` the DM uploads) and a separate player display window.
 - **Claude (optional)**: drafts paths, cards and recaps through the Anthropic API, using the DM's own API key. Campaign context is sent to Anthropic only when a generate button is pressed, and nothing generated becomes canon until the DM confirms it. See [Claude](#claude) below.
-- **Restore points**: kept automatically on open, before update packs, and during editing.
+- **Restore points**: kept automatically on open, before update packs, and during editing. If the last save can't be opened, Waypoint offers them, or a backup file, in its place.
 - **Light and dark themes**: dark by default; Theme in the sidebar switches to light and back.
 - **Now**: on Possibilities, pick the scene the table is in and only its paths stay open; the arrows step to the next scene. All sessions lists each session's paths in its own group, drawn when opened.
 
@@ -34,11 +34,12 @@ Requires Node 22.13 or newer.
 
 ```
 npm install
+node node_modules/electron/install.js
 node scripts/build-desktop.mjs
 node_modules/electron/dist/electron.exe desktop/build --preview-test
 ```
 
-`--preview-test` uses a throwaway data folder. Without it the development build opens the real campaign data in `%APPDATA%\Waypoint`.
+npm no longer fetches Electron's own program, so the second line does. `--preview-test` uses a throwaway data folder. Without it the development build opens the real campaign data in `%APPDATA%\Waypoint`.
 
 ## Checks
 
@@ -87,8 +88,8 @@ Everything is stored in `%APPDATA%\Waypoint`:
 
 | File | Contents |
 |---|---|
-| `waypoint.sqlite` | Campaigns (one row per campaign, session, event, card, wiki page and note, with a search index), the previous save and restore points. |
-| `waypoint-before-v2.sqlite` | The campaign save as it was before the upgrade to row storage, kept once. |
+| `waypoint.sqlite` | Campaigns (one row per campaign, session, event, card, wiki page and note, with a search index), the previous save and restore points. Each map and token picture is stored once, however many saves use it. |
+| `waypoint-before-v3.sqlite` | The current and previous save as they were before that change, kept once. An older Waypoint can open it. |
 | `packs/` | Update packs you add. A pack here replaces the shipped pack with the same id. |
 | `rules.sqlite` | The rules library, including imported collections. |
 | `recordings/` | Session audio and transcripts. |

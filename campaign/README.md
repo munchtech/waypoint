@@ -22,7 +22,7 @@ node tools/build-pack.cjs
 ```
 
 - `build-handouts` writes the two HTML handouts to `outputs/Player-Primer`, the map canvas page, and the player site's pages.
-- `build-pack` writes the update pack the app ships (`desktop/data/packs/seventh-bell-v7.json`) and a copy in `outputs`. It checks every edit anchor against a copy of the live campaign, which stays outside the repo. To try a revision without rebuilding the app, copy the pack into `%APPDATA%\Waypoint\packs`.
+- `build-pack` writes the update pack the app ships (`desktop/data/packs/seventh-bell-v7.json`) and a copy in `outputs`. It checks every edit anchor against a copy of the live campaign, which stays outside the repo; without one it checks the untouched v5 campaign in `scripts/fixtures`. To try a revision without rebuilding the app, copy the pack into `%APPDATA%\Waypoint\packs`.
 
 Then build the app from the repo root (`node scripts/build-desktop.mjs`) and run `node scripts/verify.mjs`.
 

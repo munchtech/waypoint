@@ -266,6 +266,7 @@ if (result.summary.length > 4000)
   warn('summary is ' + result.summary.length + ' characters; Waypoint accepts 4000');
 const json = JSON.stringify(result);
 fs.writeFileSync(path.join(P.packs, 'seventh-bell-v7.json'), json);
+fs.mkdirSync(P.outputs, { recursive: true });
 fs.writeFileSync(
   path.join(P.outputs, 'The-Seventh-Bell-v7.waypoint-pack.json'),
   JSON.stringify(result, null, 1),
