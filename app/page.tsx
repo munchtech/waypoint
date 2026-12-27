@@ -2,6 +2,7 @@ import QuickNavigation from '../components/quick-navigation';
 import { markOpened } from '../lib/opened-plays';
 import { CampaignLinks } from '../components/campaign-links';
 import ReferencePanel from '../components/reference-panel';
+import OpenRecovery from '../components/open-recovery';
 import { Suspense, useMemo } from 'react';
 import SessionRecorder from '../components/session-recorder';
 import { guideSections } from '../lib/session-notes';
@@ -84,6 +85,8 @@ function HomeScreen() {
     setActive,
     setSessionId,
     ready,
+    loadFailed,
+    openInstead,
     campaign,
     session,
     saving,
@@ -134,11 +137,14 @@ function HomeScreen() {
   // Until the saved campaigns arrive, show a quiet opening screen instead of flashing the demo campaign's layout.
   if (!ready)
     return (
-      <div className="app-opening" role="status" aria-live="polite">
+      <div className="app-opening">
         <span className="app-opening-mark">
           <Compass size={22} />
         </span>
-        <p>{error || 'Opening your campaigns…'}</p>
+        <p role="status" aria-live="polite">
+          {error || 'Opening your campaigns…'}
+        </p>
+        {loadFailed && <OpenRecovery onOpen={openInstead} />}
       </div>
     );
   return (

@@ -6,7 +6,7 @@ import { SaveQueue } from '../lib/save-queue';
 import { appFetch } from '../lib/transport';
 
 type SaveSnapshot = { campaigns: Campaign[]; active: string; sessionId: string };
-type StoreReply = { keepsPictures?: boolean };
+type StoreReply = { keepsPictures?: boolean; error?: string };
 
 // The campaign state store: the campaigns, which campaign and session are open, loading them on start, saving changes,
 // and the save status the shell shows. `onError` must keep one identity (a state setter), because the load runs once.
@@ -34,13 +34,18 @@ export function useCampaignStore(onError: (message: string) => void) {
             });
           let r = await send(held.leaveOut(snapshot));
           if (r.status === 409) r = await send(snapshot);
-          if (!r.ok) throw new Error('Save failed');
-          if (((await r.json()) as StoreReply | null)?.keepsPictures) held.hold(snapshot);
+          const reply = (await r.json()) as StoreReply | null;
+          if (!r.ok) throw new Error(reply?.error);
+          if (reply?.keepsPictures) held.hold(snapshot);
         },
-        (snapshot, failed, latest) => {
+        (snapshot, failed, latest, error) => {
           setLastSave({ snapshot, failed });
+          // The reason names the field when a value is what stops the save, so it can be put right.
+          const reason = error instanceof Error ? error.message.replace(/\.$/, '') : '';
           if (failed && latest)
-            onError('Could not save your campaign. Export a backup before closing.');
+            onError(
+              `Could not save your campaign${reason && ': ' + reason}. Export a backup before closing.`,
+            );
         },
         typeof window === 'undefined' ? undefined : window.waypoint?.saveDelay,
       ),
@@ -63,17 +68,12 @@ export function useCampaignStore(onError: (message: string) => void) {
     (async () => {
       try {
         const r = await appFetch('/api/campaigns');
-        if (!r.ok)
-          throw new Error(
-            'Campaign file could not be loaded. Restore a backup from app data before continuing.',
-          );
         const saved = (await r.json()) as (SaveSnapshot & StoreReply) | null;
+        if (!r.ok)
+          throw new Error('Your campaigns could not be read. ' + (saved?.error || 'Try again.'));
         if (saved) {
           const problem = campaignsProblem(saved.campaigns);
-          if (problem)
-            throw new Error(
-              `Saved data is invalid (${problem}). Import a valid backup before making changes.`,
-            );
+          if (problem) throw new Error(`Your last save could not be opened (${problem}).`);
           const snapshot = {
             campaigns: saved.campaigns,
             active: saved.active || saved.campaigns[0].id,
@@ -123,6 +123,19 @@ export function useCampaignStore(onError: (message: string) => void) {
     setCampaigns((cs) => cs.map((c) => (c.id === campaign.id ? fn(c) : c)));
   const updateSession = (fn: (s: Session) => Session) =>
     update((c) => ({ ...c, sessions: c.sessions.map((s) => (s.id === session.id ? fn(s) : s)) }));
+  // Opens a restore point or a backup in place of a save that could not be read. The next save keeps it.
+  function openInstead(data: unknown) {
+    const saved = data as Partial<SaveSnapshot> | null,
+      problem = campaignsProblem(saved?.campaigns);
+    if (!saved?.campaigns || problem)
+      throw new Error(`This is not a valid Waypoint backup (${problem}).`);
+    setCampaigns(saved.campaigns);
+    setActive(saved.active || saved.campaigns[0].id);
+    setSessionId(saved.sessionId || '');
+    setLoadFailed(false);
+    setReady(true);
+    onError('');
+  }
   // Backups and restore points are added as copies, so existing campaigns are never replaced.
   function addCopies(data: { campaigns?: unknown } | null, label: string) {
     const list = data?.campaigns;
@@ -136,7 +149,6 @@ export function useCampaignStore(onError: (message: string) => void) {
     setCampaigns((cs) => [...cs, ...restored]);
     setActive(restored[0].id);
     setSessionId(restored[0].sessions[0]?.id || '');
-    setReady(true);
     return restored.length;
   }
   return {
@@ -147,6 +159,7 @@ export function useCampaignStore(onError: (message: string) => void) {
     sessionId,
     setSessionId,
     ready,
+    loadFailed,
     campaign,
     session,
     saving,
@@ -154,6 +167,7 @@ export function useCampaignStore(onError: (message: string) => void) {
     saveAnnouncement,
     update,
     updateSession,
+    openInstead,
     addCopies,
   };
 }

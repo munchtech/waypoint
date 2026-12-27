@@ -12,7 +12,7 @@ export class SaveQueue<T> {
   private idle: (() => void)[] = [];
   constructor(
     private write: (value: T) => Promise<unknown>,
-    private settled: (value: T, failed: boolean, latest: boolean) => void,
+    private settled: (value: T, failed: boolean, latest: boolean, error?: unknown) => void,
     private wait = 400,
     private longest = 2000,
   ) {}
@@ -52,13 +52,15 @@ export class SaveQueue<T> {
       const { value } = this.next;
       this.next = undefined;
       this.due = false;
+      let error: unknown;
       try {
         await this.write(value);
         this.failed = false;
-      } catch {
+      } catch (e) {
         this.failed = true;
+        error = e;
       }
-      this.settled(value, this.failed, !this.next);
+      this.settled(value, this.failed, !this.next, error);
     }
     this.writing = false;
     if (!this.waiting) for (const resolve of this.idle.splice(0)) resolve();

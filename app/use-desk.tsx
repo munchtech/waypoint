@@ -108,6 +108,7 @@ export function useDesk() {
     sessionId,
     setSessionId,
     ready,
+    loadFailed,
     campaign,
     session,
     saving,
@@ -115,6 +116,7 @@ export function useDesk() {
     saveAnnouncement,
     update,
     updateSession,
+    openInstead,
     addCopies,
   } = useCampaignStore(setError);
   const [modal, setModal] = useState('');
@@ -982,6 +984,7 @@ export function useDesk() {
     sessionId,
     setSessionId,
     ready,
+    loadFailed,
     campaign,
     session,
     saving,
@@ -989,6 +992,7 @@ export function useDesk() {
     saveAnnouncement,
     update,
     updateSession,
+    openInstead,
     addCopies,
     modal,
     setModal,

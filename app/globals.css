@@ -6799,6 +6799,15 @@ input:focus {
   background: light-dark(#e9f0ed, #111920);
   color: light-dark(#235c62, #9cd9df);
 }
+.app-opening > p {
+  max-width: 660px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.open-recovery {
+  width: min(660px, calc(100vw - 40px));
+  margin: 12px 0 40px;
+}
 /* 1.35: the player site panel and Send to wiki */
 .player-site h2 {
   display: flex;

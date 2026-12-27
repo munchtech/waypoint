@@ -29,11 +29,14 @@ const names = (p: Point) => {
     : shown;
 };
 export default function RestorePoints({
+  opening = false,
   disabled,
   onRestore,
   onError,
   onNotice,
 }: {
+  // On the opening screen a restore point opens in place of the save, rather than being added as a copy.
+  opening?: boolean;
   disabled: boolean;
   onRestore: (data: unknown, label: string) => void;
   onError: (message: string) => void;
@@ -86,7 +89,7 @@ export default function RestorePoints({
       <p className="tiny muted">
         Waypoint keeps a copy of all campaigns when it opens and, while you edit, at most every 15
         minutes, taken just before the change. It keeps the newest 24, then one a day for two weeks.
-        Restoring adds copies and leaves your current campaigns unchanged.
+        {!opening && ' Restoring adds copies and leaves your current campaigns unchanged.'}
       </p>
       {points === null ? (
         <p className="tiny muted">Loading restore points…</p>
@@ -111,10 +114,13 @@ export default function RestorePoints({
                 <button
                   className="button"
                   disabled={disabled || busy > 0}
-                  aria-label={'Restore copy of the campaigns saved ' + when}
+                  aria-label={
+                    (opening ? 'Open' : 'Restore copy of') + ' the campaigns saved ' + when
+                  }
                   onClick={() => void act(p, 'read')}
                 >
-                  <RotateCcw size={14} /> {busy === p.id ? 'Restoring…' : 'Restore copy'}
+                  <RotateCcw size={14} />{' '}
+                  {busy === p.id ? 'Restoring…' : opening ? 'Open' : 'Restore copy'}
                 </button>
                 <button
                   className="text-button"

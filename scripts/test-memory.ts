@@ -377,7 +377,8 @@ console.log(
 {
   // Saves wait for edits to pause and write only the newest, one write at a time; flush writes at once.
   const writes: string[] = [],
-    settled: [string, boolean, boolean][] = [];
+    settled: [string, boolean, boolean][] = [],
+    errors: unknown[] = [];
   let release = () => {},
     fail = false;
   const queue = new SaveQueue<string>(
@@ -386,7 +387,10 @@ console.log(
       if (fail) throw new Error('disk full');
       writes.push(value);
     },
-    (value, failed, latest) => settled.push([value, failed, latest]),
+    (value, failed, latest, error) => {
+      settled.push([value, failed, latest]);
+      if (failed) errors.push(error);
+    },
     30,
     80,
   );
@@ -427,6 +431,7 @@ console.log(
   await queue.flush();
   assert(queue.unsaved, 'A failed write leaves the changes unsaved');
   assert.deepEqual(settled[settled.length - 1], ['lost', true, true]);
+  assert.match(String(errors), /disk full/, 'The reason a write failed is passed on');
   fail = false;
   queue.push('retry');
   await queue.flush();
