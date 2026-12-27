@@ -56,7 +56,7 @@ Generation uses the official Anthropic SDK from the main process (`desktop/cloud
 
 - **Key**: pasted once under AI & backups. It is encrypted with Electron `safeStorage` (Windows DPAPI, tied to the Windows account) and kept in `ai-key.bin`. The renderer never receives it back; it only learns whether a key is saved.
 - **Billing**: Anthropic bills the key per request. This is separate from any Claude subscription.
-- **Models**: Claude Opus 5.5 (default), Claude Sonnet 5.5 or Claude Haiku 5.5, chosen in the same dialog.
+- **Models**: Claude Opus 5.6 (default), Claude Sonnet 5.6 or Claude Haiku 5.5, chosen in the same dialog. A saved choice moves to the newer model of the same family. Anthropic keeps Opus 5.6 requests for 30 days, so an account with zero data retention needs one of the other two.
 - **Request**: the task instructions go in a cached system block, the campaign context in the user turn, and the reply is constrained to a JSON schema and validated again before anything is saved. Opus and Sonnet requests opt in to Anthropic's server-side fallback, so a request the model declines is retried on the recommended fallback model.
 - **Checks**: `node scripts/test-cloud-engine.mjs` needs no key or network. Add `--live` with `ANTHROPIC_API_KEY` set in the environment to send one real request, which costs a few cents.
 

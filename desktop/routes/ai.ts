@@ -5,9 +5,9 @@ import { safeStorage } from 'electron';
 import path from 'node:path';
 import fs from 'node:fs';
 import {
-  DEFAULT_MODEL,
   MODELS,
   generateCloud,
+  savedSettings,
   testKey,
   validKey,
   validSettings,
@@ -22,9 +22,9 @@ let cachedKey: string | undefined,
   controller: AbortController | null = null;
 function readAI(): Settings {
   try {
-    return validSettings(JSON.parse(fs.readFileSync(aiFile, 'utf8')));
+    return savedSettings(JSON.parse(fs.readFileSync(aiFile, 'utf8')));
   } catch {
-    return { model: DEFAULT_MODEL };
+    return savedSettings(null);
   }
 }
 function readKey() {

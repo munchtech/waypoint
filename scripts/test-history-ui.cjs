@@ -17,7 +17,7 @@ ipcMain.handle('waypoint:request', (_e, r) => {
   }
   if (r.path === '/api/generate') {
     if (r.method === 'POST') starts++;
-    return { status: 200, body: { ready: false, provider: 'anthropic', model: 'claude-opus-5-5' } };
+    return { status: 200, body: { ready: false, provider: 'anthropic', model: 'claude-opus-5-6' } };
   }
   return { status: 200, body: { recordings: [] } };
 });

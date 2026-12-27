@@ -27,13 +27,13 @@ const ruleFixture = {
 const fixtureKey = 'sk-ant-api03-fixture-key-000000000000',
   models = [
     {
-      id: 'claude-opus-5-5',
-      label: 'Claude Opus 5.5',
+      id: 'claude-opus-5-6',
+      label: 'Claude Opus 5.6',
       note: 'The most capable of the three. The default.',
     },
     {
-      id: 'claude-sonnet-5-5',
-      label: 'Claude Sonnet 5.5',
+      id: 'claude-sonnet-5-6',
+      label: 'Claude Sonnet 5.6',
       note: 'Faster, at about half the cost of Opus.',
     },
   ];
@@ -47,7 +47,7 @@ let ready = false,
   releaseAssist = null,
   tests = 0,
   savedKey = '',
-  model = 'claude-opus-5-5';
+  model = 'claude-opus-5-6';
 ipcMain.handle('waypoint:request', async (event, r) => {
   // Ask the campaign is the one generation this test answers: it reports progress, waits for the test, then replies
   // with the shape the main process returns after checking the pages.
@@ -316,9 +316,9 @@ app.whenReady().then(async () => {
     await run(settingsButton('Test connection') + '.click()');
     await wait(settingsNote('Connected'));
     assert.equal(tests, 1);
-    await setInput('.ai-settings select[aria-label="Claude model"]', 'claude-sonnet-5-5');
+    await setInput('.ai-settings select[aria-label="Claude model"]', 'claude-sonnet-5-6');
     await wait(settingsNote('Model saved'));
-    assert.equal(model, 'claude-sonnet-5-5');
+    assert.equal(model, 'claude-sonnet-5-6');
     await closeModal();
     await wait(
       "document.querySelector('.inspiration-engine').textContent.includes('Claude is connected')",
@@ -329,7 +329,7 @@ app.whenReady().then(async () => {
     );
     assert.equal(await run(generateOff), false);
     await wait(
-      "document.querySelector('.inspiration-engine small')?.textContent==='claude-sonnet-5-5'",
+      "document.querySelector('.inspiration-engine small')?.textContent==='claude-sonnet-5-6'",
     );
     // Removing the key turns generation off again.
     await run("document.querySelector('.engine-settings').click()");

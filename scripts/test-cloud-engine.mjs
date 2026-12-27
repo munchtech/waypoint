@@ -13,20 +13,32 @@ import {
   parseChanges,
   parseMaterial,
   readMessage,
+  savedSettings,
   testKey,
   validKey,
   validSettings,
 } from '../.sites-runtime/desktop-tests/cloud-engine.mjs';
 
 // Settings accept only the listed models.
-assert.equal(DEFAULT_MODEL, 'claude-opus-5-5');
+assert.equal(DEFAULT_MODEL, 'claude-opus-5-6');
 assert.deepEqual(
   MODELS.map((m) => m.id),
-  ['claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-5-5'],
+  ['claude-opus-5-6', 'claude-sonnet-5-6', 'claude-haiku-5-5'],
 );
-assert.deepEqual(validSettings({ model: 'claude-sonnet-5-5' }), { model: 'claude-sonnet-5-5' });
-for (const bad of [null, {}, { model: 'gpt-4.1-mini' }, { model: 'claude-opus-5-5-20260101' }])
+assert.deepEqual(validSettings({ model: 'claude-sonnet-5-6' }), { model: 'claude-sonnet-5-6' });
+for (const bad of [null, {}, { model: 'gpt-4.1-mini' }, { model: 'claude-opus-5-6-20260101' }])
   assert.throws(() => validSettings(bad));
+// A choice saved by an earlier Waypoint moves to the model that replaced it, never to a dearer one.
+for (const [saved, now] of [
+  ['claude-sonnet-5-6', 'claude-sonnet-5-6'],
+  ['claude-opus-5-5', 'claude-opus-5-6'],
+  ['claude-sonnet-5-5', 'claude-sonnet-5-6'],
+  ['claude-haiku-5-5', 'claude-haiku-5-5'],
+  ['gpt-4.1-mini', DEFAULT_MODEL],
+  [undefined, DEFAULT_MODEL],
+])
+  assert.deepEqual(savedSettings({ model: saved }), { model: now });
+assert.deepEqual(savedSettings(null), { model: DEFAULT_MODEL });
 
 // Key checks catch pasting mistakes; the fixture keys below are made up.
 assert.equal(
@@ -45,9 +57,9 @@ const request = {
   prompt: 'A nervous apothecary',
   context: { campaign: { name: 'The Hollow Crown' } },
 };
-const { data, params } = buildRequest('claude-opus-5-5', request);
+const { data, params } = buildRequest('claude-opus-5-6', request);
 assert.equal(data.mode, 'improvise');
-assert.equal(params.model, 'claude-opus-5-5');
+assert.equal(params.model, 'claude-opus-5-6');
 assert.deepEqual(params.thinking, { type: 'adaptive' });
 assert.equal(params.output_config.effort, 'medium');
 assert.equal(params.output_config.format.type, 'json_schema');
@@ -68,11 +80,11 @@ const full = buildRequest('claude-haiku-5-5', { ...request, mode: 'prepare' }).p
 assert.ok(full.output_config.format.schema.required.includes('branches'));
 // The cached instructions are identical across requests of the same mode, whatever the campaign says.
 assert.equal(
-  buildRequest('claude-opus-5-5', { ...request, prompt: 'Something else entirely' }).params
+  buildRequest('claude-opus-5-6', { ...request, prompt: 'Something else entirely' }).params
     .system[0].text,
   params.system[0].text,
 );
-assert.throws(() => buildRequest('claude-opus-5-5', { mode: 'unknown', prompt: '', context: {} }));
+assert.throws(() => buildRequest('claude-opus-5-6', { mode: 'unknown', prompt: '', context: {} }));
 
 // Reading a reply: text blocks only, and a refusal or a cut-off reply is an error before any content is used.
 const sample = {
@@ -111,6 +123,14 @@ assert.throws(
 assert.throws(
   () => readMessage({ stop_reason: 'max_tokens', content: [{ type: 'text', text: '{"cards":[' }] }),
   /cut off/,
+);
+assert.throws(
+  () =>
+    readMessage({
+      stop_reason: 'schema_enforcement_failed',
+      content: [{ type: 'text', text: '{"cards":[{"kind":' }],
+    }),
+  /did not take the form/,
 );
 assert.throws(
   () => readMessage({ stop_reason: 'end_turn', content: [{ type: 'thinking', thinking: '' }] }),

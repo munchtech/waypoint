@@ -203,23 +203,23 @@ function installHandler() {
     if (r.path === '/api/generate')
       return {
         status: 200,
-        body: { ready: false, provider: 'anthropic', model: 'claude-opus-5-5' },
+        body: { ready: false, provider: 'anthropic', model: 'claude-opus-5-6' },
       };
     if (r.path === '/api/ai-settings')
       return {
         status: 200,
         body: {
           provider: 'anthropic',
-          model: 'claude-opus-5-5',
+          model: 'claude-opus-5-6',
           models: [
             {
-              id: 'claude-opus-5-5',
-              label: 'Claude Opus 5.5',
+              id: 'claude-opus-5-6',
+              label: 'Claude Opus 5.6',
               note: 'The most capable of the three. The default.',
             },
             {
-              id: 'claude-sonnet-5-5',
-              label: 'Claude Sonnet 5.5',
+              id: 'claude-sonnet-5-6',
+              label: 'Claude Sonnet 5.6',
               note: 'Faster, at about half the cost of Opus.',
             },
             {

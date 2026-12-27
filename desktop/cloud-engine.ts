@@ -25,13 +25,13 @@ async function loadSdk() {
 
 export const MODELS = [
   {
-    id: 'claude-opus-5-5',
-    label: 'Claude Opus 5.5',
+    id: 'claude-opus-5-6',
+    label: 'Claude Opus 5.6',
     note: 'The most capable of the three. The default.',
   },
   {
-    id: 'claude-sonnet-5-5',
-    label: 'Claude Sonnet 5.5',
+    id: 'claude-sonnet-5-6',
+    label: 'Claude Sonnet 5.6',
     note: 'Faster, at about half the cost of Opus.',
   },
   {
@@ -42,18 +42,27 @@ export const MODELS = [
 ] as const;
 type ModelId = (typeof MODELS)[number]['id'];
 export type Settings = { model: ModelId };
-export const DEFAULT_MODEL: ModelId = 'claude-opus-5-5';
+export const DEFAULT_MODEL: ModelId = 'claude-opus-5-6';
 
 // A request one of these models declines is re-run on Anthropic's recommended fallback model inside the same call.
 // Claude Haiku 5.5 has no server-side fallback, so it is called without the parameter.
 const FALLBACK_BETA = 'server-side-fallback-2026-07-01';
-const withFallback = new Set<ModelId>(['claude-opus-5-5', 'claude-sonnet-5-5']);
+const withFallback = new Set<ModelId>(['claude-opus-5-6', 'claude-sonnet-5-6']);
 
 export function validSettings(value: unknown): Settings {
   const model = (value as { model?: unknown } | null)?.model;
   const known = MODELS.find((m) => m.id === model);
   if (!known) throw new Error('Choose one of the listed Claude models.');
   return { model: known.id };
+}
+// The choice as it was saved. A model that has been replaced since gives way to the current one of its family, so someone
+// who chose Sonnet stays on Sonnet; anything unreadable is the default.
+export function savedSettings(value: unknown): Settings {
+  const model = String((value as { model?: unknown } | null)?.model),
+    family = /^claude-[a-z]+-/.exec(model)?.[0];
+  const known =
+    MODELS.find((m) => m.id === model) || MODELS.find((m) => family && m.id.startsWith(family));
+  return { model: known?.id || DEFAULT_MODEL };
 }
 
 // Catches the mistakes people actually make when pasting a key; Anthropic decides whether the key is good.
@@ -267,7 +276,8 @@ type Reply = {
   stop_details?: { category?: string | null } | null;
   content: { type: string; text?: string }[];
 };
-// The JSON text of a finished reply. A refusal or a cut-off reply is an error, checked before the content is read.
+// The JSON text of a finished reply. A refusal, a cut-off reply or one that never took the required format is an error,
+// checked before the content is read.
 export function readMessage(message: Reply) {
   if (message.stop_reason === 'refusal') {
     const category = message.stop_details?.category;
@@ -283,6 +293,10 @@ export function readMessage(message: Reply) {
   )
     throw new Error(
       'The response was cut off before it finished. Nothing was changed. Shorten the session notes and try again.',
+    );
+  if (message.stop_reason === 'schema_enforcement_failed')
+    throw new Error(
+      'Claude’s reply did not take the form Waypoint needs. Nothing was changed. Try again.',
     );
   const text = message.content
     .filter((block) => block.type === 'text')
