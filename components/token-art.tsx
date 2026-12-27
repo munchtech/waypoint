@@ -14,7 +14,8 @@ import {
 
 // A token picture kept small and square, with its see-through background: WebP where the system can make it, else PNG.
 async function readTokenImage(file: File) {
-  if (!/^image\/(png|webp|jpeg)$/.test(file.type)) throw new Error('not a PNG, WebP or JPEG picture');
+  if (!/^image\/(png|webp|jpeg)$/.test(file.type))
+    throw new Error('not a PNG, WebP or JPEG picture');
   if (file.size > 30_000_000) throw new Error('over 30 MB');
   let bitmap: ImageBitmap;
   try {
@@ -75,7 +76,8 @@ export function TokenArtPanel({
     }
     const replaced = add.filter((a) => arts.some((b) => words(b.name) === words(a.name))).length;
     const room = TOKEN_LIMIT - arts.length;
-    if (add.length - replaced > room) bad.push(`only ${TOKEN_LIMIT} pictures fit, so some were left out`);
+    if (add.length - replaced > room)
+      bad.push(`only ${TOKEN_LIMIT} pictures fit, so some were left out`);
     if (add.length) save((list) => withArt(list, add));
     const added = add.length - replaced;
     setMessage(
@@ -95,11 +97,17 @@ export function TokenArtPanel({
     <section className="campaign-book-panel token-art" aria-label="Token pictures">
       <h3>Token pictures</h3>
       <p className="muted">
-        Name each picture for its creature, such as Tobias Quill.png. One for a kind covers them all: Hushman.png is also
-        the Gate Hushman’s. Square PNGs with a see-through background look best.
+        Name each picture for its creature, such as Tobias Quill.png. One for a kind covers them
+        all: Hushman.png is also the Gate Hushman’s. Square PNGs with a see-through background look
+        best.
       </p>
       <div className="book-actions">
-        <button type="button" className="button" disabled={busy} onClick={() => input.current?.click()}>
+        <button
+          type="button"
+          className="button"
+          disabled={busy}
+          onClick={() => input.current?.click()}
+        >
           {busy ? 'Adding…' : 'Import token pictures'}
         </button>
         <span className="muted tiny">

@@ -134,14 +134,17 @@ export const titleFromFile = (name: string) =>
 // tintColor on lights) or a scene exported from Foundry 10 or newer (light and sight, and a light's config).
 type Loose = Record<string, unknown>;
 const num = (v: unknown, or: number) => (typeof v === 'number' && Number.isFinite(v) ? v : or);
-const obj = (v: unknown): Loose => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Loose) : {});
+const obj = (v: unknown): Loose =>
+  v && typeof v === 'object' && !Array.isArray(v) ? (v as Loose) : {};
 export function readVtt(raw: unknown): MapVtt {
   const r = obj(raw);
   const g = typeof r.grid === 'object' ? obj(r.grid) : { size: r.grid };
   const width = Math.round(num(r.width, 0)),
     height = Math.round(num(r.height, 0));
   if (width < 50 || height < 50 || !(Array.isArray(r.walls) || Array.isArray(r.lights)))
-    throw new Error('That is not a Foundry scene file, such as Dungeon Alchemist’s Foundry export.');
+    throw new Error(
+      'That is not a Foundry scene file, such as Dungeon Alchemist’s Foundry export.',
+    );
   const walls = (Array.isArray(r.walls) ? r.walls : []).map(obj);
   // Foundry 9 has one sense and counts 1 normal, 2 limited; Foundry 10 splits light and sight, 20 normal, 10 limited.
   const old = walls.some((w) => 'sense' in w);
@@ -176,7 +179,8 @@ export function readVtt(raw: unknown): MapVtt {
       .slice(0, LIGHT_LIMIT)
       .map((l) => {
         const c = l.config ? obj(l.config) : { ...l, color: l.tintColor, alpha: l.tintAlpha };
-        const color = typeof c.color === 'string' && /^#[0-9a-fA-F]{6}$/.test(c.color) ? c.color : undefined;
+        const color =
+          typeof c.color === 'string' && /^#[0-9a-fA-F]{6}$/.test(c.color) ? c.color : undefined;
         return {
           x: Math.round(l.x as number),
           y: Math.round(l.y as number),
@@ -193,9 +197,22 @@ export function readVtt(raw: unknown): MapVtt {
 export function withVtt(map: CampaignMap, vtt: MapVtt): CampaignMap {
   const next = { ...map, vtt };
   const cell = vtt.grid / vtt.width;
-  if (!map.grid && cell >= 0.004 && cell <= 0.25) next.grid = { type: 'square', size: round4(cell) };
-  const unit = ({ ft: 'feet', feet: 'feet', m: 'metres', metres: 'metres', meters: 'metres', mi: 'miles', miles: 'miles', km: 'km' } as Record<string, MapUnit>)[vtt.units.toLowerCase()];
-  if (!map.scale && unit) next.scale = { across: Math.round((vtt.width / vtt.grid) * vtt.distance * 100) / 100, unit };
+  if (!map.grid && cell >= 0.004 && cell <= 0.25)
+    next.grid = { type: 'square', size: round4(cell) };
+  const unit = (
+    {
+      ft: 'feet',
+      feet: 'feet',
+      m: 'metres',
+      metres: 'metres',
+      meters: 'metres',
+      mi: 'miles',
+      miles: 'miles',
+      km: 'km',
+    } as Record<string, MapUnit>
+  )[vtt.units.toLowerCase()];
+  if (!map.scale && unit)
+    next.scale = { across: Math.round((vtt.width / vtt.grid) * vtt.distance * 100) / 100, unit };
   return next;
 }
 
@@ -203,7 +220,9 @@ export function withVtt(map: CampaignMap, vtt: MapVtt): CampaignMap {
 // (Belfry_00, Belfry_01) is named for its level.
 export function pairMapFiles<F extends { name: string }>(files: F[]) {
   const base = (n: string) => n.replace(/\.[^.]+$/, '').toLowerCase();
-  const scenes = new Map(files.filter((f) => /\.json$/i.test(f.name)).map((f) => [base(f.name), f]));
+  const scenes = new Map(
+    files.filter((f) => /\.json$/i.test(f.name)).map((f) => [base(f.name), f]),
+  );
   const pictures = files.filter((f) => /\.(png|jpe?g|webp)$/i.test(f.name));
   const used = new Set<string>();
   const pairs = pictures.map((image) => {
@@ -211,7 +230,10 @@ export function pairMapFiles<F extends { name: string }>(files: F[]) {
     if (scene) used.add(base(image.name));
     const level = scene ? /_(\d{1,2})\.[^.]+$/.exec(image.name) : null;
     const title = level
-      ? titleFromFile(image.name.replace(/_\d{1,2}(\.[^.]+)$/, '$1')) + ' (level ' + (Number(level[1]) + 1) + ')'
+      ? titleFromFile(image.name.replace(/_\d{1,2}(\.[^.]+)$/, '$1')) +
+        ' (level ' +
+        (Number(level[1]) + 1) +
+        ')'
       : titleFromFile(image.name);
     return { image, scene, title };
   });

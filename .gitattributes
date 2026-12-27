@@ -1,0 +1,9 @@
+# Every text file is LF, in the repo and on disk, whatever Git for Windows is set to. Prettier checks for LF, and the
+# campaign tools match guide text line by line: with CRLF on disk the built pack no longer matches installed campaigns.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.ico binary
+*.woff2 binary
+*.mp3 binary

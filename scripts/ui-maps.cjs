@@ -365,19 +365,41 @@ run(async (args) => {
       dt.items.add(new File(['{}'],'Lost.json',{type:'application/json'}));
       const i=document.querySelector('input[type=file][accept^="image/png"]');i.files=dt.files;i.dispatchEvent(new Event('change',{bubbles:true}));return 'ok'})()`);
     assert.equal(await addDa(0.4), 'ok');
-    await wait('/2 maps added, all with walls, doors and lights/.test(document.querySelector(".maps-view [role=status]")?.textContent||"")', 'the DA message');
+    await wait(
+      '/2 maps added, all with walls, doors and lights/.test(document.querySelector(".maps-view [role=status]")?.textContent||"")',
+      'the DA message',
+    );
     await s.settle(300);
     assert.deepEqual(
-      maps().map((x) => [x.title, x.vtt.walls.length, x.vtt.lights.length, x.vtt.darkness, x.grid.type, x.width]),
+      maps().map((x) => [
+        x.title,
+        x.vtt.walls.length,
+        x.vtt.lights.length,
+        x.vtt.darkness,
+        x.grid.type,
+        x.width,
+      ]),
       // Kept at full size, past the 2400 an ordinary map is shrunk to, so Foundry shows it sharp.
-      [['Belfry (level 1)', 2, 1, 0.4, 'square', 2800], ['Belfry (level 2)', 2, 1, 0.4, 'square', 2800]],
+      [
+        ['Belfry (level 1)', 2, 1, 0.4, 'square', 2800],
+        ['Belfry (level 2)', 2, 1, 0.4, 'square', 2800],
+      ],
     );
-    assert.match(await s.run('document.querySelector(".maps-view [role=alert]")?.textContent||""'), /Lost\.json: no picture of the same name/);
+    assert.match(
+      await s.run('document.querySelector(".maps-view [role=alert]")?.textContent||""'),
+      /Lost\.json: no picture of the same name/,
+    );
     const ids = maps().map((x) => x.id);
     assert.equal(await addDa(0.7), 'ok');
-    await wait('/2 maps updated/.test(document.querySelector(".maps-view [role=status]")?.textContent||"")', 'the update message');
+    await wait(
+      '/2 maps updated/.test(document.querySelector(".maps-view [role=status]")?.textContent||"")',
+      'the update message',
+    );
     await s.settle(300);
-    assert.deepEqual([maps().map((x) => x.id), maps().map((x) => x.vtt.darkness)], [ids, [0.7, 0.7]]);
+    assert.deepEqual(
+      [maps().map((x) => x.id), maps().map((x) => x.vtt.darkness)],
+      [ids, [0.7, 0.7]],
+    );
     await noOverflow('after adding Dungeon Alchemist maps');
     await shot('maps-da-1420');
     console.log(

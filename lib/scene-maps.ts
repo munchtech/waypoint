@@ -4,10 +4,13 @@ import { memoryOf } from './memory';
 
 // Which map goes with each scene of a session, so Foundry can switch to it when the table moves on in Waypoint. The DM
 // can pick one (or none) for a scene; until then the map whose name best fits the scene's is used.
-export const sceneMapKey = (sessionId: string, scene: string) => (sessionId + ':' + scene).slice(0, 300);
+export const sceneMapKey = (sessionId: string, scene: string) =>
+  (sessionId + ':' + scene).slice(0, 300);
 
 const common = new Set(
-  'the a an of and in at to on by with from map maps scene part act level floor area chapter'.split(' '),
+  'the a an of and in at to on by with from map maps scene part act level floor area chapter'.split(
+    ' ',
+  ),
 );
 const wordsOf = (s: string) =>
   new Set(
@@ -51,7 +54,12 @@ export function sceneMapFor(c: Campaign, sessionId: string, scene: string) {
 }
 
 // Picks the scene's map; null goes back to the best fit by name.
-export function linkSceneMap(c: Campaign, sessionId: string, scene: string, map: string | null): Campaign {
+export function linkSceneMap(
+  c: Campaign,
+  sessionId: string,
+  scene: string,
+  map: string | null,
+): Campaign {
   const m = memoryOf(c);
   const sceneMaps = { ...m.foundry?.sceneMaps };
   if (map === null) delete sceneMaps[sceneMapKey(sessionId, scene)];

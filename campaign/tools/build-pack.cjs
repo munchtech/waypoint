@@ -178,11 +178,17 @@ for (const b of briefs)
     if (!encIds.has(id)) warn('brief ' + b.sessionId + ' lists missing encounter ' + id);
 // Waypoint's update-pack limits (lib/update-pack.ts, lib/playbook-schema.ts).
 for (const s of sessions) {
-  if ((s.plays || []).length > 60) warn('session ' + s.id + ' has ' + s.plays.length + ' plays; Waypoint accepts 60');
-  if ((s.edits || []).length > 120) warn('session ' + s.id + ' has ' + s.edits.length + ' edits; Waypoint accepts 120');
+  if ((s.plays || []).length > 60)
+    warn('session ' + s.id + ' has ' + s.plays.length + ' plays; Waypoint accepts 60');
+  if ((s.edits || []).length > 120)
+    warn('session ' + s.id + ' has ' + s.edits.length + ' edits; Waypoint accepts 120');
 }
-for (const x of pageEdits) if (x.edits.length > 40) warn('page ' + x.id + ' has ' + x.edits.length + ' edits; Waypoint accepts 40');
-for (const p of lore.pages) if (p.body.length > 12000) warn('page ' + p.id + ' body is ' + p.body.length + ' characters; Waypoint accepts 12000');
+for (const x of pageEdits)
+  if (x.edits.length > 40)
+    warn('page ' + x.id + ' has ' + x.edits.length + ' edits; Waypoint accepts 40');
+for (const p of lore.pages)
+  if (p.body.length > 12000)
+    warn('page ' + p.id + ' body is ' + p.body.length + ' characters; Waypoint accepts 12000');
 if (lore.pages.length > 200) warn(lore.pages.length + ' pages; Waypoint accepts 200');
 if (pageEdits.length > 200) warn(pageEdits.length + ' page edits; Waypoint accepts 200');
 if (anytime.length > 300) warn(anytime.length + ' anytime plays; Waypoint accepts 300');

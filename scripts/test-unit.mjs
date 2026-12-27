@@ -5,12 +5,13 @@ import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
+// [name, file, whether it takes long enough that verify.mjs should start it first]
 export const unitSuites = [
   ['memory tests', '.sites-runtime/memory-tests/test-memory.mjs'],
   ['rules tests', '.sites-runtime/rules-tests/test-rules.mjs'],
   ['claude engine tests', 'scripts/test-cloud-engine.mjs'],
   ['book text tests', '.sites-runtime/book-tests/test-book-text.mjs'],
-  ['playbook tests', '.sites-runtime/playbook-tests/test-playbook.mjs'],
+  ['playbook tests', '.sites-runtime/playbook-tests/test-playbook.mjs', true],
 ];
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
