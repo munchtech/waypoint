@@ -191,10 +191,11 @@ export class RecordingLibrary {
       return { saved: true };
     }
     if (action === 'stop') {
+      // Stopped whatever happens below, so a failed write can't block the next recording or closing Waypoint.
+      if (this.active === b.id) this.active = null;
       const r = this.read(b.id ?? '');
       r.state = b.failed ? 'interrupted' : 'complete';
       this.save(r);
-      if (this.active === r.id) this.active = null;
       return r;
     }
     if (action === 'marker') {

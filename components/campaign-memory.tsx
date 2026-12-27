@@ -3,7 +3,8 @@ import { searchCampaign, type SearchHit } from '../lib/campaign-search';
 import MentionTextarea from './mention-textarea';
 import MentionedIn from './mentioned-in';
 import BookText from './book-text';
-import { useWikiDraft } from './use-wiki-draft';
+import { useNoteDraft } from './use-note-draft';
+import { pageOf, useWikiDraft } from './use-wiki-draft';
 import WorldSketch from './world-sketch';
 import DocImport from './doc-import';
 import { plainPreview } from '../lib/plain-text';
@@ -92,7 +93,10 @@ export default function CampaignMemory({
   const {
     draft,
     setDraft,
+    openPage,
     clearDraft,
+    discardEdits,
+    edited,
     failure: draftFailure,
     recovered,
   } = useWikiDraft(campaign, initialId);
@@ -105,21 +109,14 @@ export default function CampaignMemory({
     [pageKind, setPageKind] = useState(''),
     [query, setQuery] = useState(''),
     [selected, setSelected] = useState(initialId || ''),
-    [text, setText] = useState(''),
-    [title, setTitle] = useState(''),
+    [note, setNote] = useNoteDraft(campaign.id, sessionId),
     [message, setMessage] = useState(''),
     [sketching, setSketching] = useState(false),
-    [importing, setImporting] = useState(false),
-    [noteSession, setNoteSession] = useState(sessionId);
+    [importing, setImporting] = useState(false);
   // The planner's loose threads: what is still open in the wiki.
   const threads = m.pages.filter(
     (p) => p.status === 'Unresolved' || p.status === 'Planned' || p.kind === 'Quest',
   );
-  const [noteSessionFor, setNoteSessionFor] = useState(sessionId);
-  if (noteSessionFor !== sessionId) {
-    setNoteSessionFor(sessionId);
-    if (!text.trim() && !title.trim()) setNoteSession(sessionId);
-  }
   // A table marker can start a wiki draft. It opens for review and is saved only when the DM saves it.
   const [adoptedSeed, setAdoptedSeed] = useState<WikiPage | null>(null);
   if (seedPage && seedPage !== adoptedSeed) {
@@ -157,14 +154,14 @@ export default function CampaignMemory({
     const current = m.pages.find((p) => p.id === draft.id);
     if (current && current.updated !== draft.updated) {
       setMessage(
-        'This wiki page changed after you opened it. Copy any unsaved text, then reopen the page to review the latest version before saving.',
+        'This wiki page changed after you opened it. Copy any text you want to keep, then choose Discard changes to see the latest version.',
       );
       return;
     }
     mutate((memory) => {
       const old = memory.pages.find((p) => p.id === draft.id);
       const page = {
-        ...draft,
+        ...pageOf(draft, old),
         // Standing moves in the hub (Faction standing), so the saved page keeps its latest value, not the draft's copy.
         standing: old?.standing,
         relations: relationsFor(draft, draft.related || []),
@@ -510,7 +507,7 @@ export default function CampaignMemory({
                   <button
                     className="paper wiki-card"
                     key={p.id}
-                    onClick={() => setDraft(structuredClone(p))}
+                    onClick={() => openPage(p)}
                     {...drag?.({ page: p })}
                   >
                     <span className="eyebrow">
@@ -581,9 +578,16 @@ export default function CampaignMemory({
               <section className="paper wiki-editor">
                 <div className="section-title">
                   <h3>Edit wiki page</h3>
-                  <button className="text-button" onClick={() => setDraft(null)}>
-                    Close & keep draft
-                  </button>
+                  <span className="row-actions">
+                    {edited && (
+                      <button className="text-button" onClick={discardEdits}>
+                        Discard changes
+                      </button>
+                    )}
+                    <button className="text-button" onClick={() => setDraft(null)}>
+                      {edited ? 'Close & keep draft' : 'Close'}
+                    </button>
+                  </span>
                 </div>
                 <p className="wiki-draft-status" role="status">
                   {draftFailure ||
@@ -669,7 +673,7 @@ export default function CampaignMemory({
                     notes={m.notes}
                     onOpenPage={(id) => {
                       const page = m.pages.find((p) => p.id === id);
-                      if (page) setDraft(structuredClone(page));
+                      if (page) openPage(page);
                     }}
                   />
                 )}
@@ -858,7 +862,10 @@ export default function CampaignMemory({
             </p>
             <label>
               Session
-              <select value={noteSession} onChange={(e) => setNoteSession(e.target.value)}>
+              <select
+                value={note.sessionId}
+                onChange={(e) => setNote({ sessionId: e.target.value })}
+              >
                 {campaign.sessions.map((s) => (
                   <option key={s.id} value={s.id}>
                     {s.title}
@@ -869,8 +876,8 @@ export default function CampaignMemory({
             <label>
               Title
               <input
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
+                value={note.title}
+                onChange={(e) => setNote({ title: e.target.value })}
                 placeholder="Session recap, transcript, important conversation…"
               />
             </label>
@@ -878,9 +885,9 @@ export default function CampaignMemory({
               What happened (your notes or a transcript)
               <MentionTextarea
                 rows={12}
-                value={text}
+                value={note.text}
                 maxLength={30000}
-                onChange={(e) => setText(e.target.value)}
+                onChange={(e) => setNote({ text: e.target.value })}
                 placeholder="[00:14:32] Mara promised to bring the captain proof…"
               />
             </label>
@@ -905,15 +912,14 @@ export default function CampaignMemory({
                         );
                         return;
                       }
-                      setText(content);
-                      setTitle(f.name);
+                      setNote({ text: content, title: f.name });
                     }
                   }}
                 />
               </label>
               <button
                 className="button primary"
-                disabled={!text.trim()}
+                disabled={!note.text.trim()}
                 onClick={() => {
                   const id = crypto.randomUUID();
                   mutate((mem) => ({
@@ -921,9 +927,9 @@ export default function CampaignMemory({
                     notes: [
                       {
                         id,
-                        sessionId: noteSession,
-                        title: title.trim() || 'Session notes',
-                        text,
+                        sessionId: note.sessionId,
+                        title: note.title.trim() || 'Session notes',
+                        text: note.text,
                         date: new Date().toISOString(),
                         summary: '',
                         proposals: [],
@@ -932,8 +938,7 @@ export default function CampaignMemory({
                     ],
                   }));
                   setSelected(id);
-                  setTitle('');
-                  setText('');
+                  setNote({ title: '', text: '' });
                   setMessage(
                     'Notes saved. Use “Find what’s new” when you want Waypoint to read them.',
                   );
@@ -990,9 +995,11 @@ export default function CampaignMemory({
                   <button
                     className="text-button"
                     onClick={() => {
-                      setText(source.text);
-                      setTitle(source.title + ' (corrected)');
-                      setNoteSession(source.sessionId);
+                      setNote({
+                        text: source.text,
+                        title: source.title + ' (corrected)',
+                        sessionId: source.sessionId,
+                      });
                       setMessage(
                         'Fix the copy on the left and save it as a new note. The original stays as it was.',
                       );

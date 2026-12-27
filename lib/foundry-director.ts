@@ -394,7 +394,8 @@ export function markFromTable(c: Campaign, e: { kind?: unknown; text?: unknown }
   };
 }
 
-// The table's own record of a session, from the Director's End session: added once to the session's notes.
+// The table's own record of a session, from the Director's End session: added once to the session's notes. A session
+// ended by mistake and started again the same evening gives two.
 export function sessionCapture(
   c: Campaign,
   e: { session?: unknown; stats?: unknown; started?: unknown; ended?: unknown },
@@ -418,8 +419,10 @@ export function sessionCapture(
     `${num('fights')} fight${num('fights') === 1 ? '' : 's'}, ${num('rolls')} rolls, ${num('messages')} chat messages.`,
     talk.length ? 'Spotlight: ' + talk.join('; ') + '.' : '',
   ].filter(Boolean);
-  const title = 'From Foundry · ' + new Date(ended).toLocaleDateString();
-  if (m.notes.some((n) => n.sessionId === s.id && n.title === title)) return c;
+  const day = 'From Foundry · ' + new Date(ended).toLocaleDateString();
+  const earlier = m.notes.filter((n) => n.sessionId === s.id && n.title.startsWith(day));
+  if (earlier.some((n) => n.date === ended)) return c;
+  const title = earlier.length ? day + ' (' + (earlier.length + 1) + ')' : day;
   const notes = [
     ...m.notes,
     {

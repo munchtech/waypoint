@@ -610,7 +610,8 @@ export default function CampaignMaps({
       return;
     }
     setBusy(true);
-    const done: CampaignMap[] = [],
+    // Reading takes a while, so a map that is already here takes its new picture over whatever it holds by then.
+    const done: { map: CampaignMap; take: (m: CampaignMap) => CampaignMap }[] = [],
       problems: string[] = alone.map(
         (n) => n + ': no picture of the same name was chosen with it.',
       );
@@ -622,25 +623,28 @@ export default function CampaignMaps({
         const read = await readMapImage(p.image, vtt ? VTT_SIDE : MAP_SIDE);
         if (vtt) walls++;
         const now = new Date().toISOString();
-        const had = maps.find((m) => same(m.title, p.title));
-        const base = had
-          ? { ...had, ...read, updated: now }
-          : newMap({ title: p.title, ...read }, uid(), now);
-        done.push(vtt ? withVtt(base, vtt) : base);
+        const take = (m: CampaignMap) => {
+          const next = { ...m, ...read, updated: now };
+          return vtt ? withVtt(next, vtt) : next;
+        };
+        const map =
+          maps.find((m) => same(m.title, p.title)) ||
+          newMap({ title: p.title, ...read }, uid(), now);
+        done.push({ map, take });
       } catch (e) {
         problems.push(p.image.name + ': ' + (e instanceof Error ? e.message : String(e)));
       }
     }
     if (done.length)
       saveMaps((list) => [
-        ...list.map((m) => done.find((d) => d.id === m.id) || m),
-        ...done.filter((d) => !list.some((m) => m.id === d.id)),
+        ...list.map((m) => done.find((d) => d.map.id === m.id)?.take(m) || m),
+        ...done.filter((d) => !list.some((m) => m.id === d.map.id)).map((d) => d.take(d.map)),
       ]);
     if (done.length) {
-      showMap(done[0].id);
+      showMap(done[0].map.id);
       setTrail([]);
     }
-    const updated = done.filter((d) => maps.some((m) => m.id === d.id)).length;
+    const updated = done.filter((d) => maps.some((m) => m.id === d.map.id)).length;
     const parts = [
       done.length - updated ? count(done.length - updated, 'map') + ' added' : '',
       updated ? count(updated, 'map') + ' updated' : '',

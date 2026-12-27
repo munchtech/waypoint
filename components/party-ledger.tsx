@@ -12,6 +12,26 @@ import {
   sessionTag as sessionLabel,
   type Playbook,
 } from '../lib/playbook';
+// The roster changes only to a whole level from 1 to 20, so clearing the box to type 5 doesn't make it 15 on the way.
+function LevelInput({ value, onChange }: { value: number; onChange: (level: number) => void }) {
+  const [typed, setTyped] = useState<string | null>(null);
+  return (
+    <input
+      aria-label="Level"
+      type="number"
+      min={1}
+      max={20}
+      value={typed ?? value}
+      onChange={(e) => {
+        const level = Number(e.target.value),
+          fits = Number.isInteger(level) && level >= 1 && level <= 20;
+        setTyped(fits ? null : e.target.value);
+        if (fits) onChange(level);
+      }}
+      onBlur={() => setTyped(null)}
+    />
+  );
+}
 export default function PartyLedger({
   campaign,
   session,
@@ -119,26 +139,10 @@ export default function PartyLedger({
                     />
                   </td>
                   <td>
-                    <input
-                      aria-label="Level"
-                      type="number"
-                      min={1}
-                      max={20}
+                    <LevelInput
                       value={r.level}
-                      onChange={(e) =>
-                        setRoster((x) =>
-                          x.map((y) =>
-                            y.id === r.id
-                              ? {
-                                  ...y,
-                                  level: Math.max(
-                                    1,
-                                    Math.min(20, Math.round(Number(e.target.value) || 1)),
-                                  ),
-                                }
-                              : y,
-                          ),
-                        )
+                      onChange={(level) =>
+                        setRoster((x) => x.map((y) => (y.id === r.id ? { ...y, level } : y)))
                       }
                     />
                   </td>
@@ -367,6 +371,7 @@ export default function PartyLedger({
                     {
                       id: crypto.randomUUID(),
                       ...entry,
+                      bell: entry.kind === 'Toll' ? entry.bell : '',
                       character: entry.character.trim(),
                       what: entry.what.trim(),
                       sessionId: session.id,

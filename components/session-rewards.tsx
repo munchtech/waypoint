@@ -93,7 +93,7 @@ export default function SessionRewards({
                       type="number"
                       step={1}
                       aria-label={'Gold for ' + r.name}
-                      disabled={!!r.sent}
+                      disabled={!!r.sent || sending}
                       value={r.gp || ''}
                       placeholder="0"
                       onChange={(e) => change(r, { gp: Math.trunc(Number(e.target.value) || 0) })}
@@ -102,7 +102,7 @@ export default function SessionRewards({
                   <td>
                     <input
                       aria-label={'Items for ' + r.name}
-                      disabled={!!r.sent}
+                      disabled={!!r.sent || sending}
                       maxLength={600}
                       value={r.items}
                       placeholder="Potion of healing, the ferryman’s oar"
@@ -112,7 +112,7 @@ export default function SessionRewards({
                   <td>
                     <select
                       aria-label={'Heroic Inspiration for ' + r.name}
-                      disabled={!!r.sent}
+                      disabled={!!r.sent || sending}
                       value={r.inspiration}
                       onChange={(e) =>
                         change(r, { inspiration: e.target.value as Reward['inspiration'] })

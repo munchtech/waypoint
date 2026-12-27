@@ -1141,6 +1141,27 @@ console.log(
   assert.ok(asked.wiki.length <= 30);
   assert.equal('ruleReferences' in asked.currentSession, false);
 
+  // What the DM wrote in an old session's debrief brings that session along.
+  const played = Array.from({ length: 12 }, (_, i) => ({
+    ...session,
+    id: 'played-' + i,
+    title: 'Evening ' + i,
+    summary: 'The party travelled.',
+    debrief: {
+      remember: i === 1 ? 'They owe the ferryman a coin.' : 'Good jokes.',
+      openQuestions: '',
+      nextFocus: '',
+    },
+  }));
+  const owed = generationContext(
+    { ...base, sessions: [...played, session] },
+    session,
+    'improvise',
+    'A ferryman stops the boat',
+  ).priorSessions.map((s) => s.title);
+  assert.ok(owed.includes('Evening 1'), 'found by its debrief');
+  assert.ok(owed.includes('Evening 11') && owed.length < 12, 'with the latest sessions, not all');
+
   const quick = generationContext(big, session, 'improvise', 'A ferryman stops the boat');
   assert.equal(quick.confirmedEvents.length, 13);
   assert.ok(quick.confirmedEvents.some((e) => e.id === 'e5'));

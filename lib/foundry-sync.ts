@@ -134,6 +134,19 @@ export type FoundryLiveBundle = Omit<
   retiredFolders: FoundryFolder[];
 };
 
+// A picture's id comes from all of its text, megabytes of it, and every sync asks for every one, so each is worked out
+// once.
+const pictureIds = new Map<string, string>();
+function pictureId(image: string) {
+  let id = pictureIds.get(image);
+  if (!id) {
+    if (pictureIds.size >= 500) pictureIds.clear();
+    id = foundryId(image);
+    pictureIds.set(image, id);
+  }
+  return id;
+}
+
 const extOf = (dataUrl: string) =>
   ({ 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/gif': 'gif' })[
     /^data:(image\/[a-z]+);/.exec(dataUrl)?.[1] || ''
@@ -144,7 +157,7 @@ const extOf = (dataUrl: string) =>
 export function tokenArtFor(c: Campaign, ...names: (string | undefined)[]) {
   const art = artFor(memoryOf(c).tokens || [], ...names);
   if (!art) return null;
-  const id = foundryId(art.image);
+  const id = pictureId(art.image);
   const slug = words(art.name).replace(/ /g, '-').slice(0, 60) || 'token';
   const ext = art.image.startsWith('data:image/webp') ? 'webp' : 'png';
   return {
@@ -306,7 +319,7 @@ export function liveBundle(
           pages: sharedPages,
           flags: flags('mappins:' + map.id),
         });
-      const asset = foundryId(map.image);
+      const asset = pictureId(map.image);
       assets[asset] = map.image;
       // A map from Dungeon Alchemist is a scene at the export's size, its grid, walls and lights, seen through the
       // tokens' eyes; the picture stretches to fit it. Other maps are gridless pictures.
@@ -520,32 +533,30 @@ export function resolveFoundryEdit(
     ...next,
     memory: {
       ...m,
-      pages: m.pages.map((p) =>
-        p.id === target.id
-          ? {
-              ...p,
-              body,
-              updated: now,
-              history: [
-                {
-                  sourceId: p.sourceId,
-                  quote: p.quote,
-                  body: p.body,
-                  status: p.status,
-                  visibility: p.visibility,
-                  date: p.updated,
-                },
-                ...p.history,
-              ],
-            }
-          : p,
-      ),
+      pages: m.pages.map((p) => (p.id === target.id ? rewritten(p, body, now) : p)),
     },
   };
 }
+// A page with new text from Foundry, and the text it had in its history.
+const rewritten = (p: WikiPage, body: string, now: string): WikiPage => ({
+  ...p,
+  body,
+  updated: now,
+  history: [
+    {
+      sourceId: p.sourceId,
+      quote: p.quote,
+      body: p.body,
+      status: p.status,
+      visibility: p.visibility,
+      date: p.updated,
+    },
+    ...p.history,
+  ],
+});
 
 // Journal entries made in Foundry, brought into the wiki: one page each, players' entries as "Party knows". Bringing the
-// same entry again updates its page.
+// same entry again updates its page, and the text it had stays in the page's history.
 export type FoundryEntry = {
   id: string;
   name: string;
@@ -584,8 +595,8 @@ export function importFoundryEntries(
       updated: now,
       history: [],
     };
-    if (at >= 0) pages[at] = { ...pages[at], body, updated: now };
-    else pages.push(page);
+    if (at < 0) pages.push(page);
+    else if (pages[at].body !== body) pages[at] = rewritten(pages[at], body, now);
   }
   return { ...c, memory: { ...m, pages } };
 }

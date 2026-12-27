@@ -171,7 +171,7 @@ function fullContext(
   const others = campaign.sessions.filter((s) => s.id !== session.id);
   const sessions = pick(
     others,
-    (s) => s.title + ' ' + s.summary + ' ' + (s.debrief || ''),
+    (s) => [s.title, s.summary, ...Object.values(s.debrief || {})].join(' '),
     query,
     budget.sessions,
     Math.ceil(budget.sessions / 2),

@@ -1,5 +1,5 @@
 'use client';
-import { Fragment, useContext, useEffect, useMemo, useState } from 'react';
+import { Fragment, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Compass,
   Printer,
@@ -136,6 +136,11 @@ function UpdateReview({
       () => new Set(plan.filter((p) => p.status === 'ready').map((p) => p.id)),
     ),
     [busy, setBusy] = useState(false);
+  // Keeping the restore point takes a moment, and Foundry may add to the campaign meanwhile.
+  const latest = useRef(campaign);
+  useEffect(() => {
+    latest.current = campaign;
+  });
   const groups = [...new Set(plan.map((p) => p.group))],
     ready = plan.filter((p) => p.status === 'ready' && chosen.has(p.id)).length;
   async function install() {
@@ -146,8 +151,9 @@ function UpdateReview({
         throw new Error(
           'Waypoint could not keep a restore point, so nothing was changed. Export a backup and try again.',
         );
-      const next = applyUpdate(campaign, pack, chosen);
-      update(() => next);
+      const now = latest.current,
+        next = applyUpdate(now, pack, chosen);
+      update((c) => (c === now ? next : applyUpdate(c, pack, chosen)));
       notify(
         count(ready, 'change') +
           ' installed from ' +

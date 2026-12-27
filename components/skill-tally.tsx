@@ -117,14 +117,11 @@ export function withTallies(
   const out: ReactNode[] = [];
   let from = 0;
   found.forEach((t, i) => {
+    const id = base + '-' + hash(text.slice(t.at, t.end)) + '-' + i;
     out.push(
       <Fragment key={'t' + i}>
         {render(text.slice(from, t.end))}{' '}
-        <SkillTally
-          need={t.need}
-          fails={t.fails}
-          id={base + '-' + hash(text.slice(t.at, t.end)) + '-' + i}
-        />
+        <SkillTally key={id} need={t.need} fails={t.fails} id={id} />
       </Fragment>,
     );
     from = t.end;

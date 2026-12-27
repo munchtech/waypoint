@@ -26,6 +26,17 @@ type Recording = {
   markers: { seconds: number; label: string }[];
 };
 const stamp = timestamp;
+// The microphone and capture chosen last time, kept on this computer. Everyone's agreement is asked for again each time
+// Waypoint opens.
+const setupKey = 'waypoint-recorder';
+type Setup = { device: string; system: boolean };
+function lastSetup(): Setup {
+  try {
+    const v = JSON.parse(localStorage.getItem(setupKey) || 'null') as Setup | null;
+    if (v && typeof v.device === 'string' && typeof v.system === 'boolean') return v;
+  } catch {}
+  return { device: '', system: true };
+}
 async function api(action: string, body: unknown) {
   const r = await appFetch('/api/recordings/' + action, {
     method: 'POST',
@@ -54,18 +65,30 @@ export default function SessionRecorder({
     [paused, setPaused] = useState(false),
     [elapsed, setElapsed] = useState(0),
     [consent, setConsent] = useState(false),
-    [system, setSystem] = useState(true),
+    [setup, setSetup] = useState(lastSetup),
     [error, setError] = useState(''),
+    // Why the last recording stopped by itself. It shows on every page until it is dismissed or recording starts again;
+    // other trouble stays in the panel.
+    [failed, setFailed] = useState(''),
     [pending, setPending] = useState(false),
     [speechReady, setSpeechReady] = useState(false),
     [speechFolder, setSpeechFolder] = useState(''),
     [jobs, setJobs] = useState<Record<string, { state: string; segments: number; error?: string }>>(
       {},
     ),
-    [device, setDevice] = useState(''),
     [devices, setDevices] = useState<MediaDeviceInfo[]>([]),
     [level, setLevel] = useState(0),
     [notice, setNotice] = useState('');
+  const system = setup.system,
+    // A microphone that is not plugged in tonight gives way to the default one.
+    device = devices.some((d) => d.deviceId === setup.device) ? setup.device : '';
+  function choose(change: Partial<Setup>) {
+    const next = { ...setup, ...change };
+    setSetup(next);
+    try {
+      localStorage.setItem(setupKey, JSON.stringify(next));
+    } catch {}
+  }
   const currentCampaign = useRef(campaign.id);
   useEffect(() => {
     currentCampaign.current = campaign.id;
@@ -79,7 +102,8 @@ export default function SessionRecorder({
     failure = useRef(false),
     started = useRef(0),
     pauseStart = useRef(0),
-    pauseTotal = useRef(0);
+    pauseTotal = useRef(0),
+    marked = useRef(new Set<string>());
   async function refresh() {
     try {
       const data = await api('list', { campaignId: campaign.id });
@@ -101,24 +125,48 @@ export default function SessionRecorder({
     setReviewCampaign(campaign.id);
     setReview('');
   }
-  // Polls recording status for the selected campaign; the effect event always runs the latest refresh without restarting the timer.
+  // Polls recording status for the selected campaign while the list is on screen; the effect event always runs the latest
+  // refresh without restarting the timer.
   const pollRecordings = useEffectEvent(() => {
     void refresh();
   });
   useEffect(() => {
+    if (!visible) return;
     const first = setTimeout(() => pollRecordings(), 0),
       t = setInterval(() => pollRecordings(), 3000);
     return () => {
       clearTimeout(first);
       clearInterval(t);
     };
-  }, [campaign.id]);
+  }, [campaign.id, visible]);
+  // A microphone plugged in after Waypoint opened joins the list.
   useEffect(() => {
-    navigator.mediaDevices
-      ?.enumerateDevices()
-      .then((ds) => setDevices(ds.filter((d) => d.kind === 'audioinput')))
-      .catch(() => {});
+    const media = navigator.mediaDevices;
+    if (!media) return;
+    const list = () =>
+      void media
+        .enumerateDevices()
+        .then((ds) => setDevices(ds.filter((d) => d.kind === 'audioinput')))
+        .catch(() => {});
+    list();
+    media.addEventListener('devicechange', list);
+    return () => media.removeEventListener('devicechange', list);
   }, []);
+  // A moment marked at the table, here or in Foundry, is bookmarked in the recording too.
+  const bookmarkMarks = useEffectEvent(() => {
+    for (const mark of memoryOf(campaign).markers || []) {
+      if (marked.current.has(mark.id)) continue;
+      marked.current.add(mark.id);
+      void api('marker', {
+        id: active,
+        seconds: elapsed,
+        label: mark.kind + (mark.text ? ': ' + mark.text : ''),
+      }).catch(() => {});
+    }
+  });
+  useEffect(() => {
+    if (active) bookmarkMarks();
+  }, [active, campaign]);
   useEffect(() => {
     if (!active) return;
     const t = setInterval(() => {
@@ -206,7 +254,7 @@ export default function SessionRecorder({
           })
           .catch((err) => {
             failure.current = true;
-            setError('Audio save failed: ' + String(err));
+            setFailed('Audio save failed: ' + String(err));
             if (mr.state !== 'inactive') mr.stop();
           });
       };
@@ -216,7 +264,7 @@ export default function SessionRecorder({
         try {
           await api('stop', { id: meta.id, failed: failure.current });
         } catch (e) {
-          setError(String(e));
+          setFailed(String(e));
         }
         setActive('');
         onActive(false);
@@ -225,7 +273,7 @@ export default function SessionRecorder({
       };
       mr.onerror = () => {
         failure.current = true;
-        setError('Recording failed. Saved audio is preserved.');
+        setFailed('Recording failed. Saved audio is preserved.');
         if (mr.state !== 'inactive') mr.stop();
       };
       streams.current.forEach((s) =>
@@ -234,7 +282,7 @@ export default function SessionRecorder({
             (t.onended = () => {
               if (mr.state !== 'inactive') {
                 failure.current = true;
-                setError('An audio device disconnected. Saved audio is preserved.');
+                setFailed('An audio device disconnected. Saved audio is preserved.');
                 mr.stop();
               }
             }),
@@ -242,11 +290,13 @@ export default function SessionRecorder({
       );
       started.current = Date.now();
       pauseTotal.current = 0;
+      marked.current = new Set((memoryOf(campaign).markers || []).map((mark) => mark.id));
       setElapsed(0);
       mr.start(5000);
       setActive(meta.id ?? '');
       onActive(true);
       setPaused(false);
+      setFailed('');
     } catch (e) {
       release();
       if (id) await api('stop', { id, failed: true }).catch(() => {});
@@ -279,15 +329,16 @@ export default function SessionRecorder({
 
   return (
     <details
-      open={active ? true : undefined}
+      open={active || failed ? true : undefined}
       className={'paper recorder-panel ' + (!visible ? 'recorder-floating' : '')}
-      style={!visible && !active ? { display: 'none' } : undefined}
+      style={!visible && !active && !failed ? { display: 'none' } : undefined}
     >
       <summary className="section-title">
         <h3>
-          <Mic size={18} /> {active ? 'Recording session' : 'Session recorder'}
+          <Mic size={18} />{' '}
+          {active ? 'Recording session' : failed ? 'Recording stopped' : 'Session recorder'}
         </h3>
-        {!active && (
+        {!active && visible && (
           <span className="recorder-hint">
             Record the table, or import audio
             <ChevronDown size={16} aria-hidden="true" />
@@ -299,6 +350,22 @@ export default function SessionRecorder({
           </strong>
         )}
       </summary>
+      {failed && !active && (
+        <div role="alert" className="recorder-stopped">
+          <p className="error-text">{failed}</p>
+          <div className="recorder-actions">
+            {consent && (
+              <button className="button primary" disabled={pending} onClick={start}>
+                <Mic size={15} />
+                {pending ? 'Starting…' : 'Record again'}
+              </button>
+            )}
+            <button className="text-button" onClick={() => setFailed('')}>
+              Dismiss
+            </button>
+          </div>
+        </div>
+      )}
       {active ? (
         <>
           <div className="audio-meter">
@@ -342,7 +409,8 @@ export default function SessionRecorder({
             </button>
           </div>
           <p className="tiny muted">
-            Audio is saved every five seconds. Keep Waypoint open until saving finishes.
+            Audio is saved every five seconds, and each moment you mark at the table is bookmarked
+            here. Keep Waypoint open until saving finishes.
           </p>
         </>
       ) : (
@@ -355,7 +423,7 @@ export default function SessionRecorder({
             <div className="two-cols">
               <label>
                 Microphone
-                <select value={device} onChange={(e) => setDevice(e.target.value)}>
+                <select value={device} onChange={(e) => choose({ device: e.target.value })}>
                   <option value="">Default microphone</option>
                   {devices
                     .filter((d) => d.deviceId !== 'default')
@@ -370,7 +438,7 @@ export default function SessionRecorder({
                 Capture
                 <select
                   value={system ? 'system' : 'mic'}
-                  onChange={(e) => setSystem(e.target.value === 'system')}
+                  onChange={(e) => choose({ system: e.target.value === 'system' })}
                 >
                   <option value="system">Microphone + system audio (Discord)</option>
                   <option value="mic">Microphone only</option>

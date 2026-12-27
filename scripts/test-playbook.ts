@@ -4621,10 +4621,28 @@ await asyncTest(
         ['## Notes\n\nThe abbess lies.', 'DM only'],
       );
       assert.ok(wikiPage.safeParse(brought('dmOwnEntry000000')).success);
-      assert.equal(
-        memoryOf(importFoundryEntries(imported, listed.entries)).pages.length,
-        memoryOf(imported).pages.length,
+      // The same entry again changes nothing; one rewritten in either place keeps the wiki's text in its history.
+      assert.deepEqual(
+        memoryOf(importFoundryEntries(imported, listed.entries, 'T5')).pages,
+        memoryOf(imported).pages,
       );
+      const reworded: Campaign = {
+        ...imported,
+        memory: {
+          ...memoryOf(imported),
+          pages: memoryOf(imported).pages.map((p) =>
+            p.id === 'foundry-dmOwnEntry000000' ? { ...p, body: 'The bell never rang.' } : p,
+          ),
+        },
+      };
+      const back = memoryOf(importFoundryEntries(reworded, listed.entries, 'T5')).pages.find(
+        (p) => p.id === 'foundry-dmOwnEntry000000',
+      )!;
+      assert.deepEqual(
+        [back.body, back.updated, back.history.map((h) => [h.body, h.date])],
+        ['The **bell** rang twice.', 'T5', [['The bell never rang.', 'T4']]],
+      );
+      assert.ok(wikiPage.safeParse(back).success);
 
       // Waypoint sends only the commands it knows.
       assert.match(
@@ -4854,6 +4872,21 @@ test('the Director brief has the session, scenes, pages and clocks, and the tabl
   );
   assert.equal(foundryOf(captured).session, undefined);
   assert.equal(sessionCapture(captured, e), captured);
+  // Ended by mistake and started again that evening: the second end closes the session too, with a note of its own.
+  const resumed = setFoundry(captured, { session: { id: s.id, started: ended } });
+  assert.equal(sessionCapture(resumed, e), resumed, 'the first end, heard again, changes nothing');
+  const later = { ...e, started: ended, ended: '2026-11-29T21:35:00.000Z' };
+  const twice = sessionCapture(resumed, later);
+  assert.equal(foundryOf(twice).session, undefined);
+  assert.deepEqual(
+    memoryOf(twice)
+      .notes.slice(-2)
+      .map((n) => [n.title, n.text.split('\n')[0]]),
+    [
+      [note.title, 'Played for 2 h 5 min in Foundry.'],
+      [note.title + ' (2)', 'Played for 1 h 30 min in Foundry.'],
+    ],
+  );
 
   // What the copilot reads from a stat block.
   assert.deepEqual(
