@@ -11,7 +11,7 @@ import type { Play } from '../lib/playbook';
 import { count } from '../lib/plural';
 import { memoryOf } from '../lib/memory';
 import { carryOver, lastWeLeftOff } from '../lib/recap';
-import { CheckCircle2, ArrowRight } from 'lucide-react';
+import { CheckCircle2, ArrowRight, PenLine } from 'lucide-react';
 import type { Campaign, Session, Event } from '../lib/campaign';
 type Props = {
   campaign: Campaign;
@@ -19,6 +19,8 @@ type Props = {
   recording: boolean;
   update: (fn: (c: Campaign) => Campaign) => void;
   onRecord: () => void;
+  // Opens a recorded outcome for correcting; closing it comes back here.
+  onEdit: (e: Event) => void;
   // Records a play in one click, for the ones that happened but were never recorded.
   onRecordPlay?: (play: Play) => void;
   onPlan: () => void;
@@ -37,6 +39,7 @@ export default function SessionWrapUp({
   recording,
   update,
   onRecord,
+  onEdit,
   onRecordPlay,
   onPlan,
   onFinish,
@@ -145,18 +148,27 @@ export default function SessionWrapUp({
           {events.map((e) => (
             <article key={e.id}>
               <p>{e.text}</p>
-              <label>
-                How did the table feel?
-                <select
-                  aria-label={'Enjoyment: ' + e.text.slice(0, 70)}
-                  value={e.enjoyment}
-                  onChange={(ev) => rating(e.id, ev.target.value as Event['enjoyment'])}
+              <div className="wrap-event-actions">
+                <label>
+                  How did the table feel?
+                  <select
+                    aria-label={'Enjoyment: ' + e.text.slice(0, 70)}
+                    value={e.enjoyment}
+                    onChange={(ev) => rating(e.id, ev.target.value as Event['enjoyment'])}
+                  >
+                    <option>Neutral</option>
+                    <option>Loved it</option>
+                    <option>Less of this</option>
+                  </select>
+                </label>
+                <button
+                  className="text-button"
+                  aria-label={'Edit: ' + e.text.slice(0, 70)}
+                  onClick={() => onEdit(e)}
                 >
-                  <option>Neutral</option>
-                  <option>Loved it</option>
-                  <option>Less of this</option>
-                </select>
-              </label>
+                  <PenLine size={13} /> Edit
+                </button>
+              </div>
             </article>
           ))}
         </div>
@@ -230,7 +242,7 @@ export default function SessionWrapUp({
           <h3>Next session opens with</h3>
           <p className="tiny muted">
             Drafted from your outcomes, markers, ledger and bargains, and shown in next session’s
-            prep brief. If a line is wrong, fix its outcome above (or its marker in the Table log)
+            prep brief. If a line is wrong, edit its outcome above (or its marker in the Table log)
             before you finish.
           </p>
           {preview.map(([title, list]) => (

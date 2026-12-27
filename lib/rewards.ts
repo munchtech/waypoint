@@ -8,6 +8,8 @@ import type { Play } from './playbook';
 export type Reward = NonNullable<ReturnType<typeof memoryOf>['rewards']>[number];
 export type RewardPatch = Partial<Pick<Reward, 'gp' | 'items' | 'inspiration'>>;
 type Member = { id: string; name: string };
+// The most gold one row can hold (rewardSchema).
+const GP_LIMIT = 1000000;
 
 const blank = (sessionId: string, m: Member): Reward => ({
   id: '',
@@ -46,6 +48,7 @@ export function setReward(
     old = all.find((r) => r.sessionId === sessionId && r.character === member.id);
   if (old?.sent) return c;
   const row: Reward = { ...(old || blank(sessionId, member)), ...patch, name: member.name };
+  row.gp = Math.max(-GP_LIMIT, Math.min(GP_LIMIT, Math.trunc(row.gp) || 0));
   row.id = old?.id || uid();
   const rest = all.filter((r) => r !== old);
   return {
@@ -53,6 +56,25 @@ export function setReward(
     memory: { ...m, rewards: rewardEmpty(row) ? rest : [...rest, row].slice(-2000) },
   };
 }
+
+// Gold shared evenly by the party, on top of what each already has. What doesn't divide is left over for the table.
+export function splitGold(c: Campaign, sessionId: string, total: number) {
+  const party = memoryOf(c).roster || [],
+    each = party.length ? Math.trunc(total / party.length) : 0;
+  return {
+    each,
+    left: total - each * party.length,
+    campaign: party.reduce((at, m) => {
+      const gp = savedFor(at, sessionId).find((r) => r.character === m.id)?.gp || 0;
+      return setReward(at, sessionId, m, { gp: gp + each });
+    }, c),
+  };
+}
+export const inspireParty = (c: Campaign, sessionId: string) =>
+  (memoryOf(c).roster || []).reduce(
+    (at, m) => setReward(at, sessionId, m, { inspiration: 'Gained' }),
+    c,
+  );
 
 export const splitItems = (text: string) =>
   text

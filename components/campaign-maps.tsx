@@ -394,6 +394,15 @@ function ScaleFromLine({
   );
 }
 
+// The map last looked at in a campaign, kept on this computer.
+const lastMap = (key: string) => {
+  try {
+    return localStorage.getItem(key) || '';
+  } catch {
+    return '';
+  }
+};
+
 // Maps for the campaign: an image to pan and zoom, with pins on it. A pin can name a wiki page, carry a DM note, open
 // another map, and be shown to players. A map can have a scale to measure by, a grid, a party marker and fog of war.
 export default function CampaignMaps({
@@ -419,8 +428,14 @@ export default function CampaignMaps({
     };
   }, [campaign]);
   const [first, firstPin] = (initial || '').split(':');
-  const [mapId, setMapId] = useState(maps.some((m) => m.id === first) ? first : maps[0]?.id || '');
+  const lastKey = 'waypoint-map:' + campaign.id;
+  const [mapId, setMapId] = useState(
+    () =>
+      [first, lastMap(lastKey)].find((id) => maps.some((m) => m.id === id)) || maps[0]?.id || '',
+  );
   const [pinId, setPinId] = useState(firstPin || '');
+  // The pin just placed, whose name is typed next.
+  const [placed, setPlaced] = useState('');
   const [tool, setTool] = useState<Tool>('');
   const [view, setView] = useState<View>(FIT);
   const [box, setBox] = useState<Box>({ w: 0, h: 0 });
@@ -456,6 +471,12 @@ export default function CampaignMaps({
   const onWheel = useRef<(e: WheelEvent) => void>(() => {});
   const svgId = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const map = maps.find((m) => m.id === mapId) || maps[0];
+  const openId = map?.id || '';
+  useEffect(() => {
+    try {
+      if (openId) localStorage.setItem(lastKey, openId);
+    } catch {}
+  }, [lastKey, openId]);
   const pin = map?.pins.find((p) => p.id === pinId);
   const hasMap = !!map;
   const W = map?.width || 1,
@@ -673,6 +694,7 @@ export default function CampaignMaps({
     const made = newPin(at, uid());
     savePin(made);
     setPinId(made.id);
+    setPlaced(made.id);
     chooseTool('');
   }
   const fogMark = (p: Point): FogMark => ({
@@ -1393,6 +1415,9 @@ export default function CampaignMaps({
               <label>
                 Name on the map
                 <input
+                  key={pin.id}
+                  autoFocus={pin.id === placed}
+                  onBlur={() => setPlaced('')}
                   value={pin.label}
                   maxLength={120}
                   placeholder={linked?.title || 'Name this place'}

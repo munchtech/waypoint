@@ -142,6 +142,13 @@ export default function CampaignMemory({
     .filter((k) => k.kind === 'Promise' || k.kind === 'Follow up')
     .slice()
     .reverse();
+  // The open page's related pages, in the order they were added.
+  const related = (draft?.related || []).flatMap((id) => m.pages.find((p) => p.id === id) || []);
+  function relate(pages: WikiPage[]) {
+    if (!draft) return;
+    const ids = pages.map((p) => p.id);
+    setDraft({ ...draft, related: ids, relations: relationsFor(draft, ids) });
+  }
   const newPage = () => setDraft(draftPage({ title: '', kind: 'NPC', body: '' }));
   // A d20 loot table to adjust: it rolls wherever it shows (lib/roll-tables).
   const newLootTable = () =>
@@ -701,53 +708,60 @@ export default function CampaignMemory({
                     )}
                   </details>
                 )}
-                <label>
-                  Related pages
+                <fieldset className="relation-labels">
+                  <legend>Related pages</legend>
+                  {related.map((other) => (
+                    <div className="relation-row" key={other.id}>
+                      <label>
+                        {pageName(other)}
+                        <input
+                          maxLength={80}
+                          placeholder="How they connect, e.g. owes money to"
+                          value={draft.relations?.[other.id] || ''}
+                          onChange={(e) =>
+                            setDraft({
+                              ...draft,
+                              relations: { ...draft.relations, [other.id]: e.target.value },
+                            })
+                          }
+                        />
+                      </label>
+                      <button
+                        type="button"
+                        className="text-button"
+                        aria-label={'Remove ' + pageName(other) + ' from related pages'}
+                        onClick={() => relate(related.filter((p) => p !== other))}
+                      >
+                        Remove
+                      </button>
+                    </div>
+                  ))}
                   <select
-                    multiple
-                    value={draft.related || []}
+                    aria-label="Add a related page"
+                    value=""
                     onChange={(e) => {
-                      const related = Array.from(e.target.selectedOptions).map((o) => o.value);
-                      setDraft({ ...draft, related, relations: relationsFor(draft, related) });
+                      const page = m.pages.find((p) => p.id === e.target.value);
+                      if (page) relate([...related, page]);
                     }}
                   >
+                    <option value="">Add a related page…</option>
                     {m.pages
-                      .filter((p) => p.id !== draft.id)
+                      .filter((p) => p.id !== draft.id && !related.includes(p))
+                      .map((p) => ({ id: p.id, name: pageName(p) }))
+                      .sort((a, b) => a.name.localeCompare(b.name))
                       .map((p) => (
                         <option key={p.id} value={p.id}>
-                          {pageName(p)}
+                          {p.name}
                         </option>
                       ))}
                   </select>
-                  <small>Hold Ctrl to select multiple related people, places or quests.</small>
-                </label>
-                {!!draft.related?.length && (
-                  <fieldset className="relation-labels">
-                    <legend>How they connect</legend>
-                    {draft.related.map((id) => {
-                      const other = m.pages.find((p) => p.id === id);
-                      return (
-                        other && (
-                          <label key={id}>
-                            {pageName(other)}
-                            <input
-                              maxLength={80}
-                              placeholder="e.g. owes money to"
-                              value={draft.relations?.[id] || ''}
-                              onChange={(e) =>
-                                setDraft({
-                                  ...draft,
-                                  relations: { ...draft.relations, [id]: e.target.value },
-                                })
-                              }
-                            />
-                          </label>
-                        )
-                      );
-                    })}
-                    <small>Optional. Shown on the relationship web in the campaign hub.</small>
-                  </fieldset>
-                )}
+                  {related.length > 0 && (
+                    <small>
+                      How they connect is optional. It shows on the relationship web in the campaign
+                      hub.
+                    </small>
+                  )}
+                </fieldset>
                 {(draft.kind === 'Quest' || draft.kind === 'Faction') && (
                   <>
                     <div className="clock-edit">

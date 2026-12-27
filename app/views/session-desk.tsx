@@ -33,9 +33,11 @@ import {
   importNote,
   planParts,
   ruleUses,
+  timeline,
   withFightLinks,
   withFightRoster,
 } from '../../lib/session-notes';
+import { startClock } from '../../lib/session-clock';
 import { holdHeading, jumpToHeading } from '../../lib/plan-jump';
 import { sessionEncounters } from '../../lib/combat';
 import {
@@ -69,7 +71,6 @@ export function SessionDeskView() {
     targetHit,
     setView,
     setPlanTitle,
-    setEventSession,
     aiStatus,
     ai,
     busy,
@@ -84,10 +85,6 @@ export function SessionDeskView() {
     expanded,
     setExpanded,
     setDraft,
-    setOutcome,
-    setOutcomeStyle,
-    setRating,
-    setEditingEvent,
     setCardResult,
     historyReturn,
     setHistoryReturn,
@@ -101,6 +98,7 @@ export function SessionDeskView() {
     addPath,
     improvise,
     record,
+    openOutcome,
     deskTab,
     deskCard,
     planPlays,
@@ -131,6 +129,8 @@ export function SessionDeskView() {
   const pinnedPages = memory.pages.filter((page) => memory.pins?.includes(page.id)).slice(0, 5);
   // The scene the table is in: the notes bar's and the Paths tab's "Now", and the map Foundry shows.
   const [nowScene, setNowScene] = useNowScene(session.id);
+  // Starting the game starts the clock: the notes bar reads it again.
+  const [clockStarts, setClockStarts] = useState(0);
   // The scene Create an idea writes for: the table's, unless the DM picks another there (which moves nothing).
   const [ideaPick, setIdeaPick] = useState({ session: '', now: '', scene: '' }),
     ideaScene =
@@ -269,6 +269,8 @@ export function SessionDeskView() {
                     className="button primary small start-game"
                     onClick={() => {
                       setLive(true);
+                      if (timeline(session.plan).length) startClock(session.id);
+                      setClockStarts((n) => n + 1);
                       // The desk keeps the tab last used, often the last session's Table log: the game starts on its notes.
                       if (session.plan.trim()) setTab('Notes');
                       document.getElementById('main')?.scrollTo({ top: 0 });
@@ -608,7 +610,7 @@ export function SessionDeskView() {
                 </button>
               </div>
               <NotesBar
-                key={session.id}
+                key={session.id + ':' + clockStarts}
                 sessionId={session.id}
                 plan={session.plan}
                 roster={memoryOf(campaign).roster || []}
@@ -701,17 +703,7 @@ export function SessionDeskView() {
                         {e.style} · {e.enjoyment}
                       </strong>
                       <p>{e.text}</p>
-                      <button
-                        className="text-button"
-                        onClick={() => {
-                          setEditingEvent(e.id);
-                          setEventSession(e.sessionId);
-                          setOutcome(e.text);
-                          setOutcomeStyle(e.style);
-                          setRating(e.enjoyment);
-                          setModal('outcome');
-                        }}
-                      >
+                      <button className="text-button" onClick={() => openOutcome(e)}>
                         Edit details
                       </button>
                     </div>

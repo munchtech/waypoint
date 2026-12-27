@@ -1,6 +1,7 @@
 import SessionEditor, { type SessionEdit, type OutcomeEdit } from '../components/session-editor';
 import MentionTextarea from '../components/mention-textarea';
 import SessionWrapUp from '../components/session-wrap-up';
+import { stopClock } from '../lib/session-clock';
 import MaterialBody from '../components/material-body';
 import InlineMarks from '../components/inline-marks';
 import { lazy, Suspense } from 'react';
@@ -33,7 +34,6 @@ export function DialogBody() {
     recordingActive,
     planTitle,
     eventSession,
-    setEventSession,
     aiStatus,
     ai,
     busy,
@@ -50,15 +50,10 @@ export function DialogBody() {
     ripplePlay,
     draft,
     outcome,
-    setOutcome,
     outcomeStyle,
-    setOutcomeStyle,
     rating,
-    setRating,
     selectedBranch,
-    setSelectedBranch,
     editingEvent,
-    setEditingEvent,
     newName,
     setNewName,
     newPremise,
@@ -78,6 +73,8 @@ export function DialogBody() {
     manualCampaign,
     record,
     quickRecord,
+    openOutcome,
+    closeOutcome,
     saveOutcome,
     exportData,
     memory,
@@ -340,7 +337,7 @@ export function DialogBody() {
               : 'new'
           }
           sessions={campaign.sessions}
-          onClose={() => setModal('')}
+          onClose={closeOutcome}
           onSave={(value) => saveOutcome(value as OutcomeEdit)}
         />
       )}
@@ -444,12 +441,16 @@ export function DialogBody() {
           recording={recordingActive}
           update={update}
           onRecord={() => record()}
+          onEdit={openOutcome}
           onRecordPlay={(p) => quickRecord(p as Branch)}
           onPlan={() => {
             setModal('');
             setView('Next session');
           }}
-          onFinish={() => setLive(false)}
+          onFinish={() => {
+            setLive(false);
+            stopClock(session.id);
+          }}
           next={(() => {
             const after = campaign.sessions[campaign.sessions.indexOf(session) + 1];
             return after
@@ -536,15 +537,7 @@ export function DialogBody() {
             ) : (
               <button
                 className="button primary"
-                onClick={() => {
-                  setEventSession(session.id);
-                  setOutcome(cardResult.title + ': ');
-                  setOutcomeStyle('Roleplay');
-                  setRating('Neutral');
-                  setEditingEvent('');
-                  setSelectedBranch('');
-                  setModal('outcome');
-                }}
+                onClick={() => openOutcome({ text: cardResult.title + ': ' })}
               >
                 <Check size={14} /> Record what happened
               </button>

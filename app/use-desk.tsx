@@ -153,6 +153,8 @@ export function useDesk() {
   const [rating, setRating] = useState<Event['enjoyment']>('Neutral');
   const [selectedBranch, setSelectedBranch] = useState('');
   const [editingEvent, setEditingEvent] = useState('');
+  // Where the outcome editor goes when it closes: the wrap-up, when it was opened from there.
+  const [outcomeFrom, setOutcomeFrom] = useState('');
   const [newName, setNewName] = useState('');
   const [newPremise, setNewPremise] = useState('');
   const [newParty, setNewParty] = useState('Four adventurers, level 3');
@@ -225,8 +227,9 @@ export function useDesk() {
       );
       return;
     }
-    setModal('');
+    setModal(modal === 'outcome' ? outcomeFrom : '');
   }
+  const escape = useEffectEvent(() => closeDialog());
   useEffect(() => {
     if (!modal) return;
     const old = document.activeElement as HTMLElement;
@@ -246,7 +249,7 @@ export function useDesk() {
       )?.focus();
     }, 20);
     const fn = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && !e.defaultPrevented) closeDialog();
+      if (e.key === 'Escape' && !e.defaultPrevented) escape();
       if (e.key === 'Tab') {
         const nodes = el?.querySelectorAll<HTMLElement>(
           'button:not([disabled]),input,textarea,select,[tabindex="0"]',
@@ -538,14 +541,25 @@ export function useDesk() {
       c.name + ' is ready. The checklist on the Session desk walks you through setting it up.',
     );
   }
-  function record(branch?: Branch, sid?: string) {
-    setEditingEvent('');
-    setEventSession(sid || session.id);
-    setSelectedBranch(branch?.id || '');
-    setOutcome(branch ? `${branch.title}.` : '');
-    setOutcomeStyle(branch?.style || 'Roleplay');
-    setRating('Neutral');
+  // Opens the outcome editor on a recorded outcome (one with an id), or on the start of a new one.
+  function openOutcome(o: Partial<Event> & Pick<Event, 'text'>) {
+    setEditingEvent(o.id || '');
+    setEventSession(o.sessionId || session.id);
+    setSelectedBranch(o.branchId || '');
+    setOutcome(o.text);
+    setOutcomeStyle(o.style || 'Roleplay');
+    setRating(o.enjoyment || 'Neutral');
+    setOutcomeFrom(modal === 'wrap' ? 'wrap' : '');
     setModal('outcome');
+  }
+  const closeOutcome = () => setModal(outcomeFrom);
+  function record(branch?: Branch, sid?: string) {
+    openOutcome({
+      text: branch ? `${branch.title}.` : '',
+      style: branch?.style,
+      sessionId: sid,
+      branchId: branch?.id,
+    });
   }
   // A prepared play with tracked effects or later consequences opens the ripple review first; others go straight to the outcome editor.
   const deskTab = tab || (session.plan.includes('## Running this session') ? 'Notes' : 'Paths'),
@@ -642,7 +656,7 @@ export function useDesk() {
         ? c.events.map((e) => (e.id === editingEvent ? { ...e, ...value } : e))
         : [...c.events, { ...value, id: uid(), date: new Date().toISOString() }],
     }));
-    setModal('');
+    closeOutcome();
     setNotice(
       editingEvent
         ? 'Campaign history updated.'
@@ -941,7 +955,6 @@ export function useDesk() {
     planTitle,
     setPlanTitle,
     eventSession,
-    setEventSession,
     view,
     setViewState,
     aiStatus,
@@ -1000,13 +1013,9 @@ export function useDesk() {
     draft,
     setDraft,
     outcome,
-    setOutcome,
     outcomeStyle,
-    setOutcomeStyle,
     rating,
-    setRating,
     selectedBranch,
-    setSelectedBranch,
     editingEvent,
     setEditingEvent,
     newName,
@@ -1055,6 +1064,8 @@ export function useDesk() {
     quickRecord,
     played,
     pinRule,
+    openOutcome,
+    closeOutcome,
     saveOutcome,
     exportData,
     importData,

@@ -4,7 +4,6 @@ const fs = require('node:fs'),
   path = require('node:path'),
   os = require('node:os');
 const { openSession, doStep, run } = require('./ui-harness.cjs');
-require('electron').app.on('window-all-closed', () => {});
 
 run(async (args) => {
   const out = path.resolve(args.out || path.join(os.tmpdir(), 'waypoint-workspaces'));
@@ -25,6 +24,20 @@ run(async (args) => {
         visibility: 'Party knows',
         sourceId: 'source',
         quote: 'The lens opens a portal.',
+        updated: now,
+        history: [],
+      },
+      {
+        id: 'quest',
+        title: 'Find the buyer',
+        kind: 'Quest',
+        aliases: '',
+        body: 'Someone paid for the theft.',
+        status: 'Unresolved',
+        visibility: 'DM only',
+        clock: { progress: 1, stakes: 'The buyer leaves the city.' },
+        sourceId: '',
+        quote: '',
         updated: now,
         history: [],
       },
@@ -67,6 +80,7 @@ run(async (args) => {
         level: 4,
         notes: 'Seeking the moon lens.',
       },
+      { id: 'character-2', name: 'Bram Tull', player: 'Alex', level: 4, notes: '' },
     ],
   };
   campaign.events = [
@@ -256,6 +270,113 @@ run(async (args) => {
     console.log(
       'Passed contextual previews, handy references, Back restoration, wiki draft recovery, search categories, and remembered workspace sections.',
     );
+
+    // Unsaved wiki edits come back from the page's card, and saving them keeps a clock the hub ticked meanwhile.
+    const memory = () => s.state.snapshot.campaigns[0].memory;
+    const quest = () => memory().pages.find((p) => p.id === 'quest');
+    const until = async (test, what) => {
+      for (let t = 0; t < 4000; t += 100) {
+        if (test()) return;
+        await s.settle(100);
+      }
+      assert.fail('Never saved: ' + what);
+    };
+    const card = async (title) => {
+      console.log('Open', title);
+      assert(
+        await s.run(
+          `(()=>{const c=[...document.querySelectorAll('.wiki-card')].find(c=>c.querySelector('h3').textContent===${JSON.stringify(title)});if(!c)return false;c.click();return true})()`,
+        ),
+        title,
+      );
+      await s.settle(150);
+    };
+    const written = () => s.run("document.querySelector('.wiki-editor textarea').value");
+    const write = async (selector, value) => {
+      assert.equal(await s.setValue(selector, value), 'ok', selector);
+      await s.settle(100);
+    };
+    await nav('World wiki');
+    await card('Find the buyer');
+    await write('.wiki-editor textarea', 'The buyer left a crest.');
+    await card('Silver Observatory');
+    assert.match(await written(), /moon lens/);
+    await card('Find the buyer');
+    assert.equal(await written(), 'The buyer left a crest.');
+    await s.shot(path.join(out, 'wiki-kept-edits.png'));
+    await nav('Campaign hub');
+    await click('Advance one step');
+    await nav('World wiki');
+    await card('Find the buyer');
+    await click('Save page');
+    await until(() => quest().body === 'The buyer left a crest.', 'the kept wiki edits');
+    assert.equal(quest().clock.progress, 2, 'Saving a page keeps the clock as the hub left it');
+    await card('Find the buyer');
+    await write('.wiki-editor textarea', 'A wrong turn.');
+    await click('Discard changes');
+    assert.equal(await written(), 'The buyer left a crest.');
+
+    // Related pages are added and removed one at a time, each with how it connects.
+    await write('select[aria-label="Add a related page"]', 'observatory');
+    await write('.relation-row input', 'was seen at');
+    await write('select[aria-label="Add a related page"]', memory().pages[0].id);
+    assert.equal(await s.run("document.querySelectorAll('.relation-row').length"), 2);
+    await s.shot(path.join(out, 'wiki-related.png'));
+    await click('Save page');
+    await until(() => quest().related?.length === 2, 'the related pages');
+    assert.deepEqual(quest().relations, { observatory: 'was seen at' });
+    await card('Find the buyer');
+    await click('Remove', '.relation-row');
+    await click('Save page');
+    await until(() => quest().related.length === 1, 'the page taken off');
+    assert.deepEqual([quest().related, quest().relations], [[memory().pages[0].id], undefined]);
+
+    // Notes half written in the journal are there after looking something up.
+    await nav('Session journal');
+    await write('.memory-workspace textarea', 'The duke lied about the key.');
+    await nav('World wiki');
+    await nav('Session journal');
+    assert.equal(
+      await s.run("document.querySelector('.memory-workspace textarea').value"),
+      'The duke lied about the key.',
+    );
+    await write('.memory-workspace textarea', '');
+    console.log('Passed kept wiki edits, clock ticks, related pages and unfinished journal notes.');
+
+    // The wrap-up corrects and records outcomes in place, and shares gold and inspiration between the party.
+    const wrapping = () => s.run("!!document.querySelector('.session-wrap-up')");
+    await nav('Session desk');
+    await click('Wrap up session');
+    await click('Edit', '.wrap-events');
+    assert.equal(await wrapping(), false);
+    await write('.session-editor textarea', 'The party paid the sapphire courier for passage.');
+    await click('Save to chronicle');
+    assert.match(await text('.wrap-events'), /paid the sapphire courier/);
+    await click('Edit', '.wrap-events');
+    await s.key('Escape');
+    await s.settle(150);
+    assert(await wrapping(), 'Escape goes back to the wrap-up');
+    await click('Record what happened', '.session-wrap-up');
+    await click('Close & keep draft');
+    assert(await wrapping(), 'Closing the editor goes back to the wrap-up');
+    await write('.reward-share input', '25');
+    await click('Split between');
+    assert.match(await text('.reward-share'), /12 gp each, 1 gp left over\./);
+    await click('Inspiration for everyone');
+    await until(() => memory().rewards?.length === 2, 'the rewards');
+    assert.deepEqual(
+      memory().rewards.map((r) => [r.name, r.gp, r.inspiration]),
+      [
+        ['Iris Moonwatch', 12, 'Gained'],
+        ['Bram Tull', 12, 'Gained'],
+      ],
+    );
+    await s.shot(path.join(out, 'wrap-up.png'));
+    await s.key('Escape');
+    await s.settle(150);
+    assert.equal(await wrapping(), false);
+    console.log('Passed correcting outcomes and sharing rewards from the wrap-up.');
+
     await s.resize(900, 760);
     await nav('Session desk');
     await click('Notes');
@@ -406,6 +527,22 @@ run(async (args) => {
     await p.key('Escape');
     await p.settle(100);
     console.log('Passed NPC reference → named combat profile with full campaign abilities.');
+
+    // Starting the game starts the session clock, and finishing the session stops it.
+    const clock = () =>
+      p.run(`JSON.parse(localStorage.getItem('waypoint-clock:${boarding.sessionId}'))`);
+    assert.equal(await clock(), null);
+    assert.equal(await p.clickText('Start the game'), 'ok');
+    await p.settle(400);
+    assert((await clock()).start > 0);
+    assert.match(await p.run("document.querySelector('.session-clock').innerText"), /Pause/);
+    assert.equal(await p.clickText('Wrap up session'), 'ok');
+    await p.settle(300);
+    assert.equal(await p.clickSelector('.finish-session'), 'ok');
+    await p.settle(500);
+    assert.equal((await clock()).start, null);
+    assert((await clock()).banked > 0);
+    console.log('Passed the session clock from the start of the game to the end of the session.');
   } finally {
     p.close();
   }

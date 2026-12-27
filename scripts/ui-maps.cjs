@@ -115,6 +115,10 @@ run(async (args) => {
       'Pin placed where clicked: ' + p.x + ',' + p.y,
     );
     assert.equal(p.shared, false, 'A new pin is hidden from players');
+    assert(
+      await s.run("document.activeElement===document.querySelector('.pin-editor input')"),
+      'A new pin waits for its name',
+    );
 
     // Name it, link the NPC page, and share it.
     assert.equal(
@@ -402,6 +406,17 @@ run(async (args) => {
     );
     await noOverflow('after adding Dungeon Alchemist maps');
     await shot('maps-da-1420');
+
+    // Maps opens on the one last looked at.
+    assert.equal(await s.setValue('select[aria-label="Choose map"]', ids[1]), 'ok');
+    await s.settle(150);
+    await go('Campaign hub');
+    await go('Maps');
+    await wait("!!document.querySelector('.map-stage img')", 'the map');
+    assert.equal(
+      await s.run('document.querySelector(\'select[aria-label="Choose map"]\').value'),
+      ids[1],
+    );
     console.log(
       'Maps passed: add and shrink an image, place, name, link, share, drag and nudge pins, pin kinds, show shared pins only, button, wheel and key zoom, grid, measure and scale, party marker, fog of war, open the page and come back from the reader, remove pin and map, add and update Dungeon Alchemist maps with walls, no overflow at 1420 or 900.',
     );

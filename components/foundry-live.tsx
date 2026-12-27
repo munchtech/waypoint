@@ -1521,10 +1521,13 @@ export function FoundryFight({
   );
 }
 
-// The dice tray's roll in Foundry: to the GM only, or for everyone to see.
+// The dice tray's roll in Foundry: to the GM only, or for everyone to see. The choice stays while Waypoint is open, and
+// is to the GM only again after a restart.
+let rollsShown = false;
+const showRolls = (on: boolean) => (rollsShown = on);
 export function FoundryRoll({ campaign, spec }: { campaign: Campaign; spec: DiceSpec }) {
   const { pairing, online } = useFoundryWorld(campaign);
-  const [open, setOpen] = useState(false),
+  const [open, setOpen] = useState(rollsShown),
     [said, setSaid] = useState('');
   if (!pairing || !online) return null;
   const formula = foundryFormula(spec);
@@ -1541,7 +1544,11 @@ export function FoundryRoll({ campaign, spec }: { campaign: Campaign; spec: Dice
         <Dices size={15} /> Roll {formula} in Foundry
       </button>
       <label>
-        <input type="checkbox" checked={open} onChange={(e) => setOpen(e.target.checked)} />
+        <input
+          type="checkbox"
+          checked={open}
+          onChange={(e) => setOpen(showRolls(e.target.checked))}
+        />
         Players see it
       </label>
       {said && (

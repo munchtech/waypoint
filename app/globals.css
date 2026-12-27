@@ -3581,6 +3581,13 @@ select:focus-visible {
   font-size: 11px !important;
   margin: 0 !important;
 }
+.wrap-event-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
 .wrap-events select {
   max-width: 150px;
   margin-top: 0;
@@ -4578,6 +4585,11 @@ input:focus {
 .wiki-editor .section-title {
   padding-bottom: 14px;
   border-bottom: 1px solid var(--line);
+}
+.wiki-editor .section-title .row-actions {
+  flex-flow: row wrap;
+  justify-content: flex-end;
+  gap: 6px 18px;
 }
 .hub-stats strong {
   color: light-dark(#235c62, #9cd9df);
@@ -8831,7 +8843,7 @@ input:focus {
     transition: none;
   }
 }
-/* In the wiki editor: how this page connects to each related page, one short line per page. */
+/* In the wiki editor: the related pages, each with how it connects, and the list to add another from. */
 fieldset.relation-labels {
   margin: 22px 0 0;
   padding: 0;
@@ -8842,20 +8854,30 @@ fieldset.relation-labels legend {
   padding: 0;
   font-weight: 600;
 }
-fieldset.relation-labels label {
+.relation-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+.relation-row label {
+  flex: 1;
   display: grid;
   grid-template-columns: minmax(0, 13em) minmax(0, 1fr);
   align-items: center;
   gap: 4px 12px;
-  margin-top: 8px;
+  margin: 0;
   font-weight: 500;
   overflow-wrap: anywhere;
 }
-fieldset.relation-labels input {
+.relation-row input {
   margin-top: 0;
 }
+fieldset.relation-labels select {
+  margin-top: 10px;
+}
 @media (max-width: 520px) {
-  fieldset.relation-labels label {
+  .relation-row label {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -11823,6 +11845,24 @@ fieldset.relation-labels input {
 }
 .reward-hints li strong {
   margin-right: 6px;
+}
+.reward-share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-bottom: 8px;
+}
+.reward-share label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 12px;
+}
+.reward-share input {
+  width: 84px;
+  margin-top: 0;
 }
 .reward-table {
   width: 100%;

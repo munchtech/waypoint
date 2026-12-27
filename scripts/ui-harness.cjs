@@ -129,6 +129,7 @@ function installHandler() {
     const state = states.get(e.sender.id) || { snapshot: null };
     if (r.path === '/api/campaigns') {
       if (r.method === 'POST') {
+        if (state.saveError) return { status: 502, body: { error: state.saveError } };
         state.snapshot = JSON.parse(r.body);
         return { status: 200, body: { saved: true } };
       }
@@ -163,7 +164,7 @@ function installHandler() {
     }
     if (r.path === '/api/restore-points/read')
       return state.snapshot && !state.restoreFail
-        ? { status: 200, body: state.snapshot }
+        ? { status: 200, body: state.restorePoint || state.snapshot }
         : { status: 400, body: { error: 'That restore point is no longer available.' } };
     if (r.path === '/api/restore-points/export') return { status: 200, body: { saved: false } };
     // The campaign book prints the window the way the app does and saves the PDF in the temp folder, without asking.
@@ -255,6 +256,19 @@ function installHandler() {
     if (r.path === '/api/player/show') {
       state.player = JSON.parse(r.body || '{}');
       return { status: 200, body: { ok: true } };
+    }
+    // Recordings: keeps what was asked, so a suite can check it, and refuses audio while recordingFail is set.
+    if (r.path.startsWith('/api/recordings/')) {
+      const action = r.path.slice('/api/recordings/'.length);
+      if (action === 'list') return { status: 200, body: { recordings: [] } };
+      state.recordings = [
+        ...(state.recordings || []),
+        { action, body: JSON.parse(r.body || '{}') },
+      ];
+      if (action === 'chunk' && state.recordingFail)
+        return { status: 502, body: { error: state.recordingFail } };
+      const starts = state.recordings.filter((x) => x.action === 'start').length;
+      return { status: 200, body: { id: 'recording-' + starts } };
     }
     return { status: 200, body: { recordings: [] } };
   });
@@ -612,6 +626,8 @@ async function runStates(s, list, each) {
   return results;
 }
 function run(main) {
+  // Electron quits with success when the last window closes, which would end a test early and count as a pass.
+  app.on('window-all-closed', () => {});
   app.whenReady().then(async () => {
     let code = 0;
     try {

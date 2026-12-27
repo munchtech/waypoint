@@ -19,7 +19,7 @@ import {
   tableCard,
   timeline,
 } from '../lib/session-notes';
-type Clock = { start: number | null; banked: number; broke?: boolean };
+import { loadClock, saveClock, type Clock } from '../lib/session-clock';
 type Character = { id: string; name: string };
 const load = <T,>(key: string, ok: (v: unknown) => v is T, empty: T): T => {
   try {
@@ -28,8 +28,6 @@ const load = <T,>(key: string, ok: (v: unknown) => v is T, empty: T): T => {
   } catch {}
   return empty;
 };
-const isClock = (v: unknown): v is Clock =>
-  !!v && typeof v === 'object' && typeof (v as Clock).banked === 'number';
 const isCounts = (v: unknown): v is Record<string, number> =>
   !!v && typeof v === 'object' && Object.values(v).every((n) => typeof n === 'number');
 const store = (key: string, v: unknown) => {
@@ -62,9 +60,8 @@ export default function NotesBar({
   // Foundry's row (components/foundry-live FoundryNotesRow), while a Foundry world is linked.
   foundry?: ReactNode;
 }) {
-  const key = 'waypoint-clock:' + sessionId,
-    spotKey = 'waypoint-spotlight:' + sessionId,
-    [clock, setClock] = useState<Clock>(() => load(key, isClock, { start: null, banked: 0 })),
+  const spotKey = 'waypoint-spotlight:' + sessionId,
+    [clock, setClock] = useState<Clock>(() => loadClock(sessionId)),
     [counts, setCounts] = useState<Record<string, number>>(() => load(spotKey, isCounts, {})),
     [now, setNow] = useState(() => Date.now()),
     [printing, setPrinting] = useState(false),
@@ -111,7 +108,7 @@ export default function NotesBar({
   const save = (c: Clock) => {
     setClock(c);
     setNow(Date.now());
-    store(key, c);
+    saveClock(sessionId, c);
   };
   const spot = (id: string, by: number) => {
     const next = { ...counts, [id]: Math.max(0, (counts[id] || 0) + by) };

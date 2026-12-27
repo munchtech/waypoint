@@ -2,14 +2,17 @@
 import { useState } from 'react';
 import { Send } from 'lucide-react';
 import type { Campaign, Session } from '../lib/campaign';
+import { memoryOf } from '../lib/memory';
 import { foundryDo } from '../lib/foundry-live';
 import {
+  inspireParty,
   markSent,
   rewardCommand,
   rewardEmpty,
   rewardHints,
   rewardRows,
   setReward,
+  splitGold,
   type Reward,
   type RewardPatch,
 } from '../lib/rewards';
@@ -34,12 +37,25 @@ export default function SessionRewards({
   fail?: (m: string) => void;
 }) {
   const { pairing, online } = useFoundryWorld(campaign);
-  const [sending, setSending] = useState(false);
+  const [sending, setSending] = useState(false),
+    [pot, setPot] = useState(''),
+    [shared, setShared] = useState('');
   const rows = rewardRows(campaign, session.id),
     hints = rewardHints(campaign, session),
     toSend = rows.filter((r) => !r.sent && !rewardEmpty(r));
   const change = (r: Reward, patch: RewardPatch) =>
     update((c) => setReward(c, session.id, { id: r.character, name: r.name }, patch));
+  const total = Math.trunc(Number(pot) || 0),
+    party = memoryOf(campaign).roster?.length || 0;
+  function split() {
+    const { each, left } = splitGold(campaign, session.id, total);
+    if (each) update((c) => splitGold(c, session.id, total).campaign);
+    setShared(
+      (each ? each + ' gp each' : 'Too little to split') +
+        (left ? ', ' + left + ' gp left over.' : '.'),
+    );
+    if (each) setPot('');
+  }
   async function send() {
     if (!pairing) return;
     setSending(true);
@@ -75,6 +91,47 @@ export default function SessionRewards({
       )}
       {rows.length ? (
         <>
+          {party > 1 && !rows.some((r) => r.sent) && (
+            <form
+              className="reward-share"
+              onSubmit={(e) => {
+                e.preventDefault();
+                split();
+              }}
+            >
+              <label>
+                Gold for the party
+                <input
+                  type="number"
+                  step={1}
+                  min={1}
+                  max={1000000}
+                  value={pot}
+                  placeholder="0"
+                  onChange={(e) => {
+                    setPot(e.target.value);
+                    setShared('');
+                  }}
+                />
+              </label>
+              <button className="button small" disabled={total < 1}>
+                Split between {party}
+              </button>
+              <button
+                type="button"
+                className="text-button"
+                onClick={() => {
+                  update((c) => inspireParty(c, session.id));
+                  setShared('Everyone has Heroic Inspiration.');
+                }}
+              >
+                Inspiration for everyone
+              </button>
+              <small className="muted" role="status">
+                {shared}
+              </small>
+            </form>
+          )}
           <table className="reward-table">
             <thead>
               <tr>

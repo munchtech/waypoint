@@ -134,13 +134,16 @@ import { firstScene, nextScene } from '../lib/scene-now';
 import { carryOver, lastWeLeftOff, recapEmpty, recapText } from '../lib/recap';
 import { keepable, keptFor, keptLines, setKept } from '../lib/kept-plays';
 import {
+  inspireParty,
   markSent,
   rewardCommand,
   rewardHints,
   rewardLines,
   rewardRows,
   setReward,
+  splitGold,
 } from '../lib/rewards';
+import { loadClock, saveClock, startClock, stopClock } from '../lib/session-clock';
 import { influenceDc, intelligenceOf } from '../lib/influence';
 import { trackerStatus } from '../lib/trackers';
 import { atQuery, backlinks, creatureEncounters, linkOptions, sharedIndex } from '../lib/backlinks';
@@ -5767,6 +5770,49 @@ test('prep the table didn’t get to waits at the top of the next session until 
   assert.equal(keepable(installed, one, []).cards.length, 0);
 });
 
+// 1.53: the session clock starts with the game and stops when the session is finished.
+test('the session clock starts with the game, keeps a pause, and forgets a night it was left on', () => {
+  const kept = new Map<string, string>(),
+    g = globalThis as Record<string, unknown>,
+    was = Object.getOwnPropertyDescriptor(g, 'localStorage');
+  Object.defineProperty(g, 'localStorage', {
+    configurable: true,
+    value: {
+      getItem: (k: string) => kept.get(k) ?? null,
+      setItem: (k: string, v: string) => void kept.set(k, v),
+    },
+  });
+  try {
+    const minute = 60000,
+      day = 24 * 60 * minute;
+    startClock('s1', 1000);
+    assert.deepEqual(loadClock('s1'), { start: 1000, banked: 0 });
+    // Starting again (back at the table after a look at the wiki) changes nothing, and neither does a pause.
+    startClock('s1', 1000 + 30 * minute);
+    assert.equal(loadClock('s1').start, 1000);
+    saveClock('s1', { start: null, banked: 30 * minute, broke: true });
+    startClock('s1', 1000 + 40 * minute);
+    assert.deepEqual(loadClock('s1'), { start: null, banked: 30 * minute, broke: true });
+    // Finishing banks the time; finishing again leaves it.
+    saveClock('s1', { start: 1000, banked: 30 * minute });
+    stopClock('s1', 1000 + 60 * minute);
+    stopClock('s1', 1000 + 90 * minute);
+    assert.deepEqual(loadClock('s1'), { start: null, banked: 90 * minute });
+    // Left on since another day: the next game starts from zero, and a late finish keeps no made-up time.
+    saveClock('s1', { start: 1000, banked: 0 });
+    startClock('s1', 1000 + 7 * day);
+    assert.deepEqual(loadClock('s1'), { start: 1000 + 7 * day, banked: 0 });
+    stopClock('s1', 1000 + 9 * day);
+    assert.deepEqual(loadClock('s1'), { start: null, banked: 0 });
+    // Something unreadable counts as a clock that never ran.
+    kept.set('waypoint-clock:s2', 'x');
+    assert.deepEqual(loadClock('s2'), { start: null, banked: 0 });
+  } finally {
+    if (was) Object.defineProperty(g, 'localStorage', was);
+    else delete g.localStorage;
+  }
+});
+
 // 1.52: what each character got, noted at Wrap up, recapped next time and sent to the Foundry sheets once.
 test('rewards are kept per character, recapped, and sent to Foundry only once', () => {
   const party = [
@@ -5812,6 +5858,26 @@ test('rewards are kept per character, recapped, and sent to Foundry only once', 
     rewardRows(left, 's1').map((r) => r.name),
     ['Bo', 'Ila'],
   );
+  // Gold for the party lands on top of what each has, and what doesn't divide is left over.
+  const split = splitGold(c, 's1', 51);
+  assert.deepEqual([split.each, split.left], [25, 1]);
+  assert.deepEqual(
+    rewardRows(split.campaign, 's1').map((r) => [r.name, r.gp, r.inspiration]),
+    [
+      ['Ila', 37, 'Gained'],
+      ['Bo', 20, ''],
+    ],
+  );
+  assert.deepEqual([splitGold(c, 's1', 1).each, splitGold(demo, 's1', 10).each], [0, 0]);
+  assert.deepEqual(
+    rewardRows(inspireParty(c, 's1'), 's1').map((r) => [r.gp, r.inspiration]),
+    [
+      [12, 'Gained'],
+      [-5, 'Gained'],
+    ],
+  );
+  // A slip of the keyboard stays within what a save accepts.
+  assert.equal(rewardRows(setReward(c, 's1', party[1], { gp: 1e12 }), 's1')[1].gp, 1000000);
   const recap = lastWeLeftOff(c, 's1');
   assert.deepEqual(recap.got, rewardLines(c, 's1'));
   assert.ok(!recapEmpty(recap));

@@ -43,20 +43,17 @@ export function ChronicleView() {
   const {
     setView,
     recordingActive,
-    setEventSession,
     busy,
     setSessionId,
     campaign,
     setModal,
     setTab,
-    setOutcome,
-    setOutcomeStyle,
-    setRating,
     setEditingEvent,
     historyFilters,
     setHistoryFilters,
     setHistoryReturn,
     record,
+    openOutcome,
   } = useDeskContext();
   return (
     <CampaignHistory
@@ -65,14 +62,7 @@ export function ChronicleView() {
       onFilters={setHistoryFilters}
       onRecord={() => record()}
       sessionLocked={recordingActive || !!busy}
-      onEdit={(e) => {
-        setEditingEvent(e.id);
-        setEventSession(e.sessionId);
-        setOutcome(e.text);
-        setOutcomeStyle(e.style);
-        setRating(e.enjoyment);
-        setModal('outcome');
-      }}
+      onEdit={openOutcome}
       onRemove={(e) => {
         setEditingEvent(e.id);
         setModal('delete-event');
