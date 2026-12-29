@@ -26,6 +26,7 @@ import {
   SunMoon,
   RefreshCw,
   Dices,
+  Undo2,
 } from 'lucide-react';
 import { useDesk, DeskContext } from './use-desk';
 import { SessionDeskView } from './views/session-desk';
@@ -79,6 +80,9 @@ function HomeScreen() {
     busy,
     progress,
     notice,
+    setNoticeHeld,
+    undo,
+    undoLast,
     error,
     setError,
     campaigns,
@@ -96,7 +100,8 @@ function HomeScreen() {
     modal,
     setModal,
     live,
-    setLive,
+    startGame,
+    leaveGame,
     setExpanded,
     setTab,
     fileRef,
@@ -446,7 +451,8 @@ function HomeScreen() {
                 <button
                   className={'button ' + (live ? 'primary' : '')}
                   onClick={() => {
-                    setLive(!live);
+                    if (live) leaveGame();
+                    else startGame();
                     setView('Session desk');
                   }}
                 >
@@ -572,9 +578,22 @@ function HomeScreen() {
             {saveAnnouncement}
           </div>
           {notice && (
-            <div className="toast" aria-hidden="true">
-              <CheckCircle2 size={17} />
-              {notice}
+            <div
+              className="toast"
+              aria-hidden={undo ? undefined : true}
+              onPointerEnter={() => setNoticeHeld(true)}
+              onPointerLeave={() => setNoticeHeld(false)}
+              onFocus={() => setNoticeHeld(true)}
+              onBlur={() => setNoticeHeld(false)}
+            >
+              <CheckCircle2 size={17} aria-hidden="true" />
+              <span aria-hidden="true">{notice}</span>
+              {undo && (
+                <button type="button" className="toast-undo" onClick={undoLast}>
+                  <Undo2 size={14} />
+                  Undo
+                </button>
+              )}
             </div>
           )}
           {busy && (

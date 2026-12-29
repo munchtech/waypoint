@@ -17,11 +17,13 @@ import {
   useContext,
 } from 'react';
 import { type WikiDraft } from '../lib/player-site';
-import { applyChanges, resolveEffects } from '../lib/playbook';
-import { applyStanding, resolveStanding } from '../lib/standing';
-import { tableCard } from '../lib/session-notes';
+import { recordPlay, newStamp, takeBack, type Stamp } from '../lib/record-play';
+import { tableCard, timeline } from '../lib/session-notes';
 import { sceneNotes } from '../lib/scene-now';
 import { playById } from '../lib/opened-plays';
+import { closeClock, startClock } from '../lib/session-clock';
+import { leftOpen, notePress } from '../lib/left-open';
+import { pauseFoundry } from '../lib/foundry-live';
 import { type RuleReference } from '../lib/rules';
 import PlayCard from '../components/play-card';
 import {
@@ -53,6 +55,7 @@ import { Campaign, Session, Branch, Card, Event, Style, uid } from '../lib/campa
 import { scrollToId, type View, type Visit, type Packet } from './desk-shared';
 import { deskPlace, justJumped, placeOf, scrollToPlace } from '../lib/scroll-place';
 import { useCampaignStore } from './use-campaign-store';
+import { useGameClock } from './use-game-clock';
 
 // The desk controller: what the shell, the views and the dialogs share — navigation, the open dialog, drafts, and the
 // actions that generate, record and import. The campaigns themselves live in the campaign store.
@@ -98,7 +101,21 @@ export function useDesk() {
   const [askResult, setAskResult] = useState<Answer | null>(null);
   // Make changes: the latest proposals and the approved changes that can still be undone. Kept while the dialog is closed.
   const [assist, setAssist] = useState<AssistState | null>(null);
-  const [notice, setNotice] = useState('');
+  const [notice, setNoticeText] = useState('');
+  // What the notice can take back while it shows. It stays longer then, and waits while the pointer or the keyboard is
+  // on it.
+  const [undo, setUndo] = useState<Stamp | null>(null),
+    [noticeHeld, setNoticeHeld] = useState(false);
+  const setNotice = useCallback((text: string) => {
+    setNoticeText(text);
+    setUndo(null);
+    setNoticeHeld(false);
+  }, []);
+  function offerUndo(text: string, stamp: Stamp) {
+    setNoticeText(text);
+    setUndo(stamp);
+    setNoticeHeld(false);
+  }
   const [error, setError] = useState('');
   const {
     campaigns,
@@ -123,6 +140,7 @@ export function useDesk() {
   // Which tab the Ask dialog opens on: a question, or Make changes (the setup checklist opens it there).
   const [askMode, setAskMode] = useState<'ask' | 'assist'>('ask');
   const [live, setLive] = useState(false);
+  useGameClock(campaigns, campaign, session.id, live, ready);
   const [seedPage, setSeedPage] = useState<WikiPage | null>(null);
   const [wikiSeed, setWikiSeed] = useState<WikiDraft | null>(null);
   const clearWikiSeed = useCallback(() => setWikiSeed(null), []);
@@ -218,10 +236,10 @@ export function useDesk() {
     return () => clearTimeout(timer);
   }, []);
   useEffect(() => {
-    if (!notice) return;
-    const t = setTimeout(() => setNotice(''), 4000);
+    if (!notice || noticeHeld) return;
+    const t = setTimeout(() => setNotice(''), undo ? 10000 : 4000);
     return () => clearTimeout(t);
-  }, [notice]);
+  }, [notice, undo, noticeHeld, setNotice]);
   function closeDialog() {
     if (modalRef.current?.querySelector('[data-unsaved-draft="true"]')) {
       setNotice(
@@ -543,8 +561,11 @@ export function useDesk() {
       c.name + ' is ready. The checklist on the Session desk walks you through setting it up.',
     );
   }
+  // The world changes already made for the outcome being written, so one Undo takes back both.
+  const made = useRef<Stamp | null>(null);
   // Opens the outcome editor on a recorded outcome (one with an id), or on the start of a new one.
-  function openOutcome(o: Partial<Event> & Pick<Event, 'text'>) {
+  function openOutcome(o: Partial<Event> & Pick<Event, 'text'>, stamp: Stamp | null = null) {
+    made.current = stamp;
     setEditingEvent(o.id || '');
     setEventSession(o.sessionId || session.id);
     setSelectedBranch(o.branchId || '');
@@ -555,13 +576,16 @@ export function useDesk() {
     setModal('outcome');
   }
   const closeOutcome = () => setModal(outcomeFrom);
-  function record(branch?: Branch, sid?: string) {
-    openOutcome({
-      text: branch ? `${branch.title}.` : '',
-      style: branch?.style,
-      sessionId: sid,
-      branchId: branch?.id,
-    });
+  function record(branch?: Branch, sid?: string, stamp?: Stamp) {
+    openOutcome(
+      {
+        text: branch ? `${branch.title}.` : '',
+        style: branch?.style,
+        sessionId: sid,
+        branchId: branch?.id,
+      },
+      stamp,
+    );
   }
   // A prepared play with tracked effects or later consequences opens the ripple review first; others go straight to the outcome editor.
   const deskTab = tab || (session.plan.includes('## Running this session') ? 'Notes' : 'Paths'),
@@ -595,47 +619,18 @@ export function useDesk() {
     bookPlays = playLinks('book:');
   // Records a play in one click: its world changes, as the ripple dialog would apply them, and a chronicle line (enjoyment Neutral).
   function quickRecord(play: Branch, sid?: string) {
-    const at = sid || session.id;
-    update((c) => {
-      const m = memoryOf(c),
-        pb = m.playbook;
-      return {
-        ...c,
-        events: [
-          ...c.events,
-          {
-            id: uid(),
-            sessionId: at,
-            text: play.title + '.',
-            style: play.style,
-            enjoyment: 'Neutral' as const,
-            date: new Date().toISOString(),
-            branchId: play.id,
-          },
-        ],
-        memory:
-          pb && (play.effects?.length || play.standing?.length)
-            ? {
-                ...m,
-                pages: applyStanding(
-                  m.pages,
-                  resolveStanding(m.pages, play.standing),
-                  { reason: play.title, sessionId: at },
-                  new Date().toISOString(),
-                ),
-                playbook: applyChanges(pb, resolveEffects(pb, play.effects), {
-                  sessionId: at,
-                  title: play.title,
-                  playId: play.id,
-                }),
-              }
-            : c.memory,
-      };
-    });
+    const stamp = newStamp();
+    update((c) => recordPlay(c, play, sid || session.id, stamp));
+    offerUndo('Recorded: ' + play.title.replace(/\.$/, '') + '.', stamp);
+  }
+  // Takes back what the notice says was just recorded, and nothing else.
+  function undoLast() {
+    if (!undo) return;
+    const { kept } = takeBack(campaign, undo);
+    update((c) => takeBack(c, undo).campaign);
     setNotice(
-      'Recorded: ' +
-        play.title +
-        '. Undo world changes in Session → Playbook → World state; edit the line in the chronicle.',
+      'Taken back.' +
+        (kept.length ? ' ' + kept.join(' and ') + ' changed again since, so that stays.' : ''),
     );
   }
   function played(play: Branch, sid?: string) {
@@ -652,18 +647,50 @@ export function useDesk() {
     }));
   }
   function saveOutcome(value: OutcomeEdit) {
+    const stamp = made.current || newStamp();
+    made.current = null;
     update((c) => ({
       ...c,
       events: editingEvent
         ? c.events.map((e) => (e.id === editingEvent ? { ...e, ...value } : e))
-        : [...c.events, { ...value, id: uid(), date: new Date().toISOString() }],
+        : [...c.events, { ...value, id: stamp.event, date: new Date().toISOString() }],
     }));
     closeOutcome();
-    setNotice(
-      editingEvent
-        ? 'Campaign history updated.'
-        : 'Recorded. Future sessions will use this outcome.',
+    if (editingEvent) setNotice('Campaign history updated.');
+    else offerUndo('Recorded. Future sessions will use this outcome.', stamp);
+  }
+  // The game starts, or goes on after the DM looked at something else: its clock, and the players in Foundry.
+  function startGame() {
+    setView('Session desk');
+    setLive(true);
+    if (timeline(session.plan).length) startClock(session.id);
+    notePress(campaign, session.id, Date.now(), true);
+    // The desk keeps the tab last used, often the last session's Table log: the game starts on its notes.
+    if (session.plan.trim()) setTab('Notes');
+    void pauseFoundry(campaign, false).then(
+      (paused) => paused === false && setNotice('Foundry is unpaused for the players.'),
+      (e: unknown) =>
+        setNotice(
+          'Foundry is still paused: ' + (e instanceof Error ? e.message : 'it did not answer.'),
+        ),
     );
+  }
+  function leaveGame() {
+    setLive(false);
+    closeClock(session.id);
+  }
+  // A night left open ends where it stopped, not when it is wrapped up.
+  function wrapUp() {
+    const left = leftOpen(campaign, session);
+    if (left) closeClock(session.id, left.at);
+    setModal('wrap');
+  }
+  // The same session goes on after all: its clock leaves out the hours between.
+  function carryOn(at: number) {
+    closeClock(session.id, at);
+    if (!live) return;
+    startClock(session.id);
+    notePress(campaign, session.id, Date.now(), true);
   }
   function exportData() {
     const blob = new Blob([JSON.stringify({ version: 2, campaigns, active, sessionId }, null, 2)], {
@@ -975,6 +1002,10 @@ export function useDesk() {
     addPath,
     notice,
     setNotice,
+    setNoticeHeld,
+    offerUndo,
+    undo,
+    undoLast,
     error,
     setError,
     campaigns,
@@ -1000,6 +1031,10 @@ export function useDesk() {
     setAskMode,
     live,
     setLive,
+    startGame,
+    leaveGame,
+    wrapUp,
+    carryOn,
     seedPage,
     setSeedPage,
     wikiSeed,

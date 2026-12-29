@@ -1,23 +1,31 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { CornerDownRight, Search, X } from 'lucide-react';
+import { ArrowUpRight, CornerDownRight, Search, X } from 'lucide-react';
 import PlayCard from './play-card';
 import type { Campaign, Session } from '../lib/campaign';
-import { echoes, searchPlays, sessionTag, type Play, type Playbook } from '../lib/playbook';
+import type { SearchHit } from '../lib/campaign-search';
+import { echoes, sessionTag, type Play, type Playbook } from '../lib/playbook';
+import { tableSearch } from '../lib/table-search';
 
-// Live mode's "what did they just do?": searches this session's plays first, then anytime plays, then the rest of the campaign.
+// Live mode's "what did they just do?": the cards, pages and people that answer it, tonight's first (lib/table-search).
 // "/" focuses it from anywhere, Enter opens the best match, Escape clears. Empty, it lists the earlier choices that land tonight.
 export default function LiveLookup({
   campaign,
   session,
   pb,
+  scene,
   onPlayed,
   onQuick,
+  onOpen,
   onIdea,
 }: {
   campaign: Campaign;
   session: Session;
   pb: Playbook;
+  // The scene the table is in: its cards come first.
+  scene?: string;
+  // Opens anything that isn't a card: a page, a person, a stat block.
+  onOpen: (hit: SearchHit) => void;
   onPlayed: (play: Play, sessionId?: string) => void;
   onQuick?: (play: Play, sessionId?: string) => void;
   // Starts a response in Create an idea from what the players did, when no play covers it.
@@ -44,23 +52,7 @@ export default function LiveLookup({
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);
   }, []);
-  const here = searchPlays(query, session.branches),
-    anytime = searchPlays(query, pb.anytime),
-    elsewhere =
-      here.length + anytime.length < 3
-        ? searchPlays(
-            query,
-            campaign.sessions.filter((s) => s.id !== session.id).flatMap((s) => s.branches),
-          )
-        : [];
-  const results = [
-    ...here.map((p) => ({ p, label: 'This session', at: session.id })),
-    ...anytime.map((p) => ({ p, label: 'Anytime', at: session.id })),
-    ...elsewhere.map((p) => {
-      const at = campaign.sessions.find((s) => s.branches.includes(p));
-      return { p, label: at?.title.split(':')[0] || 'Elsewhere', at: at?.id };
-    }),
-  ].slice(0, 5);
+  const results = tableSearch(campaign, session, query, scene, 6);
   const recorded = new Set(campaign.events.map((e) => e.branchId)),
     coming = query.trim() ? [] : echoes(campaign, pb).filter((e) => e.sessionId === session.id);
   return (
@@ -84,7 +76,8 @@ export default function LiveLookup({
           onKeyDown={(e) => {
             if (e.key === 'Enter' && results[0]) {
               e.preventDefault();
-              setOpen(results[0].p.id);
+              if (results[0].play) setOpen(results[0].id);
+              else onOpen(results[0]);
             }
             if (e.key === 'Escape' && query) {
               e.preventDefault();
@@ -102,31 +95,48 @@ export default function LiveLookup({
       {query.trim().length > 1 &&
         (results.length ? (
           <div className="live-results" role="status" aria-live="polite">
-            {results.map(({ p, label, at }) => (
-              <PlayCard
-                key={p.id}
-                play={p}
-                pb={pb}
-                label={label}
-                open={open === p.id}
-                recorded={recorded.has(p.id)}
-                onToggle={() => setOpen(open === p.id ? '' : p.id)}
-                onPlayed={(play) => onPlayed(play, at)}
-                onQuick={onQuick && ((play) => onQuick(play, at))}
-              />
-            ))}
-          </div>
-        ) : (
-          <p className="tiny muted" role="status">
-            No prepared play matches. Use the four responses: can it happen, what does it cost, how
-            does the world react, what door does it open?{' '}
-            {onIdea && (
-              <button className="text-button" onClick={() => onIdea(query.trim())}>
-                Make a response for this
-              </button>
+            {results.map((hit) =>
+              hit.play ? (
+                <PlayCard
+                  key={hit.id}
+                  play={hit.play}
+                  pb={pb}
+                  label={hit.label}
+                  open={open === hit.id}
+                  recorded={recorded.has(hit.id)}
+                  onToggle={() => setOpen(open === hit.id ? '' : hit.id)}
+                  onPlayed={(play) => onPlayed(play, hit.sessionId || session.id)}
+                  onQuick={onQuick && ((play) => onQuick(play, hit.sessionId || session.id))}
+                />
+              ) : (
+                <button
+                  key={hit.kind + hit.id}
+                  type="button"
+                  className="live-hit"
+                  onClick={() => onOpen(hit)}
+                >
+                  <span>
+                    <small>{hit.label}</small>
+                    <strong>{hit.title}</strong>
+                    {hit.line && <span>{hit.line}</span>}
+                  </span>
+                  <ArrowUpRight size={16} />
+                </button>
+              ),
             )}
-          </p>
-        ))}
+          </div>
+        ) : null)}
+      {query.trim().length > 1 && !results.some((hit) => hit.play) && (
+        <p className="tiny muted" role="status">
+          No prepared play matches. Use the four responses: can it happen, what does it cost, how
+          does the world react, what door does it open?{' '}
+          {onIdea && (
+            <button className="text-button" onClick={() => onIdea(query.trim())}>
+              Make a response for this
+            </button>
+          )}
+        </p>
+      )}
       {coming.length > 0 && (
         <div className="coming-back compact">
           <h4>

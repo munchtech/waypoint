@@ -179,7 +179,13 @@ export function progressOf(snapshot: string, mode: string) {
   return 'Writing…';
 }
 
+// Said for every task: who the DM means by a name, however it is spelt.
+const partyInstructions =
+  'campaign.playerCharacters, when supplied, are the characters the players play, with their levels and classes. They are the party: use their names and what they can do, believe them over any other description of the party, and read a name spelt almost like one of theirs, or like an existing page, as that one.';
 export function instructionsFor(mode: string, kind?: string) {
+  return taskInstructions(mode, kind) + '\n' + partyInstructions;
+}
+function taskInstructions(mode: string, kind?: string) {
   if (mode === 'ask') return askInstructions;
   if (mode === 'assist') return assistInstructions;
   if (mode !== 'improvise' || kind !== 'DM response')

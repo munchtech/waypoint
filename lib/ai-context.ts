@@ -2,7 +2,7 @@
 // plus the events, saved material and sessions whose words match the request, so a long campaign does not send
 // hundreds of unrelated events with every quick card.
 import type { Campaign, Session } from './campaign';
-import { relevance } from './campaign-search';
+import { relevanceTo } from './campaign-search';
 import { ASSIST_BODY_LIMIT } from './assistant';
 import { memoryContext, memoryOf } from './memory';
 import { partySignals } from './party-signals';
@@ -36,10 +36,11 @@ function pick<T>(
   recent: number,
 ) {
   if (items.length <= total) return items;
-  const latest = new Set(items.slice(-recent));
+  const latest = new Set(items.slice(-recent)),
+    score = relevanceTo(query);
   const scored = items
     .filter((item) => !latest.has(item))
-    .map((item, at) => ({ item, at, score: query.trim() ? relevance(text(item), query) : 0 }))
+    .map((item, at) => ({ item, at, score: score(text(item)) }))
     .filter((entry) => entry.score > 0)
     .sort((a, b) => b.score - a.score || b.at - a.at)
     .slice(0, total - latest.size);
@@ -50,13 +51,12 @@ function pick<T>(
 // Saved material: newest first in the campaign, so the matching cards come first and the newest fill the rest.
 function pickCards(cards: Campaign['cards'], query: string, total: number) {
   if (!total) return [];
-  const matching = query.trim()
-    ? cards
-        .map((card, at) => ({ card, at, score: relevance(card.title + ' ' + card.body, query) }))
-        .filter((entry) => entry.score > 0)
-        .sort((a, b) => b.score - a.score || a.at - b.at)
-        .map((entry) => entry.card)
-    : [];
+  const score = relevanceTo(query);
+  const matching = cards
+    .map((card, at) => ({ card, at, score: score(card.title + ' ' + card.body) }))
+    .filter((entry) => entry.score > 0)
+    .sort((a, b) => b.score - a.score || a.at - b.at)
+    .map((entry) => entry.card);
   return [...new Set([...matching, ...cards])].slice(0, total);
 }
 
@@ -139,6 +139,25 @@ function fit<T extends object>(context: T, prompt: string): T {
   return fitted as unknown as T;
 }
 
+// Who plays, for every task and never trimmed: the characters under Party, without their players' own names. They win over
+// the campaign's description of its party, which one made from a guide starts with "Roster not yet entered".
+function partyOf(campaign: Campaign): {
+  party?: string;
+  playerCharacters?: { name: string; level: number; notes?: string }[];
+} {
+  const characters = (memoryOf(campaign).roster || [])
+    .filter((r) => r.name.trim())
+    .map((r) => ({ name: r.name, level: r.level, notes: r.notes || undefined }));
+  return characters.length
+    ? {
+        playerCharacters: characters,
+        party: /\broster (?:is |has )?not (?:yet |been )*entered/i.test(campaign.party)
+          ? undefined
+          : campaign.party,
+      }
+    : { party: campaign.party };
+}
+
 // The context for every mode except campaign, which sends only the new campaign's own fields.
 export function generationContext(
   campaign: Campaign,
@@ -190,7 +209,7 @@ function fullContext(
       name: campaign.name,
       premise: campaign.premise,
       tone: campaign.tone,
-      party: campaign.party,
+      ...partyOf(campaign),
       boundaries: campaign.boundaries,
       twist: campaign.twist,
       arc: campaign.arc,

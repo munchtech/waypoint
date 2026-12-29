@@ -11,6 +11,7 @@ import LiveLookup from '../../components/live-lookup';
 import NotesBar from '../../components/notes-bar';
 import PlanOutline from '../../components/plan-outline';
 import LastTime from '../../components/last-time';
+import LeftOpen from '../../components/left-open';
 import Welcome from '../../components/welcome';
 import SetupChecklist from '../../components/setup-checklist';
 import IdeaStarters, { sceneName } from '../../components/idea-starters';
@@ -24,7 +25,6 @@ import {
 import { missedPlays, notPlayed, useOpenedPlays } from '../../lib/opened-plays';
 import SceneStep from '../../components/scene-step';
 import MissedPlays from '../../components/missed-plays';
-import { pauseFoundry } from '../../lib/foundry-live';
 import { draftPage, memoryOf } from '../../lib/memory';
 import { pageName } from '../../lib/page-name';
 import { trackerStatus } from '../../lib/trackers';
@@ -33,11 +33,9 @@ import {
   importNote,
   planParts,
   ruleUses,
-  timeline,
   withFightLinks,
   withFightRoster,
 } from '../../lib/session-notes';
-import { startClock } from '../../lib/session-clock';
 import { holdHeading, jumpToHeading } from '../../lib/plan-jump';
 import { sessionEncounters } from '../../lib/combat';
 import {
@@ -118,7 +116,10 @@ export function SessionDeskView() {
     campaigns,
     setAskMode,
     setSessionId,
-    setLive,
+    startGame,
+    wrapUp,
+    carryOn,
+    openHit,
   } = useDeskContext();
   // Anything recorded tonight: until then the desk opens on last time's recap.
   const tonight =
@@ -129,8 +130,6 @@ export function SessionDeskView() {
   const pinnedPages = memory.pages.filter((page) => memory.pins?.includes(page.id)).slice(0, 5);
   // The scene the table is in: the notes bar's and the Paths tab's "Now", and the map Foundry shows.
   const [nowScene, setNowScene] = useNowScene(session.id);
-  // Starting the game starts the clock: the notes bar reads it again.
-  const [clockStarts, setClockStarts] = useState(0);
   // The scene Create an idea writes for: the table's, unless the DM picks another there (which moves nothing).
   const [ideaPick, setIdeaPick] = useState({ session: '', now: '', scene: '' }),
     ideaScene =
@@ -179,6 +178,17 @@ export function SessionDeskView() {
     setJumped({ session: session.id, title });
     jumpToHeading(title);
   };
+  // The guide's heading for a scene: "Scene 3: The port (optional)" for the plays' "Scene 3: The port".
+  const headingOf = (scene: string) =>
+    guideSections(session.plan).find((t) => t === scene || t.startsWith(scene + ' ('));
+  // The game opens on what the DM says first: last time's recap, or else the scene's own script.
+  function landOnScript() {
+    const heading = headingOf(nowScene || firstScene(scenes)),
+      recap = document.querySelector('.last-time-card[open]');
+    if (recap && !tonight) recap.scrollIntoView({ block: 'start' });
+    else if (heading) jump(heading);
+    else document.getElementById('main')?.scrollTo({ top: 0 });
+  }
   const fightPlay = session.branches.find((b) => b.id === fightFrom?.playId);
   const planGuide = useMemo(() => {
     const fights = sessionEncounters(pb, session.id);
@@ -268,22 +278,9 @@ export function SessionDeskView() {
                   <button
                     className="button primary small start-game"
                     onClick={() => {
-                      setLive(true);
-                      if (timeline(session.plan).length) startClock(session.id);
-                      setClockStarts((n) => n + 1);
-                      // The desk keeps the tab last used, often the last session's Table log: the game starts on its notes.
-                      if (session.plan.trim()) setTab('Notes');
-                      document.getElementById('main')?.scrollTo({ top: 0 });
-                      // The players can move in Foundry once the game starts here.
-                      void pauseFoundry(campaign, false).then(
-                        (paused) =>
-                          paused === false && setNotice('Foundry is unpaused for the players.'),
-                        (e: unknown) =>
-                          setNotice(
-                            'Foundry is still paused: ' +
-                              (e instanceof Error ? e.message : 'it did not answer.'),
-                          ),
-                      );
+                      startGame();
+                      // Once the live screen is laid out: the bars above the notes change height as the game starts.
+                      setTimeout(landOnScript, 80);
                     }}
                   >
                     <Play size={14} />
@@ -297,7 +294,7 @@ export function SessionDeskView() {
                   </button>
                 )}
                 {(live || tonight || session.done) && (
-                  <button className="text-button wrap-session" onClick={() => setModal('wrap')}>
+                  <button className="text-button wrap-session" onClick={wrapUp}>
                     <CheckCircle2 size={15} />
                     {session.done ? 'Review session' : 'Wrap up session'}
                   </button>
@@ -362,6 +359,13 @@ export function SessionDeskView() {
             </div>
           </div>
 
+          <LeftOpen
+            key={session.id}
+            campaign={campaign}
+            session={session}
+            onWrapUp={wrapUp}
+            onGoOn={carryOn}
+          />
           <LastTime
             card
             open={!tonight}
@@ -428,8 +432,15 @@ export function SessionDeskView() {
               campaign={campaign}
               session={session}
               pb={memory.playbook}
+              scene={nowScene}
               onPlayed={played}
               onQuick={(p, sid) => quickRecord(p as Branch, sid)}
+              onOpen={(hit) => {
+                if (hit.kind === 'Wiki') showReference(hit.id);
+                else if (hit.kind === 'Creature') showReference('creature:' + hit.title);
+                else if (['Encounter', 'Material'].includes(hit.kind)) openWorkspace(hit);
+                else openHit(hit);
+              }}
               onIdea={(what) =>
                 coachPrompt(
                   `The players just did this, and no prepared play covers it: ${what}\nGive me a concise, playable DM response for this scene.`,
@@ -610,7 +621,7 @@ export function SessionDeskView() {
                 </button>
               </div>
               <NotesBar
-                key={session.id + ':' + clockStarts}
+                key={session.id}
                 sessionId={session.id}
                 plan={session.plan}
                 roster={memoryOf(campaign).roster || []}
@@ -627,11 +638,7 @@ export function SessionDeskView() {
                       onStart={(scene, ahead) => {
                         setNowScene(scene);
                         // Moving on to the next scene takes the notes there; starting the one being read keeps them.
-                        const heading = ahead
-                          ? guideSections(session.plan).find(
-                              (t) => t === scene || t.startsWith(scene + ' ('),
-                            )
-                          : '';
+                        const heading = ahead ? headingOf(scene) : '';
                         if (heading) jump(heading);
                         else holdHeading(jumpedTo);
                       }}
@@ -719,7 +726,7 @@ export function SessionDeskView() {
                 <button className="button" onClick={() => setView('Discoveries')}>
                   Review discoveries <ArrowRight size={15} />
                 </button>
-                <button className="button primary" onClick={() => setModal('wrap')}>
+                <button className="button primary" onClick={wrapUp}>
                   {session.done ? 'Review the wrap-up' : 'Wrap up session'} <ArrowRight size={15} />
                 </button>
               </div>

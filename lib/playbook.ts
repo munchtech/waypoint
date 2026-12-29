@@ -1,5 +1,6 @@
 import { affinity, styles, type Branch, type Campaign, type Style } from './campaign';
 import type { Brief, Cond, Effect, Encounter, Playbook, RosterMember } from './playbook-schema';
+import { indexOf, scorer, travelling } from './word-match';
 export type {
   Brief,
   Cond,
@@ -65,7 +66,8 @@ export function resolveEffects(pb: Playbook, effects: Effect[] | undefined, s = 
 export function applyChanges(
   pb: Playbook,
   changes: { flag: string; from: FlagValue; to: FlagValue }[],
-  meta: { sessionId: string; title: string; playId?: string },
+  // `id` and `at` name the entry, for a caller that may take it back.
+  meta: { sessionId: string; title: string; playId?: string; id?: string; at?: string },
 ): Playbook {
   if (!changes.length) return pb;
   const state = { ...pb.state };
@@ -75,8 +77,8 @@ export function applyChanges(
     state,
     log: [
       {
-        id: crypto.randomUUID(),
-        at: new Date().toISOString(),
+        id: meta.id || crypto.randomUUID(),
+        at: meta.at || new Date().toISOString(),
         sessionId: meta.sessionId,
         title: meta.title.slice(0, 300),
         ...(meta.playId ? { playId: meta.playId.slice(0, 120) } : {}),
@@ -315,30 +317,34 @@ export function stateSummary(pb: Playbook) {
     .slice(0, 60);
 }
 
-const words = (t: string) => t.toLowerCase().match(/[\p{L}\p{N}']+/gu) || [];
-// Search for "what did they just do": keywords and titles weigh most, then the response text.
+// A card's words, for finding it: its title, the words it lists for that, and everything it says.
+export const playWords = (p: Play) =>
+  indexOf(p, () => ({
+    title: p.title,
+    keys: p.keywords,
+    body: [p.why, p.tells, p.readAloud, p.response, p.consequence, p.rules, p.later, p.fallback]
+      .filter(Boolean)
+      .join('\n'),
+  }));
+// How much a card is about being on the road, for when the players set off somewhere. One written for a session is about
+// that session's road.
+export const roadCard = (p: Play, anytime: boolean) =>
+  !/\b(?:travel|journey)/i.test(p.keywords || '')
+    ? 0
+    : anytime && /\b(?:travel|journey|road)/i.test(p.title)
+      ? 14
+      : 3;
+// Search for "what did they just do". Cards that only share a passing word with it are left out.
 export function searchPlays(query: string, plays: Play[]) {
-  const q = words(query).filter((w) => w.length > 1);
-  if (!q.length) return [];
-  return plays
-    .map((p) => {
-      const title = words(p.title),
-        keys = words(p.keywords || ''),
-        body = words([p.response, p.why, p.tells || '', p.consequence].join(' '));
-      let score = 0;
-      for (const w of q) {
-        if (keys.some((k) => k === w)) score += 5;
-        else if (keys.some((k) => k.startsWith(w))) score += 3;
-        if (title.some((k) => k === w)) score += 4;
-        else if (title.some((k) => k.startsWith(w))) score += 2;
-        if (body.some((k) => k.startsWith(w))) score += 1;
-      }
-      return { play: p, score };
-    })
-    .filter((r) => r.score >= Math.min(4, q.length * 2))
-    .sort((a, b) => b.score - a.score)
-    .map((r) => r.play);
+  const words = plays.map(playWords),
+    score = scorer(words, query),
+    travel = travelling(query),
+    found = plays
+      .map((play, i) => ({ play, score: score(words[i]) + travel * roadCard(play, !play.scene) }))
+      .sort((a, b) => b.score - a.score);
+  return found.filter((r) => r.score >= Math.max(PASSING, found[0].score / 5)).map((r) => r.play);
 }
+const PASSING = 0.9;
 
 // 2024 Dungeon Master's Guide: XP by challenge rating, and the XP budget per character by level (Low, Moderate, High).
 const XP_BY_CR: Record<string, number> = {

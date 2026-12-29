@@ -7,8 +7,7 @@ import InlineMarks from '../components/inline-marks';
 import { lazy, Suspense } from 'react';
 import AssistantPanel from '../components/assistant-panel';
 import RippleDialog from '../components/ripple-dialog';
-import { applyChanges } from '../lib/playbook';
-import { applyStanding } from '../lib/standing';
+import { changeWorld, newStamp } from '../lib/record-play';
 import { memoryOf } from '../lib/memory';
 import { pageName } from '../lib/page-name';
 import { appFetch } from '../lib/transport';
@@ -38,6 +37,7 @@ export function DialogBody() {
     ai,
     busy,
     setNotice,
+    offerUndo,
     error,
     setError,
     campaign,
@@ -235,36 +235,14 @@ export function DialogBody() {
           play={ripplePlay.play}
           onCancel={() => setModal('')}
           onApply={(changes, rec, standing) => {
-            update((c) => {
-              const m = memoryOf(c);
-              return m.playbook
-                ? {
-                    ...c,
-                    memory: {
-                      ...m,
-                      pages: applyStanding(
-                        m.pages,
-                        standing,
-                        { reason: ripplePlay.play.title, sessionId: ripplePlay.sessionId },
-                        new Date().toISOString(),
-                      ),
-                      playbook: applyChanges(m.playbook, changes, {
-                        sessionId: ripplePlay.sessionId,
-                        title: ripplePlay.play.title,
-                        playId: ripplePlay.play.id,
-                      }),
-                    },
-                  }
-                : c;
-            });
-            if (rec) record(ripplePlay.play, ripplePlay.sessionId);
+            const { play, sessionId } = ripplePlay,
+              stamp = newStamp();
+            update((c) => changeWorld(c, play, sessionId, stamp, { changes, standing }));
+            if (rec) record(play, sessionId, stamp);
             else {
               setModal('');
-              setNotice(
-                changes.length + standing.length
-                  ? 'World state updated. Undo it in Prep → World state if needed.'
-                  : 'Nothing to change.',
-              );
+              if (changes.length + standing.length) offerUndo('World state updated.', stamp);
+              else setNotice('Nothing to change.');
             }
           }}
         />
@@ -448,8 +426,8 @@ export function DialogBody() {
             setView('Next session');
           }}
           onFinish={() => {
-            setLive(false);
             stopClock(session.id);
+            setLive(false);
           }}
           next={(() => {
             const after = campaign.sessions[campaign.sessions.indexOf(session) + 1];

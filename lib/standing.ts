@@ -74,3 +74,14 @@ export function applyStanding(
       : p;
   });
 }
+// Takes back the steps made at `date`: each faction goes back by that much, and the line leaves its log.
+export function undoStanding(pages: WikiPage[], date: string) {
+  if (!pages.some((p) => p.standing?.log.some((l) => l.date === date))) return pages;
+  return pages.map((p) => {
+    const made = p.standing?.log.find((l) => l.date === date);
+    if (!p.standing || !made) return p;
+    const value = clamp(p.standing.value - made.delta),
+      log = p.standing.log.filter((l) => l !== made);
+    return { ...p, standing: value || log.length ? { value, log } : undefined };
+  });
+}

@@ -143,7 +143,21 @@ import {
   setReward,
   splitGold,
 } from '../lib/rewards';
-import { loadClock, saveClock, startClock, stopClock } from '../lib/session-clock';
+import {
+  beatClock,
+  clockMs,
+  closeClock,
+  loadClock,
+  pauseClock,
+  saveClock,
+  settleClock,
+  startClock,
+  stopClock,
+} from '../lib/session-clock';
+import { goingOn, lastAction, leftOpen, notePress } from '../lib/left-open';
+import { changeWorld, newStamp, recordPlay, takeBack } from '../lib/record-play';
+import { tableSearch } from '../lib/table-search';
+import { nearWord, travelling } from '../lib/word-match';
 import { influenceDc, intelligenceOf } from '../lib/influence';
 import { trackerStatus } from '../lib/trackers';
 import { atQuery, backlinks, creatureEncounters, linkOptions, sharedIndex } from '../lib/backlinks';
@@ -5958,6 +5972,222 @@ test('the setup checklist ticks off what a new campaign already has', () => {
     ],
   );
   assert.equal(setupSteps(setSiteExtras(fresh, { intro: 'Hi' }))[4].done, true);
+});
+
+// What the DM typed at the first real game (20 December 2026), as the campaign stood that afternoon.
+const played = {
+  ...installed,
+  memory: {
+    ...memoryOf(installed),
+    roster: [
+      { id: 'r1', name: 'Osgar Lionheart', player: 'A', level: 3, notes: 'Paladin 3' },
+      { id: 'r2', name: 'Zharra "Swift" Swiftwater', player: 'B', level: 3, notes: 'Monk 3' },
+      { id: 'r3', name: 'Skarth', player: 'C', level: 3, notes: 'Rogue 3' },
+      { id: 'r4', name: 'Jelmar Oakwick', player: 'D', level: 3, notes: 'Artificer 3' },
+    ],
+  },
+} as Campaign;
+const typed = (query: string, scene = 'Scene 3: The port') =>
+  tableSearch(played, played.sessions[0], query, scene);
+test('a plain question finds the page that answers it, with the answer on its line', () => {
+  for (const query of ['WHAT ARE THE DAYS OF', 'days of the week']) {
+    const [first] = typed(query);
+    assert.equal(first.title, '2.5 The Calendar and the Notation', query);
+    assert.match(first.line, /days of the week.*Vaerday, Ossday, Hiemeday, Calladay/, query);
+  }
+  assert.equal(typed('calendar')[0].title, '2.5 The Calendar and the Notation');
+  assert.equal(typed('calandar')[0].title, '2.5 The Calendar and the Notation');
+  // Ctrl K asks the same search.
+  assert.equal(
+    searchCampaign(played, 'what are the days of')[0].title,
+    '2.5 The Calendar and the Notation',
+  );
+});
+test('setting off somewhere finds the travel cards first', () => {
+  const road = ['any-road-travel', 'p727-dnd-any-journey'];
+  for (const query of [
+    "They decide to go north to Jelmor's family estate",
+    'they go north',
+    'go north',
+    'leave town',
+    'leave Pellmoor',
+    'they set off',
+  ])
+    assert.deepEqual(
+      typed(query)
+        .slice(0, 2)
+        .map((h) => h.id)
+        .sort(),
+      road,
+      query,
+    );
+  assert.ok(road.includes(searchPlays('they go north', pb.anytime)[0].id));
+  // Doing something else in the same words is not a journey.
+  for (const query of [
+    'they go for Cobb’s box',
+    'they run away from Quill',
+    'leave Cobb to drown',
+    'they walk away',
+    'they get out of the water',
+  ])
+    assert.equal(travelling(query, new Set(['pellmoor'])), 0, query);
+  assert.equal(typed("They go for Cobb's box")[0].id, 'p727-act1-s01-cobbs-box');
+  // A place across town comes before the road.
+  assert.match(typed('they go to the Landing House')[0].title, /Landing House/);
+});
+test('a name is found however it is spelt', () => {
+  for (const query of ['Jelmor', 'jelmr', 'Jelmar', 'oakwik'])
+    assert.equal(typed(query)[0].title, 'Jelmar Oakwick', query);
+  assert.equal(typed('mother salow')[0].title, 'Mother Sallow');
+  assert.equal(typed('who is mother sallow')[0].title, 'Mother Sallow');
+  assert.equal(typed('Ila')[0].title, 'Ila Harrow');
+  assert.ok(
+    nearWord('jelmar', 'jelmor') && nearWord('quill', 'qiull') && nearWord('ila', 'ila') === false,
+  );
+  assert.ok(nearWord('stillwater', 'stilwatter') && nearWord('bell', 'ball'));
+  assert.equal(nearWord('cat', 'car'), false);
+  assert.equal(nearWord('harrow', 'barrow'), false);
+});
+test('the lookup says what each find is, tonight’s first', () => {
+  const found = typed('quill');
+  assert.ok(found.some((h) => h.label === 'This scene') && found.some((h) => h.label === 'NPC'));
+  assert.ok(found.every((h) => h.play || h.line || h.kind !== 'Wiki'));
+  assert.equal(typed('Skarth')[0].label, 'Your party');
+  assert.deepEqual(typed('q'), []);
+  assert.deepEqual(typed('zzzzzzz'), []);
+  // Another night's card is still found, after tonight's.
+  const dive = typed('dive to the belfry');
+  assert.ok(dive.some((h) => h.label === 'S2'));
+});
+
+test('the clock stops with the app and goes on with the game', () => {
+  const kept = new Map<string, string>(),
+    g = globalThis as Record<string, unknown>,
+    was = Object.getOwnPropertyDescriptor(g, 'localStorage'),
+    minute = 60000,
+    hour = 60 * minute;
+  Object.defineProperty(g, 'localStorage', {
+    configurable: true,
+    value: {
+      getItem: (k: string) => kept.get(k) ?? null,
+      setItem: (k: string, v: string) => void kept.set(k, v),
+    },
+  });
+  try {
+    // Closed mid-game: it stops where the app was last open, and goes on from there.
+    startClock('n1', 1000);
+    for (let t = 1000; t <= 1000 + 40 * minute; t += 15000) beatClock('n1', t);
+    settleClock('n1');
+    assert.equal(clockMs(loadClock('n1'), 1000 + 9 * hour), 40 * minute);
+    startClock('n1', 1000 + 5 * hour);
+    assert.equal(clockMs(loadClock('n1'), 1000 + 5 * hour + 10 * minute), 50 * minute);
+    assert.equal(loadClock('n1').closed, undefined);
+    // Asleep for an hour with the game open: the hour doesn't count.
+    beatClock('n1', 1000 + 5 * hour + 10 * minute);
+    beatClock('n1', 1000 + 6 * hour + 10 * minute);
+    assert.equal(clockMs(loadClock('n1'), 1000 + 6 * hour + 20 * minute), 60 * minute);
+    // One the DM paused stays paused when they come back.
+    pauseClock('n1', 1000 + 6 * hour + 20 * minute);
+    startClock('n1', 1000 + 7 * hour);
+    assert.deepEqual(loadClock('n1'), { start: null, banked: 60 * minute });
+    // Closed at an earlier time than it had already stopped: the time between comes off.
+    saveClock('n1', { start: null, banked: 3 * hour, closed: 10 * hour });
+    closeClock('n1', 8 * hour);
+    assert.deepEqual(loadClock('n1'), { start: null, banked: hour, closed: 8 * hour });
+    // A clock from before the app noted the time stops at the last thing that happened; with nothing known it is left.
+    saveClock('n2', { start: 1000, banked: 0 });
+    settleClock('n2');
+    assert.equal(loadClock('n2').start, 1000);
+    settleClock('n2', 1000 + 146 * minute);
+    assert.equal(clockMs(loadClock('n2'), 1000 + 130 * hour), 146 * minute);
+
+    // The night of 20 December: started, four things recorded, never wrapped up.
+    const at = (t: string) => Date.parse('2026-12-20T' + t + ':00.000Z'),
+      s1 = played.sessions[0],
+      night = {
+        ...played,
+        events: [
+          {
+            id: 'e1',
+            sessionId: s1.id,
+            text: 'They speak gently to Ila.',
+            style: 'Roleplay',
+            enjoyment: 'Neutral',
+            date: '2026-12-20T19:57:00.000Z',
+          },
+        ],
+        memory: {
+          ...memoryOf(played),
+          foundry: {
+            ...foundryOf(played),
+            log: [
+              { id: 'l1', at: '2026-12-20T22:03:00.000Z', sessionId: s1.id, who: 'Oak', text: 'x' },
+            ],
+          },
+        },
+      } as Campaign;
+    assert.equal(leftOpen(night, s1, at('23:59')), null, 'never run here');
+    saveClock(s1.id, { start: at('19:37'), banked: 0 });
+    assert.equal(lastAction(night, s1.id), at('22:03'));
+    assert.equal(leftOpen(night, s1, at('23:59')), null, 'a break at the table');
+    const later = at('22:03') + 5 * 24 * hour;
+    assert.deepEqual(leftOpen(night, s1, later), { at: at('22:03') });
+    assert.equal(leftOpen(night, { ...s1, done: true }, later), null);
+    // Pressing something days later is the DM coming back, not the night going on.
+    notePress(night, s1.id, later);
+    assert.deepEqual(leftOpen(night, s1, later), { at: at('22:03') });
+    closeClock(s1.id, at('22:03'));
+    assert.equal(clockMs(loadClock(s1.id), later), 146 * minute);
+    // Carrying on: not asked again until something more happens and it is left once more.
+    goingOn(s1.id, at('22:03'));
+    assert.equal(leftOpen(night, s1, later), null);
+    notePress(night, s1.id, later, true);
+    assert.equal(lastAction(night, s1.id), later);
+    assert.deepEqual(leftOpen(night, s1, later + 9 * hour), { at: later });
+  } finally {
+    if (was) Object.defineProperty(g, 'localStorage', was);
+    else delete g.localStorage;
+  }
+});
+
+test('Undo takes back exactly what one press recorded', () => {
+  const s1 = played.sessions[0],
+    overboard = s1.branches.find((p) => p.id === 'p727-act1-s01-man-overboard')!,
+    gentle = s1.branches.find((p) => p.id !== overboard.id && p.effects?.length)!,
+    faction = overboard.standing![0].page,
+    standing = (c: Campaign) => memoryOf(c).pages.find((p) => p.id === faction)!.standing,
+    state = (c: Campaign) => stateOf(memoryOf(c).playbook!),
+    first = newStamp(),
+    second = { ...newStamp(), date: '2030-01-01T00:00:00.000Z' };
+  let c = recordPlay(played, overboard, s1.id, first);
+  assert.equal(c.events.at(-1)!.text, overboard.title + '.');
+  assert.equal(state(c).a1_crossing, 'owed');
+  assert.equal(standing(c)!.value, (standing(played)?.value || 0) + 1);
+  c = recordPlay(c, gentle, s1.id, second);
+  // Something else recorded since stays recorded.
+  const back = takeBack(c, first);
+  assert.deepEqual(back.kept, []);
+  assert.deepEqual(
+    back.campaign.events.map((e) => e.id),
+    [...played.events.map((e) => e.id), second.event],
+  );
+  assert.equal(state(back.campaign).a1_crossing, state(played).a1_crossing);
+  assert.deepEqual(standing(back.campaign), standing(played));
+  assert.ok(memoryOf(back.campaign).playbook!.log.find((l) => l.id === first.log)!.undone);
+  assert.ok(validateCampaign(back.campaign));
+  // A flag changed again since keeps its later value, and is named.
+  const moved = recordPlay(played, overboard, s1.id, first),
+    m = memoryOf(moved),
+    set = {
+      ...moved,
+      memory: { ...m, playbook: setFlag(m.playbook!, 'a1_crossing', 'none', s1.id) },
+    };
+  assert.equal(takeBack(set, first).kept.length, 1);
+  assert.equal(state(takeBack(set, first).campaign).a1_crossing, 'none');
+  // Only the changes the DM kept in the review are made, and they come back the same way.
+  const some = changeWorld(played, overboard, s1.id, first, { changes: [], standing: [] });
+  assert.deepEqual(state(some), state(played));
+  assert.deepEqual(standing(some), standing(played));
 });
 
 // WAYPOINT_SITE_OUT=<file> also writes the player site from the installed campaign, as it should stand now.

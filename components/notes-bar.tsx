@@ -19,7 +19,7 @@ import {
   tableCard,
   timeline,
 } from '../lib/session-notes';
-import { loadClock, saveClock, type Clock } from '../lib/session-clock';
+import { clockMs, pauseClock, saveClock, useClock, type Clock } from '../lib/session-clock';
 type Character = { id: string; name: string };
 const load = <T,>(key: string, ok: (v: unknown) => v is T, empty: T): T => {
   try {
@@ -61,7 +61,7 @@ export default function NotesBar({
   foundry?: ReactNode;
 }) {
   const spotKey = 'waypoint-spotlight:' + sessionId,
-    [clock, setClock] = useState<Clock>(() => loadClock(sessionId)),
+    clock = useClock(sessionId),
     [counts, setCounts] = useState<Record<string, number>>(() => load(spotKey, isCounts, {})),
     [now, setNow] = useState(() => Date.now()),
     [printing, setPrinting] = useState(false),
@@ -72,7 +72,7 @@ export default function NotesBar({
     backs = bringBacks(plan),
     breakLine = breakNote(plan),
     running = clock.start !== null,
-    min = (clock.banked + (running ? now - clock.start! : 0)) / 60000,
+    min = clockMs(clock, now) / 60000,
     where = running || clock.banked ? pace(rows, min) : null,
     timed = running || clock.banked > 0,
     showBreak = timed && !clock.broke && breakDue(rows, min);
@@ -106,7 +106,6 @@ export default function NotesBar({
     return () => clearInterval(t);
   }, [running]);
   const save = (c: Clock) => {
-    setClock(c);
     setNow(Date.now());
     saveClock(sessionId, c);
   };
@@ -229,19 +228,14 @@ export default function NotesBar({
           <Timer size={14} aria-hidden="true" />
           <strong aria-label="Session time">{clockText(min)}</strong>
           {running ? (
-            <button
-              className="text-button"
-              onClick={() =>
-                save({ ...clock, start: null, banked: clock.banked + Date.now() - clock.start! })
-              }
-            >
+            <button className="text-button" onClick={() => pauseClock(sessionId)}>
               <Pause size={13} />
               Pause
             </button>
           ) : (
             <button
               className="text-button"
-              onClick={() => save({ ...clock, start: Date.now(), banked: clock.banked })}
+              onClick={() => save({ ...clock, start: Date.now(), closed: undefined })}
             >
               <Play size={13} />
               {clock.banked ? 'Resume' : 'Start the clock'}

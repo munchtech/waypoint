@@ -11,7 +11,7 @@ import { audioRange, reviseTranscript } from '../lib/transcript';
 import { searchCampaign, composePlayerHandout, playerFacts } from '../lib/campaign-search';
 import { playerDocument } from '../lib/player-display';
 import { generationContext } from '../lib/ai-context';
-import { progressOf } from '../lib/generation-contract';
+import { instructionsFor, progressOf } from '../lib/generation-contract';
 import { HeldPictures } from '../lib/pictures';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
@@ -1184,6 +1184,41 @@ console.log(
   });
   assert.equal(small.confirmedEvents.length, base.events.length);
   assert.equal((small as Record<string, unknown>).twistIntensity, 'Subtle');
+
+  // Every task is told who the characters are: their names and levels, never the players' own names, and never trimmed.
+  // They win over a party text from a guide that says no roster was entered.
+  const roster = [
+      { id: 'a', name: 'Jelmar Oakwick', player: 'Sam Smith', level: 3, notes: 'Artificer 3' },
+      { id: 'b', name: 'Skarth', player: 'Jo Jones', level: 3, notes: '' },
+    ],
+    guide = 'Roster not yet entered. Guide recommends 3–5 players; start at level 1.',
+    withParty = { ...big, party: guide, memory: { ...emptyMemory(), roster } } as Campaign;
+  for (const mode of ['prepare', 'next', 'improvise', 'path', 'ask', 'recap', 'memory', 'assist']) {
+    const sent = generationContext(withParty, session, mode, 'They go north to Jelmor’s estate');
+    assert.deepEqual(
+      sent.campaign.playerCharacters,
+      [
+        { name: 'Jelmar Oakwick', level: 3, notes: 'Artificer 3' },
+        { name: 'Skarth', level: 3, notes: undefined },
+      ],
+      mode,
+    );
+    assert.equal(sent.campaign.party, undefined, mode);
+    assert.doesNotMatch(JSON.stringify(sent), /Sam Smith|Jo Jones/, mode);
+    assert.match(instructionsFor(mode, 'DM response'), /playerCharacters/, mode);
+  }
+  const huge = {
+    ...withParty,
+    party: 'Two friends from Pellmoor.',
+    events: events.map((e) => ({ ...e, text: e.text + ' x'.repeat(4000) })),
+  };
+  const fitted = generationContext(huge, session, 'next', 'Next');
+  assert.equal(fitted.campaign.playerCharacters?.length, 2);
+  assert.equal(fitted.campaign.party, 'Two friends from Pellmoor.');
+  // With no roster the campaign's own words stand.
+  const none = generationContext(base, session, 'ask', 'Who are they?').campaign;
+  assert.equal(none.party, base.party);
+  assert.equal('playerCharacters' in none, false);
 
   // Progress labels read from a streamed reply; a title counts once its closing quote has arrived.
   assert.equal(progressOf('', 'prepare'), 'Writing…');
