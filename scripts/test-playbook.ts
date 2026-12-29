@@ -16,6 +16,7 @@ import {
   statLine,
 } from '../lib/combat';
 import { markerKinds, memoryOf, wikiPage } from '../lib/memory';
+import { doings, learntText, scenePages, wordsOnly, type ScenePage } from '../lib/scene-page';
 import {
   applyStanding,
   resolveStanding,
@@ -231,8 +232,13 @@ import {
 } from '../lib/foundry-sync';
 
 const pack = updatePackSchema.parse(packJson);
-let failures = 0;
+let failures = 0,
+  skipped = 0;
+// ONLY="Undo|scene" runs the checks whose names match, while working on them.
+const only = process.env.ONLY ? new RegExp(process.env.ONLY, 'i') : null;
+const passOver = (name: string) => !!only && !only.test(name) && ++skipped > 0;
 const test = (name: string, fn: () => void) => {
+  if (passOver(name)) return;
   try {
     fn();
     console.log('ok  ', name);
@@ -2676,6 +2682,7 @@ function mockFoundry(
   return { store, notes, warnings, run, last: () => notes[notes.length - 1] };
 }
 async function asyncTest(name: string, fn: () => Promise<void>) {
+  if (passOver(name)) return;
   try {
     await fn();
     console.log('ok  ', name);
@@ -6150,6 +6157,187 @@ test('the clock stops with the app and goes on with the game', () => {
   }
 });
 
+test('every scene of the guides is cut into one page, and no part of it is lost', () => {
+  const anytime = memoryOf(installed).playbook!.anytime || [],
+    nights = installed.sessions.map((s) => ({ s, pages: scenePages(s, anytime) })),
+    pages = nights.flatMap((n) => n.pages),
+    having = (part: (p: ScenePage) => unknown) => pages.filter(part).length;
+  assert.equal(pages.length, 155);
+  assert.equal(
+    having((p) => p.plain),
+    0,
+  );
+  assert.equal(
+    having((p) => p.optional),
+    6,
+  );
+  // The guides label nearly every scene the same way; most of the rest have nothing to say there.
+  for (const [part, least] of [
+    ['where', 150],
+    ['going', 120],
+    ['bring', 150],
+    ['ends', 150],
+  ] as const)
+    assert.ok(having((p) => p[part]) >= least, part);
+  assert.ok(having((p) => p.says.length) >= 135);
+  assert.ok(having((p) => p.groups.some((g) => g.title === 'If they…')) >= 130);
+  for (const { s, pages } of nights)
+    for (const p of pages) {
+      const at = s.title + ', ' + p.scene;
+      // Every word of the scene is somewhere on its page, or is one of the labels it was cut by.
+      const shown = wordsOnly(
+        [
+          'Where and why. What’s really going on. What they can learn here. Bring it back. How it ends.',
+          'Voice Mannerism Wants First words Sample lines',
+          p.where,
+          p.going,
+          p.bring,
+          p.ends,
+          ...p.says.flatMap((b) => [b.when, b.text, b.note]),
+          ...p.groups.flatMap((g) => [
+            g.title,
+            g.note,
+            ...g.items.flatMap((i) => [
+              i.label,
+              i.text,
+              i.then,
+              ...i.says.flatMap((b) => [b.text, b.note]),
+            ]),
+          ]),
+          ...p.facts.flatMap((f) => [f.label, f.text]),
+          ...p.notes.flatMap((n) => [n.title, n.text]),
+          ...p.here.flatMap((h) => [
+            h.name,
+            h.about,
+            h.voice,
+            h.manner,
+            h.wants,
+            h.firstWhen,
+            h.first,
+            ...h.lines,
+            h.more,
+          ]),
+        ].join(' '),
+      ).toLowerCase();
+      const words =
+          wordsOnly(p.text)
+            .toLowerCase()
+            .match(/\p{L}{5,}/gu) || [],
+        lost = words.filter((w) => !shown.includes(w));
+      assert.ok(lost.length < 2, at + ' lost ' + lost.join(' '));
+      // A box or a list in the scene stays one: none is squeezed into a line of another part.
+      for (const t of [p.where, p.going, p.bring, p.ends, ...p.says.map((b) => b.note)])
+        assert.ok(!/>\s*\*\*SAY|(?:^|\s)- \*\*/.test(t), at + ': ' + t.slice(0, 80));
+      for (const [n, b] of p.says.entries()) assert.ok(b.text && (b.when || !n), at + ' box ' + n);
+      for (const g of p.groups)
+        for (const i of g.items) assert.ok(i.label && i.label.length < 90, at + ': ' + i.label);
+      // Every card it opens is one of the night's or the playbook's.
+      for (const id of [...p.groups.flatMap((g) => g.items.map((i) => i.play)), ...p.ready])
+        assert.ok(!id || [...s.branches, ...anytime].some((b) => b.id === id), at + ': ' + id);
+    }
+});
+
+test('the first night’s pages have what the table needs, in the guide’s own words', () => {
+  const s1 = installed.sessions[0],
+    [dock, tea, port, quill, shore] = scenePages(s1, memoryOf(installed).playbook!.anytime);
+  assert.deepEqual(
+    [dock, tea, port, quill, shore].map((p) => p.title + (p.optional ? '?' : '')),
+    [
+      'The old dock',
+      "Tea at Mother Sallow's",
+      'The port?',
+      'Quill comes for the quota',
+      'Night on the Old Shore',
+    ],
+  );
+  assert.deepEqual(
+    dock.says.map((b) => b.when),
+    ['', 'When Ila shows the Heart'],
+  );
+  assert.ok(!/^["“]/.test(dock.says[0].text));
+  assert.equal(dock.groups.length, 1);
+  assert.deepEqual(
+    dock.groups[0].items.map((i) => i.label),
+    [
+      'Are kind',
+      'Are rude or demand the Heart',
+      'Try to take it',
+      'Ask her along',
+      'Walk past to the Quays',
+    ],
+  );
+  assert.equal(dock.facts[2].dc, 'DC 13');
+  assert.equal(dock.facts[3].label, 'Her mother, Nessa, lives far north');
+  assert.equal(dock.here[0].name, 'Ila Harrow');
+  assert.ok(dock.here[0].voice && dock.here[0].first && dock.here[0].lines.length);
+  // People described in a list are in the scene, and the list still offers them.
+  assert.ok(port.here.some((p) => /Orsolo Venn/.test(p.name) && p.lines.length));
+  assert.equal(port.groups[1].title, 'People they can meet');
+  // What the guide says about reading a box goes with it.
+  assert.equal(shore.says[0].when, 'The song');
+  assert.match(shore.says[0].note, /^Every night, raid or not\. Read this as/);
+  // A box inside a list belongs to the thing above it, and the list goes on after it.
+  const armory = scenePages(installed.sessions[8])[0].groups[0].items,
+    ring = armory.find((i) => i.label === 'Ring Vaer')!;
+  assert.equal(ring.says.length, 1);
+  assert.equal(armory.at(-1)!.label, 'After it rings');
+  // A side scene has a page of its own, before the night's first numbered one.
+  assert.match(scenePages(installed.sessions[1])[0].title, /^If Ila was taken/);
+});
+
+test('pressing what they did records that, and makes a card’s changes only when the card is about it', () => {
+  const s1 = installed.sessions[0],
+    cards = [...s1.branches, ...(memoryOf(installed).playbook!.anytime || [])],
+    [dock, tea, port, quill] = scenePages(s1, cards),
+    did = (page: ScenePage, label: string) => {
+      const choice = page.groups.flatMap((g) => g.items).find((i) => i.label === label);
+      assert.ok(choice, label);
+      return doings(page, choice, cards);
+    };
+  // The guide opens the bargain's card beside "charm her": charming her isn't taking the bargain.
+  const charm = did(tea, 'Charm her');
+  assert.deepEqual(charm.did, { text: "They charm her (Tea at Mother Sallow's)." });
+  assert.equal(charm.card!.play!.title, "They accept Mother Sallow's three-day bargain");
+  const lie = did(quill, 'Lie to him');
+  assert.equal(lie.did.text, 'They lie to Quill.');
+  assert.ok(lie.did.play && !lie.card);
+  // Two choices open one card: each is recorded in its own words, with the card's changes.
+  assert.equal(did(quill, 'Bribe him').did.text, 'They bribe him (Quill comes for the quota).');
+  assert.ok(did(quill, 'Bribe him').did.play);
+  assert.equal(did(port, 'If they split up').did.text, 'They split up (The port).');
+  assert.match(did(port, 'Master Orsolo Venn').did.text, /^They met Master Orsolo Venn/);
+  assert.equal(learntText(dock.facts[3]), 'They learned: Her mother, Nessa, lives far north.');
+});
+
+test('a plan with no scenes, or none of the guides’ labels, still makes a page', () => {
+  const bare = scenePages({
+    plan: 'They meet a stranger on the bridge.\n\nThen it rains.',
+    branches: [],
+  });
+  assert.equal(bare.length, 1);
+  assert.deepEqual([bare[0].title, bare[0].plain], ['Tonight', true]);
+  assert.match(bare[0].text, /^They meet a stranger[^]*rains\.$/);
+  // Its cards are what they might do.
+  const s = demo.sessions[0],
+    night = scenePages(s);
+  assert.ok(night.length >= 1);
+  assert.ok(night.some((p) => p.groups.some((g) => g.items.length)));
+  assert.deepEqual(scenePages({ plan: '', branches: [] })[0].groups, []);
+  // Scenes in the DM's own words keep them.
+  const own = scenePages({
+    plan: '## Running this session\n\n### Scene 1: The bridge\n\nA stranger waits.\n\n- He wants a coin.\n- He knows the way.\n\n### Scene 2: Rain\n\n> **SAY:** "It rains."',
+    branches: [],
+  });
+  assert.deepEqual(
+    own.map((p) => [p.title, p.plain]),
+    [
+      ['The bridge', true],
+      ['Rain', false],
+    ],
+  );
+  assert.equal(own[1].says[0].text, 'It rains.');
+});
+
 test('Undo takes back exactly what one press recorded', () => {
   const s1 = played.sessions[0],
     overboard = s1.branches.find((p) => p.id === 'p727-act1-s01-man-overboard')!,
@@ -6203,5 +6391,12 @@ if (process.env.WAYPOINT_SITE_OUT) {
   fs.writeFileSync(process.env.WAYPOINT_SITE_OUT, siteHtml(early.reduce(takeDown, installed)));
   console.log('site written without', early.length ? early.join(', ') : 'nothing');
 }
-console.log(failures ? failures + ' failed' : 'All playbook checks passed.');
+if (skipped) console.log(skipped + ' checks left out (ONLY=' + process.env.ONLY + ').');
+console.log(
+  failures
+    ? failures + ' failed'
+    : skipped
+      ? 'The checks that ran passed.'
+      : 'All playbook checks passed.',
+);
 process.exit(failures ? 1 : 0);
