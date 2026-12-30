@@ -4,7 +4,7 @@ A desktop companion for running a D&D campaign. Waypoint is an Electron app for 
 
 ## What it does
 
-- **Session**: the session desk (session notes and guide, prepared plays, combat reference, table card), the Foresight playbook (plays, world state, forecast, endings) and Live mode for running the game.
+- **Session**: the session desk (session notes and guide, prepared plays, combat reference, table card), the Foresight playbook (plays, world state, forecast, endings) and the Play screen for running the game: the night's scenes, each on one page, and one button that moves on. The earlier Run screen is still there, from the Play screen's menu.
 - **Campaign**: the campaign reader, the world wiki editor, the outline and sessions, the party roster and table preferences.
 - **Journal**: session notes and recordings with local transcription, discoveries to review, and the confirmed chronicle.
 - **Library**: saved ideas and the rules library (an SRD 5.1 and 5.2 subset, plus JSON import).
@@ -20,7 +20,8 @@ The Seventh Bell campaign ships with the app as an update pack (`desktop/data/pa
 
 | Path | What it holds |
 |---|---|
-| `app/page.tsx`, `app/globals.css` | The UI shell and the single stylesheet. |
+| `app/page.tsx`, `app/globals.css` | The UI shell and the main stylesheet. |
+| `app/views/play-screen.tsx`, `app/play/`, `app/play.css` | The Play screen: its frame, its parts and its own stylesheet. |
 | `components/` | Views and dialogs. |
 | `lib/` | Domain logic: the campaign schema, playbook, wiki memory, update packs, rules, search. |
 | `desktop/` | The Electron main process (`main.ts`), the SQLite stores, the Claude engine (`cloud-engine.ts`), recordings, the renderer entry and `electron-builder.json`. |

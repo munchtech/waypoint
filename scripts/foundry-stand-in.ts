@@ -580,9 +580,15 @@ export function mockWorld(
       ['info', 'warn', 'error'].map((l) => [l, (t: string) => void notes.push([l, t])]),
     ),
   };
-  // The browser sends the page's origin with every request; Node doesn't, so the stand-in adds it.
-  const pageFetch = (url: string, init: any = {}) =>
-    fetch(url, { ...init, headers: { ...init.headers, Origin: origin } });
+  // The browser sends the page's origin with every request, and sends a request again when the connection it had kept open
+  // turns out to be closed. Node does neither, so the stand-in does.
+  const pageFetch = (url: string, init: any = {}) => {
+    const send = () => fetch(url, { ...init, headers: { ...init.headers, Origin: origin } });
+    return send().catch((e) => {
+      if (e.cause?.code !== 'ECONNRESET') throw e;
+      return send();
+    });
+  };
   const globals = {
     game,
     ui,

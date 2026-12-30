@@ -2,7 +2,7 @@
 // world watching what the players see: starting, one button from scene to scene, reading ahead, everything that opens over
 // a scene and closes back to it, what gets recorded and taken back, the box that finds things, the keys, the old Run screen
 // and back, and the end of the night. Then its five scenes are measured at four window sizes for anything that needs
-// scrolling, and the next session opens on what happened last time.
+// scrolling, the night is finished, and the next session opens on what happened last time.
 //   node_modules/electron/dist/electron.exe scripts/ui-play.cjs [--out <dir>] [--theme dark] [--width 1420 --height 940]
 const fs = require('node:fs'),
   path = require('node:path');
@@ -473,8 +473,35 @@ run(async (args) => {
     s.resize(Number(args.width || 1420), Number(args.height || 940));
     await sleep(200);
 
+    // Finishing the night leaves the game, stops its clock and goes on to the next session's prep.
+    const scene = (n) =>
+      s.run(`document.querySelectorAll('.scene-item')[${n}].click()`).then(() => s.settle(60));
+    await scene(3);
+    await next();
+    check('a scene can be gone back to', /^Scene 4: Quill/.test(await table()), await table());
+    await next();
+    await next();
+    await next();
+    await waitFor('the wrap-up', () => has('.finish-session'));
+    await s.run("document.querySelector('.finish-session').click()");
+    await waitFor('the game to close', async () => !(await has('.play-screen')));
+    await waitFor('the finished session', () => camp().sessions[0].done);
+    check(
+      'finishing stops the clock',
+      await s.run(
+        `JSON.parse(localStorage.getItem('waypoint-clock:${first.id}')||'{}').start===null`,
+      ),
+    );
+    check(
+      'and opens the next session',
+      await waitFor('Session 2', () => s.state.snapshot.sessionId === second.id),
+    );
+    check('with no scene of the finished night to take back', !(await has('.toast-undo')));
+
     // The next session opens on what happened last time.
-    await s.setValue('.workspace select[aria-label="Current session"]', second.id);
+    await doStep(s, ['nav', 'Session desk']);
+    await click('Start the game', '.session-toolbar');
+    await waitFor('the next night', () => has('.play-screen .stage-page'));
     await s.settle(300);
     await shot('10-last-time');
     check('the next night opens on last time', (await title()) === 'Last time', await title());

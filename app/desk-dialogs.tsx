@@ -88,6 +88,7 @@ export function DialogBody() {
     showReference,
     setSessionId,
     setLive,
+    undo,
     goTo,
     askMode,
     setAskMode,
@@ -428,6 +429,8 @@ export function DialogBody() {
           onFinish={() => {
             stopClock(session.id);
             setLive(false);
+            // A scene of the finished night has no way back; what was just recorded keeps its Undo.
+            if (undo && 'back' in undo) setNotice('');
           }}
           next={(() => {
             const after = campaign.sessions[campaign.sessions.indexOf(session) + 1];

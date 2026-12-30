@@ -21,10 +21,21 @@ The theme follows Windows unless the DM picks Light or Dark (sidebar → Theme, 
 
 ## Stylesheet and checks
 
-- One stylesheet: app/globals.css. Rules stay in order only where two rules of equal specificity set the same property; edit an existing declaration in place instead of appending an override block. Tailwind supplies only its reset and theme tokens (utility generation is off).
-- Visual tools (run with node_modules/electron/dist/electron.exe after node scripts/build-desktop.mjs): scripts/ui-tour.cjs (screenshots of every screen and dialog, optional pixel comparison), scripts/ui-audit.cjs (contrast, names, labels, overflow), scripts/ui-styles.cjs (computed-style comparison between two builds, with forced hover, focus and active states), scripts/ui-focus.cjs (dialog and Live mode keyboard paths), scripts/ui-announce.cjs (live-region announcements) and scripts/ui-player.cjs (the player window).
+- One main stylesheet: app/globals.css. The Play screen has its own, app/play.css, and Foundry's parts have app/foundry.css. Rules stay in order only where two rules of equal specificity set the same property; edit an existing declaration in place instead of appending an override block. Tailwind supplies only its reset and theme tokens (utility generation is off).
+- Visual tools (run with node_modules/electron/dist/electron.exe after node scripts/build-desktop.mjs): scripts/ui-tour.cjs (screenshots of every screen and dialog, optional pixel comparison), scripts/ui-audit.cjs (contrast, names, labels, overflow), scripts/ui-styles.cjs (computed-style comparison between two builds, with forced hover, focus and active states), scripts/ui-focus.cjs (dialog and Live mode keyboard paths), scripts/ui-play.cjs (a whole night on the Play screen, then its scenes measured at four window sizes), scripts/ui-announce.cjs (live-region announcements) and scripts/ui-player.cjs (the player window).
 - scripts/verify.mjs runs every check above plus tsc, lint, the build, the unit suites, the Electron suites and the restore-points UI test, then prints one pass/fail line per step (--quick skips Electron, --tour adds screenshots, --only filters by name). About 4 minutes; logs go to a temp folder.
 
 ## Compact header
 
 Each workspace keeps its title, section tabs, session picker and page actions on one row, wrapping only when the window is narrow. On the Session desk the session banner is one slim band that also carries Record outcome and Wrap up session; its summary shows two lines, with the full text on hover. At 1420x940 the desk's content starts about 410px from the top (it was about 610px).
+
+## The Play screen
+
+The whole window while the game runs (app/views/play-screen.tsx, app/play/, app/play.css). Tonight's scenes are on the left, the scene in the middle, who is in it on the right, and along the bottom one button that moves on.
+
+- Pressing anything opens it for the DM alone. Only the big button moves the table and the players' map, and it can be undone.
+- Whatever opens replaces the middle and closes back to where it was pressed. Escape closes one thing at a time.
+- Serif type means words to say aloud. Its only other use is a name or a title.
+- No text is under 13px. Measures are for a 1420x940 window and grow with a larger one through `zoom` (up to 1.3), so nothing is sized with vw or vh. Under 1100px the scenes become a row across the top.
+- A scene is cut from the session's guide by the labels it already uses (lib/scene-page.ts). Text under a label it doesn't know becomes one of the scene's notes, and a scene with no labels is shown as written.
+- On a full 1920x1080 screen, all of Session 1 fits without scrolling. scripts/ui-play.cjs checks it.

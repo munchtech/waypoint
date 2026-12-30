@@ -35,12 +35,6 @@ html:has(.app.playing) {
 .app.playing > :is(.sidebar, .workspace) {
   visibility: hidden;
 }
-/* A recording that is running keeps its bar, clear of the button that moves the night on. */
-.app.playing .recorder-floating {
-  visibility: visible;
-  left: 24px;
-  bottom: 112px;
-}
 .app.playing .generating {
   bottom: 112px;
 }

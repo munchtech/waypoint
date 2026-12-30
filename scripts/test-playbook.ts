@@ -16,7 +16,14 @@ import {
   statLine,
 } from '../lib/combat';
 import { markerKinds, memoryOf, wikiPage } from '../lib/memory';
-import { doings, learntText, scenePages, wordsOnly, type ScenePage } from '../lib/scene-page';
+import {
+  doings,
+  fightSent,
+  learntText,
+  scenePages,
+  wordsOnly,
+  type ScenePage,
+} from '../lib/scene-page';
 import {
   applyStanding,
   resolveStanding,
@@ -120,7 +127,9 @@ import {
   breakNote,
   bringBacks,
   fightPlan,
+  guidePart,
   leastSpotlit,
+  minutesLeft,
   pace,
   planParts,
   rowScene,
@@ -131,8 +140,16 @@ import {
   withFightRoster,
 } from '../lib/session-notes';
 import { corePlays, missedPlays } from '../lib/opened-plays';
-import { firstScene, nextScene, sceneStates } from '../lib/scene-now';
-import { curler } from '../lib/curly';
+import {
+  firstScene,
+  nextScene,
+  savedScene,
+  saveScene,
+  sceneStates,
+  sceneVisits,
+  takeBackScene,
+} from '../lib/scene-now';
+import { curler, curly } from '../lib/curly';
 import { carryOver, lastWeLeftOff, recapEmpty, recapText } from '../lib/recap';
 import { keepable, keptFor, keptLines, setKept } from '../lib/kept-plays';
 import {
@@ -3899,7 +3916,9 @@ await asyncTest(
       await until('paired and hello', () =>
         ['paired', 'hello'].every((t) => got.some((e) => e.type === t)),
       );
-      assert.ok(W.notes.some(([l, t]) => l === 'info' && /connected to Waypoint/.test(t)));
+      await until('the word that it is connected', () =>
+        W.notes.some(([l, t]) => l === 'info' && /connected to Waypoint/.test(t)),
+      );
 
       // The first sync: the map image goes over once, when the bridge asks for it.
       const parts = [...liveParts];
@@ -5998,6 +6017,65 @@ test('the scene list says what was played, what comes next and what was skipped'
   assert.deepEqual(states(cart, [cart, 0]), ['now', 'next', 'later', 'later', 'later']);
 });
 
+test('a scene pressed by mistake is taken back, with the visit it made', () => {
+  const kept = new Map<string, string>(),
+    g = globalThis as Record<string, unknown>,
+    was = ['localStorage', 'window'].map(
+      (k) => [k, Object.getOwnPropertyDescriptor(g, k)] as const,
+    );
+  Object.defineProperty(g, 'localStorage', {
+    configurable: true,
+    value: {
+      getItem: (k: string) => kept.get(k) ?? null,
+      setItem: (k: string, v: string) => void kept.set(k, v),
+      removeItem: (k: string) => void kept.delete(k),
+    },
+  });
+  Object.defineProperty(g, 'window', { configurable: true, value: new EventTarget() });
+  try {
+    saveScene('s1', 'Scene 1', 1000);
+    const visits = sceneVisits('s1');
+    saveScene('s1', 'Scene 2', 2000);
+    assert.equal(sceneVisits('s1').length, 2);
+    takeBackScene('s1', 'Scene 1', visits);
+    assert.equal(savedScene('s1'), 'Scene 1');
+    assert.deepEqual(sceneVisits('s1'), [{ scene: 'Scene 1', at: 1000 }]);
+    // The night's first press taken back: nothing has started.
+    takeBackScene('s1', '', []);
+    assert.equal(savedScene('s1'), '');
+    assert.deepEqual(sceneVisits('s1'), []);
+  } finally {
+    for (const [k, own] of was)
+      if (own) Object.defineProperty(g, k, own);
+      else delete g[k];
+  }
+});
+
+test('the time the night ends is counted from the scene the table is in', () => {
+  const [one, two] = installed.sessions.map((s) => timeline(s.plan)),
+    port = 'Scene 3: The port';
+  assert.equal(minutesLeft(one, 0, ''), 210);
+  assert.equal(minutesLeft(one, 100, port), 110);
+  // Reached late, everything after it is still to come; reached early, so is the whole of it.
+  assert.equal(minutesLeft(one, 170, port), 75);
+  assert.equal(minutesLeft(one, 30, port), 120);
+  // One line for two scenes ("Scenes 4 and 5") counts for both.
+  assert.equal(minutesLeft(two, 140, 'Scene 5: Down to the bell'), 70);
+  // A scene the timeline doesn't name leaves the plan's own time, which never goes below nothing.
+  assert.equal(minutesLeft(one, 100, 'The tavern'), 110);
+  assert.equal(minutesLeft(one, 300, ''), 0);
+  assert.equal(minutesLeft([], 10, port), 0);
+});
+
+test('the night opens and ends with the guide’s own words for it', () => {
+  const [s1, s2] = installed.sessions,
+    end = guidePart(s1.plan, /^End of session\b/i);
+  assert.match(guidePart(s2.plan, /^Opening recap\b/i), /^Start with a recap/);
+  assert.match(end, /^\*\*The closing question:\*\*/);
+  assert.ok(!/^#{2,3} /m.test(end), 'only that part');
+  assert.equal(guidePart(s1.plan, /^Opening recap\b/i), '', 'the first night has none');
+});
+
 test('typed quotation marks turn the right way, whatever pieces the text comes in', () => {
   const whole = (text: string) => curler()(text);
   assert.equal(whole('"Rest your oar," she says.'), '“Rest your oar,” she says.');
@@ -6011,6 +6089,11 @@ test('typed quotation marks turn the right way, whatever pieces the text comes i
     curl('"') + curl('Ila') + curl('," he says, "') + curl('wait') + curl('."'),
     '“Ila,” he says, “wait.”',
   );
+  // A name by itself never leans on the one before it.
+  assert.deepEqual(['"Still" water', '"Tea" at Sallow\'s'].map(curly), [
+    '“Still” water',
+    '“Tea” at Sallow’s',
+  ]);
   // The length never changes, so what was found in the text is still where it was.
   for (const s of installed.sessions) assert.equal(whole(s.plan).length, s.plan.length);
 });
@@ -6354,6 +6437,45 @@ test('the first night’s pages have what the table needs, in the guide’s own 
   assert.match(scenePages(installed.sessions[1])[0].title, /^If Ila was taken/);
 });
 
+test('a line that sends the DM to a box or a fight brings it along', () => {
+  const session = (n: string) => installed.sessions.find((s) => s.title.startsWith(n + ':'))!,
+    page = (n: string, title: string) =>
+      scenePages(session(n)).find((p) => p.title === title) || assert.fail(title),
+    choice = (p: ScenePage, label: string) =>
+      p.groups.flatMap((g) => g.items).find((i) => i.label === label) || assert.fail(label);
+  // "Read the box below": the scene's next box, without taking it from the scene.
+  const dock = page('Session 1', 'The old dock');
+  assert.match(choice(dock, 'Are kind').says[0].text, /^She folds back the oilskin/);
+  assert.equal(dock.says.length, 2);
+  assert.match(
+    choice(page('Session 14', 'The climb'), 'Fly or use magic').says[0].text,
+    /^The last ten feet are a lip of ice/,
+  );
+  // "Read Rook's box from the plan above": the plan's own box is how the scene opens.
+  assert.match(
+    page('Session 6', "Rook's commission").says[0].text,
+    /^I don't have time for pleasantries/,
+  );
+  assert.match(page('Session 3', 'The letter').says[0].text, /^To those who carried the Heart/);
+  assert.deepEqual(choice(dock, 'Ask her along').says, [], 'nothing to read there');
+
+  // A fight its words send to, by name where they give one; '' when they don't; none where they send to none.
+  const sent = (n: string, title: string, label: string) => {
+    const p = page(n, title),
+      c = choice(p, label),
+      tonight = sessionEncounters(pb, session(n).id),
+      id = fightSent(c.text + ' ' + c.then, c.label + ' ' + p.title, tonight, pb);
+    return id ? tonight.find((e) => e.id === id)!.title : id;
+  };
+  assert.equal(sent('Session 9', "Vaer's Belfry", 'Go up to ring'), 'Chain-room knights');
+  assert.equal(
+    sent('Session 7', 'The Blanks at the Hall of Tithes', 'Fight the line'),
+    'Hushmen Line at the Hall of Tithes',
+  );
+  assert.equal(sent('Session 19A', 'Grey riders', "Won't, three times"), '');
+  assert.equal(sent('Session 1', 'The old dock', 'Are kind'), undefined);
+});
+
 test('pressing what they did records that, and makes a card’s changes only when the card is about it', () => {
   const s1 = installed.sessions[0],
     cards = [...s1.branches, ...(memoryOf(installed).playbook!.anytime || [])],
@@ -6373,7 +6495,8 @@ test('pressing what they did records that, and makes a card’s changes only whe
   // Two choices open one card: each is recorded in its own words, with the card's changes.
   assert.equal(did(quill, 'Bribe him').did.text, 'They bribe him (Quill comes for the quota).');
   assert.ok(did(quill, 'Bribe him').did.play);
-  assert.equal(did(port, 'If they split up').did.text, 'They split up (The port).');
+  // Under "If they…" the guide's "If they split up" is only "Split up", and is recorded whole.
+  assert.equal(did(port, 'Split up').did.text, 'They split up (The port).');
   assert.match(did(port, 'Master Orsolo Venn').did.text, /^They met Master Orsolo Venn/);
   assert.equal(learntText(dock.facts[3]), 'They learned: Her mother, Nessa, lives far north.');
 });
