@@ -299,12 +299,13 @@ async function openSession({
   height = 940,
   fixture = 'demo',
   reduceMotion = true,
-  theme = 'light',
+  theme = 'dark',
   // The screen a game runs on. Most suites were written on the Run screen; the Play screen has its own (ui-play.cjs).
   runScreen = 'classic',
 } = {}) {
   installHandler();
-  // Suites run in the light theme whatever Windows uses, unless they ask for dark.
+  // Suites run in the dark theme, the app's own default, whatever Windows uses. The layout is the same in both, so
+  // light needs a run of its own (--theme light) only after a change of colours.
   nativeTheme.themeSource = theme;
   const win = new BrowserWindow({
     show: false,

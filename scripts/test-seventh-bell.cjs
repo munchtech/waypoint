@@ -16,8 +16,8 @@ let snapshot = JSON.parse(
 const fixturePages = snapshot.campaigns[0].memory.pages;
 fixturePages.find((p) => p.title.includes('1.4 Session Zero')).related = [fixturePages[0].id];
 ipcMain.handle('waypoint:request', (_e, r) => {
-  // The colour checks below are for the light theme.
-  if (r.path === '/api/appearance') return { status: 200, body: { theme: 'light' } };
+  // The colour checks below are for the dark theme.
+  if (r.path === '/api/appearance') return { status: 200, body: { theme: 'dark' } };
   if (r.path === '/api/campaigns') {
     if (r.method === 'POST') snapshot = JSON.parse(r.body);
     return { status: 200, body: snapshot };
@@ -29,7 +29,7 @@ ipcMain.handle('waypoint:request', (_e, r) => {
   return { status: 200, body: { recordings: [] } };
 });
 app.whenReady().then(async () => {
-  nativeTheme.themeSource = 'light';
+  nativeTheme.themeSource = 'dark';
   const win = new BrowserWindow({
     show: false,
     width: 1420,
@@ -290,8 +290,8 @@ app.whenReady().then(async () => {
     const navStyle = await run(
       `(()=>{const s=getComputedStyle(document.querySelector('.sidebar .navitem.active'));return {color:s.color,background:s.backgroundColor}})()`,
     );
-    assert.equal(navStyle.color, 'rgb(23, 42, 59)');
-    assert.equal(navStyle.background, 'rgb(232, 221, 197)');
+    assert.equal(navStyle.color, 'rgb(227, 238, 240)');
+    assert.equal(navStyle.background, 'rgb(31, 52, 56)');
 
     fs.writeFileSync(
       '.sites-runtime/seventh-bell-desk.png',

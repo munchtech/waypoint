@@ -22,7 +22,7 @@ ipcMain.handle('waypoint:request', (_e, r) => {
   return { status: 200, body: { recordings: [] } };
 });
 app.whenReady().then(async () => {
-  nativeTheme.themeSource = 'light';
+  nativeTheme.themeSource = 'dark';
   const win = new BrowserWindow({
     show: false,
     width: 1420,

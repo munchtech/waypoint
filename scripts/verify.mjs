@@ -60,7 +60,6 @@ const steps = [
   audit('audit demo 900', '--width 900 --height 760 --fixture demo'),
   audit('audit seventh bell 1420', '--width 1420 --height 940 --fixture seventh-bell'),
   audit('audit seventh bell 900', '--width 900 --height 760 --fixture seventh-bell'),
-  audit('audit dark 1420', '--fixture seventh-bell --theme dark'),
   ui('focus', 'ui-focus.cjs'),
   ui('announce', 'ui-announce.cjs'),
   ui('player', 'ui-player.cjs'),

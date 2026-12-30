@@ -3,7 +3,7 @@
 // a scene and closes back to it, what gets recorded and taken back, the box that finds things, the keys, the old Run screen
 // and back, and the end of the night. Then its five scenes are measured at four window sizes for anything that needs
 // scrolling, the night is finished, and the next session opens on what happened last time.
-//   node_modules/electron/dist/electron.exe scripts/ui-play.cjs [--out <dir>] [--theme dark] [--width 1420 --height 940]
+//   node_modules/electron/dist/electron.exe scripts/ui-play.cjs [--out <dir>] [--theme light] [--width 1420 --height 940]
 const fs = require('node:fs'),
   path = require('node:path');
 const { pathToFileURL } = require('node:url');
@@ -63,7 +63,7 @@ run(async (args) => {
     runScreen: 'play',
     width: Number(args.width || 1420),
     height: Number(args.height || 940),
-    theme: args.theme === 'dark' ? 'dark' : 'light',
+    theme: args.theme === 'light' ? 'light' : 'dark',
   });
   const errors = [],
     fails = [];

@@ -202,7 +202,7 @@ ipcMain.handle('waypoint:request', async (event, r) => {
   return { status: 200, body: r.path === '/api/campaigns' && r.method === 'GET' ? null : {} };
 });
 app.whenReady().then(async () => {
-  nativeTheme.themeSource = 'light';
+  nativeTheme.themeSource = 'dark';
   const win = new BrowserWindow({
     show: false,
     width: 1420,

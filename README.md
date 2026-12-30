@@ -50,7 +50,7 @@ node scripts/verify.mjs
 
 Runs TypeScript, ESLint, the build, the unit suites and the Electron UI suites, and prints one pass or fail line per step. `--quick` skips the Electron steps, `--skip-build` reuses the last build, `--only name,name` filters steps, and `--tour` adds the screenshot tour. Logs go to a temp folder, or to `--logs <dir>`.
 
-The suites read their campaign fixtures from `scripts/fixtures/`, so they run from a fresh clone. The Electron suites use isolated data folders and never touch `%APPDATA%\Waypoint`.
+The suites read their campaign fixtures from `scripts/fixtures/`, so they run from a fresh clone. The Electron suites use isolated data folders and never touch `%APPDATA%\Waypoint`. They run in the dark theme, the app's default: the layout is the same in light, so after a change of colours run `scripts/ui-audit.cjs --theme light` once for its contrast check.
 
 ## Claude
 
