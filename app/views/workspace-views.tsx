@@ -9,6 +9,7 @@ import { memoryOf } from '../../lib/memory';
 import { Branch } from '../../lib/campaign';
 import { ViewLoading, type View } from '../desk-shared';
 import { jumpToHeading } from '../../lib/plan-jump';
+import ReadyPanel from '../ready-panel';
 import { useDeskContext } from '../use-desk';
 const RulesLibrary = lazy(() => import('../../components/rules-library'));
 const CampaignHub = lazy(() => import('../../components/campaign-hub'));
@@ -245,6 +246,7 @@ export function ForesightView() {
         onPinRule={(ref) => {
           pinRule(ref);
         }}
+        ready={<ReadyPanel key={session.id} />}
         notify={setNotice}
         fail={setError}
       />

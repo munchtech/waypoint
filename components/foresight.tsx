@@ -1,5 +1,5 @@
 'use client';
-import { Fragment, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   Compass,
   Printer,
@@ -88,6 +88,8 @@ type Props = {
   tabRequest?: { tab: string; n: number } | null;
   // Opens the session notes on the Run tab, at one of the guide's headings if given.
   onNotes?: (heading?: string) => void;
+  // What the session still needs (app/ready-panel).
+  ready?: ReactNode;
 };
 const general = [
   'Re-read this chapter and its most likely plays',
@@ -243,6 +245,7 @@ export default function Foresight({
   onEditPlan,
   tabRequest,
   onNotes,
+  ready,
 }: Props) {
   // A `go:world-state` link in session notes opens Foresight on that tab (the app remounts Foresight for each request).
   const requested = (t?: string): t is Tab =>
@@ -372,6 +375,7 @@ export default function Foresight({
     return (
       <div className="foresight">
         {offerBox}
+        {ready}
         <section className="paper prep-page">
           <span className="eyebrow">PREP · SESSION {at}</span>
           <h2>{session.title}</h2>
@@ -593,6 +597,7 @@ export default function Foresight({
       </div>
       {tab === 'Prep brief' && (
         <div className="brief-sheet">
+          {ready}
           <section className="paper brief-head">
             <div className="section-title">
               <div>

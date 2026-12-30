@@ -12,6 +12,8 @@ const common = new Set(
     ' ',
   ),
 );
+// Words of a name that don't say by themselves which place it is: the old dock isn't the Old Shore.
+const vague = new Set('old new great little big'.split(' '));
 const wordsOf = (s: string) =>
   new Set(
     s
@@ -30,9 +32,10 @@ export function guessMap(maps: readonly CampaignMap[], scene: string) {
   let best: CampaignMap | undefined,
     score = 0;
   for (const m of maps) {
-    const own = [...wordsOf(m.title)];
-    const hit = own.filter((w) => want.has(w)).length;
-    if (!hit || hit * 2 < own.length) continue;
+    const own = [...wordsOf(m.title)],
+      found = own.filter((w) => want.has(w)),
+      hit = found.length;
+    if (found.every((w) => vague.has(w)) || hit * 2 < own.length) continue;
     const s = hit + hit / own.length;
     if (s > score) [best, score] = [m, s];
   }
@@ -46,14 +49,17 @@ export function linkedMap(c: Campaign, sessionId: string, scene: string) {
   return (memoryOf(c).maps || []).some((m) => m.id === id) ? id : undefined;
 }
 
+// The map the scene's name finds. A trip is named for where they are going, not where they are, so it finds none.
+export const mapByName = (c: Campaign, sessionId: string, scene: string) =>
+  memoryOf(c).detours?.some((d) => d.sessionId === sessionId && d.title === scene)
+    ? undefined
+    : guessMap(memoryOf(c).maps || [], scene);
+
 export function sceneMapFor(c: Campaign, sessionId: string, scene: string) {
   if (!scene) return undefined;
   const maps = memoryOf(c).maps || [];
   const id = linkedMap(c, sessionId, scene);
-  if (id !== undefined) return maps.find((m) => m.id === id);
-  // A trip is named for where they are going, not where they are, so it shows only a map the DM picks.
-  const trip = memoryOf(c).detours?.some((d) => d.sessionId === sessionId && d.title === scene);
-  return trip ? undefined : guessMap(maps, scene);
+  return id === undefined ? mapByName(c, sessionId, scene) : maps.find((m) => m.id === id);
 }
 
 // Picks the scene's map; null goes back to the best fit by name.

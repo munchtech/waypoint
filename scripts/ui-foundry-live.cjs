@@ -234,7 +234,7 @@ run(async (args) => {
       'ok',
     );
     await waitFor('the pictures added', async () =>
-      /^2 token pictures added\. Sync to Foundry.*Not added: notes\.txt not a PNG/.test(
+      /^2 token pictures added\. Sync to Foundry.*Not added: notes\.txt isn’t a PNG/.test(
         await text('.token-art .book-message'),
       ),
     );

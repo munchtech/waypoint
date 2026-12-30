@@ -228,6 +228,13 @@ export class RulesStore {
       },
     });
   }
+  // Which of these creatures the library has, by their exact names.
+  creatures(names: readonly string[]) {
+    const find = this.db.prepare(
+      "SELECT 1 FROM entries WHERE kind='Creature' AND lower(name)=? LIMIT 1",
+    );
+    return names.filter((name) => !!find.get(name.toLowerCase()));
+  }
   get(id: string) {
     const row = this.db.prepare('SELECT content FROM entries WHERE id=?').get(id) as
       { content: string } | undefined;

@@ -144,6 +144,10 @@ function factOf(item: string): Fact {
   };
 }
 
+// "Ila Harrow", "The courier" or "Imber, out of the glass", and not "Carry Old Garrow's lamp", which is a thing to do.
+const isName = (t: string) =>
+  /^(?:the|an?)\s/i.test(t) ||
+  t.split(' ').every((w) => /^["“‘']?\p{Lu}/u.test(w) || /^(?:the|of|and|de|von|van)$/.test(w));
 const personLabel = /\*(Voice|Mannerism|Wants|First words|Sample lines|Lines?)[^*:]*:\*/;
 // Sample lines, "…" · "…", and what follows the last of them.
 function linesOf(t: string) {
@@ -165,13 +169,17 @@ function personOf(block: string): Person | null {
     said = (label: RegExp) => joined(at(label) < 0 ? '' : parts[at(label) + 1] || ''),
     aside = /\(([^)]*)\)/.exec(m[1])?.[1] || '',
     first = /^("[^"]*")\s*([\s\S]*)$/.exec(said(/^First words/)),
-    name = wordsOnly(m[1])
+    // "Hobb, once he can talk" is Hobb.
+    [name, ...clause] = wordsOnly(m[1])
       .replace(/\s*\([^)]*\)\s*/, ' ')
-      .replace(/[\s.,:]+$/, '');
-  if (!name || name.split(' ').length > 6) return null;
+      .replace(/[\s.,:]+$/, '')
+      .replace(/^Then\s+(?=\p{Lu})/u, '')
+      .split(/,\s+/);
+  if (!name || name.split(' ').length > 6 || !isName(name)) return null;
   return {
     name,
     about: [
+      clause.length && capital(clause.join(', ')) + '.',
       aside && capital(aside) + '.',
       joined(parts[0])
         .replace(/^[\s.,]+/, '')
@@ -222,7 +230,7 @@ const nameWords = (name: string) => {
   return own.length ? own : all;
 };
 // "Hushman Tobias Quill" and "Tobias Quill" are one person.
-const samePerson = (a: string, b: string) => {
+export const samePerson = (a: string, b: string) => {
   const x = nameWords(a),
     y = nameWords(b);
   return (

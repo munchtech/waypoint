@@ -11,6 +11,12 @@ export const rulesRoute = routeTable({
     status: 200,
     body: rules().search(JSON.parse(req.body || '{}')),
   }),
+  'POST /api/rules/creatures': async (req) => {
+    const { names } = JSON.parse(req.body || '{}');
+    if (!Array.isArray(names) || names.length > 100 || names.some((n) => typeof n !== 'string'))
+      throw new Error('Invalid names.');
+    return { status: 200, body: { known: rules().creatures(names) } };
+  },
   'POST /api/rules/entry': async (req) => {
     const { id } = JSON.parse(req.body || '{}');
     if (typeof id !== 'string' || id.length > 2000) throw new Error('Invalid reference.');

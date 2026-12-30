@@ -214,6 +214,8 @@ export const memorySchema = z.object({
   guests: guestSchema.optional(),
   // Clashes the DM has said are fine (lib/conflicts).
   fine: fineSchema.optional(),
+  // Who the DM has said needs no stat block or token picture (lib/ready).
+  unneeded: z.array(z.string().max(300)).max(1000).optional(),
   // Plays and scenes kept at Wrap up for a later session (lib/kept-plays).
   kept: keptSchema.optional(),
   // What each character got, session by session (lib/rewards).

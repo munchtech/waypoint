@@ -82,7 +82,8 @@ import {
 } from '../lib/foundry-live';
 import { loadBase } from './creature-stats';
 import { savedScene, sceneChanged } from '../lib/scene-now';
-import { guessMap, linkedMap, linkSceneMap, sceneMapFor } from '../lib/scene-maps';
+import { sceneMapFor } from '../lib/scene-maps';
+import SceneMapSelect from './scene-map-select';
 
 const errorText = (e: unknown, fallback: string) => (e instanceof Error ? e.message : fallback);
 const clock = (at: number) =>
@@ -1013,29 +1014,18 @@ export function FoundrySceneMap({
   const maps = memoryOf(campaign).maps || [];
   const f = foundryOf(campaign);
   if (!pairing || !online || !f.parts.includes('maps') || !maps.length) return null;
-  const picked = scene ? linkedMap(campaign, session.id, scene) : undefined;
-  const guess = scene ? guessMap(maps, scene) : undefined;
   return (
     <span className="scene-foundry">
       {scene && (
-        <select
-          aria-label="Foundry map for this scene"
+        <SceneMapSelect
+          campaign={campaign}
+          sessionId={session.id}
+          scene={scene}
+          label="Foundry map for this scene"
+          before="Map: "
           title="The map Foundry shows for this scene"
-          value={picked === undefined ? '*' : picked}
-          onChange={(e) =>
-            update((c) =>
-              linkSceneMap(c, session.id, scene, e.target.value === '*' ? null : e.target.value),
-            )
-          }
-        >
-          <option value="*">{guess ? 'Map: ' + guess.title : 'Map: none by its name'}</option>
-          <option value="">No map</option>
-          {maps.map((m) => (
-            <option key={m.id} value={m.id}>
-              {m.title}
-            </option>
-          ))}
-        </select>
+          update={update}
+        />
       )}
       <label title="When you move the table to a scene (Show players, here or in Paths), Foundry shows its map to every player. Reading or jumping around the notes never moves it.">
         <input

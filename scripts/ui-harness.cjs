@@ -294,6 +294,11 @@ function installHandler() {
           canStoreKey: true,
         },
       };
+    if (r.path === '/api/rules/creatures') {
+      const store = await loadRulesStore(),
+        { names } = JSON.parse(r.body || '{}');
+      return { status: 200, body: { known: store ? store.creatures(names) : names } };
+    }
     if (r.path === '/api/rules/search' || r.path === '/api/rules/entry') {
       const store = await loadRulesStore();
       if (!store)
@@ -542,6 +547,19 @@ const tourStates = [
       ['wait', 350],
     ],
   })),
+  // Who has no picture in the session being got ready.
+  {
+    name: 'prep-ready',
+    steps: [
+      ['nav', 'Foresight'],
+      ['wait', 350],
+      [
+        'js',
+        "[...document.querySelectorAll('.ready-parts button')].find(b=>/pictures/.test(b.innerText))?.click();'ok'",
+      ],
+      ['wait', 250],
+    ],
+  },
   {
     name: 'desk-path-open',
     steps: [

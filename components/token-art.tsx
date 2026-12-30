@@ -15,8 +15,8 @@ import {
 // A token picture kept small and square, with its see-through background: WebP where the system can make it, else PNG.
 async function readTokenImage(file: File) {
   if (!/^image\/(png|webp|jpeg)$/.test(file.type))
-    throw new Error('not a PNG, WebP or JPEG picture');
-  if (file.size > 30_000_000) throw new Error('over 30 MB');
+    throw new Error('isn’t a PNG, WebP or JPEG picture');
+  if (file.size > 30_000_000) throw new Error('is over 30 MB');
   let bitmap: ImageBitmap;
   try {
     bitmap = await createImageBitmap(file);
@@ -41,6 +41,23 @@ async function readTokenImage(file: File) {
   throw new Error('has too much detail to keep');
 }
 
+// The pictures in these files, each named for its file, or all for the one creature; and why any were left out.
+export async function readTokenFiles(files: readonly File[], name = '') {
+  const updated = new Date().toISOString(),
+    add: TokenArt[] = [],
+    bad: string[] = [];
+  for (const file of files) {
+    const own = name || tokenName(file.name);
+    try {
+      if (!words(own)) throw new Error('has no name');
+      add.push({ id: uid(), name: own.slice(0, 120), image: await readTokenImage(file), updated });
+    } catch (e) {
+      bad.push(file.name + ' ' + (e instanceof Error ? e.message : String(e)));
+    }
+  }
+  return { add, bad };
+}
+
 // Token pictures, each named for its creature: a whole folder of them goes in at once, and a picture with a name already
 // here replaces it. A sync gives each stat block's actor its picture; fights and dragged creatures put it on their tokens.
 export function TokenArtPanel({
@@ -62,18 +79,7 @@ export function TokenArtPanel({
 
   async function addArt(files: File[]) {
     setBusy(true);
-    const now = new Date().toISOString();
-    const add: TokenArt[] = [];
-    const bad: string[] = [];
-    for (const file of files) {
-      const name = tokenName(file.name);
-      try {
-        if (!words(name)) throw new Error('has no name');
-        add.push({ id: uid(), name, image: await readTokenImage(file), updated: now });
-      } catch (e) {
-        bad.push(file.name + ' ' + (e instanceof Error ? e.message : String(e)));
-      }
-    }
+    const { add, bad } = await readTokenFiles(files);
     const replaced = add.filter((a) => arts.some((b) => words(b.name) === words(a.name))).length;
     const room = TOKEN_LIMIT - arts.length;
     if (add.length - replaced > room)

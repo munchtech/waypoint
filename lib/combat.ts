@@ -90,10 +90,11 @@ export function cellCreatures(text: string): { part: string; name?: string }[] {
   });
 }
 // The book's NPC entries name their numbers in a line like "**2024 stat block:** Druid (CR 2), with reed-healing flavour"
-// or "**Stat-lite:** Use Scholar (CR 1) for talk". A flavoured name ("Commoner-clerk") falls back to its base creature.
+// or "**Stat-lite:** Use Scholar (CR 1) for talk". A flavoured name ("Commoner-clerk") falls back to its base creature, and
+// one for a while ("Stilled Person until calmed; Commoner once thawed") is what they are at first.
 export function statLine(body: string, pb?: Bestiary): EncounterCreature[] {
   const m = body.match(
-    /(?:stat block|Stat-lite):?\*\*:?\s*(?:Use\s+)?([A-Z][\p{L}' -]*?)(?:\s+stats)?\s*(?:\(CR ([\d/]+)[^)]*\)|[.,;\n])/u,
+    /(?:[Ss]tat block|Stat-lite):?\*\*:?\s*(?:Use\s+)?([A-Z][\p{L}' -]*?)(?:\s+(?:stats|(?:until|while|once|when|if|with|for)\s[^.,;\n]*))?\s*(?:\(CR ([\d/]+)[^)]*\)|[.,;\n]|$)/u,
   );
   if (!m) return [];
   const found = creatureByName(m[1], pb, m[2] || '');
