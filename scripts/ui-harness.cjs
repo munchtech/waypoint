@@ -859,6 +859,11 @@ function nightTools(s, out = '') {
     text: (sel) =>
       s.run(`(document.querySelector(${js(sel)})?.innerText||'').replace(/\\s+/g,' ').trim()`),
     has: (sel) => s.run(`!!document.querySelector(${js(sel)})`),
+    // What on the Play screen is wider than its place, or '' when nothing is.
+    wide: () =>
+      s.run(
+        "[document.documentElement,...document.querySelectorAll('.play-screen, .play-screen > *')].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>e.className||'the page').join()",
+      ),
     async key(k, mods) {
       await s.key(k, mods);
       await s.settle(60);

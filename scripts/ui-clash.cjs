@@ -39,7 +39,10 @@ run(async (args) => {
     },
   ];
   const s = await openSession({ fixture: save, runScreen: 'play', theme, ...size });
-  const { check, errors, fails, has, key, next, press, shot, text, waitFor } = nightTools(s, out);
+  const { check, errors, fails, has, key, next, press, shot, text, waitFor, wide } = nightTools(
+    s,
+    out,
+  );
   const camp = () => s.state.snapshot.campaigns.find((c) => c.id === start.id),
     world = (flag) => camp().memory.playbook.state[flag],
     asked = [];
@@ -91,6 +94,13 @@ run(async (args) => {
     check('the bar says it may clash later', /^2 may clash later/.test(await text('.stage-clash')));
     check('beside Undo', /Undo/.test(await text('.stage-said')), await text('.stage-bar'));
     await shot('01-bar');
+    for (const width of [850, 900, 1101, 1241]) {
+      await s.resize(width, 760);
+      const over = await wide();
+      check('the bar holds both at ' + width, !over, over);
+      await shot('01-bar-' + width);
+    }
+    await s.resize(1420, 940);
     await press('2 may clash later', '.stage-bar');
     await waitFor('the dialog', () => has('.clash-dialog .clash'));
     await s.settle(120);

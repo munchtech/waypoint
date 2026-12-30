@@ -1430,10 +1430,10 @@ button.cast-person:hover {
 }
 .stage-said {
   display: flex;
-  flex: 1;
+  flex: 1 1 360px;
   align-items: center;
   gap: 10px;
-  min-width: 0;
+  min-width: 230px;
   margin: 0 6px;
   font-weight: 600;
   line-height: 1.35;
@@ -1458,7 +1458,9 @@ button.cast-person:hover {
 .stage-bar .stage-plain[aria-expanded='true'] {
   background: var(--stage-tint);
 }
-.stage-skip {
+.stage-bar .stage-skip {
+  flex-shrink: 1;
+  min-width: 150px;
   max-width: 230px;
 }
 .stage-skip small {
@@ -1469,7 +1471,6 @@ button.cast-person:hover {
 .stage-go {
   display: flex;
   align-items: center;
-  flex-shrink: 0;
   gap: 16px;
   min-width: 250px;
   max-width: 400px;
@@ -1715,6 +1716,28 @@ button.cast-person:hover {
   color: var(--accent);
 }
 
+/* Without room for it beside the buttons, what was just done goes above them, so none of them moves. */
+@media (max-width: 1400px) {
+  .stage-bar:has(.stage-clash, .stage-skip) {
+    flex-wrap: wrap;
+  }
+  .stage-bar:has(.stage-clash, .stage-skip) > .stage-said {
+    order: -1;
+    flex-basis: 100%;
+  }
+  .stage-go {
+    margin-left: auto;
+  }
+}
+@media (max-width: 1240px) {
+  .stage-bar {
+    flex-wrap: wrap;
+  }
+  .stage-said {
+    order: -1;
+    flex-basis: 100%;
+  }
+}
 /* A narrow window stacks the sides under and over the scene. */
 @media (max-width: 1100px) {
   .play-screen {
@@ -1780,7 +1803,11 @@ button.cast-person:hover {
     gap: 10px;
     padding: 10px 12px;
   }
+  .stage-bar .stage-skip {
+    max-width: 170px;
+  }
   .stage-go {
     min-width: 210px;
+    max-width: 300px;
   }
 }

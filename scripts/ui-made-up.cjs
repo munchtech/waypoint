@@ -25,10 +25,8 @@ run(async (args) => {
   }));
 
   const s = await openSession({ fixture: save, runScreen: 'play', theme, ...size });
-  const { check, errors, fails, has, key, menu, next, press, shot, text, waitFor } = nightTools(
-    s,
-    out,
-  );
+  const { check, errors, fails, has, key, menu, next, press, shot, text, waitFor, wide } =
+    nightTools(s, out);
   const title = () => text('.stage-page h2'),
     go = () => text('.stage-go'),
     said = () => text('.stage-said'),
@@ -248,10 +246,10 @@ run(async (args) => {
       [850, 650],
     ]) {
       await s.resize(width, height);
-      const wide = await s.run(
-        "[document.documentElement,...document.querySelectorAll('.play-screen, .play-screen > *')].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>e.className||'the page').join()",
-      );
-      check('the trip keeps to its width at ' + width, !wide, wide);
+      // With something just done to say so, which takes the most room.
+      await press('Something else in the way', '.stage-mid');
+      const over = await wide();
+      check('the trip keeps to its width at ' + width, !over, over);
       await shot('05-trip-' + width);
       await press('Going elsewhere', '.stage-list');
       const inside = await s.run(
