@@ -4,6 +4,7 @@
 import assert from 'node:assert/strict';
 import { campaignProblem, demo, type Campaign, type Event, type Session } from '../lib/campaign';
 import { fightsLeft, recordFight } from '../lib/fought';
+import { sessionStart, setTime, timeName } from '../lib/game-days';
 import { keptFor, keptOf, keptPages } from '../lib/kept-plays';
 import { draftPage, emptyMemory, memoryOf, type Memory } from '../lib/memory';
 import { fightKey } from '../lib/opened-plays';
@@ -504,6 +505,22 @@ test('scenes nobody reached wait for the next session, unless the plan could do 
   );
   const played = closeNight(two, third, [], [shore]);
   assert.deepEqual([from(played, 's1').length, from(played, 's2').length], [0, 2]);
+});
+
+test('the next night goes on from the day the first one ended', () => {
+  const { c, s, next } = campaign(),
+    ended = (c: Campaign, session: Session, played: string[]) =>
+      memoryOf(closeNight(c, session, [], played)).days;
+  // The ferry lands at dusk.
+  const days = ended(c, s, [dock, house])!;
+  assert.equal(timeName(days), 'day 1, evening');
+  assert.equal(campaignProblem(closeNight(c, s, [], [dock, house])), null);
+  assert.equal(sessionStart(days, 's2'), 1);
+  // Not guessed for a night nobody played or a later one, and never over the DM's own.
+  assert.equal(ended(c, s, []), undefined);
+  assert.equal(ended(c, next, [house]), undefined);
+  const set = setTime(c, { day: 4, part: 'night' }, 's1');
+  assert.deepEqual(ended(set, s, [dock]), memoryOf(set).days);
 });
 
 test('a fight goes in the record once, and a card that leads to it stands for both', () => {

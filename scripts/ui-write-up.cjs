@@ -125,6 +125,8 @@ run(async (args) => {
     await s.reopen();
     await doStep(s, ['nav', 'Session desk']);
     await waitFor('the Play screen', () => has('.play-screen'));
+    // Worked out from the scenes: Quill comes on the second evening.
+    const day = await text('.night-day');
     await menu('End the night');
     await next();
     await waitFor('the wrap-up', () => has('.wrap-up'));
@@ -518,6 +520,11 @@ run(async (args) => {
       await text('.night-page .say-box'),
     );
     check('with what they still owe', (await text('.night-page')).includes('Pay the ferryman'));
+    check(
+      'on the day the last one ended',
+      /^Day 2\b.*evening/.test(day) && (await text('.night-day')) === day,
+      day + ' | ' + (await text('.night-day')),
+    );
     await shot('06-next-opening');
     const list = await s.run(
       "[...document.querySelectorAll('.scene-item')].map(e=>e.innerText.replace(/\\s+/g,' ').trim())",

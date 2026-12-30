@@ -1,5 +1,6 @@
 import type { Campaign, Event, Session } from './campaign';
 import { saidTwice } from './fought';
+import { firstDays, withDays } from './game-days';
 import { guestsOf } from './made-up';
 import { memoryOf } from './memory';
 import { isKept, isSceneKept, keepable, keepScene, keptFor } from './kept-plays';
@@ -405,7 +406,8 @@ export function keepLeft(c: Campaign, session: Session, g: LeftOver, on: boolean
 }
 
 // The night is over: what was left is kept, the scenes played are written down, and a scene kept from before that came
-// up tonight has had its turn. So has one of tonight's own, kept when the night was closed too early.
+// up tonight has had its turn. So has one of tonight's own, kept when the night was closed too early. The campaign's day,
+// worked out from the first night's scenes until the DM sets it, is written down too: the next night goes on from it.
 export function closeNight(
   c: Campaign,
   session: Session,
@@ -430,6 +432,12 @@ export function closeNight(
         false,
       );
   next = setNight(next, session.id, { scenes: [...played] });
+  if (played.length && !memoryOf(c).days && c.sessions[0]?.id === session.id) {
+    const wheres = scenePages(session)
+      .filter((p) => played.includes(p.scene))
+      .map((p) => p.where);
+    next = withDays(next, firstDays(session.id, wheres));
+  }
   return {
     ...next,
     sessions: next.sessions.map((s) => (s.id === session.id ? { ...s, done: true } : s)),
