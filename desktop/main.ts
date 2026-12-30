@@ -63,8 +63,34 @@ function flushEdits(win: BrowserWindow) {
     win.webContents.send('waypoint:flush');
   });
 }
+// Opening the save holds up everything in this process, and for long when an older one is upgraded first. So it waits until
+// the window says "Opening your campaigns…". Done any sooner, the helpers Chromium starts beside this process give up on
+// it after 15 seconds, and the window can stay blank.
+let openSave = () => {};
+const saveOpen = new Promise<void>((done) => {
+  openSave = () => {
+    if (!state.store && !state.storeError)
+      try {
+        state.store = new CampaignStore(dataDir);
+      } catch (e) {
+        state.storeError = e instanceof Error ? e.message : 'Campaign migration failed';
+      }
+    done();
+  };
+});
+// Two frames on, what the page shows is on the screen. A window out of sight draws none, and is not waited for.
+const drawn = (win: BrowserWindow) =>
+  Promise.race([
+    win.webContents
+      .executeJavaScript(
+        'new Promise((done)=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(0))))',
+      )
+      .catch(() => {}),
+    sleep(300),
+  ]);
 ipcMain.handle('waypoint:request', async (event, req) => {
   trusted(event);
+  await saveOpen;
   try {
     return await route(req);
   } catch (e) {
@@ -101,11 +127,6 @@ else {
   app.whenReady().then(() => {
     applySavedTheme();
     void startFoundryLink();
-    try {
-      state.store = new CampaignStore(dataDir);
-    } catch (e) {
-      state.storeError = e instanceof Error ? e.message : 'Campaign migration failed';
-    }
     // The speech helper is too large to ship inside the app. The installed app looks in %LOCALAPPDATA%\Waypoint, because
     // an update replaces everything in its install folder.
     const speechRoots = [
@@ -312,11 +333,14 @@ else {
     });
     win.webContents.on('did-finish-load', () => {
       console.log('Waypoint desktop renderer loaded.');
-      if (smoke) void runSmokeTest(win);
-      else {
-        void sleep(10_000).then(slimOldPoints);
-        startBackups();
-      }
+      void drawn(win).then(() => {
+        openSave();
+        if (smoke) void runSmokeTest(win);
+        else {
+          void sleep(10_000).then(slimOldPoints);
+          startBackups();
+        }
+      });
     });
     win.loadFile(path.join(__dirname, 'renderer', 'index.html'));
     startUpdates();

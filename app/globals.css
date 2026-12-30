@@ -7152,6 +7152,16 @@ input:focus {
   text-align: center;
   overflow-wrap: anywhere;
 }
+/* Said only when it isn't over at once. */
+.app-opening > small {
+  font-size: 13px;
+  animation: app-opening-long 0.4s 3s both;
+}
+@keyframes app-opening-long {
+  from {
+    opacity: 0;
+  }
+}
 .open-recovery {
   width: min(660px, calc(100vw - 40px));
   margin: 12px 0 40px;

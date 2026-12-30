@@ -66,6 +66,7 @@ const steps = [
   ui('maps', 'ui-maps.cjs', ['--out', path.join(logs, 'maps')]),
   ui('homebrew', 'ui-homebrew.cjs', ['--out', path.join(logs, 'homebrew')]),
   ui('restore points', 'ui-restore.cjs'),
+  node('slow to open', ['scripts/ui-slow-open.mjs'], { electron: true }),
   ui('automatic backup', 'ui-backup.cjs', ['--out', path.join(logs, 'backup')]),
   ui('are we ready', 'ui-ready.cjs', ['--out', path.join(logs, 'ready')]),
   ui('night written up', 'ui-write-up.cjs', ['--out', path.join(logs, 'write-up')]),

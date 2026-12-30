@@ -168,6 +168,7 @@ function HomeScreen() {
         <p role="status" aria-live="polite">
           {error || 'Opening your campaigns…'}
         </p>
+        {!error && <small>The first time after an update can take a minute or two.</small>}
         {loadFailed && (
           <OpenRecovery
             onOpen={(data, note) => {
