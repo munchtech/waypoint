@@ -1,11 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Campaign } from '../lib/campaign';
 import { findConflicts, type Conflict } from '../lib/conflicts';
-import { sceneVisits } from '../lib/scene-now';
+import { scenesBeen } from '../lib/scene-now';
 
-// The scenes of a session the table has been in, on this computer.
-const visited = (sessionId: string): ReadonlySet<string> =>
-  new Set(sceneVisits(sessionId).map((v) => v.scene));
+const visited =
+  (c: Campaign) =>
+  (sessionId: string): ReadonlySet<string> => {
+    const session = c.sessions.find((s) => s.id === sessionId);
+    return session ? scenesBeen(session) : new Set();
+  };
 
 // Looks the campaign over a moment after anything is added to it, by whatever way it came in, and keeps apart what that
 // brought up (lib/conflicts). The first look at a campaign says nothing: what stood there before is for Prep to show.
@@ -20,7 +23,7 @@ export function useConflicts(campaign: Campaign, ready: boolean) {
     if (!ready) return;
     const timer = setTimeout(() => {
       const { id } = campaign,
-        found = findConflicts(campaign, visited),
+        found = findConflicts(campaign, visited(campaign)),
         last = before.current,
         added = found
           .filter((x) => last.of === id && x.at.some((a) => !last.at.get(x.id)?.has(a)))

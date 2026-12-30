@@ -103,6 +103,39 @@ export function nightLines(c: Campaign, session: Session, visits: readonly Visit
 export const tellIt = (c: Campaign, sessionId: string, id: string, on: boolean) =>
   setNight(c, sessionId, { tell: { ...nightOf(c, sessionId).tell, [id]: on } });
 
+const MINUTE = 60000;
+// Where the table has been from the start of the night. A scene it passed before Waypoint kept count has no time of its
+// own: it starts with the first card recorded in it, after the scene before.
+export function wholeNight(
+  c: Campaign,
+  session: Session,
+  scenes: readonly string[],
+  now: string,
+  visits: readonly Visit[],
+  clock = Date.now(),
+): Visit[] {
+  const states = sceneStates(scenes, now, visits),
+    been = new Set(visits.map((v) => v.scene)),
+    passed = now
+      ? scenes.filter((s) => !been.has(s) && ['now', 'played'].includes(states.get(s) || ''))
+      : [],
+    sceneOf = new Map(session.branches.map((p) => [p.id, p.scene])),
+    lines = c.events
+      .filter((e) => e.sessionId === session.id)
+      .map((e) => ({ at: Date.parse(e.date) || clock, scene: sceneOf.get(e.branchId || '') })),
+    first = (of: typeof lines) => Math.min(...of.map((l) => l.at)),
+    until = visits.length ? visits[0].at : Infinity;
+  let at = Math.min(until, first(lines), clock) - (passed.length + 1) * MINUTE;
+  return [
+    ...passed.map((scene, i) => {
+      const own = first(lines.filter((l) => l.scene === scene));
+      at = Math.max(at + MINUTE, own < Infinity ? own - 1 : 0);
+      at = Math.min(at, until - (passed.length - i) * MINUTE);
+      return { scene, at };
+    }),
+    ...visits,
+  ];
+}
 // The scenes the table played, by where it has been, in the order it got to them.
 export function scenesPlayed(
   scenes: readonly string[],
@@ -297,9 +330,10 @@ export function dateIn(
   scene: string,
   now = Date.now(),
 ): string {
-  const last = nightLines(c, session, visits).findLast((l) => l.scene === scene),
+  const inScene = (at: number) =>
+      (visits.findLast((v) => v.at <= at) || visits[0])?.scene === scene,
+    last = nightLines(c, session, visits).findLast((l) => l.scene === scene && inScene(l.at + 1)),
     visit = visits.findLast((v) => v.scene === scene),
-    inScene = (at: number) => (visits.findLast((v) => v.at <= at) || visits[0])?.scene === scene,
     at = [last && last.at + 1, visit && visit.at + 1].find((t) => t && inScene(t));
   return new Date(at || now).toISOString();
 }

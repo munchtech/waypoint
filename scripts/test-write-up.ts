@@ -28,6 +28,7 @@ import {
   taleContext,
   tellIt,
   toPlayers,
+  wholeNight,
   writeRecap,
 } from '../lib/write-up';
 
@@ -221,6 +222,51 @@ test('the scenes played are the ones the table stayed in', () => {
   const been = scenesPlayed([dock, house, bridge, shore], house, visits);
   assert.deepEqual(been, [dock, house]);
   assert.deepEqual(scenesPlayed([dock], '', []), []);
+});
+
+test('a scene passed before Waypoint kept count is one they played', () => {
+  const scenes = [dock, house, bridge, shore],
+    { c, s } = campaign({}, [
+      line('card', 10, 'They help unload.', { branchId: 'help' }),
+      line('typed', 30, 'Kessa counts the crates.'),
+    ]),
+    // All that is known is where they stopped.
+    been = wholeNight(c, s, scenes, house, []);
+  assert.deepEqual(scenesPlayed(scenes, house, been), [dock, house]);
+  assert.deepEqual(
+    nightLines(c, s, been).map((l) => [l.id, l.scene]),
+    [
+      ['card', dock],
+      ['typed', house],
+    ],
+  );
+  assert.deepEqual(
+    leftOver(c, s, [], [dock, house]).scenes.map((g) => [g.scene, g.keep]),
+    [[shore, true]],
+  );
+  // A line added to either goes at the end of it.
+  for (const [scene, after] of [
+    [dock, 'card'],
+    [house, 'typed'],
+  ]) {
+    const more = [...c.events, line('added', 0, 'And so.', { date: dateIn(c, s, been, scene) })],
+      own = nightLines({ ...c, events: more }, s, been).filter((l) => l.scene === scene);
+    assert.deepEqual(
+      own.map((l) => l.id),
+      [after, 'added'],
+    );
+  }
+  // Opened in the middle of the game: what came before it, then what it saw.
+  const later = wholeNight(c, s, scenes, shore, [visit(house, 20), visit(shore, 90)]);
+  assert.deepEqual(
+    later.map((v) => v.scene),
+    [dock, house, shore],
+  );
+  assert(later[0].at < Date.parse(at(10)) && later[1].at === start + 20 * 60000);
+  assert.deepEqual(scenesPlayed(scenes, shore, later), [dock, house, shore]);
+  // Counted from the start, or not begun, it is as it was.
+  assert.deepEqual(wholeNight(c, s, scenes, house, visits), visits);
+  assert.deepEqual(wholeNight(c, s, scenes, '', []), []);
 });
 
 test('what the party did is said to the players as “you”', () => {

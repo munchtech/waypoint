@@ -583,6 +583,32 @@ run(async (args) => {
     check('and Undo takes it back', /You row out with the tide/i.test(await recap()));
     check('it is never sent by itself', !/tide/.test(s.state.siteHtml));
 
+    // A night begun before Waypoint kept count of scenes: those before where they stopped were played too.
+    const [, stopped, unseen] = [...new Set(second.branches.map((b) => b.scene))]
+      .filter((x) => /^Scene \d/.test(x))
+      .sort();
+    await s.run(
+      `localStorage.removeItem('waypoint-scene-visits:${second.id}');localStorage.setItem('waypoint-scene:${second.id}',${JSON.stringify(stopped)})`,
+    );
+    await s.reopen();
+    await doStep(s, ['nav', 'Session desk']);
+    await waitFor('the Play screen once more', () => has('.play-screen'));
+    await menu('End the night');
+    await next();
+    await waitFor('the wrap-up once more', () => has('.wrap-up'));
+    check(
+      'scenes passed before Waypoint kept count are played',
+      /^2 scenes played/.test(await text('.wrap-head > p')),
+      await text('.wrap-head > p'),
+    );
+    check(
+      'and the next one waits for next session',
+      await s.run(
+        `[...document.querySelectorAll('.keep-later label')].some(l=>l.innerText.replace(/’/g,"'").includes(${JSON.stringify(unseen.replace(/^Scene \d+: /, '').replace(/’/g, "'"))})&&l.querySelector('input').checked)`,
+      ),
+      await text('.keep-later'),
+    );
+
     check('no console errors', !errors.length, errors.join(' | '));
   } finally {
     s.close();

@@ -24,6 +24,7 @@ import {
   sceneTitle,
   setNight,
   taleContext,
+  wholeNight,
   writeRecap,
 } from '../lib/write-up';
 import NightRecord from './night-record';
@@ -266,12 +267,19 @@ export default function WrapUp() {
     { pages, cards } = useNight(campaign, session),
     opened = useOpenedPlays(session.id),
     [sending, setSending] = useState(false);
-  const visits = sceneVisits(session.id),
+  const now = savedScene(session.id),
+    visits = wholeNight(
+      campaign,
+      session,
+      pages.filter((p) => !p.trip && !p.kept).map((p) => p.scene),
+      now,
+      sceneVisits(session.id),
+    ),
     // Where the table has been is kept on this computer; a night closed before has it written down.
     played = visits.length
       ? scenesPlayed(
           pages.map((p) => p.scene),
-          savedScene(session.id),
+          now,
           visits,
         )
       : nightOf(campaign, session.id).scenes || [],

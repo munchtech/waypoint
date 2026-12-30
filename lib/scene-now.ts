@@ -138,6 +138,15 @@ export function sceneStates(
     ]),
   );
 }
+// The scenes of a session the table has been in, on this computer, with those it passed before Waypoint kept count.
+export function scenesBeen(session: Session): ReadonlySet<string> {
+  const visits = sceneVisits(session.id),
+    states = sceneStates(sessionScenes(session), savedScene(session.id), visits);
+  return new Set([
+    ...visits.map((v) => v.scene),
+    ...[...states].filter(([, state]) => state === 'now' || state === 'played').map(([s]) => s),
+  ]);
+}
 // The scene a guide heading belongs to: "Scene 3: The port (optional)" is the heading of the plays' "Scene 3: The port".
 export const sceneTitled = (scenes: readonly string[], title: string) =>
   title ? scenes.find((s) => title === s || title.startsWith(s + ' (')) || '' : '';
