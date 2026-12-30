@@ -17,6 +17,7 @@ import { trackerName, trackerStatus } from '../lib/trackers';
 import { count } from '../lib/plural';
 import { ViewLoading } from './desk-shared';
 import { useDeskContext } from './use-desk';
+const ClashDialog = lazy(() => import('./clash-dialog'));
 const RecapReview = lazy(() => import('../components/recap-review'));
 const AISettings = lazy(() => import('../components/ai-settings'));
 const RestorePoints = lazy(() => import('../components/restore-points'));
@@ -247,6 +248,11 @@ export function DialogBody() {
             }
           }}
         />
+      )}
+      {modal === 'clash' && (
+        <Suspense fallback={<ViewLoading />}>
+          <ClashDialog />
+        </Suspense>
       )}
       {modal === 'recap' && (
         <Suspense fallback={<ViewLoading />}>

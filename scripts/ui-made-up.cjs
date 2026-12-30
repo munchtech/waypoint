@@ -200,7 +200,7 @@ run(async (args) => {
       look() !== was && pageOf(who.id).title === second,
     );
     await s.run("document.querySelector('.person-page input').focus()");
-    await s.setValue('.person-page input', 'The barkeep');
+    await s.setValue('.person-page input', 'the barkeep');
     s.win.webContents.sendInputEvent({ type: 'char', keyCode: '\u000d' });
     await s.settle(80);
     check(

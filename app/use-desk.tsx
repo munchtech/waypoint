@@ -55,6 +55,7 @@ import { Campaign, Session, Branch, Card, Event, Style, uid } from '../lib/campa
 import { scrollToId, type View, type Visit, type Packet } from './desk-shared';
 import { deskPlace, justJumped, placeOf, scrollToPlace } from '../lib/scroll-place';
 import { useCampaignStore } from './use-campaign-store';
+import { useConflicts } from './use-conflicts';
 import { usePlayPlace, useRunScreen } from './use-play';
 import { useGameClock } from './use-game-clock';
 
@@ -140,6 +141,18 @@ export function useDesk() {
     addCopies,
   } = useCampaignStore(setError);
   const [modal, setModal] = useState('');
+  // What was just added that may clash with something later. Its dialog shows that, or everything that stands (from Prep).
+  const clashes = useConflicts(campaign, ready),
+    { seen } = clashes,
+    [clashAll, setClashAll] = useState(false);
+  function openClashes(all = false) {
+    setClashAll(all);
+    setModal('clash');
+  }
+  // What was new has been looked at once the dialog closes.
+  useEffect(() => {
+    if (modal === 'clash') return seen;
+  }, [modal, seen]);
   // Which tab the Ask dialog opens on: a question, or Make changes (the setup checklist opens it there).
   const [askMode, setAskMode] = useState<'ask' | 'assist'>('ask');
   // '' while the DM is elsewhere in Waypoint, 'open' with the Play screen up only to look at, and 'live' once the game
@@ -1087,6 +1100,9 @@ export function useDesk() {
     addCopies,
     modal,
     setModal,
+    clashes,
+    clashAll,
+    openClashes,
     askMode,
     setAskMode,
     live,

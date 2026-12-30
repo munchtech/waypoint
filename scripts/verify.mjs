@@ -71,6 +71,7 @@ const steps = [
   ui('foundry live', 'ui-foundry-live.cjs', ['--out', path.join(logs, 'foundry-live')], long),
   ui('play screen', 'ui-play.cjs', ['--out', path.join(logs, 'play')], long),
   ui('made up', 'ui-made-up.cjs', ['--out', path.join(logs, 'made-up')]),
+  ui('may clash', 'ui-clash.cjs', ['--out', path.join(logs, 'clash')]),
   ui(
     'foresight',
     'ui-foresight.cjs',

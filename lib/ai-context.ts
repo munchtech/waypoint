@@ -28,8 +28,10 @@ const budgets: Record<string, Budget> = {
   // Asked for in the middle of a game: the scene the table is in says more than the rest of the plan would.
   trip: { events: 25, recent: 12, cards: 0, sessions: 3, pages: 14 },
   person: { events: 15, recent: 8, cards: 0, sessions: 2, pages: 12 },
+  // What is still to be played goes along by itself (lib/conflicts).
+  clash: { events: 60, recent: 30, cards: 0, sessions: 0, pages: 20 },
 };
-const atTable = new Set(['trip', 'person']);
+const atTable = new Set(['trip', 'person', 'clash']);
 const fallback = budgets.prepare;
 
 // The latest `recent` items, then the best matches for the query among the rest, kept in their original order.
@@ -40,6 +42,7 @@ function pick<T>(
   total: number,
   recent: number,
 ) {
+  if (!total) return [];
   if (items.length <= total) return items;
   const latest = new Set(items.slice(-recent)),
     score = relevanceTo(query);

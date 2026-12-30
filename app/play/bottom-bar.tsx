@@ -1,4 +1,11 @@
-import { ArrowRight, BookOpen, CheckCircle2, CornerUpLeft, Undo2 } from 'lucide-react';
+import {
+  ArrowRight,
+  BookOpen,
+  CheckCircle2,
+  CornerUpLeft,
+  TriangleAlert,
+  Undo2,
+} from 'lucide-react';
 import type { ReactNode } from 'react';
 import BookText from '../../components/book-text';
 import { genericBack } from '../../components/notes-bar';
@@ -39,7 +46,8 @@ export default function BottomBar({
   onGo: (press: { timeStamp: number }) => void;
   children: ReactNode;
 }) {
-  const { notice, undo, undoLast, setNoticeHeld } = useDeskContext();
+  const { notice, undo, undoLast, setNoticeHeld, clashes, openClashes } = useDeskContext(),
+    clash = clashes.fresh.length;
   return (
     <footer className={'stage-bar' + (ahead ? ' ahead' : '')}>
       {back ? (
@@ -88,6 +96,12 @@ export default function BottomBar({
         </div>
       ) : (
         <p>{children}</p>
+      )}
+      {clash > 0 && (
+        <button type="button" className="stage-plain stage-clash" onClick={() => openClashes()}>
+          <TriangleAlert size={18} aria-hidden="true" />
+          {clash > 1 ? clash + ' may clash later' : 'May clash later'}
+        </button>
       )}
       {skip && (
         <button type="button" className="stage-plain stage-skip" onClick={onSkip}>

@@ -9,6 +9,7 @@ import WorldSketch from './world-sketch';
 import DocImport from './doc-import';
 import { plainPreview } from '../lib/plain-text';
 import { bookOrder } from '../lib/book-order';
+import { likeNames } from '../lib/conflicts';
 import { bargainDue, daysOf, settleBargain, whenDue } from '../lib/game-days';
 import DayLine from './day-line';
 import { pageName } from '../lib/page-name';
@@ -28,6 +29,7 @@ import {
   Send,
   Dices,
   FileUp,
+  TriangleAlert,
 } from 'lucide-react';
 import { pageDraft, type WikiDraft } from '../lib/player-site';
 import type { Campaign } from '../lib/campaign';
@@ -141,6 +143,11 @@ export default function CampaignMemory({
         (!shownKind || p.kind === shownKind) &&
         (p.title + p.aliases + p.body + p.kind).toLowerCase().includes(query.trim().toLowerCase()),
     );
+  // Another page of this name, or for a new page somebody whose name is close to it.
+  const alike = draft && likeNames(campaign, draft),
+    [twin] = alike?.same || [],
+    [close] = alike && !m.pages.some((p) => p.id === draft.id) ? alike.near : [],
+    like = twin ? { ...twin, same: true } : close && { ...close, same: false };
   const source = m.notes.find((n) => n.id === selected);
   const bargains = (m.bargains || []).filter((b) => b.status === 'Open');
   const openMarkers = (m.markers || [])
@@ -656,6 +663,30 @@ export default function CampaignMemory({
                     onChange={(e) => setDraft({ ...draft, title: e.target.value })}
                   />
                 </label>
+                {like && (
+                  <p className="wiki-like" role="status">
+                    <TriangleAlert size={15} aria-hidden="true" />
+                    <span>
+                      {like.same
+                        ? like.page
+                          ? 'There’s already a page called '
+                          : 'There’s already somebody in the party called '
+                        : draft.title.trim() + ' is easy to mix up with '}
+                      {like.page ? (
+                        <button
+                          type="button"
+                          className="text-button"
+                          onClick={() => openPage(like.page!)}
+                        >
+                          {like.name}
+                        </button>
+                      ) : (
+                        like.name
+                      )}
+                      .
+                    </span>
+                  </p>
+                )}
                 <div className="two-cols">
                   <label>
                     Kind

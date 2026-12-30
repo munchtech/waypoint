@@ -1444,6 +1444,12 @@ button.cast-person:hover {
 .stage-said > .stage-plain {
   min-height: 44px;
 }
+/* Something just added may clash with a later session: it stays here until it is looked at. */
+.stage-clash {
+  flex-shrink: 0;
+  border-color: var(--accent);
+  color: var(--accent);
+}
 .stage-bar .stage-plain {
   flex-shrink: 0;
   background: var(--paper);

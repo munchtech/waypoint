@@ -27,6 +27,7 @@ import {
   SunMoon,
   RefreshCw,
   Dices,
+  TriangleAlert,
   Undo2,
 } from 'lucide-react';
 import { useDesk, DeskContext } from './use-desk';
@@ -103,6 +104,8 @@ function HomeScreen() {
     update,
     modal,
     setModal,
+    clashes,
+    openClashes,
     live,
     playing,
     runScreen,
@@ -134,6 +137,8 @@ function HomeScreen() {
     memory,
     reviewCount,
   } = desk;
+  // The first of what was just added that may clash later. On the Play screen the bar at the bottom has it.
+  const clash = playing || modal === 'clash' ? undefined : clashes.fresh[0];
   // Names that open a stat block: the playbook's and the homebrew copies'.
   const statblocks = memory.playbook?.statblocks,
     homebrew = memory.homebrew;
@@ -613,22 +618,51 @@ function HomeScreen() {
           <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
             {saveAnnouncement}
           </div>
-          {/* The Play screen says it in its own bar. */}
-          {notice && (!playing || modal) && (
+          <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+            {clash && 'May clash later: ' + clash.title + '.'}
+          </div>
+          {/* The Play screen says it in its own bar. What may clash later stays until it is looked at or closed. */}
+          {(notice || clash) && (!playing || modal) && (
             <div
-              className="toast"
-              aria-hidden={undo ? undefined : true}
+              className={'toast' + (notice ? '' : ' clash-note')}
+              aria-hidden={undo || clash ? undefined : true}
               onPointerEnter={() => setNoticeHeld(true)}
               onPointerLeave={() => setNoticeHeld(false)}
               onFocus={() => setNoticeHeld(true)}
               onBlur={() => setNoticeHeld(false)}
             >
-              <CheckCircle2 size={17} aria-hidden="true" />
-              <span aria-hidden="true">{notice}</span>
+              {notice ? (
+                <CheckCircle2 size={17} aria-hidden="true" />
+              ) : (
+                <TriangleAlert size={17} aria-hidden="true" />
+              )}
+              <span aria-hidden="true">{notice || clash!.title}</span>
               {undo && (
                 <button type="button" className="toast-undo" onClick={undoLast}>
                   <Undo2 size={14} />
                   Undo
+                </button>
+              )}
+              {clash && (
+                <button
+                  type="button"
+                  className="toast-undo toast-clash"
+                  onClick={() => openClashes()}
+                >
+                  {notice && <TriangleAlert size={14} aria-hidden="true" />}
+                  {clashes.fresh.length > 1
+                    ? clashes.fresh.length + ' may clash later'
+                    : 'May clash later'}
+                </button>
+              )}
+              {clash && !notice && (
+                <button
+                  type="button"
+                  className="toast-close"
+                  aria-label="Not now"
+                  onClick={clashes.seen}
+                >
+                  <X size={15} />
                 </button>
               )}
             </div>

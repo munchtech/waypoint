@@ -9,6 +9,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 export const unitSuites = [
   ['memory tests', '.sites-runtime/memory-tests/test-memory.mjs'],
   ['game night tests', '.sites-runtime/night-tests/test-night.mjs'],
+  ['clash tests', '.sites-runtime/clash-tests/test-clash.mjs'],
   ['rules tests', '.sites-runtime/rules-tests/test-rules.mjs'],
   ['claude engine tests', 'scripts/test-cloud-engine.mjs'],
   ['book text tests', '.sites-runtime/book-tests/test-book-text.mjs'],

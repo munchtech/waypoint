@@ -319,6 +319,10 @@ export const detourSchema = z
 export const guestSchema = z
   .array(z.object({ id: text(120), sessionId: text(120), scene: text(300), date: text(40) }))
   .max(400);
+// What the DM has said is fine as it is, and what it touched when they did (lib/conflicts).
+export const fineSchema = z
+  .array(z.object({ id: text(400), at: z.array(text(400)).max(200) }))
+  .max(400);
 export type Cond = z.infer<typeof condSchema>;
 export type Effect = z.infer<typeof effectSchema>;
 export type StandingStep = z.infer<typeof standingStepSchema>;

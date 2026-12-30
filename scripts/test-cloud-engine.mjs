@@ -12,6 +12,7 @@ import {
   parseAnswer,
   parseChanges,
   parseMaterial,
+  parseNotes,
   parseSmall,
   readMessage,
   savedSettings,
@@ -116,6 +117,36 @@ assert.equal(parseSmall(JSON.stringify(person), 'person').name, 'Ada Vole');
 assert.equal(parseSmall(JSON.stringify(person), 'person').heard.length, 1500);
 for (const bad of ['', 'no', '{}', JSON.stringify({ ...person, voice: 3 })])
   assert.throws(() => parseSmall(bad, 'person'), /Nothing was changed/);
+
+// What may clash later: a few notes, or none, with more thought than the quick ones.
+{
+  const { params: p } = buildRequest('claude-opus-5-6', {
+    ...request,
+    mode: 'clash',
+    kind: undefined,
+  });
+  assert.equal(p.output_config.effort, 'medium');
+  assert.equal(p.max_tokens, 16000);
+  assert.deepEqual(p.output_config.format.schema.required, ['notes']);
+  for (const part of p.output_config.format.schema.properties.notes.items.required)
+    assert.match(p.system[0].text, new RegExp('^' + part + ': ', 'm'), part);
+}
+const note = (title, detail) => ({ title, detail });
+assert.deepEqual(parseNotes('{"notes":[]}'), { notes: [] });
+assert.deepEqual(
+  parseNotes(JSON.stringify({ notes: [note(' A way ', ' Do this. '), note('Empty', ' ')] })),
+  { notes: [note('A way', 'Do this.')] },
+);
+assert.equal(
+  parseNotes(JSON.stringify({ notes: Array(9).fill(note('x', 'y'.repeat(2000))) })).notes.length,
+  5,
+);
+assert.equal(
+  parseNotes(JSON.stringify({ notes: [note('x', 'y'.repeat(2000))] })).notes[0].detail.length,
+  900,
+);
+for (const bad of ['', 'no', '{}', '{"notes":[{"title":"x"}]}'])
+  assert.throws(() => parseNotes(bad), /Nothing was changed/);
 
 // Reading a reply: text blocks only, and a refusal or a cut-off reply is an error before any content is used.
 const sample = {

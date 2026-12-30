@@ -72,7 +72,7 @@ export function makePerson(
     heard = rumours(session);
   return {
     name: nameFor(c, random),
-    who: capital(cleaned(who)),
+    who: roleOf(who),
     look: pick(looks, random),
     voice: pick(voices, random),
     manner: pick(manners, random),
@@ -147,6 +147,8 @@ const cleaned = (text: string, max = 160) =>
     .trim()
     .slice(0, max);
 const capital = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+// Who the DM says they are, as their page has it.
+export const roleOf = (who: string) => capital(cleaned(who));
 const labels: [keyof Made, string][] = [
   ['who', 'Role'],
   ['look', 'Look'],

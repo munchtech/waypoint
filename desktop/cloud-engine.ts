@@ -6,6 +6,8 @@ import {
   answerSchema,
   assistPacket,
   assistSchema,
+  clashPacket,
+  clashSchema,
   input,
   type Attachment,
   instructionsFor,
@@ -216,6 +218,25 @@ export function parseSmall(raw: string, mode: keyof typeof small) {
   );
 }
 
+// What may clash later, or ways round it: a few short notes, and none is a good answer too.
+export function parseNotes(raw: string) {
+  let value;
+  try {
+    value = JSON.parse(raw.trim());
+  } catch {
+    value = null;
+  }
+  const parsed = clashPacket.safeParse(value);
+  if (!parsed.success)
+    throw new Error('Claude did not return something readable. Nothing was changed. Try again.');
+  return {
+    notes: parsed.data.notes
+      .map((n) => ({ title: n.title.trim().slice(0, 160), detail: n.detail.trim().slice(0, 900) }))
+      .filter((n) => n.detail)
+      .slice(0, 5),
+  };
+}
+
 // The attachment as Claude reads it: notes as a text document, a PDF as a document, a photo as an image.
 function attachmentBlock(a: Attachment) {
   if (a.mediaType === 'text/plain')
@@ -256,7 +277,9 @@ function formatFor(mode: string) {
           ? answerSchema
           : mode === 'assist'
             ? assistSchema
-            : schema;
+            : mode === 'clash'
+              ? clashSchema
+              : schema;
 }
 
 // The whole request for one generation. The instructions are the stable part, so they carry the cache marker;
@@ -264,8 +287,9 @@ function formatFor(mode: string) {
 export function buildRequest(model: ModelId, request: unknown) {
   const data = input.parse(request);
   const format = formatFor(data.mode);
-  // The DM is waiting for these, and they are short.
-  const short = data.mode === 'ask' || !!smallOf(data.mode);
+  // The DM is waiting for these, and they are short. What may clash later takes more thought than the rest.
+  const quick = data.mode === 'ask' || !!smallOf(data.mode),
+    short = quick || data.mode === 'clash';
   // An attachment goes before the request as its own block; the text block names it but does not repeat it.
   const { attachment, ...rest } = data;
   const task =
@@ -293,7 +317,7 @@ export function buildRequest(model: ModelId, request: unknown) {
         },
       ],
       output_config: {
-        effort: short ? ('low' as const) : ('medium' as const),
+        effort: quick ? ('low' as const) : ('medium' as const),
         format: { type: 'json_schema' as const, schema: format },
       },
     },
@@ -435,9 +459,11 @@ export async function generateCloud(
       ? parseAnswer(text, data.context.wiki)
       : data.mode === 'assist'
         ? parseChanges(text)
-        : data.mode === 'trip' || data.mode === 'person'
-          ? parseSmall(text, data.mode)
-          : parseMaterial(text, data.mode);
+        : data.mode === 'clash'
+          ? parseNotes(text)
+          : data.mode === 'trip' || data.mode === 'person'
+            ? parseSmall(text, data.mode)
+            : parseMaterial(text, data.mode);
   } catch (error) {
     throw new Error(explain(error));
   }

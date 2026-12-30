@@ -1338,6 +1338,151 @@ input[type='range']:focus-visible {
 .toast-undo:hover {
   background: light-dark(#e9f3e0, #26321f);
 }
+/* What may clash later stays until it is looked at or closed (app/clash-dialog). */
+.toast.clash-note,
+.toast-clash {
+  border-color: light-dark(#d9bd7c, #6b5b34);
+  background: light-dark(#fbf5e6, #1f1d16);
+  color: light-dark(#7a5a1c, #e3c583);
+}
+.toast-clash {
+  border-color: currentColor;
+}
+.toast-clash:hover {
+  background: light-dark(#f4e8cb, #2f2a1b);
+}
+.toast-close {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  margin: -6px -14px -6px 0;
+  border-radius: 7px;
+  color: inherit;
+}
+.toast-close:hover {
+  background: light-dark(#f4e8cb, #2f2a1b);
+}
+.wiki-like {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: -6px 0 14px;
+  color: light-dark(#7a5a1c, #e3c583);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.wiki-like > svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+.wiki-like .text-button {
+  font-size: inherit;
+}
+.clash-dialog :is(.button, .text-button) {
+  font-size: 14px;
+}
+.clash {
+  margin: 16px 0;
+  padding: 16px 18px;
+  border: 1px solid light-dark(#e2cf9f, #50472e);
+  border-radius: 12px;
+  background: light-dark(#fdf9ee, #1c1f22);
+}
+.clash h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  line-height: 1.35;
+}
+.clash ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.clash small {
+  color: var(--muted);
+  font-size: 13px;
+}
+.clash-why,
+.clash-say,
+.clash-changes,
+.clash-ahead,
+.clash-places {
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+.clash-why li + li {
+  margin-top: 4px;
+}
+.clash .clash-places,
+.clash .clash-changes,
+.clash-say,
+.clash-ahead {
+  margin: 10px 0 0;
+}
+.clash-places li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+}
+.clash-places li + li {
+  margin-top: 6px;
+}
+.clash-scene {
+  flex-basis: 100%;
+  max-height: 300px;
+  margin: 6px 0 8px;
+  padding: 4px 14px;
+  overflow-y: auto;
+  border-left: 3px solid var(--line);
+  scrollbar-width: thin;
+}
+.clash-changes svg {
+  display: inline;
+  vertical-align: -1px;
+}
+.clash-ahead summary {
+  cursor: pointer;
+}
+.clash-ahead ul {
+  margin-top: 6px;
+}
+.clash-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 14px;
+}
+.clash-actions label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+.clash-actions select {
+  width: auto;
+  max-width: 300px;
+}
+.clash-fine {
+  margin-left: auto;
+}
+.clash-dialog ul.clash-notes {
+  display: grid;
+  gap: 12px;
+  margin: 14px 0 0;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: light-dark(#f2f5ec, #141c23);
+  list-style: none;
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+.clash-notes p {
+  margin: 2px 0 4px;
+}
 .left-open {
   display: flex;
   flex-wrap: wrap;

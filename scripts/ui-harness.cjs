@@ -599,6 +599,23 @@ const tourStates = [
     ],
     close: true,
   },
+  // A line that troubles a session to come, and the dialog that says so. The demo has no session to come.
+  {
+    name: 'play-clash',
+    steps: [
+      ['js', "document.querySelector('.find-box input').focus();'ok'"],
+      ['type', '.find-box input', 'They kill Mother Sallow'],
+      ['wait', 600],
+      [
+        'js',
+        "(()=>{const l=[...document.querySelectorAll('.find-hits li')].find(l=>/Write it down/.test(l.innerText));if(!l)return 'MISSING:Write it down';l.click();return 'ok'})()",
+      ],
+      ['wait', 1300],
+      ['js', "document.querySelector('.stage-clash')?.click();'ok'"],
+      ['wait', 400],
+    ],
+    close: true,
+  },
   {
     name: 'play-next',
     steps: [

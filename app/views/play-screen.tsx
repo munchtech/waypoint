@@ -56,6 +56,7 @@ import {
   personFromClaude,
   personOn,
   personPrompt,
+  roleOf,
   rumours,
   type Made,
 } from '../../lib/made-up';
@@ -588,7 +589,7 @@ export default function PlayScreen() {
                 changeThem(person.id, again(campaign, session, personOn(person), part))
               }
               onClaude={desk.ai ? () => void claudePerson(person.id, personOn(person)) : undefined}
-              onWho={(who) => changeThem(person.id, { ...personOn(person), who })}
+              onWho={(who) => changeThem(person.id, { ...personOn(person), who: roleOf(who) })}
               onWiki={() => desk.showReference(person.id)}
               onDrop={() => sendAway(person.id)}
               onClose={close}
