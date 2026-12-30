@@ -414,6 +414,16 @@ test('a scene that is gone, and what was in it', () => {
     x.title,
     /^Session 1 no longer has the scene “.+”, which had the map The dock and Nessa Tidewell$/,
   );
+  // The map may be under the new name already, as an update that renames a scene leaves it. Then only the rest hangs.
+  const foundry = memoryOf(c).foundry!,
+    brought = having(c, {
+      foundry: {
+        ...foundry,
+        sceneMaps: { ...foundry.sceneMaps, [sceneMapKey(s1.id, renamed)]: 'm' },
+      },
+    });
+  assert.match(titles(findConflicts(brought)).join(), /”, which had Nessa Tidewell$/);
+  assert.deepEqual(titles(findConflicts(having(brought, { guests: [] }))), []);
   // It is that session's own business, and no other's.
   assert.deepEqual(
     [s1, s3].map((s) => isAbout(x, s.id)),

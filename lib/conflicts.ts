@@ -534,9 +534,10 @@ function doubled(s: Session) {
 }
 function loose(c: Campaign) {
   const m = memoryOf(c),
+    maps = m.foundry?.sceneMaps || {},
     found: Conflict[] = [],
     lost = new Map<string, { session: Session; scene: string; what: string[] }>(),
-    drop = (sessionId: string, scene: string, what: string) => {
+    drop = (sessionId: string, scene: string, what: string, map = '') => {
       const session = c.sessions.find((s) => s.id === sessionId && !s.done);
       if (
         !session ||
@@ -544,6 +545,8 @@ function loose(c: Campaign) {
         m.detours?.some((d) => d.sessionId === sessionId && d.title === scene)
       )
         return;
+      // An update that renames a scene brings its map along, and then nothing is left hanging.
+      if (map && maps[sceneMapKey(sessionId, likeliestScene(session, scene))] === map) return;
       const key = sessionId + ':' + scene;
       lost.set(key, { session, scene, what: [...(lost.get(key)?.what || []), what] });
     };
@@ -561,10 +564,10 @@ function loose(c: Campaign) {
         plan: s.id,
       });
   }
-  for (const [key, map] of Object.entries(m.foundry?.sceneMaps || {})) {
+  for (const [key, map] of Object.entries(maps)) {
     const at = key.indexOf(':'),
       title = m.maps?.find((x) => x.id === map)?.title;
-    if (title) drop(key.slice(0, at), key.slice(at + 1), 'the map ' + title);
+    if (title) drop(key.slice(0, at), key.slice(at + 1), 'the map ' + title, map);
   }
   for (const g of m.guests || []) {
     const page = m.pages.find((p) => p.id === g.id);
