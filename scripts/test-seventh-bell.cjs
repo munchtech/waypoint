@@ -74,7 +74,16 @@ app.whenReady().then(async () => {
     );
     for (const view of ['World wiki', 'Campaign hub', 'Next session', 'Session desk']) {
       await go(view);
+      if (view === 'Next session') {
+        // With the next session written, the questions for drafting one are out of the way until they are asked for.
+        assert(await run("!!document.querySelector('.next-written')"));
+        assert(await run("!!document.querySelector('.plan-another:not([open]) .lever-group')"));
+      }
       if (view === 'Campaign hub') {
+        // Nothing chosen yet: it opens on the chapter of the session being prepared.
+        await wait(
+          "document.querySelector('.reader-page>h2')?.textContent.startsWith('Session 1: ')",
+        );
         // The reader opens on the book's own pages, in campaign order; All adds the plays, sessions and the rest.
         const category = (value) =>
           run(

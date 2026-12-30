@@ -6,8 +6,12 @@ import type { Campaign } from '../lib/campaign';
 import { memoryOf, handoutSchema, type Handout } from '../lib/memory';
 import { composePlayerHandout } from '../lib/campaign-search';
 import { pageName } from '../lib/page-name';
+import { sentEntries } from '../lib/player-site';
 import { appFetch } from '../lib/transport';
 import { FoundryShowButton } from './foundry-live';
+// Tells an entry of the player site from a wiki page in the list of what to put in.
+const SITE = 'site:';
+const sessionName = (c: Campaign, id: string) => c.sessions.find((s) => s.id === id)?.title;
 export default function PlayerHandouts({
   campaign,
   update,
@@ -26,7 +30,19 @@ export default function PlayerHandouts({
     [reviewed, setReviewed] = useState(false),
     [message, setMessage] = useState(''),
     [busy, setBusy] = useState(false);
-  const eligible = m.pages.filter((p) => p.visibility === 'Party knows' && p.status !== 'Planned');
+  // What the players know: wiki pages marked so, and every entry sent to their site, latest first.
+  const sent = sentEntries(campaign),
+    eligible: { id: string; name: string; note: string }[] = [
+      ...m.pages
+        .filter((p) => p.visibility === 'Party knows' && p.status !== 'Planned')
+        .map((p) => ({ id: p.id, name: pageName(p), note: p.status })),
+      ...sent.map((e) => ({
+        id: SITE + e.id,
+        name: e.title,
+        note: 'On the player site · ' + (sessionName(campaign, e.sessionId) || e.kind),
+      })),
+    ],
+    chosen = eligible.filter((p) => selected.includes(p.id));
   function edit(value: Handout) {
     setDraft(value);
     setReviewed(false);
@@ -103,16 +119,16 @@ export default function PlayerHandouts({
         <span className="eyebrow">WHAT THE PLAYERS SEE</span>
         <h2>Player handouts</h2>
         <p className="muted">
-          Build a recap from party-known wiki pages, or write a handout. Review the exact text
-          before showing it.
+          Build a recap from what the party knows, or write a handout. Review the exact text before
+          showing it.
         </p>
         <button className="button" onClick={blank}>
           <Plus size={15} /> Write a handout
         </button>
-        <h3>Party-known sources</h3>
+        <h3>What the party knows</h3>
         <p className="tiny muted">
-          DM-only pages, private notes, source quotes and planned reveals are excluded. Rumors
-          retain their status.
+          Wiki pages marked “Party knows”, and everything you’ve sent to the player site. DM-only
+          pages, private notes and planned reveals are left out.
         </p>
         <div className="handout-sources">
           {eligible.map((p) => (
@@ -127,31 +143,34 @@ export default function PlayerHandouts({
                 }
               />
               <span>
-                {pageName(p)}
-                <small>{p.status}</small>
+                {p.name}
+                <small>{p.note}</small>
               </span>
             </label>
           ))}
         </div>
-        {!selected.some((id) => eligible.some((p) => p.id === id)) && (
+        {!chosen.length && (
           <p id="recap-hint" className="tiny muted">
             {eligible.length
-              ? 'Choose at least one page above to assemble a recap.'
-              : 'No pages are marked “Party knows” yet. Set a wiki page’s visibility to “Party knows” and it will be listed here.'}
+              ? 'Choose at least one above to put a recap together.'
+              : 'Nothing yet. What you send to the player site is listed here, and so is any wiki page whose visibility is “Party knows”.'}
           </p>
         )}
         <button
           className="button primary"
-          aria-describedby={
-            !selected.some((id) => eligible.some((p) => p.id === id)) ? 'recap-hint' : undefined
-          }
-          disabled={!selected.some((id) => eligible.some((p) => p.id === id))}
+          aria-describedby={chosen.length ? undefined : 'recap-hint'}
+          disabled={!chosen.length}
           onClick={() =>
             edit({
               id: crypto.randomUUID(),
               title: 'Previously, on our adventure…',
-              body: composePlayerHandout(campaign, selected),
-              sourcePageIds: eligible.filter((p) => selected.includes(p.id)).map((p) => p.id),
+              // Read in the order it was told: the oldest entry first.
+              body: composePlayerHandout(
+                campaign,
+                selected,
+                sent.filter((e) => selected.includes(SITE + e.id)).reverse(),
+              ),
+              sourcePageIds: chosen.filter((p) => !p.id.startsWith(SITE)).map((p) => p.id),
               updated: new Date().toISOString(),
             })
           }

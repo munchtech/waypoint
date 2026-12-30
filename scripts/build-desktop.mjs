@@ -96,6 +96,7 @@ await Promise.all([
   }),
   nodeModule('memory-tests', one('scripts/test-memory.ts', 'test-memory.mjs')),
   nodeModule('playbook-tests', one('scripts/test-playbook.ts', 'test-playbook.mjs')),
+  nodeModule('night-tests', one('scripts/test-night.ts', 'test-night.mjs')),
   nodeModule('campaign-tests', one('lib/campaign.ts', 'campaign.mjs')),
   nodeModule('rules-tests', one('scripts/test-rules.ts', 'test-rules.mjs')),
   nodeModule('book-tests', one('scripts/test-book-text.tsx', 'test-book-text.mjs'), {

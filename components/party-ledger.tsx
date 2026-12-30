@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Users, Plus, Trash2, ScrollText, Sparkles } from 'lucide-react';
 import BookText from './book-text';
 import type { Campaign, Session } from '../lib/campaign';
-import { bargainDue, daysOf, dropDue, readWhen, saveDue } from '../lib/game-days';
+import { bargainDue, daysOf, dropDue, readWhen, saveDue, settleBargain } from '../lib/game-days';
 import { memoryOf, type Memory } from '../lib/memory';
 import { count } from '../lib/plural';
 import { THREAD_GAP, addBeat, removeBeat, setGoal, threadOf, threadStatus } from '../lib/threads';
@@ -518,12 +518,9 @@ export default function PartyLedger({
                     aria-label={'Status of bargain with ' + b.with}
                     value={b.status}
                     onChange={(e) =>
-                      mutate((mem) => ({
-                        ...mem,
-                        bargains: (mem.bargains || []).map((x) =>
-                          x.id === b.id ? { ...x, status: e.target.value as typeof b.status } : x,
-                        ),
-                      }))
+                      update((c) =>
+                        settleBargain(c, b.id, e.target.value as typeof b.status, session.id),
+                      )
                     }
                   >
                     {['Open', 'Kept', 'Broken'].map((o) => (

@@ -8,6 +8,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 // [name, file, whether it takes long enough that verify.mjs should start it first]
 export const unitSuites = [
   ['memory tests', '.sites-runtime/memory-tests/test-memory.mjs'],
+  ['game night tests', '.sites-runtime/night-tests/test-night.mjs'],
   ['rules tests', '.sites-runtime/rules-tests/test-rules.mjs'],
   ['claude engine tests', 'scripts/test-cloud-engine.mjs'],
   ['book text tests', '.sites-runtime/book-tests/test-book-text.mjs'],

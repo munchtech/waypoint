@@ -80,7 +80,7 @@ export function saveDue(c: Campaign, due: NewDue & { id?: string }, sessionId: s
       ...old,
       ...due,
       id: old?.id || due.id || uid(),
-      text: due.text.trim().slice(0, 300),
+      text: withoutWhen(due.text.trim(), days, sessionStart(days, sessionId)).slice(0, 300),
       day: inside(due.day),
     };
   const rest = days.due.filter((d) => d.id !== entry.id),
@@ -106,6 +106,24 @@ export function dropDue(c: Campaign, id: string): Campaign {
 }
 export const bargainDue = (c: Campaign, bargainId: string) =>
   daysOf(c).due.find((d) => d.bargain === bargainId);
+// A bargain kept or broken takes its deadline with it, and one opened again brings it back.
+export function settleBargain(
+  c: Campaign,
+  bargainId: string,
+  status: 'Open' | 'Kept' | 'Broken',
+  sessionId: string,
+): Campaign {
+  const m = memoryOf(c),
+    due = bargainDue(c, bargainId),
+    next = {
+      ...c,
+      memory: {
+        ...m,
+        bargains: (m.bargains || []).map((b) => (b.id === bargainId ? { ...b, status } : b)),
+      },
+    };
+  return due ? change(next, due.id, { done: status === 'Open' ? undefined : sessionId }) : next;
+}
 
 // Reading a time out of words.
 const numbers = [
@@ -155,12 +173,9 @@ const numberOf = (word: string) => {
 };
 const re = (source: string) => new RegExp('\\b' + source + '\\b', 'i');
 // The part of the day that follows the words found ("in three days, at dusk", "day 5, evening").
+const AFTER = new RegExp('^,?\\s*(?:(?:at|by|in the|around)\\s+)?' + PART + '\\b', 'i');
 const after = (text: string, m: RegExpExecArray) =>
-  partOf(
-    new RegExp('^,?\\s*(?:(?:at|by|in the|around)\\s+)?' + PART + '\\b', 'i').exec(
-      text.slice(m.index + m[0].length),
-    )?.[1],
-  );
+  partOf(AFTER.exec(text.slice(m.index + m[0].length))?.[1]);
 
 const forms = {
   exact: re('day (\\d{1,4})'),
@@ -180,31 +195,59 @@ const coming = (part: DayPart, now: GameTime): GameTime => ({
   part,
 });
 type Read = { day: number; part?: DayPart };
-// When the words mean, counted from now, or from the day the session began where they number its days. Null where they
-// name no time.
-export function readWhen(text: string, now: GameTime, start: number): Read | null {
+// When the words mean, counted from now, or from the day the session began where they number its days, and where in the
+// text they say so. Null where they name no time.
+function findWhen(text: string, now: GameTime, start: number) {
+  const found = (m: RegExpExecArray, day: number, part?: DayPart) => {
+    const next = part ? null : AFTER.exec(rest(text, m));
+    return {
+      day: inside(day),
+      part: part || partOf(next?.[1]),
+      from: m.index,
+      to: m.index + m[0].length + (next?.[0].length || 0),
+    };
+  };
   let m = forms.exact.exec(text);
-  if (m) return { day: inside(+m[1]), part: after(text, m) };
+  if (m) return found(m, +m[1]);
   m = forms.nth.exec(text);
-  if (m) return { day: inside(start + numberOf(m[1]) - 1), part: partOf(m[2]) || after(text, m) };
+  if (m) return found(m, start + numberOf(m[1]) - 1, partOf(m[2]));
   m = forms.ahead.exec(text) || forms.onward.exec(text);
   if (m) {
     const each = /week/i.test(m[2]) ? 7 : 1;
-    return {
-      day: inside(now.day + numberOf(m[1]) * each),
-      part: /night/i.test(m[2]) ? 'night' : after(text, m),
-    };
+    return found(m, now.day + numberOf(m[1]) * each, /night/i.test(m[2]) ? 'night' : undefined);
   }
-  m = forms.tomorrow.exec(text);
-  if (m) return { day: inside(now.day + 1), part: partOf(m[1]) || after(text, m) };
-  m = forms.next.exec(text);
-  if (m) return { day: inside(now.day + 1), part: partOf(m[1]) };
-  if (forms.tonight.test(text)) return { day: now.day, part: 'night' };
+  m = forms.tomorrow.exec(text) || forms.next.exec(text);
+  if (m) return found(m, now.day + 1, partOf(m[1]));
+  m = forms.tonight.exec(text);
+  if (m) return found(m, now.day, 'night');
   m = forms.same.exec(text);
-  if (m) return { day: now.day, part: partOf(m[1]) };
+  if (m) return found(m, now.day, partOf(m[1]));
   m = forms.some.exec(text);
   const part = partOf(m?.[1]);
-  return part ? coming(part, now) : null;
+  return m && part ? found(m, coming(part, now).day, part) : null;
+}
+export function readWhen(text: string, now: GameTime, start: number): Read | null {
+  const when = findWhen(text, now, start);
+  return when && { day: when.day, part: when.part };
+}
+// The words without their time, for a list that says when by itself: "The ship sails in three days" is "The ship sails".
+// As they are where that would leave half a sentence ("The hearing is tomorrow").
+const HANGS =
+  /(?:^|\s)(?:is|are|was|were|be|been|it[’']s|that[’']s|of|to|for|with|and|or|an?|than|about|only|just|lasts?|takes?|needs?)$/i;
+export function withoutWhen(text: string, now: GameTime, start: number) {
+  const when = findWhen(text, now, start);
+  if (!when) return text;
+  const before = text
+      .slice(0, when.from)
+      .replace(/(?:(?:^|\s)(?:on|by|at|in|before|until|from))?(?:(?:^|\s)the)?\s*$/i, ''),
+    after = text.slice(when.to).replace(/^[’']?\s*time\b/i, ''),
+    left = (before ? before + after : after.replace(/^[\s,;:–-]+/, ''))
+      .replace(/\s+/g, ' ')
+      .replace(/[\s,;:–-]+(?=[.!?]?["”'’]*$)/, '')
+      .trim();
+  return HANGS.test(before) || left.split(' ').length < 2
+    ? text
+    : left.charAt(0).toUpperCase() + left.slice(1);
 }
 
 const plain = (t: string) =>
@@ -282,7 +325,7 @@ export function deadlines(
       cells = row ? line.split('|').map(plain).filter(Boolean) : [],
       // A box to read aloud, or a table, counts days already gone and tells the rest again: only "in three days" counts.
       brief = row || /^\s*(?:- )?>/.test(line);
-    for (const sentence of (row ? cells.slice(1).join(' ') : plain(line)).split(
+    for (const sentence of (row ? cells.slice(1).join('. ') : plain(line)).split(
       /(?<=[.!?])["”']?\s+/,
     )) {
       if (NOT.test(sentence) || MAYBE.test(sentence)) continue;
@@ -317,7 +360,7 @@ export function deadlines(
         found.some((f) => f.day === when.day && ((keeps && f.keeps) || shared(f.words, words) >= 2))
       )
         continue;
-      found.push({ text: shortLine(line), ...when, words, keeps });
+      found.push({ text: shortLine(withoutWhen(line, now, start)), ...when, words, keeps });
       if (found.length === max) return found.map(bare);
     }
   }

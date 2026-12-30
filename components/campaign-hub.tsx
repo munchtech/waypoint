@@ -18,6 +18,7 @@ import { playerFacts } from '../lib/campaign-search';
 const shareTabs = ['Campaign book', 'Foundry VTT', 'Players’ wiki'] as const;
 export default function CampaignHub({
   campaign,
+  sessionId,
   update,
   onNavigate,
   initialHit,
@@ -28,6 +29,7 @@ export default function CampaignHub({
   initialHit?: import('../lib/campaign-search').SearchHit | null;
   onOpenHit?: (hit: import('../lib/campaign-search').SearchHit) => void;
   campaign: Campaign;
+  sessionId: string;
   update: (fn: (c: Campaign) => Campaign) => void;
   onNavigate: (view: string, sessionId?: string) => void;
 }) {
@@ -111,6 +113,7 @@ export default function CampaignHub({
         key={campaign.id}
         update={update}
         campaign={campaign}
+        sessionId={sessionId}
         onPin={togglePin}
         onNavigate={onNavigate}
       />

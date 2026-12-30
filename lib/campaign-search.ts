@@ -302,8 +302,16 @@ export function playerFacts(c: Campaign, ids: string[]) {
     )
     .map((p) => ({ id: p.id, title: pageName(p), status: p.status, body: p.body }));
 }
-export function composePlayerHandout(c: Campaign, ids: string[]) {
-  return playerFacts(c, ids)
-    .map((p) => `${p.title}\n${p.status === 'Confirmed' ? 'Known fact' : p.status}\n${p.body}`)
-    .join('\n\n');
+// `sent` are entries already on the player site, whose text the players have.
+export function composePlayerHandout(
+  c: Campaign,
+  ids: string[],
+  sent: readonly { title: string; body: string }[] = [],
+) {
+  return [
+    ...playerFacts(c, ids).map(
+      (p) => `${p.title}\n${p.status === 'Confirmed' ? 'Known fact' : p.status}\n${p.body}`,
+    ),
+    ...sent.map((e) => e.title + '\n' + e.body),
+  ].join('\n\n');
 }

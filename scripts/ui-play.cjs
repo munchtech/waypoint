@@ -215,6 +215,47 @@ run(async (args) => {
     check('taking it back leaves the table where it was', !(await table()));
     await next();
 
+    // The campaign's day: set by hand, and what falls due from the night's own notes and the DM's words.
+    const day = () => text('.night-day'),
+      due = () => (camp().memory.days?.due || []).filter((d) => !d.done).map((d) => d.text);
+    check('the night starts on day one', (await day()) === 'Day 1 morning', await day());
+    await press('Day 1', '.stage-top');
+    check(
+      'the day panel offers what tonight’s notes say is coming',
+      /Hushman Tobias Quill walks over.*day 2, evening/.test(await text('.due-list.offered')),
+      await text('.due-list.offered'),
+    );
+    await shot('01-day');
+    await press('Evening', '.day-panel');
+    check('a press sets the time of day', (await day()) === 'Day 1 evening', await day());
+    await press('Next morning', '.day-panel');
+    check('or a new day', /^It’s day 2, morning\./.test(await said()), await said());
+    await press('Undo', '.stage-bar');
+    check('and Undo goes back', (await day()) === 'Day 1 evening', await day());
+    await press('Morning', '.day-panel');
+    await s.run("document.querySelector('.day-panel .due-form input').focus()");
+    await s.setValue('.day-panel .due-form input', 'Bram pays the ferryman in two days');
+    await s.settle(60);
+    check(
+      'the words say when',
+      (await text('.day-panel .due-form .day-step')) === 'Day 3',
+      await text('.day-panel .due-form'),
+    );
+    await press('Add', '.day-panel .due-form');
+    check('and it is on the list', due().join() === 'Bram pays the ferryman in two days');
+    check('with how long is left', /In 2 days, day 3/.test(await text('.due-list')));
+    await s.run(
+      "[...document.querySelectorAll('.due-list.offered li')].find((l)=>l.innerText.includes('Quill walks over')).querySelector('button').click()",
+    );
+    await s.settle(60);
+    check('one press adds what the notes say', due().length === 2, due().join(' | '));
+    check(
+      'and it is offered no more',
+      !(await text('.due-list.offered')).includes('Quill walks over'),
+    );
+    await shot('01-day-list');
+    await key('Escape');
+
     // Something they do: read it, record it, take it back.
     await press('Are kind', '.stage-mid');
     check('a choice opens over the scene', (await title()) === 'They are kind');
@@ -406,6 +447,19 @@ run(async (args) => {
     check('an optional scene says so', /^Next scene, if you want it The port/.test(await go()));
     await press('Or skip it', '.stage-bar');
     check('or is passed over in one press', /^Scene 4: Quill/.test(await table()), await table());
+    check(
+      'a scene that says when it happens moves the day on, and says so',
+      (await day()) === 'Day 2 evening' && /It’s day 2, evening\. Undo$/.test(await said()),
+      (await day()) + ' · ' + (await said()),
+    );
+    check('what the scene itself brings is off the list', due().length === 1, due().join(' | '));
+    await press('Undo', '.stage-bar');
+    check(
+      'and Undo takes back the scene and the day',
+      /^Scene 2/.test(await table()) && (await day()) === 'Day 1 morning' && due().length === 2,
+      (await table()) + ' · ' + (await day()),
+    );
+    await press('Or skip it', '.stage-bar');
 
     // A fight takes the page over and hands it back.
     await press('Attack him', '.stage-mid');
@@ -457,7 +511,7 @@ run(async (args) => {
     );
     check(
       'with the clock stopped',
-      !(await running()) && /paused/.test(await text('.night-clock')),
+      !(await running()) && /paused/.test(await text('.night-clock:not(.night-day)')),
     );
     check('and a button to carry on', /^Carry on with Quill comes/.test(await go()), await go());
     await next();
@@ -563,6 +617,12 @@ run(async (args) => {
     await s.settle(300);
     await shot('10-last-time');
     check('the next night opens on last time', (await title()) === 'Last time', await title());
+    check(
+      'with the day, and what is coming',
+      /It’s day 2, (evening|night)/.test(await text('.day-line')) &&
+        /Bram pays the ferryman/.test(await text('.day-line')),
+      await text('.day-line'),
+    );
     check('and waits for its first scene', /^Start with /.test(await go()), await go());
     // One press starts the game and its first scene, and Undo takes both back.
     await next();

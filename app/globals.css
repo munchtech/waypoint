@@ -1770,6 +1770,14 @@ main:focus {
   accent-color: light-dark(#507546, #a2cd97);
 }
 /* Plan next session: a tick beside each thread's title, and two lines of the thread. */
+.plan-another {
+  margin-top: 22px;
+}
+.plan-another > summary {
+  color: var(--green);
+  font-weight: 600;
+  cursor: pointer;
+}
 .thread-pick .check-label {
   align-items: flex-start;
   gap: 12px;
@@ -6762,12 +6770,6 @@ input:focus {
   margin: 4px 0 0;
   padding: 0 0 0 23px;
   list-style: none;
-}
-.day-line b::first-letter {
-  text-transform: uppercase;
-}
-.day-line b::after {
-  content: ':';
 }
 .day-line .now b {
   color: light-dark(#8a5a12, #f0c98d);

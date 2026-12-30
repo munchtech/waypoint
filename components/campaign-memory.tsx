@@ -8,6 +8,9 @@ import { pageOf, useWikiDraft } from './use-wiki-draft';
 import WorldSketch from './world-sketch';
 import DocImport from './doc-import';
 import { plainPreview } from '../lib/plain-text';
+import { bookOrder } from '../lib/book-order';
+import { bargainDue, daysOf, settleBargain, whenDue } from '../lib/game-days';
+import DayLine from './day-line';
 import { pageName } from '../lib/page-name';
 import { lootTemplate } from '../lib/roll-tables';
 import { standingText } from '../lib/standing';
@@ -101,7 +104,8 @@ export default function CampaignMemory({
     recovered,
   } = useWikiDraft(campaign, initialId);
   const at = campaign.sessions.findIndex((s) => s.id === sessionId),
-    after = at >= 0 ? campaign.sessions[at + 1] : undefined;
+    after = at >= 0 ? campaign.sessions[at + 1] : undefined,
+    written = onOpenSession && after;
   // A page card drags onto Foundry's map (components/foundry-drag).
   const drag = useThingDrag(campaign);
   const m = memoryOf(campaign),
@@ -132,12 +136,13 @@ export default function CampaignMemory({
   const mutate = (fn: (m: Memory) => Memory) => update((c) => ({ ...c, memory: fn(memoryOf(c)) }));
   const usedKinds = pageKinds.filter((k) => m.pages.some((p) => p.kind === k)),
     shownKind = usedKinds.find((k) => k === pageKind),
-    shownPages = m.pages.filter(
+    shownPages = bookOrder(m.pages).filter(
       (p) =>
         (!shownKind || p.kind === shownKind) &&
         (p.title + p.aliases + p.body + p.kind).toLowerCase().includes(query.trim().toLowerCase()),
     );
   const source = m.notes.find((n) => n.id === selected);
+  const bargains = (m.bargains || []).filter((b) => b.status === 'Open');
   const openMarkers = (m.markers || [])
     .filter((k) => k.kind === 'Promise' || k.kind === 'Follow up')
     .slice()
@@ -231,6 +236,81 @@ export default function CampaignMemory({
         : 'Nothing found could be matched to a quote in your notes. Your notes are saved; add wiki pages by hand if you like.',
     );
   }
+  // What a drafted session should have in it. Asked for only when there is a session to draft.
+  const planner = (
+    <>
+      <fieldset className="lever-group">
+        <legend>More of this next time</legend>
+        <div className="chips">
+          {plannerLevers.map((l) => {
+            const on = (m.planner.levers || []).includes(l.id);
+            return (
+              <button
+                type="button"
+                key={l.id}
+                className={on ? 'chosen' : ''}
+                aria-pressed={on}
+                onClick={() =>
+                  mutate((mem) => ({
+                    ...mem,
+                    planner: {
+                      ...mem.planner,
+                      levers: toggleLever(mem.planner.levers || [], l.id),
+                    },
+                  }))
+                }
+              >
+                {l.label}
+              </button>
+            );
+          })}
+        </div>
+      </fieldset>
+      <label>
+        How long is the session?
+        <input
+          value={m.planner.duration}
+          maxLength={200}
+          placeholder="About three hours"
+          onChange={(e) =>
+            mutate((mem) => ({
+              ...mem,
+              planner: { ...mem.planner, duration: e.target.value },
+            }))
+          }
+        />
+      </label>
+      {(['focus', 'spotlight', 'locked'] as const).map((key) => (
+        <label key={key}>
+          {
+            {
+              focus: 'What should it focus on?',
+              spotlight: 'Whose character gets the spotlight?',
+              locked: 'What must stay true (facts and scenes to keep)',
+            }[key]
+          }
+          <MentionTextarea
+            rows={key === 'locked' ? 4 : 2}
+            value={m.planner[key]}
+            maxLength={3000}
+            onChange={(e) =>
+              mutate((mem) => ({
+                ...mem,
+                planner: { ...mem.planner, [key]: e.target.value },
+              }))
+            }
+          />
+        </label>
+      ))}
+      <div className="flow-actions">
+        <button className="button primary" disabled={busy} onClick={next}>
+          <Sparkles size={16} />{' '}
+          {after ? 'Draft a new session at the end' : 'Draft the next session'}{' '}
+          <ArrowRight size={16} />
+        </button>
+      </div>
+    </>
+  );
   return (
     <div className="memory-workspace">
       {message && (
@@ -241,94 +321,34 @@ export default function CampaignMemory({
       {section === 'Next session' ? (
         <div className="content-grid">
           <section className="paper">
-            <span className="eyebrow">PLAN SESSION {at + 2}</span>
+            <span className="eyebrow">{written ? 'NEXT SESSION' : 'PLAN SESSION ' + (at + 2)}</span>
             <h2>What happens next?</h2>
-            {after && onOpenSession ? (
-              <div className="next-written">
-                <span>
-                  <small>Already written</small>
-                  <strong>{after.title}</strong>
-                </span>
-                <button className="button primary" onClick={() => onOpenSession(after.id)}>
-                  Open its prep <ArrowRight size={15} />
-                </button>
-              </div>
+            {written ? (
+              <>
+                <div className="next-written">
+                  <span>
+                    <small>Already written</small>
+                    <strong>{written.title}</strong>
+                  </span>
+                  <button className="button primary" onClick={() => onOpenSession?.(written.id)}>
+                    Open its prep <ArrowRight size={15} />
+                  </button>
+                </div>
+                <DayLine campaign={campaign} />
+                <details className="plan-another">
+                  <summary>Draft a different session with Claude</summary>
+                  {planner}
+                </details>
+              </>
             ) : (
-              <p className="muted">
-                Pick what you want more of and fill in what matters. Waypoint drafts the session
-                from what actually happened at your table.
-              </p>
+              <>
+                <p className="muted">
+                  Pick what you want more of and fill in what matters. Waypoint drafts the session
+                  from what actually happened at your table.
+                </p>
+                {planner}
+              </>
             )}
-            <fieldset className="lever-group">
-              <legend>More of this next time</legend>
-              <div className="chips">
-                {plannerLevers.map((l) => {
-                  const on = (m.planner.levers || []).includes(l.id);
-                  return (
-                    <button
-                      type="button"
-                      key={l.id}
-                      className={on ? 'chosen' : ''}
-                      aria-pressed={on}
-                      onClick={() =>
-                        mutate((mem) => ({
-                          ...mem,
-                          planner: {
-                            ...mem.planner,
-                            levers: toggleLever(mem.planner.levers || [], l.id),
-                          },
-                        }))
-                      }
-                    >
-                      {l.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </fieldset>
-            <label>
-              How long is the session?
-              <input
-                value={m.planner.duration}
-                maxLength={200}
-                placeholder="About three hours"
-                onChange={(e) =>
-                  mutate((mem) => ({
-                    ...mem,
-                    planner: { ...mem.planner, duration: e.target.value },
-                  }))
-                }
-              />
-            </label>
-            {(['focus', 'spotlight', 'locked'] as const).map((key) => (
-              <label key={key}>
-                {
-                  {
-                    focus: 'What should it focus on?',
-                    spotlight: 'Whose character gets the spotlight?',
-                    locked: 'What must stay true (facts and scenes to keep)',
-                  }[key]
-                }
-                <MentionTextarea
-                  rows={key === 'locked' ? 4 : 2}
-                  value={m.planner[key]}
-                  maxLength={3000}
-                  onChange={(e) =>
-                    mutate((mem) => ({
-                      ...mem,
-                      planner: { ...mem.planner, [key]: e.target.value },
-                    }))
-                  }
-                />
-              </label>
-            ))}
-            <div className="flow-actions">
-              <button className="button primary" disabled={busy} onClick={next}>
-                <Sparkles size={16} />{' '}
-                {after ? 'Draft a new session at the end' : 'Draft the next session'}{' '}
-                <ArrowRight size={16} />
-              </button>
-            </div>
           </section>
           <section className="paper">
             {campaign.sessions
@@ -391,6 +411,32 @@ export default function CampaignMemory({
               </>
             )}
             <h3>Loose threads</h3>
+            {bargains.map((b) => {
+              const due = bargainDue(campaign, b.id);
+              return (
+                <article className="memory-thread" key={b.id}>
+                  <span className="pill neutral">Bargain</span>
+                  <h3>{b.with}</h3>
+                  <p>{b.terms}</p>
+                  {due && (
+                    <p>
+                      Due {whenDue(due, daysOf(campaign))}, on day {due.day}.
+                    </p>
+                  )}
+                  <div className="row-actions">
+                    {(['Kept', 'Broken'] as const).map((status) => (
+                      <button
+                        className="text-button"
+                        key={status}
+                        onClick={() => update((c) => settleBargain(c, b.id, status, sessionId))}
+                      >
+                        {status === 'Kept' ? 'They kept it' : 'They broke it'}
+                      </button>
+                    ))}
+                  </div>
+                </article>
+              );
+            })}
             {threads.length > 0 && (
               <p className="muted tiny">Tick the ones you want in the next session.</p>
             )}
@@ -428,9 +474,9 @@ export default function CampaignMemory({
                 )}
               </article>
             ))}
-            {!threads.length && (
+            {!threads.length && !bargains.length && (
               <p className="muted">
-                Unfinished quests and open questions in your wiki show up here.
+                Open bargains, unfinished quests and open questions in your wiki show up here.
               </p>
             )}
             <div className="info-box">

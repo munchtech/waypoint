@@ -254,7 +254,7 @@ export function ForesightView() {
 
 // The campaign reader and search.
 export function HubView() {
-  const { targetHit, setView, setSessionId, campaign, update, openWorkspace, navigate } =
+  const { targetHit, setView, setSessionId, campaign, session, update, openWorkspace, navigate } =
     useDeskContext();
   return (
     <Suspense fallback={<ViewLoading />}>
@@ -264,6 +264,7 @@ export function HubView() {
         initialHit={targetHit}
         onOpenHit={openWorkspace}
         campaign={campaign}
+        sessionId={session.id}
         update={update}
         onNavigate={(next, id) => {
           setView(next as View);

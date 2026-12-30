@@ -12,6 +12,7 @@ import {
   readWhen,
   saveDue,
   sessionStart,
+  settleBargain,
   stillDue,
   tickOff,
   timeName,
@@ -167,15 +168,9 @@ export function NightDay({
     );
   };
   const settle = (d: Due, status: 'Kept' | 'Broken') =>
-    change('The bargain is ' + status.toLowerCase() + '.', (c) => ({
-      ...tickOff(c, d.id, session.id),
-      memory: {
-        ...memoryOf(tickOff(c, d.id, session.id)),
-        bargains: (memoryOf(c).bargains || []).map((b) =>
-          b.id === d.bargain ? { ...b, status } : b,
-        ),
-      },
-    }));
+    change('The bargain is ' + status.toLowerCase() + '.', (c) =>
+      settleBargain(c, d.bargain!, status, session.id),
+    );
   return (
     <div className="stage-tile" data-panel>
       <button

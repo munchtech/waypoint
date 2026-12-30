@@ -1567,6 +1567,12 @@ button.cast-person:hover {
       'mid side' minmax(0, 1fr)
       'bar bar' auto / minmax(0, 1fr) 270px;
   }
+  .stage-top {
+    gap: 8px;
+  }
+  .players-map {
+    max-width: 200px;
+  }
   .stage-list {
     flex-direction: row;
     align-items: center;

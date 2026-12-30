@@ -4,6 +4,7 @@ import { BookOpen, Search, ChevronLeft, ChevronRight, Pin, Network } from 'lucid
 import type { Campaign } from '../lib/campaign';
 import { memoryOf, pageKinds, type WikiPage } from '../lib/memory';
 import { searchCampaign, type SearchHit } from '../lib/campaign-search';
+import { bookOrder, startPage } from '../lib/book-order';
 import { pageName } from '../lib/page-name';
 import BookText from './book-text';
 import MentionedIn from './mentioned-in';
@@ -53,6 +54,7 @@ function stored(key: string) {
 }
 export default function CampaignReader({
   campaign,
+  sessionId,
   onPin,
   onNavigate,
   update,
@@ -64,6 +66,8 @@ export default function CampaignReader({
   onShowWeb?: (hit: SearchHit) => void;
   onOpenHit?: (hit: SearchHit) => void;
   campaign: Campaign;
+  // With nothing chosen yet, the wiki opens on this session's own chapter.
+  sessionId: string;
   update: (fn: (c: Campaign) => Campaign) => void;
   onPin: (id: string) => void;
   onNavigate: (view: string, id?: string) => void;
@@ -168,22 +172,24 @@ export default function CampaignReader({
     const results = searchCampaign(campaign, query, base).filter(
       (h) => !only || h.pageKind === only,
     );
-    if (base === 'Wiki' && !query.trim())
+    if (base === 'Wiki' && !query.trim()) {
+      const place = new Map(bookOrder(memoryOf(campaign).pages).map((p, i) => [p.id, i]));
       return results.sort((a, b) =>
         order === 'title'
           ? a.title.localeCompare(b.title, undefined, { numeric: true, sensitivity: 'base' })
-          : memoryOf(campaign).pages.findIndex((p) => p.id === a.id) -
-            memoryOf(campaign).pages.findIndex((p) => p.id === b.id),
+          : (place.get(a.id) ?? 0) - (place.get(b.id) ?? 0),
       );
+    }
     return results;
   }, [campaign, query, kind, order]);
   const hits =
     initialHit && !found.some((h) => h.kind === initialHit.kind && h.id === initialHit.id)
       ? [initialHit, ...found]
       : found;
-  const index = Math.max(
+  const wanted = selected || (query.trim() ? '' : 'Wiki:' + startPage(campaign, sessionId)?.id),
+    index = Math.max(
       0,
-      hits.findIndex((h) => h.kind + ':' + h.id === selected),
+      hits.findIndex((h) => h.kind + ':' + h.id === wanted),
     ),
     opened = hits[index],
     fights = opened?.kind === 'Creature' ? creatureEncounters(opened.title, bestiaryOf(m)) : [];
