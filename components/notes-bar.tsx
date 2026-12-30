@@ -20,24 +20,12 @@ import {
   timeline,
 } from '../lib/session-notes';
 import { clockMs, pauseClock, saveClock, useClock, type Clock } from '../lib/session-clock';
+import { usePrintCard } from './use-print-card';
+import { useSpotlight } from './use-spotlight';
 type Character = { id: string; name: string };
-const load = <T,>(key: string, ok: (v: unknown) => v is T, empty: T): T => {
-  try {
-    const v: unknown = JSON.parse(localStorage.getItem(key) || 'null');
-    if (ok(v)) return v;
-  } catch {}
-  return empty;
-};
-const isCounts = (v: unknown): v is Record<string, number> =>
-  !!v && typeof v === 'object' && Object.values(v).every((n) => typeof n === 'number');
-const store = (key: string, v: unknown) => {
-  try {
-    localStorage.setItem(key, JSON.stringify(v));
-  } catch {}
-};
-const genericBack =
+export const genericBack =
   'Move the world, not the players: a sound, a change of light, someone arrives. Use it once.';
-const genericBreak = 'about halfway, after a decision or a reveal. Never mid-fight.';
+export const genericBreak = 'about halfway, after a decision or a reveal. Never mid-fight.';
 export default function NotesBar({
   sessionId,
   plan,
@@ -60,11 +48,10 @@ export default function NotesBar({
   // Foundry's row (components/foundry-live FoundryNotesRow), while a Foundry world is linked.
   foundry?: ReactNode;
 }) {
-  const spotKey = 'waypoint-spotlight:' + sessionId,
-    clock = useClock(sessionId),
-    [counts, setCounts] = useState<Record<string, number>>(() => load(spotKey, isCounts, {})),
+  const clock = useClock(sessionId),
+    [counts, spot] = useSpotlight(sessionId),
     [now, setNow] = useState(() => Date.now()),
-    [printing, setPrinting] = useState(false),
+    [printing, print] = usePrintCard(),
     [backOpen, setBackOpen] = useState(false);
   const sections = guideSections(plan),
     rows = timeline(plan),
@@ -109,24 +96,6 @@ export default function NotesBar({
     setNow(Date.now());
     saveClock(sessionId, c);
   };
-  const spot = (id: string, by: number) => {
-    const next = { ...counts, [id]: Math.max(0, (counts[id] || 0) + by) };
-    setCounts(next);
-    store(spotKey, next);
-  };
-  function print() {
-    setPrinting(true);
-    requestAnimationFrame(() => {
-      document.body.classList.add('print-card');
-      const done = () => {
-        document.body.classList.remove('print-card');
-        setPrinting(false);
-        window.removeEventListener('afterprint', done);
-      };
-      window.addEventListener('afterprint', done);
-      window.print();
-    });
-  }
   return (
     <div ref={bar} className="notes-bar no-print" role="toolbar" aria-label="Running this session">
       {sections.length > 0 && (

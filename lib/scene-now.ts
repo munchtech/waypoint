@@ -14,8 +14,28 @@ export function savedScene(sessionId: string) {
     return '';
   }
 }
-function saveScene(sessionId: string, scene: string) {
+// Every scene the table has been in tonight, in order, and since when.
+export type Visit = { scene: string; at: number };
+const visitsKey = (sessionId: string) => 'waypoint-scene-visits:' + sessionId;
+export function sceneVisits(sessionId: string): Visit[] {
   try {
+    const saved: unknown = JSON.parse(localStorage.getItem(visitsKey(sessionId)) || '[]');
+    return Array.isArray(saved)
+      ? saved.filter((v) => typeof v?.scene === 'string' && typeof v?.at === 'number')
+      : [];
+  } catch {
+    return [];
+  }
+}
+// The table moves to a scene; whatever shows it follows.
+export function saveScene(sessionId: string, scene: string, at = Date.now()) {
+  try {
+    const visits = sceneVisits(sessionId);
+    if (scene && visits.at(-1)?.scene !== scene)
+      localStorage.setItem(
+        visitsKey(sessionId),
+        JSON.stringify([...visits, { scene, at }].slice(-60)),
+      );
     if (scene) localStorage.setItem(key(sessionId), scene);
     else localStorage.removeItem(key(sessionId));
   } catch {}
@@ -57,10 +77,51 @@ const numbered = (scene: string) => /^(scene|part|act)\b/i.test(scene);
 // Where the table starts: the first numbered scene, not a side branch the plan puts first; or the first scene.
 export const firstScene = (scenes: readonly string[]) => scenes.find(numbered) || scenes[0] || '';
 // The scene after this one: the next numbered scene (a side branch is started from its notes), or the next one if
-// none is numbered; '' after the last.
-export function nextScene(scenes: readonly string[], at: string) {
-  const later = scenes.slice(scenes.indexOf(at) + 1);
+// none is numbered; '' after the last. Scenes already played are passed over.
+export function nextScene(
+  scenes: readonly string[],
+  at: string,
+  played: ReadonlySet<string> = new Set(),
+) {
+  const later = scenes.slice(scenes.indexOf(at) + 1).filter((s) => !played.has(s));
   return (scenes.some(numbered) ? later.find(numbered) : later[0]) || '';
+}
+// How long a scene has to last to count: one left sooner was opened by mistake.
+const PLAYED = 60000;
+export type SceneState = 'now' | 'next' | 'played' | 'skipped' | 'later' | 'aside';
+// Where each scene of the night stands, by the scenes the table has been in. A scene passed before Waypoint kept count
+// (the app was opened mid-game) is taken as played, and a side branch is an aside until the table goes there.
+export function sceneStates(
+  scenes: readonly string[],
+  now: string,
+  visits: readonly Visit[],
+): Map<string, SceneState> {
+  const played = new Set(
+      visits
+        .filter((v, i) => i + 1 < visits.length && visits[i + 1].at - v.at >= PLAYED)
+        .map((v) => v.scene),
+    ),
+    at = scenes.indexOf(now),
+    counted = Math.min(...visits.map((v) => scenes.indexOf(v.scene)).filter((i) => i >= 0)),
+    next = at < 0 ? firstScene(scenes) : nextScene(scenes, now, played);
+  return new Map(
+    scenes.map((s, i) => [
+      s,
+      s === now
+        ? 'now'
+        : s === next
+          ? 'next'
+          : played.has(s)
+            ? 'played'
+            : !numbered(s) && scenes.some(numbered)
+              ? 'aside'
+              : i >= at
+                ? 'later'
+                : i < counted
+                  ? 'played'
+                  : 'skipped',
+    ]),
+  );
 }
 // The scene a guide heading belongs to: "Scene 3: The port (optional)" is the heading of the plays' "Scene 3: The port".
 export const sceneTitled = (scenes: readonly string[], title: string) =>

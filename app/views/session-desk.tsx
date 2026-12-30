@@ -1,11 +1,7 @@
 import BookText from '../../components/book-text';
-import MentionTextarea from '../../components/mention-textarea';
-import SessionRules from '../../components/session-rules';
-import MaterialBody from '../../components/material-body';
-import InlineMarks from '../../components/inline-marks';
 import TableCoach from '../../components/table-coach';
 import SessionPaths from '../../components/session-paths';
-import { lazy, Suspense, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useRef, useState } from 'react';
 import TableMarkers from '../../components/table-markers';
 import LiveLookup from '../../components/live-lookup';
 import NotesBar from '../../components/notes-bar';
@@ -14,45 +10,22 @@ import LastTime from '../../components/last-time';
 import LeftOpen from '../../components/left-open';
 import Welcome from '../../components/welcome';
 import SetupChecklist from '../../components/setup-checklist';
-import IdeaStarters, { sceneName } from '../../components/idea-starters';
-import {
-  firstScene,
-  sceneNotes,
-  sceneShort,
-  sessionScenes,
-  useNowScene,
-} from '../../lib/scene-now';
-import { missedPlays, notPlayed, useOpenedPlays } from '../../lib/opened-plays';
+import LeftBehind, { useMissedCards } from '../../components/left-behind';
+import { firstScene, sceneNotes, sessionScenes, useNowScene } from '../../lib/scene-now';
 import SceneStep from '../../components/scene-step';
-import MissedPlays from '../../components/missed-plays';
 import { draftPage, memoryOf } from '../../lib/memory';
-import { pageName } from '../../lib/page-name';
-import { trackerStatus } from '../../lib/trackers';
-import {
-  guideSections,
-  importNote,
-  planParts,
-  ruleUses,
-  withFightLinks,
-  withFightRoster,
-} from '../../lib/session-notes';
+import { guideSections, importNote, planParts } from '../../lib/session-notes';
 import { holdHeading, jumpToHeading } from '../../lib/plan-jump';
-import { sessionEncounters } from '../../lib/combat';
 import {
   Sparkles,
-  ScrollText,
   ChevronRight,
   Plus,
   ArrowUpRight,
-  ArrowRight,
   Feather,
-  X,
   RefreshCw,
   Dices,
   CheckCircle2,
-  Undo2,
   Telescope,
-  KeyRound,
   Play,
 } from 'lucide-react';
 import { Branch } from '../../lib/campaign';
@@ -60,7 +33,11 @@ import { count } from '../../lib/plural';
 import { ViewLoading } from '../desk-shared';
 import { useDeskContext } from '../use-desk';
 import { useDeskPlace } from '../use-desk-place';
-import { FoundryNotesRow, FoundryTableLog } from '../../components/foundry-live';
+import { usePlanGuide } from '../use-plan-guide';
+import IdeaPanel from '../idea-panel';
+import { Nearby, PinnedIdea } from '../nearby';
+import SessionLog from '../session-log';
+import { FoundryNotesRow } from '../../components/foundry-live';
 const SessionCombat = lazy(() => import('../../components/session-combat'));
 
 // The session desk: the current session’s notes, plays, table tools and history.
@@ -69,8 +46,6 @@ export function SessionDeskView() {
     targetHit,
     setView,
     setPlanTitle,
-    aiStatus,
-    ai,
     busy,
     campaign,
     session,
@@ -83,20 +58,11 @@ export function SessionDeskView() {
     expanded,
     setExpanded,
     setDraft,
-    setCardResult,
     historyReturn,
     setHistoryReturn,
-    pinnedCard,
-    promptDraft,
-    quick,
-    kind,
-    setQuick,
-    setKind,
     prepare,
     addPath,
-    improvise,
     record,
-    openOutcome,
     deskTab,
     deskCard,
     planPlays,
@@ -125,9 +91,8 @@ export function SessionDeskView() {
   const tonight =
     campaign.events.some((e) => e.sessionId === session.id) ||
     (memory.markers || []).some((k) => k.sessionId === session.id);
-  const { guide: guideText, book: planBook } = planParts(session.plan);
+  const planBook = planParts(session.plan).book;
   const pb = memory.playbook;
-  const pinnedPages = memory.pages.filter((page) => memory.pins?.includes(page.id)).slice(0, 5);
   // The scene the table is in: the notes bar's and the Paths tab's "Now", and the map Foundry shows.
   const [nowScene, setNowScene] = useNowScene(session.id);
   // The scene Create an idea writes for: the table's, unless the DM picks another there (which moves nothing).
@@ -136,34 +101,8 @@ export function SessionDeskView() {
       ideaPick.session === session.id && ideaPick.now === nowScene ? ideaPick.scene : nowScene;
   // The scene the table just left: its cards opened but never recorded are asked about.
   const scenes = sessionScenes(session),
-    [was, setWas] = useState({ session: session.id, now: nowScene, left: '' });
-  if (was.session !== session.id || was.now !== nowScene) {
-    const onward = scenes.indexOf(nowScene) > scenes.indexOf(was.now);
-    setWas({
-      session: session.id,
-      now: nowScene,
-      left: was.session === session.id && onward ? was.now : '',
-    });
-  }
-  const openedTonight = useOpenedPlays(session.id),
-    missed =
-      live && was.left && was.session === session.id
-        ? missedPlays(campaign, session, openedTonight, was.left)
-        : [];
-  const reminder = (
-    <MissedPlays
-      title={'Did any of these happen in ' + sceneShort(was.left) + '? Click the ones that did.'}
-      plays={missed}
-      onRecord={(p) => quickRecord(p as Branch)}
-      onDone={() => {
-        notPlayed(
-          session.id,
-          missed.map((p) => p.id),
-        );
-        setWas((w) => ({ ...w, left: '' }));
-      }}
-    />
-  );
+    missed = useMissedCards(campaign, session, nowScene, scenes, live);
+  const reminder = <LeftBehind missed={missed} onRecord={(p) => quickRecord(p as Branch)} />;
   const openPlay =
     deskTab === 'Paths'
       ? [...session.branches, ...(pb?.anytime || [])].find((p) => p.id === expanded)
@@ -190,19 +129,7 @@ export function SessionDeskView() {
     else document.getElementById('main')?.scrollTo({ top: 0 });
   }
   const fightPlay = session.branches.find((b) => b.id === fightFrom?.playId);
-  const planGuide = useMemo(() => {
-    const fights = sessionEncounters(pb, session.id);
-    const names = [
-      ...new Set(
-        fights.flatMap((e) =>
-          e.creatures.map(
-            (c) => pb?.statblocks.find((b) => b.id === c.statblock)?.name || c.base || c.name,
-          ),
-        ),
-      ),
-    ];
-    return withFightRoster(withFightLinks(ruleUses(guideText), fights), names);
-  }, [guideText, pb, session.id]);
+  const planGuide = usePlanGuide(session, pb);
   return (
     <>
       {historyReturn && (
@@ -387,46 +314,7 @@ export function SessionDeskView() {
               </button>
             ))}
           </div>
-          {pinnedCard && (
-            <details className="desk-reference">
-              <summary>Pinned reference · {pinnedCard.title}</summary>
-              <div className="section-title">
-                <div>
-                  <span className="eyebrow">PINNED IDEA</span>
-                  <h3>{pinnedCard.title}</h3>
-                </div>
-                <button
-                  className="text-button unpin-material"
-                  onClick={() => updateSession((s) => ({ ...s, pinnedCardId: undefined }))}
-                >
-                  <X size={14} />
-                  Unpin
-                </button>
-              </div>
-              {pinnedCard.readAloud && (
-                <div className="read-aloud">
-                  <span className="eyebrow">SAY IT AT THE TABLE</span>
-                  <blockquote>
-                    <InlineMarks text={pinnedCard.readAloud} />
-                  </blockquote>
-                </div>
-              )}
-              <details>
-                <summary>Response & possible consequences</summary>
-                <MaterialBody body={pinnedCard.body} />
-                {pinnedCard.consequence && <p className="prose">{pinnedCard.consequence}</p>}
-              </details>
-              <button
-                className="text-button"
-                onClick={() => {
-                  setCardResult(pinnedCard);
-                  setModal('card');
-                }}
-              >
-                Open full card <ArrowUpRight size={13} />
-              </button>
-            </details>
-          )}
+          <PinnedIdea />
           {live && memory.playbook && (
             <LiveLookup
               campaign={campaign}
@@ -692,47 +580,7 @@ export function SessionDeskView() {
               }}
             />
           )}
-          {deskTab === 'Table log' && (
-            <section className="paper">
-              <div className="section-title">
-                <h3>What’s happened this session</h3>
-                <button className="text-button" onClick={() => record()}>
-                  <Plus size={15} /> Record what happened
-                </button>
-              </div>
-              {campaign.events.filter((e) => e.sessionId === session.id).length ? (
-                campaign.events
-                  .filter((e) => e.sessionId === session.id)
-                  .map((e) => (
-                    <div className="timeline-item" key={e.id}>
-                      <span className="timeline-dot" />
-                      <strong>
-                        {e.style} · {e.enjoyment}
-                      </strong>
-                      <p>{e.text}</p>
-                      <button className="text-button" onClick={() => openOutcome(e)}>
-                        Edit details
-                      </button>
-                    </div>
-                  ))
-              ) : (
-                <div className="empty">
-                  <ScrollText />
-                  <h3>Nothing recorded yet</h3>
-                  <p>Record a choice from a path card, or add something unexpected.</p>
-                </div>
-              )}
-              <div className="flow-actions">
-                <button className="button" onClick={() => setView('Discoveries')}>
-                  Review discoveries <ArrowRight size={15} />
-                </button>
-                <button className="button primary" onClick={wrapUp}>
-                  {session.done ? 'Review the wrap-up' : 'Wrap up session'} <ArrowRight size={15} />
-                </button>
-              </div>
-            </section>
-          )}
-          {deskTab === 'Table log' && <FoundryTableLog campaign={campaign} session={session} />}
+          {deskTab === 'Table log' && <SessionLog />}
         </section>
         <aside className="right-rail">
           <section className={'quick-help' + (helpOpen ? ' open' : '')}>
@@ -759,189 +607,13 @@ export function SessionDeskView() {
             </section>
           )}
           {helpOpen ? (
-            <section className="improv-panel">
-              <div className="section-title">
-                <h3>
-                  <Sparkles size={18} />
-                  Create an idea
-                </h3>
-                <span className="spark-emblem">
-                  <Sparkles size={20} />
-                </span>
-              </div>
-              <p>
-                When the party goes off the map.
-                <br />
-                Make something that fits your world.
-              </p>
-              <div className={'inspiration-engine ' + (ai ? 'is-ready' : '')} aria-live="polite">
-                <div>
-                  <span className={'dot ' + (!ai ? 'off' : '')} />
-                  <strong>
-                    {ai
-                      ? 'Claude is connected'
-                      : aiStatus.state === 'checking'
-                        ? 'Checking AI…'
-                        : 'Claude needs an API key'}
-                  </strong>
-                </div>
-                <p>
-                  {ai
-                    ? 'Uses your campaign and confirmed events.'
-                    : 'Add your Anthropic API key to create new ideas. Saved material is always available.'}
-                </p>
-                {ai && <small title={aiStatus.model}>{aiStatus.model}</small>}
-                {!ai && aiStatus.state !== 'checking' && (
-                  <button className="button engine-start" onClick={() => setModal('data')}>
-                    <KeyRound size={14} />
-                    Add API key
-                  </button>
-                )}
-                <button className="engine-settings" onClick={() => setModal('data')}>
-                  {ai ? 'Model & key settings' : 'AI settings'}
-                  <ArrowUpRight size={12} />
-                </button>
-              </div>
-              <div className="chips">
-                {['DM response', 'NPC', 'Encounter', 'Location', 'Clue', 'Loot', 'Twist'].map(
-                  (k) => (
-                    <button
-                      key={k}
-                      className={kind === k ? 'chosen' : ''}
-                      aria-pressed={kind === k}
-                      onClick={() => {
-                        setKind(k);
-                        if (k === 'Twist' && !quick)
-                          setQuick(
-                            'Suggest a foreshadowed twist that builds on our confirmed events.',
-                          );
-                      }}
-                    >
-                      {k}
-                    </button>
-                  ),
-                )}
-              </div>
-              <IdeaStarters
-                campaign={campaign}
-                session={session}
-                kind={kind}
-                scene={ideaScene}
-                onScene={(scene) => setIdeaPick({ session: session.id, now: nowScene, scene })}
-                play={openPlay}
-                onPick={setQuick}
-              />
-              <label className="sr-only" htmlFor="quick-prompt">
-                What do you need right now?
-              </label>
-              <MentionTextarea
-                id="quick-prompt"
-                value={quick}
-                onChange={(e) => setQuick(e.target.value)}
-                maxLength={10000}
-                placeholder={
-                  kind === 'NPC'
-                    ? 'A nervous apothecary who knows more than they let on…'
-                    : `What kind of ${kind.toLowerCase()} do you need${ideaScene ? ' for ' + sceneName(ideaScene) : ''}?`
-                }
-                rows={4}
-              />
-              <div className="prompt-draft-status">
-                <span>
-                  {promptDraft.failure ? 'Draft not saved' : 'Draft saved for this session'}
-                </span>
-                {promptDraft.canUndo && (
-                  <button onClick={promptDraft.undo}>
-                    <Undo2 size={12} />
-                    Restore previous prompt
-                  </button>
-                )}
-              </div>
-              {promptDraft.failure && (
-                <p role="alert" className="engine-error">
-                  {promptDraft.failure}
-                </p>
-              )}
-              <button
-                className="button primary full"
-                disabled={!!busy || !quick.trim() || !ai}
-                onClick={() => improvise(ideaScene)}
-              >
-                <Sparkles size={15} />
-                {busy === 'improvise'
-                  ? 'Writing…'
-                  : !ai
-                    ? 'Add an API key first'
-                    : `Generate ${kind === 'NPC' ? 'NPC' : kind.toLowerCase()}`}
-                <ArrowRight size={15} />
-              </button>
-              <div className="context-line">
-                <span className={'dot ' + (!ai ? 'off' : '')} />
-                {ai ? 'Sent to Anthropic when you generate' : 'Add an API key above to generate'}
-              </div>
-            </section>
+            <IdeaPanel
+              scene={ideaScene}
+              onScene={(scene) => setIdeaPick({ session: session.id, now: nowScene, scene })}
+              play={openPlay}
+            />
           ) : null}
-          {(campaign.cards.length > 0 || pinnedPages.length > 0) && (
-            <section className="recent-material">
-              <div className="section-title">
-                <h3>Pinned and nearby</h3>
-                {campaign.cards.length > 0 && (
-                  <button className="text-button" onClick={() => setView('Saved material')}>
-                    View all <ArrowUpRight size={13} />
-                  </button>
-                )}
-              </div>
-              {campaign.cards.slice(0, 3).map((card) => {
-                const live = trackerStatus(campaign, card);
-                return (
-                  <button
-                    className="recent-material-item"
-                    key={card.id}
-                    onClick={() => {
-                      setCardResult(card);
-                      setModal('card');
-                    }}
-                  >
-                    <span>
-                      <small>{live ? 'Live tracker' : card.kind}</small>
-                      <strong>
-                        {card.title}
-                        {live && ' · ' + live}
-                      </strong>
-                    </span>
-                    <ChevronRight size={16} />
-                  </button>
-                );
-              })}
-              {pinnedPages.length > 0 && (
-                <div className="handy-references">
-                  {pinnedPages.map((page) => (
-                    <button
-                      className="recent-material-item"
-                      key={page.id}
-                      onClick={() => showReference(page.id)}
-                    >
-                      <span>
-                        <small>Pinned · {page.kind}</small>
-                        <strong>{pageName(page)}</strong>
-                      </span>
-                      <ArrowUpRight size={14} />
-                    </button>
-                  ))}
-                </div>
-              )}
-            </section>
-          )}
-          <SessionRules
-            references={session.ruleReferences || []}
-            onRemove={(id) =>
-              updateSession((s) => ({
-                ...s,
-                ruleReferences: (s.ruleReferences || []).filter((r) => r.id !== id),
-              }))
-            }
-            onBrowse={() => setView('Rules library')}
-          />
+          <Nearby />
         </aside>
       </div>
     </>

@@ -40,8 +40,9 @@ export function useMentionRenderer(excludeId?: string, every = false) {
     [pages, excludeId, creatures],
   );
   const drag = useThingDrag(links?.campaign);
-  return (text: string, seen: Set<string>): ReactNode => {
-    if (!links) return text;
+  // `show` changes how the words look (lib/curly), after the names in them have been found.
+  return (text: string, seen: Set<string>, show = (t: string) => t): ReactNode => {
+    if (!links) return show(text);
     return splitMentions(text, index, seen, every).map((part, i) => {
       if (part.pageId?.startsWith('creature:')) {
         const name = part.pageId.slice(9),
@@ -60,7 +61,7 @@ export function useMentionRenderer(excludeId?: string, every = false) {
             onClick={() => links.onOpen(part.pageId!)}
             {...props}
           >
-            {part.text}
+            {show(part.text)}
           </button>
         );
       }
@@ -82,10 +83,10 @@ export function useMentionRenderer(excludeId?: string, every = false) {
           onClick={() => links.onOpen(page.id)}
           {...props}
         >
-          {part.text}
+          {show(part.text)}
         </button>
       ) : (
-        part.text
+        show(part.text)
       );
     });
   };

@@ -1,4 +1,4 @@
-import { uid, type Branch, type Campaign } from './campaign';
+import { uid, type Branch, type Campaign, type Style } from './campaign';
 import { memoryOf } from './memory';
 import { applyChanges, resolveEffects, undoEntry, type FlagValue } from './playbook';
 import { applyStanding, resolveStanding, undoStanding } from './standing';
@@ -45,8 +45,15 @@ export function changeWorld(
     },
   };
 }
-// A card recorded in one press: its line in the chronicle and its world changes.
-export function recordPlay(c: Campaign, play: Branch, sessionId: string, stamp: Stamp): Campaign {
+// A card recorded in one press: its line in the chronicle and its world changes. `text` is that line where the DM
+// pressed something more exact than the card's title.
+export function recordPlay(
+  c: Campaign,
+  play: Branch,
+  sessionId: string,
+  stamp: Stamp,
+  text = play.title + '.',
+): Campaign {
   return {
     ...changeWorld(c, play, sessionId, stamp),
     events: [
@@ -54,7 +61,7 @@ export function recordPlay(c: Campaign, play: Branch, sessionId: string, stamp: 
       {
         id: stamp.event,
         sessionId,
-        text: play.title + '.',
+        text,
         style: play.style,
         enjoyment: 'Neutral',
         date: stamp.date,
@@ -63,6 +70,20 @@ export function recordPlay(c: Campaign, play: Branch, sessionId: string, stamp: 
     ],
   };
 }
+// One line about something no card covers.
+export const jotDown = (
+  c: Campaign,
+  text: string,
+  sessionId: string,
+  stamp: Stamp,
+  style: Style = 'Roleplay',
+): Campaign => ({
+  ...c,
+  events: [
+    ...c.events,
+    { id: stamp.event, sessionId, text, style, enjoyment: 'Neutral', date: stamp.date },
+  ],
+});
 // `kept` names what changed again since, and so stays as it is.
 export function takeBack(c: Campaign, stamp: Stamp): { campaign: Campaign; kept: string[] } {
   const events = c.events.filter((e) => e.id !== stamp.event);

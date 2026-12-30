@@ -131,7 +131,8 @@ import {
   withFightRoster,
 } from '../lib/session-notes';
 import { corePlays, missedPlays } from '../lib/opened-plays';
-import { firstScene, nextScene } from '../lib/scene-now';
+import { firstScene, nextScene, sceneStates } from '../lib/scene-now';
+import { curler } from '../lib/curly';
 import { carryOver, lastWeLeftOff, recapEmpty, recapText } from '../lib/recap';
 import { keepable, keptFor, keptLines, setKept } from '../lib/kept-plays';
 import {
@@ -156,7 +157,7 @@ import {
   stopClock,
 } from '../lib/session-clock';
 import { goingOn, lastAction, leftOpen, notePress } from '../lib/left-open';
-import { changeWorld, newStamp, recordPlay, takeBack } from '../lib/record-play';
+import { changeWorld, jotDown, newStamp, recordPlay, takeBack } from '../lib/record-play';
 import { tableSearch } from '../lib/table-search';
 import { nearWord, travelling } from '../lib/word-match';
 import { influenceDc, intelligenceOf } from '../lib/influence';
@@ -5944,6 +5945,74 @@ test('the scene bar starts on Scene 1 and moves on to the next numbered scene', 
   assert.equal(firstScene(['The dock', 'The tavern']), 'The dock');
   assert.equal(nextScene(['The dock', 'The tavern'], 'The dock'), 'The tavern');
   assert.equal(firstScene([]), '');
+  // A scene already played is passed over.
+  assert.equal(
+    nextScene(scenes, 'Scene 1: The Night Song', new Set(['Scene 2: The Pilots’ Hall'])),
+    'Scene 3: The sandbank',
+  );
+});
+
+test('the scene list says what was played, what comes next and what was skipped', () => {
+  const [cart, one, two, three, four] = [
+      'If Ila was taken',
+      'Scene 1',
+      'Scene 2',
+      'Scene 3',
+      'Scene 4',
+    ],
+    scenes = [cart, one, two, three, four],
+    min = 60000,
+    at = (...visits: [string, number][]) =>
+      visits.map(([scene, minutes]) => ({ scene, at: minutes * min }));
+  const states = (now: string, ...visits: [string, number][]) =>
+    scenes.map((s) => sceneStates(scenes, now, at(...visits)).get(s));
+  // Before the game, and in its first scene. The side branch waits until the table goes there.
+  assert.deepEqual(states(''), ['aside', 'next', 'later', 'later', 'later']);
+  assert.deepEqual(states(one, [one, 0]), ['aside', 'now', 'next', 'later', 'later']);
+  // Scene 2 was passed over: it can still be played, and it isn't called played.
+  assert.deepEqual(states(three, [one, 0], [three, 30]), [
+    'aside',
+    'played',
+    'skipped',
+    'now',
+    'next',
+  ]);
+  // A scene opened by mistake and left within a minute doesn't count.
+  assert.deepEqual(states(one, [one, 0], [two, 20], [one, 20.5]), [
+    'aside',
+    'now',
+    'next',
+    'later',
+    'later',
+  ]);
+  // Going back to a scene, the ones played since are passed over for what comes next.
+  assert.deepEqual(states(one, [one, 0], [two, 20], [one, 50]), [
+    'aside',
+    'now',
+    'played',
+    'next',
+    'later',
+  ]);
+  // Waypoint opened halfway through a night: what comes before is taken as played.
+  assert.deepEqual(states(three, [three, 0]), ['aside', 'played', 'played', 'now', 'next']);
+  assert.deepEqual(states(cart, [cart, 0]), ['now', 'next', 'later', 'later', 'later']);
+});
+
+test('typed quotation marks turn the right way, whatever pieces the text comes in', () => {
+  const whole = (text: string) => curler()(text);
+  assert.equal(whole('"Rest your oar," she says.'), '“Rest your oar,” she says.');
+  assert.equal(whole("It's the Hushmen's lamp."), 'It’s the Hushmen’s lamp.');
+  assert.equal(whole('He said, "She told me \'go\'."'), 'He said, “She told me ‘go’.”');
+  assert.equal(whole("'Tis late, and the '90s are gone."), '’Tis late, and the ’90s are gone.');
+  assert.equal(whole('("Who?")'), '(“Who?”)');
+  // A name or an italic word is shown as its own piece: the marks beside it still know where they are.
+  const curl = curler();
+  assert.equal(
+    curl('"') + curl('Ila') + curl('," he says, "') + curl('wait') + curl('."'),
+    '“Ila,” he says, “wait.”',
+  );
+  // The length never changes, so what was found in the text is still where it was.
+  for (const s of installed.sessions) assert.equal(whole(s.plan).length, s.plan.length);
 });
 
 test('Open game goes to the paired world’s game page', () => {
@@ -6372,6 +6441,17 @@ test('Undo takes back exactly what one press recorded', () => {
     };
   assert.equal(takeBack(set, first).kept.length, 1);
   assert.equal(state(takeBack(set, first).campaign).a1_crossing, 'none');
+  // A card recorded in the words the DM pressed still belongs to its card.
+  const said = recordPlay(played, overboard, s1.id, first, 'They jumped in after Pim.').events.at(
+    -1,
+  )!;
+  assert.deepEqual([said.text, said.branchId], ['They jumped in after Pim.', overboard.id]);
+  // A line no card covers changes nothing else, and comes back alone.
+  const noted = jotDown(played, 'They named the boat.', s1.id, second);
+  assert.equal(noted.events.at(-1)!.text, 'They named the boat.');
+  assert.equal(noted.events.at(-1)!.branchId, undefined);
+  assert.ok(validateCampaign(noted));
+  assert.deepEqual(takeBack(noted, second).campaign.events, played.events);
   // Only the changes the DM kept in the review are made, and they come back the same way.
   const some = changeWorld(played, overboard, s1.id, first, { changes: [], standing: [] });
   assert.deepEqual(state(some), state(played));
