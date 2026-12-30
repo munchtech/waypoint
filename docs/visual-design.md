@@ -37,7 +37,7 @@ The whole window while the game runs (app/views/play-screen.tsx, app/play/, app/
 - Waypoint opens on it while a session is under way (something is recorded in it, or a scene has started), and Run and the top bar's Play screen button lead to it. Opened that way nothing runs: the clock, the scene and Foundry wait for the big button, which names what it starts or carries on with. The rest of Waypoint is the first button along the bottom until then.
 - Whatever opens replaces the middle and closes back to where it was pressed. Escape closes one thing at a time.
 - Serif type means words to say aloud. Its only other use is a name or a title.
-- No text is under 13px. Measures are for a 1420x940 window and grow with a larger one through `zoom` (up to 1.3), so nothing is sized with vw or vh. Under 1100px the scenes become a row across the top.
+- No text is under 13px. Measures are for a 1420x940 window and grow with a larger one through `zoom` (up to 1.3), so nothing is sized with vw or vh. Under 1100px the scenes become a row across the top. What was just done shows in the bar for a few seconds with its Undo; without room beside the buttons it goes above them, so no button moves.
 - A scene is cut from the session's guide by the labels it already uses (lib/scene-page.ts). Text under a label it doesn't know becomes one of the scene's notes, and a scene with no labels is shown as written.
 - On a full 1920x1080 screen, all of Session 1 fits without scrolling. scripts/ui-play.cjs checks it.
 - Trips and scenes kept from an earlier session are scenes like any other, but are never next by themselves: the plan's own scenes are what the big button goes through.
