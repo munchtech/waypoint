@@ -25,7 +25,8 @@ import { useDeskContext } from './use-desk';
 
 const short = (text: string) => text.slice(0, 70);
 
-// One box of typing that Enter keeps and Escape leaves.
+// One box of typing that Enter keeps and Escape leaves. `key` says it was done from the keyboard, which then needs
+// somewhere to go; a press elsewhere has already taken it there.
 function Typing({
   value = '',
   label,
@@ -36,34 +37,38 @@ function Typing({
   value?: string;
   label: string;
   placeholder?: string;
-  onKeep: (text: string) => void;
-  onLeave: () => void;
+  onKeep: (text: string, key: boolean) => void;
+  onLeave: (key: boolean) => void;
 }) {
-  const [text, setText] = useState(value);
+  const [text, setText] = useState(value),
+    box = useRef<HTMLTextAreaElement>(null);
+  useEffect(() => {
+    box.current?.focus();
+    box.current?.setSelectionRange(box.current.value.length, box.current.value.length);
+  }, []);
   return (
     <textarea
-      autoFocus
+      ref={box}
       className="night-typing"
       rows={value.length > 90 ? 3 : 2}
       maxLength={2000}
       aria-label={label}
       placeholder={placeholder}
       value={text}
-      onFocus={(e) => e.target.setSelectionRange(value.length, value.length)}
       onChange={(e) => setText(e.target.value)}
       onBlur={() => {
-        if (value && text.trim() && text.trim() !== value) onKeep(text.trim());
-        else if (value || !text.trim()) onLeave();
+        if (value && text.trim() && text.trim() !== value) onKeep(text.trim(), false);
+        else if (value || !text.trim()) onLeave(false);
       }}
       onKeyDown={(e) => {
         if (e.key === 'Escape') {
           // Leaves the box, not the dialog it is in.
           e.preventDefault();
-          onLeave();
+          onLeave(true);
         } else if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
           e.preventDefault();
-          if (!text.trim()) return onLeave();
-          onKeep(text.trim());
+          if (!text.trim()) return onLeave(true);
+          onKeep(text.trim(), true);
           setText('');
         }
       }}
@@ -86,6 +91,12 @@ function Line({
   onOff?: () => void;
 }) {
   const [editing, setEditing] = useState(false),
+    button = useRef<HTMLButtonElement>(null),
+    back = useRef(false),
+    close = (key: boolean) => {
+      back.current = key;
+      setEditing(false);
+    },
     feel = line.event?.enjoyment,
     said = (line.kind ? line.kind + ': ' : '') + line.text,
     words = (
@@ -94,6 +105,11 @@ function Line({
         {curly(line.text)}
       </>
     );
+  useEffect(() => {
+    if (editing || !back.current) return;
+    back.current = false;
+    button.current?.focus();
+  }, [editing]);
   return (
     <li data-line={line.id} className={line.tell ? 'told' : undefined}>
       <input
@@ -107,15 +123,16 @@ function Line({
         <Typing
           value={line.text}
           label="What happened"
-          onKeep={(text) => {
+          onKeep={(text, key) => {
             onText(text);
-            setEditing(false);
+            close(key);
           }}
-          onLeave={() => setEditing(false)}
+          onLeave={close}
         />
       ) : onText ? (
         <button
           type="button"
+          ref={button}
           className="night-words"
           title="Change it"
           onClick={() => setEditing(true)}
@@ -273,7 +290,6 @@ export default function NightRecord({
     });
   }
   function reword(line: NightLine, text: string) {
-    then.current = `[data-line="${line.id}"] .night-words`;
     update((c) => {
       if (line.event)
         return { ...c, events: c.events.map((e) => (e.id === line.id ? { ...e, text } : e)) };
@@ -295,8 +311,8 @@ export default function NightRecord({
         label={'What happened in ' + (sceneTitle(scene) || 'the night')}
         placeholder="They bluff the guard, and he lets them through."
         onKeep={(text) => write(text, scene)}
-        onLeave={() => {
-          then.current = `[data-add="${CSS.escape(scene)}"]`;
+        onLeave={(key) => {
+          if (key) then.current = `[data-add="${CSS.escape(scene)}"]`;
           setAdding(null);
         }}
       />

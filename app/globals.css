@@ -7100,6 +7100,12 @@ input:focus {
   color: light-dark(#285861, #a3d8e3);
   margin: 8px 0 2px;
 }
+.recap-draft .recap-said {
+  margin: 0 0 6px;
+  font:
+    500 15px/1.55 'Lora',
+    serif;
+}
 .recap-draft ul {
   margin: 0;
   padding-left: 18px;
@@ -12263,6 +12269,7 @@ fieldset.relation-labels select {
 .wrap-ways {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 2px 22px;
 }
 .wrap-foot .text-button {
@@ -12286,7 +12293,7 @@ fieldset.relation-labels select {
 .night-scene h4 {
   margin: 0;
   font:
-    600 16px/1.4 'Lora',
+    500 16.5px/1.4 'Lora',
     serif;
 }
 .night-scene-head .text-button {
@@ -12460,6 +12467,10 @@ button.night-words:hover {
 }
 .own-notes[open] summary {
   margin-bottom: 4px;
+}
+/* What was just done says so above the button that closes the night, not over it. */
+body:has(.wrap-dialog) .toast {
+  bottom: calc(5vh + 82px);
 }
 @media (max-width: 1000px) {
   .wrap-columns {

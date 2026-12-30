@@ -54,6 +54,32 @@ export function lastWeLeftOff(campaign: Campaign, sessionId: string): Recap {
   };
 }
 
+// The recap the DM made of a night at Wrap up, to open the next one with: what is said aloud, then its lists ("You
+// still owe"). Its heading and where they were headed are for the players' page. Null when they left it as it was made.
+export function ownRecap(campaign: Campaign, sessionId: string) {
+  const text = nightOf(campaign, sessionId).recap?.trim();
+  if (!text) return null;
+  const blocks = text
+      .split(/\n\s*\n/)
+      .map((b) => b.trim())
+      .filter((b, i, all) => b && !(i === all.length - 1 && /^Next time:/i.test(b))),
+    // A heading is one short line with no full stop, with something under it.
+    body =
+      blocks.length > 1 && /^[^\n]{1,120}[^\n.!?…”"]$/.test(blocks[0]) ? blocks.slice(1) : blocks,
+    listed = (b: string) => /\n\s*[-•*] /.test(b);
+  return {
+    text,
+    said: body.filter((b) => !listed(b)),
+    lists: body.filter(listed).map((b) => {
+      const [title, ...items] = b.split('\n');
+      return {
+        title,
+        items: items.map((t) => t.replace(/^\s*[-•*]\s*/, '').trim()).filter(Boolean),
+      };
+    }),
+  };
+}
+
 export const recapEmpty = (r: Recap) =>
   !r.happened.length && !r.got.length && !r.lost.length && !r.owed.length;
 
@@ -89,7 +115,20 @@ export function carryOver(campaign: Campaign, sessionId: string): CarryOver {
     // Where the night stopped says something only when the plan went on.
     stopped =
       session && last && nextScene(sessionScenes(session), last, new Set(played)) ? last : '',
-    people = guestsOf(campaign, sessionId).map(({ page }) => nameAndRole(page));
+    people = guestsOf(campaign, sessionId).map(({ page }) => nameAndRole(page)),
+    { tell } = nightOf(campaign, sessionId),
+    // What happened that the players' recap leaves out: the DM took its tick off, so it is theirs to remember.
+    unsaid = unique(
+      [
+        ...campaign.events.filter((e) => e.sessionId === sessionId && tell?.[e.id] === false),
+        ...(memoryOf(campaign).markers || []).filter(
+          (k) =>
+            k.sessionId === sessionId &&
+            tell?.[k.id] === false &&
+            ['Important moment', 'Promise', 'Heavy moment'].includes(k.kind),
+        ),
+      ].map((x) => x.text),
+    );
   return {
     notes: (
       [
@@ -99,6 +138,10 @@ export function carryOver(campaign: Campaign, sessionId: string): CarryOver {
         ['Open questions', d?.openQuestions || ''],
         ['Next time', d?.nextFocus || ''],
         ['New people', people.join('. ')],
+        [
+          'Your players don’t know',
+          unsaid.map((t) => (/[.!?…”"]$/.test(t) ? t : t + '.')).join(' '),
+        ],
       ] as [string, string][]
     ).filter(([, t]) => t.trim()),
     followUps: unique(

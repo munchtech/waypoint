@@ -37,23 +37,28 @@ export function OpeningPage({
   const { guide, last, coming } = opening,
     box = scenePage('', guide).says[0],
     rest = guide.replace(/^>.*(?:\n>.*)*$/gm, '').trim(),
-    happened = last?.recap
-      ? ([
-          ['What happened', last.recap.happened],
-          ['What they got', last.recap.got],
-          ['What it cost', last.recap.lost],
-          ['Still owed', last.recap.owed],
-        ] as const)
-      : [],
+    // The DM's own recap from Wrap up is read first, and the plan's after it.
+    mine = last?.own,
+    happened: readonly (readonly [string, readonly string[]])[] = mine
+      ? mine.lists.map((l) => [l.title, l.items] as const)
+      : last?.recap
+        ? [
+            ['What happened', last.recap.happened],
+            ['What they got', last.recap.got],
+            ['What it cost', last.recap.lost],
+            ['Still owed', last.recap.owed],
+          ]
+        : [],
     own = last?.carried;
   return (
     <article className="card-page night-page">
       <h2 tabIndex={-1}>Last time</h2>
       <DayLine campaign={campaign} />
-      {box && <SayBox text={box.text} />}
+      {mine && mine.said.length > 0 && <SayBox text={mine.said.join('\n\n')} />}
+      {box && !mine && <SayBox text={box.text} />}
       {happened.some(([, list]) => list.length) && (
         <section>
-          <h3>What you recorded, to read in your own words</h3>
+          {!mine && <h3>What you recorded, to read in your own words</h3>}
           <div className="card-aside">
             {happened.map(
               ([title, list]) =>
@@ -69,6 +74,12 @@ export function OpeningPage({
                 ),
             )}
           </div>
+        </section>
+      )}
+      {box && mine && (
+        <section>
+          <h3>The plan’s own opening</h3>
+          <SayBox text={box.text} />
         </section>
       )}
       {rest && (

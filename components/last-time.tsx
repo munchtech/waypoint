@@ -1,6 +1,6 @@
 'use client';
 import { Copy } from 'lucide-react';
-import { carryOver, lastWeLeftOff, recapEmpty, recapText } from '../lib/recap';
+import { carryOver, lastWeLeftOff, ownRecap, recapEmpty, recapText } from '../lib/recap';
 import type { Campaign, Session } from '../lib/campaign';
 import { count } from '../lib/plural';
 import { keptFor, keptLines } from '../lib/kept-plays';
@@ -20,26 +20,36 @@ export function lastTimeOf(campaign: Campaign, session: Session) {
     prev = index > 0 ? campaign.sessions[index - 1] : undefined;
   if (!prev) return null;
   const recap = lastWeLeftOff(campaign, prev.id),
+    own = ownRecap(campaign, prev.id),
     carried = { ...carryOver(campaign, prev.id), kept: keptLines(keptFor(campaign, session)) },
     hasRecap = !recapEmpty(recap),
     hasCarried =
       carried.notes.length > 0 || carried.followUps.length > 0 || carried.kept.length > 0;
-  return hasRecap || hasCarried
-    ? { prev, recap: hasRecap ? recap : null, carried: hasCarried ? carried : null }
+  return hasRecap || hasCarried || own
+    ? { prev, own, recap: hasRecap ? recap : null, carried: hasCarried ? carried : null }
     : null;
 }
 export default function LastTime({ campaign, session, notify, fail, card, open }: Props) {
   const last = lastTimeOf(campaign, session);
   if (!last) return null;
-  const { recap, carried } = last;
-  const copy = () => {
-    if (!recap) return;
-    void navigator.clipboard.writeText(recapText(recap)).then(
+  const { own, recap, carried } = last;
+  const copy = () =>
+    void navigator.clipboard.writeText(own ? own.text : recap ? recapText(recap) : '').then(
       () => notify('Recap copied as text.'),
       () => fail('Clipboard unavailable.'),
     );
-  };
-  const recapBlock = recap && (
+  // The DM's own recap when they made one at Wrap up; else a draft from what the table recorded.
+  const lists: readonly (readonly [string, readonly string[]])[] = own
+    ? own.lists.map((l) => [l.title, l.items] as const)
+    : recap
+      ? [
+          ['What happened', recap.happened],
+          ['What they got', recap.got],
+          ['What it cost', recap.lost],
+          ['Still owed', recap.owed],
+        ]
+      : [];
+  const recapBlock = (own || recap) && (
     <div className="recap-draft">
       <div className="section-title">
         <h3>{card ? 'Read aloud' : 'Last we left off'}</h3>
@@ -49,17 +59,16 @@ export default function LastTime({ campaign, session, notify, fail, card, open }
         </button>
       </div>
       <p className="tiny muted">
-        A draft from what you recorded last session. Open with it in your own words, name what was
-        lost plainly, then hand the scene to a player.
+        {own
+          ? 'Your recap from Wrap up, to open with. Then hand the scene to a player.'
+          : 'A draft from what you recorded last session. Open with it in your own words, name what was lost plainly, then hand the scene to a player.'}
       </p>
-      {(
-        [
-          ['What happened', recap.happened],
-          ['What they got', recap.got],
-          ['What it cost', recap.lost],
-          ['Still owed', recap.owed],
-        ] as const
-      ).map(
+      {own?.said.map((t) => (
+        <p key={t} className="recap-said">
+          {t}
+        </p>
+      ))}
+      {lists.map(
         ([title, list]) =>
           list.length > 0 && (
             <div key={title}>
@@ -123,17 +132,14 @@ export default function LastTime({ campaign, session, notify, fail, card, open }
   const n = recap
       ? recap.happened.length + recap.got.length + recap.lost.length + recap.owed.length
       : 0,
+    toRecap = own ? 'Your recap' : n && count(n, 'thing') + ' to recap',
     f = carried ? carried.notes.length + carried.followUps.length + carried.kept.length : 0;
   return (
     <details className="last-time-card" open={open} key={session.id}>
       <summary>
         <span className="eyebrow">LAST TIME</span>
         <strong>{last.prev.title}</strong>
-        <small>
-          {[n && count(n, 'thing') + ' to recap', f && count(f, 'note') + ' for you']
-            .filter(Boolean)
-            .join(' · ')}
-        </small>
+        <small>{[toRecap, f && count(f, 'note') + ' for you'].filter(Boolean).join(' · ')}</small>
       </summary>
       <div className="last-time-body">
         {recapBlock}

@@ -393,7 +393,7 @@ export default function WrapUp() {
                 </strong>{' '}
                 {wikiDue.map((e) => e.title).join(', ')}.
               </p>
-              <span className="row-actions">
+              <span className="wrap-ways">
                 <button className="button small" disabled={sending} onClick={() => void sendDue()}>
                   {sending
                     ? 'Sending…'
