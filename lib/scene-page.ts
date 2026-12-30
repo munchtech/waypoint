@@ -63,6 +63,8 @@ export type ScenePage = {
   plain: boolean;
   // The trip this page is, when the plan had nothing for where they went (lib/detour).
   trip?: string;
+  // The earlier session it was kept from, when the table didn't get to it then (lib/kept-plays).
+  kept?: string;
 };
 
 const unlinked = (t: string) => t.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1');

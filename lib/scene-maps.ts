@@ -57,8 +57,10 @@ export const mapByName = (c: Campaign, sessionId: string, scene: string) =>
 
 export function sceneMapFor(c: Campaign, sessionId: string, scene: string) {
   if (!scene) return undefined;
-  const maps = memoryOf(c).maps || [];
-  const id = linkedMap(c, sessionId, scene);
+  const { maps = [], kept } = memoryOf(c),
+    // A scene kept from an earlier session comes with the map picked for it there.
+    from = kept?.find((k) => k.scene === scene)?.from,
+    id = linkedMap(c, sessionId, scene) ?? (from ? linkedMap(c, from, scene) : undefined);
   return id === undefined ? mapByName(c, sessionId, scene) : maps.find((m) => m.id === id);
 }
 

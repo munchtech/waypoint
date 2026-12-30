@@ -18,7 +18,8 @@ export type Branch = {
 } & PlayFields;
 export type Session = {
   ruleReferences?: RuleReference[];
-  debrief?: { remember: string; openQuestions: string; nextFocus: string };
+  // The DM's notes at the end of the night; `headed` is where the party said they are going next.
+  debrief?: { remember: string; openQuestions: string; nextFocus: string; headed?: string };
   pinnedCardId?: string;
   id: string;
   title: string;
@@ -166,7 +167,12 @@ const branchSchema = z.object({
 const sessionSchema = z.object({
   ruleReferences: ruleReferencesSchema,
   debrief: z
-    .object({ remember: debriefText, openQuestions: debriefText, nextFocus: debriefText })
+    .object({
+      remember: debriefText,
+      openQuestions: debriefText,
+      nextFocus: debriefText,
+      headed: z.string().max(300).optional(),
+    })
     .optional(),
   pinnedCardId: z.string().optional(),
   id: z.string(),

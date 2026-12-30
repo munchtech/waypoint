@@ -95,7 +95,9 @@ export default function LastTime({ campaign, session, notify, fail, card, open }
               <li key={t}>{t}</li>
             ))}
           </ul>
-          <p className="tiny muted">Their cards are at the top of Paths.</p>
+          <p className="tiny muted">
+            A scene is on the Play screen with this session’s own. Cards are at the top of Paths.
+          </p>
         </div>
       )}
       {carried.followUps.length > 0 && (

@@ -21,7 +21,8 @@ import { type WikiDraft } from '../lib/player-site';
 import { jotDown, recordPlay, newStamp, takeBack, type Stamp } from '../lib/record-play';
 import { tableCard, timeline } from '../lib/session-notes';
 import { sceneNotes } from '../lib/scene-now';
-import { playById } from '../lib/opened-plays';
+import { fightKey, markOpened, playById } from '../lib/opened-plays';
+import { foughtText, recordFight, wasFought } from '../lib/fought';
 import { closeClock, startClock } from '../lib/session-clock';
 import { leftOpen, notePress, underWay } from '../lib/left-open';
 import { pauseFoundry } from '../lib/foundry-live';
@@ -268,6 +269,7 @@ export function useDesk() {
   useEffect(() => {
     const timer = setTimeout(() => {
       void import('./views/play-screen');
+      void import('./wrap-up');
       void import('../components/rules-library');
       void import('../components/campaign-hub');
       void import('../components/player-handouts');
@@ -296,7 +298,9 @@ export function useDesk() {
     if (!modal) return;
     const old = document.activeElement as HTMLElement;
     const el = modalRef.current;
-    setTimeout(() => {
+    let tries = 0,
+      waiting = 0;
+    const land = () => {
       const fields = [
         ...(el?.querySelectorAll<HTMLElement>(
           '[data-autofocus],input:not([type=hidden]):not([disabled]),textarea:not([disabled]),select:not([disabled])',
@@ -309,7 +313,10 @@ export function useDesk() {
         el?.querySelector<HTMLElement>('button:not(.modal-close):not([disabled])') ||
         el?.querySelector<HTMLElement>('.modal-close')
       )?.focus();
-    }, 20);
+      // A dialog still loading its content lands again once that is there.
+      if (el?.querySelector('.view-loading') && tries++ < 40) waiting = window.setTimeout(land, 50);
+    };
+    waiting = window.setTimeout(land, 20);
     const fn = (e: KeyboardEvent) => {
       // Only this closes: not a page of the game it lies over, nor this when a page is open over it.
       if (e.key === 'Escape' && !e.defaultPrevented && !document.querySelector('dialog[open]')) {
@@ -334,6 +341,7 @@ export function useDesk() {
     };
     document.addEventListener('keydown', fn);
     return () => {
+      clearTimeout(waiting);
       document.removeEventListener('keydown', fn);
       old?.focus();
     };
@@ -942,6 +950,7 @@ export function useDesk() {
       setNotice('That fight isn’t in this campaign.');
       return;
     }
+    if (live) markOpened(session.id, fightKey(encounterId));
     setFightFrom({
       encounterId,
       playId,
@@ -957,6 +966,14 @@ export function useDesk() {
       score: 0,
       sessionId: enc.sessionId,
     });
+  }
+  // A fight goes into the record once a night: as it starts in Foundry, or when the DM says it happened.
+  function fought(encounterId: string) {
+    const fight = memoryOf(campaign).playbook?.encounters.find((e) => e.id === encounterId);
+    if (!fight || wasFought(campaign, session.id, fight)) return;
+    const stamp = newStamp();
+    update((c) => recordFight(c, session.id, fight, stamp));
+    offerUndo('Recorded: ' + foughtText(fight.title), stamp);
   }
   const nav: [View, typeof BookOpen][] = [
     ['Session desk', BookOpen],
@@ -1186,6 +1203,7 @@ export function useDesk() {
     planPlays,
     bookPlays,
     fightFrom,
+    fought,
     openFight,
     quickRecord,
     jot,

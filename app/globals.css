@@ -3757,72 +3757,6 @@ select:focus-visible {
   flex-wrap: wrap;
   justify-content: flex-end;
 }
-.session-wrap-up > p {
-  font-size: 12px;
-  color: light-dark(#616f56, #bbc1b6);
-  line-height: 1.8;
-  margin: 14px 0;
-}
-.wrap-summary {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-  gap: 10px;
-  margin: 24px 0;
-}
-.wrap-summary span {
-  background: light-dark(#edf0e1, #111820);
-  border: 1px solid light-dark(#d7dfc6, #3f4337);
-  padding: 14px 12px;
-  border-radius: 9px;
-  font-size: 11px;
-  color: light-dark(#626f54, #bbc1b5);
-}
-.wrap-summary strong {
-  font:
-    500 28px 'Lora',
-    serif;
-  display: block;
-  color: light-dark(#3d5938, #b7d9b0);
-  margin-bottom: 4px;
-}
-.wrap-events {
-  max-height: 230px;
-  overflow: auto;
-  margin: 14px 0;
-  padding-right: 8px;
-  scrollbar-width: thin;
-}
-.wrap-events article {
-  border-bottom: 1px solid light-dark(#dedfcd, #38414a);
-  padding: 14px 0;
-}
-.wrap-events article p {
-  font-size: 13px;
-  line-height: 1.7;
-  white-space: pre-wrap;
-  margin-bottom: 10px;
-}
-.wrap-events label {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 11px !important;
-  margin: 0 !important;
-}
-.wrap-event-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 16px;
-}
-.wrap-events select {
-  max-width: 150px;
-  margin-top: 0;
-}
-.session-wrap-up > label {
-  margin-top: 20px;
-}
 .planner-debrief {
   padding: 18px;
   background: light-dark(#f5eedc, #111920);
@@ -3858,16 +3792,6 @@ select:focus-visible {
 @media (max-width: 700px) {
   .session-end-actions {
     gap: 9px;
-  }
-  .wrap-summary {
-    gap: 6px;
-  }
-  .wrap-summary span {
-    padding: 10px;
-    font-size: 11px;
-  }
-  .wrap-events label {
-    flex-wrap: wrap;
   }
 }
 button:disabled {
@@ -7187,9 +7111,6 @@ input:focus {
   font-size: 13px;
   line-height: 1.55;
   white-space: pre-line;
-}
-.wrap-preview {
-  margin: 4px 0 16px;
 }
 @media print {
   body.print-brief .coming-back {
@@ -12269,7 +12190,287 @@ fieldset.relation-labels select {
   text-transform: none;
   letter-spacing: normal;
 }
-/* Wrap up: what each character got, and the prep the table didn't get to (lib/rewards, lib/kept-plays). */
+/* Wrap up (app/wrap-up): the night's list beside what comes of it. The button that closes the night is always in sight. */
+.modal.wrap-dialog {
+  width: min(1140px, calc(100vw - 40px));
+  padding: 0;
+}
+.wrap-head {
+  padding: 26px 32px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.wrap-head h2 {
+  margin: 4px 40px 2px 0;
+}
+.wrap-head > p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.wrap-headed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+.wrap-headed label {
+  flex: 1 1 380px;
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink);
+}
+.wrap-headed .night-chip {
+  min-height: 40px;
+}
+.wrap-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+}
+.wrap-columns > div {
+  min-width: 0;
+  padding: 22px 32px 28px;
+}
+.wrap-columns > div + div {
+  border-left: 1px solid var(--line);
+  background: light-dark(#f8f5ec, #151c23);
+}
+.wrap-columns h3 {
+  margin: 0 0 4px;
+  font-size: 19px;
+}
+.wrap-columns .tiny {
+  margin: 0 0 8px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.wrap-columns :is(.text-button, .button) {
+  font-size: 13px;
+}
+.wrap-foot {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  padding: 13px 32px;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.wrap-foot .modal-actions {
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  margin: 0;
+}
+.wrap-ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 22px;
+}
+.wrap-foot .text-button {
+  font-size: 13px;
+}
+.wrap-foot .finish-session {
+  min-height: 44px;
+  margin-left: auto;
+  padding: 10px 20px;
+  font-size: 15px;
+}
+.night-scene {
+  margin-top: 18px;
+}
+.night-scene-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.night-scene h4 {
+  margin: 0;
+  font:
+    600 16px/1.4 'Lora',
+    serif;
+}
+.night-scene-head .text-button {
+  flex-shrink: 0;
+  gap: 4px;
+}
+.night-scene ul {
+  list-style: none;
+  margin: 3px 0 0;
+  padding: 0;
+}
+.night-scene li {
+  display: grid;
+  grid-template-columns: 17px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0 10px;
+  padding: 4px 0;
+  border-top: 1px solid light-dark(#e6e3d8, #2a333b);
+}
+.night-scene li > input {
+  width: 17px;
+  height: 17px;
+  margin: 6px 0 0;
+  accent-color: light-dark(#235c62, #5fb4bd);
+}
+.night-words {
+  padding: 4px 7px;
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: left;
+  white-space: pre-wrap;
+}
+.told .night-words {
+  color: var(--ink);
+}
+button.night-words:hover {
+  background: light-dark(#edf2ef, #222c34);
+}
+.night-words b {
+  margin-right: 3px;
+  color: var(--accent);
+  font-size: 13px;
+}
+.night-acts {
+  display: flex;
+  gap: 1px;
+}
+.night-acts button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 29px;
+  border-radius: 6px;
+  color: var(--muted);
+}
+.night-acts button:hover {
+  background: light-dark(#edf2ef, #222c34);
+  color: var(--ink);
+}
+.night-acts button[aria-pressed='true'] {
+  background: light-dark(#f3ead6, #322a1c);
+  color: var(--accent);
+}
+.night-acts button[aria-pressed='true'] svg {
+  fill: currentColor;
+}
+.night-typing {
+  margin: 4px 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.night-maybe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+.night-maybe small {
+  flex-basis: 100%;
+  color: var(--muted);
+  font-size: 13px;
+}
+.night-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 12px;
+  border: 1px solid light-dark(#bac3c2, #48525b);
+  border-radius: 17px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: left;
+}
+.night-chip svg {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+.night-chip:hover {
+  border-color: var(--green);
+  background: light-dark(#edf2ef, #222c34);
+}
+.night-chip[aria-pressed='true'] {
+  border-color: var(--green);
+  background: light-dark(#e3efee, #1d3437);
+}
+.night-missed {
+  padding: 12px 14px 14px;
+  border: 1px solid light-dark(#e2cf9f, #50472e);
+  border-radius: 9px;
+  background: light-dark(#fbf5e6, #1c1b16);
+}
+.players-recap textarea {
+  max-height: 560px;
+  margin-top: 2px;
+  font:
+    500 15px/1.55 'Lora',
+    serif;
+  field-sizing: content;
+}
+.recap-stale {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--accent);
+}
+.recap-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 8px;
+}
+.wrap-columns .keep-later {
+  margin: 24px 0 0;
+}
+.wrap-columns .keep-later ul {
+  gap: 2px;
+}
+.wrap-columns .keep-later .check-label {
+  margin: 0;
+  padding: 3px 0;
+  color: var(--ink);
+  font-size: 14px;
+}
+.wrap-columns .check-label input {
+  accent-color: light-dark(#235c62, #5fb4bd);
+}
+.wrap-columns .wiki-due {
+  margin-top: 24px;
+  font-size: 13px;
+}
+.wrap-columns .wiki-due p {
+  font-size: 13px;
+}
+.wrap-columns .keep-later small {
+  font-size: 13px;
+}
+.wrap-columns .session-rewards {
+  margin: 28px 0 0;
+}
+.own-notes {
+  margin-top: 24px;
+}
+.own-notes summary {
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+}
+.own-notes[open] summary {
+  margin-bottom: 4px;
+}
+@media (max-width: 1000px) {
+  .wrap-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wrap-columns > div + div {
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+}
+/* What each character got, and the prep the table didn't get to (lib/rewards, lib/kept-plays). */
 .session-rewards,
 .keep-later {
   margin: 22px 0 6px;

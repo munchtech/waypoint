@@ -45,6 +45,8 @@ export function notPlayed(sessionId: string, playIds: readonly string[]) {
 export function forgetOpened(sessionId: string) {
   if (openedPlays(sessionId).length) keep(sessionId, none);
 }
+// A fight opened while the game ran, kept with them under its own name.
+export const fightKey = (encounterId: string) => 'fight:' + encounterId;
 const subscribe = (tell: () => void) => {
   listeners.add(tell);
   return () => listeners.delete(tell);

@@ -8,7 +8,7 @@ import PlayCard from './play-card';
 import { jumped } from '../lib/scroll-place';
 import { byPlan as planOrder, useNowScene } from '../lib/scene-now';
 import { FoundrySceneMap } from './foundry-live';
-import { keptFor, setKept, type KeptGroup } from '../lib/kept-plays';
+import { keepScene, keptFor, setKept, type KeptGroup } from '../lib/kept-plays';
 import { count } from '../lib/plural';
 
 type Props = {
@@ -264,13 +264,15 @@ Treat this as hypothetical until I record an outcome.`,
         <section className="kept-plays" aria-label="Kept from earlier sessions">
           <h4>
             Kept from earlier{' '}
-            <small className="muted">
-              ·{' '}
-              {count(
-                kept.reduce((n, g) => n + g.plays.length, 0),
-                'card',
-              )}
-            </small>
+            {kept.some((g) => g.plays.length) && (
+              <small className="muted">
+                ·{' '}
+                {count(
+                  kept.reduce((n, g) => n + g.plays.length, 0),
+                  'card',
+                )}
+              </small>
+            )}
           </h4>
           {kept.map((g) => (
             <Group
@@ -279,7 +281,26 @@ Treat this as hypothetical until I record an outcome.`,
               size={g.plays.length}
               open={true}
             >
-              {() => g.plays.map((p) => keptCard(p, g))}
+              {() => (
+                <>
+                  {g.whole && update && (
+                    <p className="kept-scene tiny muted">
+                      On the Play screen with tonight’s scenes, marked “From last time”.
+                      <button
+                        className="text-button"
+                        onClick={() =>
+                          update((c) =>
+                            keepScene(c, g.from.id, { scene: g.scene, plays: g.plays }, false),
+                          )
+                        }
+                      >
+                        Drop the whole scene
+                      </button>
+                    </p>
+                  )}
+                  {g.plays.map((p) => keptCard(p, g))}
+                </>
+              )}
             </Group>
           ))}
         </section>

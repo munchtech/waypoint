@@ -19,8 +19,17 @@ const SessionCombat = lazy(() => import('../../components/session-combat'));
 // of the notes and what is pinned.
 
 function Fights({ onClose }: { onClose: () => void }) {
-  const { campaign, session, targetHit, fightFrom, quickRecord, openWorkspace, navigate } =
-      useDeskContext(),
+  const {
+      campaign,
+      session,
+      targetHit,
+      fightFrom,
+      fought,
+      live,
+      quickRecord,
+      openWorkspace,
+      navigate,
+    } = useDeskContext(),
     card = session.branches.find((b) => b.id === fightFrom?.playId);
   return (
     <Suspense fallback={<ViewLoading />}>
@@ -42,6 +51,7 @@ function Fights({ onClose }: { onClose: () => void }) {
               }
             : undefined
         }
+        onFought={live ? fought : undefined}
         onBrowse={(name) =>
           openWorkspace({
             id: '',

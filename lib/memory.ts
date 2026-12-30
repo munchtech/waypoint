@@ -8,6 +8,7 @@ import {
   guestSchema,
   keptSchema,
   ledgerSchema,
+  nightSchema,
   rewardSchema,
   playbookSchema,
   rosterSchema,
@@ -133,6 +134,14 @@ const sentEntry = z.object({
   sentAt: z.string().max(40),
   sessionId: z.string().max(120),
 });
+// The recap of a night as the players read it (lib/write-up).
+const sentRecap = z.object({
+  sessionId: z.string().max(120),
+  title: z.string().min(1).max(200),
+  body: z.string().max(6000),
+  sentAt: z.string().max(40),
+});
+export type SentRecap = z.infer<typeof sentRecap>;
 // A page the DM writes for the player site (the setting, house rules, when you play), shown in the site's menu.
 const sitePage = z.object({
   id: z.string().max(80),
@@ -201,6 +210,8 @@ export const memorySchema = z.object({
       intro: z.string().max(2000).optional(),
       pages: z.array(sitePage).max(12).optional(),
       party: z.boolean().optional(),
+      // The story so far: a recap of each night the DM put there.
+      recaps: z.array(sentRecap).max(400).optional(),
     })
     .optional(),
   roster: rosterSchema.optional(),
@@ -218,6 +229,8 @@ export const memorySchema = z.object({
   unneeded: z.array(z.string().max(300)).max(1000).optional(),
   // Plays and scenes kept at Wrap up for a later session (lib/kept-plays).
   kept: keptSchema.optional(),
+  // How each night was written up (lib/write-up).
+  nights: nightSchema.optional(),
   // What each character got, session by session (lib/rewards).
   rewards: rewardSchema.optional(),
   pins: z.array(z.string()).optional(),

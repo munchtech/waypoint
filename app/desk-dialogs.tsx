@@ -1,7 +1,5 @@
 import SessionEditor, { type SessionEdit, type OutcomeEdit } from '../components/session-editor';
 import MentionTextarea from '../components/mention-textarea';
-import SessionWrapUp from '../components/session-wrap-up';
-import { stopClock } from '../lib/session-clock';
 import MaterialBody from '../components/material-body';
 import InlineMarks from '../components/inline-marks';
 import { lazy, Suspense } from 'react';
@@ -12,12 +10,13 @@ import { memoryOf } from '../lib/memory';
 import { pageName } from '../lib/page-name';
 import { appFetch } from '../lib/transport';
 import { BookOpen, Sparkles, ArrowUpRight, Check, Download, Upload, Copy } from 'lucide-react';
-import { uid, type Branch } from '../lib/campaign';
+import { uid } from '../lib/campaign';
 import { trackerName, trackerStatus } from '../lib/trackers';
 import { count } from '../lib/plural';
 import { ViewLoading } from './desk-shared';
 import { useDeskContext } from './use-desk';
 const ClashDialog = lazy(() => import('./clash-dialog'));
+const WrapUp = lazy(() => import('./wrap-up'));
 const RecapReview = lazy(() => import('../components/recap-review'));
 const AISettings = lazy(() => import('../components/ai-settings'));
 const BackupSettings = lazy(() => import('../components/backup-settings'));
@@ -75,7 +74,6 @@ export function DialogBody() {
     createCampaign,
     manualCampaign,
     record,
-    quickRecord,
     openOutcome,
     closeOutcome,
     saveOutcome,
@@ -89,9 +87,6 @@ export function DialogBody() {
     setAssist,
     proposeChanges,
     showReference,
-    setSessionId,
-    setGame,
-    undo,
     goTo,
     askMode,
     setAskMode,
@@ -418,48 +413,9 @@ export function DialogBody() {
         </>
       )}
       {modal === 'wrap' && (
-        <SessionWrapUp
-          onReview={() => {
-            setModal('');
-            setView('Discoveries');
-          }}
-          campaign={campaign}
-          session={session}
-          recording={recordingActive}
-          update={update}
-          onRecord={() => record()}
-          onEdit={openOutcome}
-          onRecordPlay={(p) => quickRecord(p as Branch)}
-          onPlan={() => {
-            setModal('');
-            setView('Next session');
-          }}
-          onFinish={() => {
-            stopClock(session.id);
-            setGame('');
-            // A scene of the finished night has no way back; what was just recorded keeps its Undo.
-            if (undo && 'back' in undo) setNotice('');
-          }}
-          next={(() => {
-            const after = campaign.sessions[campaign.sessions.indexOf(session) + 1];
-            return after
-              ? {
-                  label: 'Session ' + (campaign.sessions.indexOf(after) + 1),
-                  go: () => {
-                    setModal('');
-                    setSessionId(after.id);
-                    setView('Foresight');
-                  },
-                }
-              : undefined;
-          })()}
-          onSite={() => {
-            setModal('');
-            setView('Player site');
-          }}
-          notify={setNotice}
-          fail={setError}
-        />
+        <Suspense fallback={<ViewLoading />}>
+          <WrapUp />
+        </Suspense>
       )}
       {modal === 'card' && cardResult && (
         <>

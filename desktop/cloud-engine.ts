@@ -14,6 +14,8 @@ import {
   packet,
   personPacket,
   personSchema,
+  talePacket,
+  taleSchema,
   progressOf,
   schema,
   tripPacket,
@@ -197,10 +199,11 @@ export function parseChanges(raw: string) {
   };
 }
 
-// A trip or a person: one object of short texts.
+// A trip, a person or the players' recap: one object of short texts. `longest` is how much of each is kept.
 const small = {
-  trip: { packet: tripPacket, schema: tripSchema },
-  person: { packet: personPacket, schema: personSchema },
+  trip: { packet: tripPacket, schema: tripSchema, longest: 1500 },
+  person: { packet: personPacket, schema: personSchema, longest: 1500 },
+  tale: { packet: talePacket, schema: taleSchema, longest: 6000 },
 };
 const smallOf = (mode: string) => (mode in small ? small[mode as keyof typeof small] : undefined);
 export function parseSmall(raw: string, mode: keyof typeof small) {
@@ -214,7 +217,7 @@ export function parseSmall(raw: string, mode: keyof typeof small) {
   if (!parsed.success)
     throw new Error('Claude did not return something readable. Nothing was changed. Try again.');
   return Object.fromEntries(
-    Object.entries(parsed.data).map(([k, v]) => [k, v.trim().slice(0, 1500)]),
+    Object.entries(parsed.data).map(([k, v]) => [k, v.trim().slice(0, small[mode].longest)]),
   );
 }
 
@@ -287,9 +290,9 @@ function formatFor(mode: string) {
 export function buildRequest(model: ModelId, request: unknown) {
   const data = input.parse(request);
   const format = formatFor(data.mode);
-  // The DM is waiting for these, and they are short. What may clash later takes more thought than the rest.
-  const quick = data.mode === 'ask' || !!smallOf(data.mode),
-    short = quick || data.mode === 'clash';
+  // The DM is waiting for these, and they are short. What may clash later, and telling the night well, take more thought.
+  const quick = ['ask', 'trip', 'person'].includes(data.mode),
+    short = quick || ['clash', 'tale'].includes(data.mode);
   // An attachment goes before the request as its own block; the text block names it but does not repeat it.
   const { attachment, ...rest } = data;
   const task =
@@ -461,7 +464,7 @@ export async function generateCloud(
         ? parseChanges(text)
         : data.mode === 'clash'
           ? parseNotes(text)
-          : data.mode === 'trip' || data.mode === 'person'
+          : data.mode === 'trip' || data.mode === 'person' || data.mode === 'tale'
             ? parseSmall(text, data.mode)
             : parseMaterial(text, data.mode);
   } catch (error) {

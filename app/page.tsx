@@ -694,7 +694,9 @@ function HomeScreen() {
                           ? 'Drafting changes for you to review…'
                           : busy === 'memory'
                             ? 'Finding people, places and threads for the wiki…'
-                            : 'Writing…'}
+                            : busy === 'tale'
+                              ? 'Telling the night…'
+                              : 'Writing…'}
               <small className="generating-progress">
                 {progress || 'You can keep reading your notes.'}
               </small>
@@ -711,7 +713,9 @@ function HomeScreen() {
               }}
             >
               <div
-                className={'modal ' + (modal === 'card' ? 'wide' : '')}
+                className={
+                  'modal ' + (modal === 'card' ? 'wide' : modal === 'wrap' ? 'wrap-dialog' : '')
+                }
                 ref={modalRef}
                 role="dialog"
                 aria-modal="true"

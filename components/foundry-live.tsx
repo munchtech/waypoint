@@ -82,6 +82,8 @@ import {
 } from '../lib/foundry-live';
 import { loadBase } from './creature-stats';
 import { savedScene, sceneChanged } from '../lib/scene-now';
+import { recordFight } from '../lib/fought';
+import { newStamp } from '../lib/record-play';
 import { sceneMapFor } from '../lib/scene-maps';
 import SceneMapSelect from './scene-map-select';
 
@@ -243,7 +245,8 @@ export function FoundryKeeper({
       return pick(c);
     }
     if (e.type === 'want-fight') {
-      const enc = memoryOf(c).playbook?.encounters.find((x) => x.id === e.encounter);
+      const enc = memoryOf(c).playbook?.encounters.find((x) => x.id === e.encounter),
+        tonight = currentSessionOf(c);
       later(async () => {
         try {
           if (!enc) throw Error('that encounter is not in the playbook any more.');
@@ -259,6 +262,10 @@ export function FoundryKeeper({
             scene: str(e.scene),
           });
           await foundryDo(p, [cmd]);
+          if (tonight) {
+            const stamp = newStamp();
+            change((x) => recordFight(x, tonight.id, enc, stamp), c.id);
+          }
         } catch (err) {
           await tell(
             p,
@@ -1257,6 +1264,7 @@ export function FoundryFight({
   title,
   where,
   creatures,
+  onStart,
 }: {
   campaign: Campaign;
   fight: string;
@@ -1264,6 +1272,8 @@ export function FoundryFight({
   // Where on its map the fight starts, so the DM looks there before the tokens land.
   where?: string;
   creatures: EncounterCreature[];
+  // The fight has started there.
+  onStart?: () => void;
 }) {
   const { live, pairing, online } = useFoundryWorld(campaign);
   const [busy, setBusy] = useState(false),
@@ -1299,6 +1309,7 @@ export function FoundryFight({
       if (foundryOf(campaign).parts.includes('creatures')) await syncCampaign(campaign, pairing.id);
       const cmd = await fightCommand(campaign, fightId, creatures, loadBase);
       const [r] = await foundryDo(pairing.id, [place ? { ...cmd, start: false, place } : cmd]);
+      if (!place) onStart?.();
       const missing = Array.isArray(r.missing) ? (r.missing as string[]) : [];
       const placed = Number(r.placed) || 0,
         already = Number(r.already) || 0;

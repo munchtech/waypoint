@@ -10,10 +10,13 @@ import type { SceneState, Visit } from '../../lib/scene-now';
 import { sceneMapFor } from '../../lib/scene-maps';
 import { timeText } from './parts';
 
-// The night's scenes down the left, each with its map. Pressing one reads it; it never moves the players.
+// The night's scenes down the left, each with its map, then the ones kept from before. Pressing one reads it; it never
+// moves the players.
 
-function stateText(state: SceneState, { optional, trip }: ScenePage) {
+function stateText(state: SceneState, { optional, trip, kept }: ScenePage, last?: Session) {
   if (trip && !['now', 'played'].includes(state)) return 'Not in the plan';
+  if (kept && !['now', 'played'].includes(state))
+    return kept === last?.id ? 'From last time' : 'From an earlier session';
   if (state === 'next') return optional ? 'Next, optional' : 'Next';
   if (state === 'later') return optional ? 'Optional' : 'Later';
   return { now: 'Now', played: 'Played', skipped: 'Not played yet', aside: 'If it happens' }[state];
@@ -33,7 +36,8 @@ function Scene({
   reading: boolean;
   onRead: () => void;
 }) {
-  const picture = useSmallPicture(sceneMapFor(campaign, session.id, page.scene), 180, 132);
+  const picture = useSmallPicture(sceneMapFor(campaign, session.id, page.scene), 180, 132),
+    last = campaign.sessions[campaign.sessions.findIndex((s) => s.id === session.id) - 1];
   return (
     <li>
       <button
@@ -54,7 +58,7 @@ function Scene({
           <strong>{curly(page.title)}</strong>
           <small>
             {state === 'played' && <Check size={14} aria-hidden="true" />}
-            {stateText(state, page)}
+            {stateText(state, page, last)}
           </small>
         </span>
       </button>
@@ -89,7 +93,7 @@ export function SceneList({
     <nav aria-label="Tonight’s scenes">
       <h3>Tonight</h3>
       <ol className="scene-items" ref={list}>
-        {pages.map((p) => (
+        {[...pages.filter((p) => !p.kept), ...pages.filter((p) => p.kept)].map((p) => (
           <Scene
             key={p.scene}
             campaign={campaign}

@@ -27,11 +27,14 @@ import {
   partyList,
   publishSite,
   sendEntry,
+  sendRecap,
   sentEntries,
+  sentRecaps,
   setSiteExtras,
   siteExtras,
   siteWhere,
   takeDown,
+  takeRecapDown,
   type WikiDraft,
 } from '../lib/player-site';
 import type { SitePage } from '../lib/memory';
@@ -94,6 +97,30 @@ export async function sendToWiki(
   }
 }
 
+// Puts the recap of a night on the site, in the story so far, or takes it down again.
+export async function putRecap(
+  campaign: Campaign,
+  sessionId: string,
+  text: string | null,
+  { update, notify, fail }: Notify,
+) {
+  const change = (c: Campaign) =>
+    text === null ? takeRecapDown(c, sessionId) : sendRecap(c, sessionId, text);
+  update(change);
+  try {
+    const r = await publishSite(change(campaign), appFetch);
+    notify(
+      text === null
+        ? 'The recap is off the player site.'
+        : r.saved
+          ? 'The recap is in “The story so far” on the player site. Share it when you’re ready.'
+          : 'The recap is ready for the player site. The site file isn’t saved yet: press Write the site now on the Player site to choose where it goes.',
+    );
+  } catch (e) {
+    fail(e instanceof Error ? e.message : 'The player site could not be written.');
+  }
+}
+
 // Pages a DM often wants on a player site, offered as starting points. The hint shows until they write their own text.
 const starterPages = [
   ['The setting', 'Where the story takes place, what everyone there knows, and what life is like.'],
@@ -127,6 +154,7 @@ export default function PlayerSite({
 }) {
   const pb = memoryOf(campaign).playbook,
     sent = sentEntries(campaign),
+    recaps = sentRecaps(campaign),
     index = campaign.sessions.findIndex((s) => s.id === session.id);
   const [draft, setDraft] = useState<WikiDraft | null>(seed || null),
     [where, setWhere] = useState(''),
@@ -254,6 +282,14 @@ export default function PlayerSite({
       notify('“' + title + '” is off the wiki. The player site is updated.');
     } catch (e) {
       fail(e instanceof Error ? e.message : 'The player site could not be written.');
+    }
+  }
+  async function removeRecap(id: string) {
+    setBusy(true);
+    try {
+      await putRecap(campaign, id, null, { update, notify, fail });
+    } finally {
+      setBusy(false);
     }
   }
   const row = (e: PlayerEntry, ready: boolean) => (
@@ -520,6 +556,39 @@ export default function PlayerSite({
         </ul>
       ) : (
         <p className="tiny muted">Nothing public yet.</p>
+      )}
+      {recaps.length > 0 && (
+        <section className="site-story" aria-labelledby="site-story-title">
+          <h3 id="site-story-title">
+            The story so far{' '}
+            <small className="muted">{count(recaps.length, 'session', 'sessions')}</small>
+          </h3>
+          <p className="tiny muted">
+            The recaps you put here at Wrap up. To change one, open that session’s Wrap up and send
+            it again.
+          </p>
+          <ul className="wiki-list">
+            {recaps.map((r) => (
+              <li key={r.sessionId}>
+                <div>
+                  <strong>{r.title}</strong>
+                  <p>{plainPreview(r.body, 160)}</p>
+                </div>
+                <div className="row-actions">
+                  <button
+                    className="text-button"
+                    disabled={busy}
+                    aria-label={'Take down: ' + r.title}
+                    onClick={() => void removeRecap(r.sessionId)}
+                  >
+                    <Undo2 size={13} />
+                    Take down
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
       <section className="site-own" aria-labelledby="site-own-title">
         <h3 id="site-own-title">

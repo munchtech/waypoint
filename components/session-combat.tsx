@@ -6,6 +6,7 @@ import { memoryOf } from '../lib/memory';
 import { bestiaryOf, isHomebrew } from '../lib/homebrew';
 import { difficulty, encounterXP, partyLevels } from '../lib/playbook';
 import { sessionEncounters } from '../lib/combat';
+import { wasFought } from '../lib/fought';
 import { jumped } from '../lib/scroll-place';
 import { fightNotes, fightPlan, fightSections } from '../lib/session-notes';
 import BookText from './book-text';
@@ -21,6 +22,7 @@ export default function SessionCombat({
   session,
   target,
   from,
+  onFought,
   onBrowse,
   onEdit,
 }: {
@@ -36,6 +38,8 @@ export default function SessionCombat({
     onBack: () => void;
     onRecord: () => void;
   };
+  // While the game runs: puts a fight in the night's record.
+  onFought?: (encounterId: string) => void;
   onBrowse: (name?: string) => void;
   // Opens a homebrew creature in the Rules library to edit.
   onEdit?: (id: string) => void;
@@ -73,29 +77,37 @@ export default function SessionCombat({
     });
     return () => cancelAnimationFrame(frame);
   }, [started]);
+  // Where this fight was started, for the way back to it, and the card that led to it.
+  const start = from?.encounterId === encounter?.id ? from : undefined,
+    done = start?.play
+      ? !!start.recorded
+      : !!encounter && wasFought(campaign, session.id, encounter);
   const pinned = (session.ruleReferences || []).filter(
     (reference) => reference.kind === 'Creature',
   );
   return (
     <section className="session-combat" ref={top}>
-      {from && from.encounterId === encounter?.id && (from.back || from.play) && (
-        <div className="fight-from" role="group" aria-label="Where this fight started">
-          {from.back && (
-            <button className="button small" onClick={from.onBack}>
+      {encounter && (start?.back || start?.play || onFought) && (
+        <div className="fight-from" role="group" aria-label="This fight">
+          {start?.back && (
+            <button className="button small" onClick={start.onBack}>
               <ArrowLeft size={14} />
-              Back to {from.back}
+              Back to {start.back}
             </button>
           )}
-          {from.play && (
+          {(start?.play || onFought) && (
             <>
               <span>
-                {from.recorded ? 'Recorded: ' : 'When the fight is over, record it: '}
-                <strong>{from.play}</strong>
+                {done ? 'Recorded: ' : 'When the fight is over, record it: '}
+                <strong>{start?.play || encounter.title}</strong>
               </span>
-              {!from.recorded && (
-                <button className="button small primary" onClick={from.onRecord}>
+              {!done && (
+                <button
+                  className="button small primary"
+                  onClick={() => (start?.play ? start.onRecord() : onFought?.(encounter.id))}
+                >
                   <Check size={14} />
-                  The party did this
+                  {start?.play ? 'The party did this' : 'They fought this'}
                 </button>
               )}
             </>
@@ -123,6 +135,7 @@ export default function SessionCombat({
           title={encounter.title}
           where={encounter.where}
           creatures={encounter.creatures}
+          onStart={onFought && (() => onFought(encounter.id))}
         />
       )}
       <div className="combat-columns">

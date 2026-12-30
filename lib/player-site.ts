@@ -37,6 +37,16 @@ function markdown(md: string) {
     .join('\n');
 }
 
+// A recap: paragraphs and lists as above, where the line a list hangs from ("You got") is its heading.
+const story = (text: string) =>
+  text
+    .replace(/^(?![-*] )(.+)\n(?=[-*] )/gm, '#$1\n\n')
+    .split(/\n\s*\n/)
+    .map((block) =>
+      block.startsWith('#') ? '<h4>' + inline(block.slice(1).trim()) + '</h4>' : markdown(block),
+    )
+    .join('\n');
+
 // Hover definitions: the first use of each glossary term in an entry gets a short, player-safe definition, and a link to its own
 // wiki entry once that entry is public. Only text between tags is touched, and an entry never defines its own subject.
 type Glossary = NonNullable<NonNullable<NonNullable<Memory['playbook']>['site']>['glossary']>;
@@ -121,6 +131,43 @@ export function takeDown(c: Campaign, id: string): Campaign {
     memory: { ...m, site: { ...m.site, entries: sentEntries(c).filter((e) => e.id !== id) } },
   };
 }
+// The story so far: the recap of a night, as the players will read it. Its first line is its heading. Sent again, it
+// takes the place of the one before; the last session comes first.
+export function sentRecaps(c: Campaign) {
+  const at = new Map(c.sessions.map((s, i) => [s.id, i]));
+  return [...(memoryOf(c).site?.recaps || [])].sort(
+    (a, b) => (at.get(b.sessionId) ?? -1) - (at.get(a.sessionId) ?? -1),
+  );
+}
+export function sendRecap(c: Campaign, sessionId: string, text: string): Campaign {
+  const m = memoryOf(c),
+    [title, ...rest] = text.trim().split('\n'),
+    recap = {
+      sessionId,
+      title: title.trim().slice(0, 200) || 'Last time',
+      body: rest.join('\n').trim().slice(0, 6000),
+      sentAt: new Date().toISOString(),
+    };
+  return {
+    ...c,
+    memory: {
+      ...m,
+      site: {
+        ...m.site,
+        entries: sentEntries(c),
+        recaps: [...sentRecaps(c).filter((r) => r.sessionId !== sessionId), recap].slice(-400),
+      },
+    },
+  };
+}
+export function takeRecapDown(c: Campaign, sessionId: string): Campaign {
+  const m = memoryOf(c),
+    recaps = sentRecaps(c).filter((r) => r.sessionId !== sessionId);
+  return {
+    ...c,
+    memory: { ...m, site: { ...m.site, entries: sentEntries(c), recaps } },
+  };
+}
 // What the DM writes for the site itself: the welcome on the home page, their own pages and whether the party is listed.
 type SiteExtras = { intro?: string; pages?: SitePage[]; party?: boolean };
 export const siteExtras = (c: Campaign): SiteExtras => {
@@ -197,8 +244,10 @@ export function siteHtml(c: Campaign, now = new Date()) {
   const entries = [...sentEntries(c)].sort((a, b) => a.title.localeCompare(b.title));
   const img = (html: string) =>
     (site.images || []).reduce((h, i) => h.split('IMG:' + i.name).join(i.dataUrl), html);
+  const recaps = sentRecaps(c);
   const nav = [
     ['home', 'Home'],
+    ...(recaps.length ? [['story', 'The story so far']] : []),
     ...site.pages.map((p) => [p.id, p.title]),
     ...own.map((p) => [p.id, p.title]),
     ...(party.length ? [['party', 'The party']] : []),
@@ -208,12 +257,12 @@ export function siteHtml(c: Campaign, now = new Date()) {
     .join('');
   const recent = [...sentEntries(c)].slice(0, 6),
     publicIds = new Set(entries.map((e) => e.id));
-  const home = `<section id="home"><h1>${esc(site.title)}</h1>${extra.intro?.trim() ? `<div class="intro">${markdown(extra.intro)}</div>` : `<p class="subtitle">The players' site for our campaign. Everything here is safe to read: no spoilers.</p>`}<ul class="cards">${site.pages.map((p) => `<li><a href="#${p.id}">${esc(p.title)}</a><p>${esc(p.summary)}</p></li>`).join('')}${own.map((p) => `<li><a href="#${p.id}">${esc(p.title)}</a><p>${esc(plainPreview(p.body, 140))}</p></li>`).join('')}${party.length ? `<li><a href="#party">The party</a><p>${party.length === 1 ? 'One adventurer' : party.length + ' adventurers'} so far.</p></li>` : ''}<li><a href="#wiki">The wiki</a><p>${entries.length ? `${entries.length} entries so far. More unlock as you discover them.` : 'Unlocks as you discover.'}</p></li></ul>${recent.length ? `<h2>New in the wiki</h2><ul>${recent.map((e) => `<li><a href="#${esc(e.id)}">${esc(e.title)}</a></li>`).join('')}</ul>` : ''}<p class="updated">Updated ${esc(now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }))}.</p></section>`;
+  const home = `<section id="home"><h1>${esc(site.title)}</h1>${extra.intro?.trim() ? `<div class="intro">${markdown(extra.intro)}</div>` : `<p class="subtitle">The players' site for our campaign. Everything here is safe to read: no spoilers.</p>`}<ul class="cards">${recaps.length ? `<li><a href="#story">The story so far</a><p>${esc(recaps[0].title)}</p></li>` : ''}${site.pages.map((p) => `<li><a href="#${p.id}">${esc(p.title)}</a><p>${esc(p.summary)}</p></li>`).join('')}${own.map((p) => `<li><a href="#${p.id}">${esc(p.title)}</a><p>${esc(plainPreview(p.body, 140))}</p></li>`).join('')}${party.length ? `<li><a href="#party">The party</a><p>${party.length === 1 ? 'One adventurer' : party.length + ' adventurers'} so far.</p></li>` : ''}<li><a href="#wiki">The wiki</a><p>${entries.length ? `${entries.length} entries so far. More unlock as you discover them.` : 'Unlocks as you discover.'}</p></li></ul>${recent.length ? `<h2>New in the wiki</h2><ul>${recent.map((e) => `<li><a href="#${esc(e.id)}">${esc(e.title)}</a></li>`).join('')}</ul>` : ''}<p class="updated">Updated ${esc(now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }))}.</p></section>`;
   const byKind = wikiKinds
     .map((k) => ({ k, list: entries.filter((e) => e.kind === k) }))
     .filter((g) => g.list.length);
   const wiki = `<section id="wiki"><h1>The wiki</h1><p class="subtitle">What your characters have learned so far. Entries unlock as you discover them.</p>${entries.length ? byKind.map((g) => `<h2>${g.k === 'Person' ? 'People' : g.k === 'Lore' ? 'Lore' : g.k + 's'}</h2><ul class="wiki-index">${g.list.map((e) => `<li><a href="#${esc(e.id)}">${esc(e.title)}</a></li>`).join('')}</ul>`).join('') + entries.map((e) => `<article class="wiki-entry" id="${esc(e.id)}"><h3>${esc(e.title)}</h3><p class="wiki-kind">${esc(e.kind)}</p>${withTerms(markdown(e.body), site.glossary || [], e.id, publicIds)}</article>`).join('') : '<div class="box"><p><strong>Unlocks as you discover.</strong> People, places and secrets appear here as your characters find them.</p></div>'}</section>`;
-  return `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n<title>${esc(site.title)}</title>\n<style>\n${site.css}\n${siteCss}\n</style>\n</head>\n<body>\n<nav class="site-nav" aria-label="Site"><ul>${nav}</ul></nav>\n<main>\n${home}\n${site.pages.map((p) => `<section id="${p.id}">${img(p.body)}</section>`).join('\n')}\n${own.map((p) => `<section id="${esc(p.id)}"><h1>${esc(p.title)}</h1>${markdown(p.body)}</section>`).join('\n')}\n${party.length ? `<section id="party"><h1>The party</h1><ul class="cards">${party.map((r) => `<li><strong>${esc(r.name)}</strong><p>Level ${r.level}${r.player.trim() ? ` · played by ${esc(r.player)}` : ''}</p></li>`).join('')}</ul></section>` : ''}\n${wiki}\n<footer>${esc(site.title)} · player site · no spoilers</footer>\n</main>\n<script>${fitTips}</script>\n</body>\n</html>\n`;
+  return `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n<title>${esc(site.title)}</title>\n<style>\n${site.css}\n${siteCss}\n</style>\n</head>\n<body>\n<nav class="site-nav" aria-label="Site"><ul>${nav}</ul></nav>\n<main>\n${home}\n${recaps.length ? `<section id="story"><h1>The story so far</h1>${recaps.map((r) => `<article class="wiki-entry"><h3>${esc(r.title)}</h3>${withTerms(story(r.body), site.glossary || [], '', publicIds)}</article>`).join('')}</section>\n` : ''}${site.pages.map((p) => `<section id="${p.id}">${img(p.body)}</section>`).join('\n')}\n${own.map((p) => `<section id="${esc(p.id)}"><h1>${esc(p.title)}</h1>${markdown(p.body)}</section>`).join('\n')}\n${party.length ? `<section id="party"><h1>The party</h1><ul class="cards">${party.map((r) => `<li><strong>${esc(r.name)}</strong><p>Level ${r.level}${r.player.trim() ? ` · played by ${esc(r.player)}` : ''}</p></li>`).join('')}</ul></section>` : ''}\n${wiki}\n<footer>${esc(site.title)} · player site · no spoilers</footer>\n</main>\n<script>${fitTips}</script>\n</body>\n</html>\n`;
 }
 
 // Writes the campaign's site file where the DM chose (asked once per campaign); the desktop app keeps each campaign's path.

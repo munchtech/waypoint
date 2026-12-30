@@ -80,7 +80,7 @@ export function sessionScenes(session: Session) {
   return guideSections(session.plan).filter((t) => /^(scene|part|act)\b/i.test(t));
 }
 // A numbered scene ("Scene 2: …", "Part 1", "Act II"), not a side branch such as "If Ila was taken: the cart".
-const numbered = (scene: string) => /^(scene|part|act)\b/i.test(scene);
+export const numbered = (scene: string) => /^(scene|part|act)\b/i.test(scene);
 // Where the table starts: the first numbered scene, not a side branch the plan puts first; or the first scene.
 export const firstScene = (scenes: readonly string[]) => scenes.find(numbered) || scenes[0] || '';
 // The scene after this one: the next numbered scene (a side branch is started from its notes), or the next one if

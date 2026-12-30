@@ -137,7 +137,7 @@ export default function PlayScreen() {
     { online } = useFoundryWorld(campaign);
   const { pages, trips, whole, cards, opening, end } = useNight(campaign, session),
     scenes = pages.map((p) => p.scene),
-    planned = pages.filter((p) => !p.trip).map((p) => p.scene);
+    planned = pages.filter((p) => !p.trip && !p.kept).map((p) => p.scene);
   const titleOf = (scene: string) => pages.find((p) => p.scene === scene)?.title || scene,
     // A plan that names no scenes is one page, and the table is in it unless it is on a trip.
     at = scenes.includes(now) ? now : whole ? planned[0] : '',
@@ -147,7 +147,8 @@ export default function PlayScreen() {
     // Until the first scene starts, the night opens on last time.
     before = !started && !look && !!opening,
     visits = sceneVisits(session.id),
-    marked = sceneStates(scenes, at, visits, new Set(trips.map((d) => d.title))),
+    // A trip or a scene from last time never comes next by itself.
+    marked = sceneStates(scenes, at, visits, new Set(scenes.filter((s) => !planned.includes(s)))),
     // From a trip, a night whose plan is one page comes back to that page.
     states =
       whole && at !== planned[0] ? new Map([...marked, [planned[0], 'next' as const]]) : marked,
@@ -268,7 +269,9 @@ export default function PlayScreen() {
       page = pages.find((p) => p.scene === scene),
       // Setting off on a trip is written down: nothing in the plan says it happened.
       off = page?.trip && !visits.some((v) => v.scene === scene) && newStamp(),
-      time = page && dated && sceneTime(page.where, days, sessionStart(days, session.id)),
+      // A scene from an earlier session counts its days from there.
+      time =
+        page && dated && !page.kept && sceneTime(page.where, days, sessionStart(days, session.id)),
       day = time ? dayTo(time, page) : null;
     setPanel('');
     closeRoom();

@@ -71,6 +71,7 @@ export function SessionDeskView() {
     planPlays,
     bookPlays,
     fightFrom,
+    fought,
     quickRecord,
     played,
     coachPrompt,
@@ -477,6 +478,7 @@ export function SessionDeskView() {
                       }
                     : undefined
                 }
+                onFought={live ? fought : undefined}
                 onBrowse={(name) =>
                   openWorkspace({
                     id: '',

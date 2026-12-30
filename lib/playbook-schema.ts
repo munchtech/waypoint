@@ -252,9 +252,28 @@ export const bargainSchema = z
     }),
   )
   .max(300);
-// Prep the table didn't get to, kept at Wrap up for a later session (lib/kept-plays): a play of the session it came from.
+// Prep the table didn't get to, kept at Wrap up for a later session (lib/kept-plays): a play of the session it came from,
+// or, with no play, one of its scenes.
 export const keptSchema = z
-  .array(z.object({ playId: text(120), from: text(120), date: text(40) }))
+  .array(
+    z.object({ playId: text(120), from: text(120), date: text(40), scene: text(300).optional() }),
+  )
+  .max(400);
+// What the DM made of a night at Wrap up (lib/write-up): the lines the players are told or not, where that isn't what
+// Waypoint would do; the scenes they said not to keep; the scenes played, in order; and the players' recap, once the DM or
+// Claude has written over the one made from the lines.
+export const nightSchema = z
+  .array(
+    z.object({
+      sessionId: text(120),
+      tell: z.record(text(120), z.boolean()).optional(),
+      leave: z.array(text(300)).max(100).optional(),
+      scenes: z.array(text(300)).max(100).optional(),
+      recap: text(6000).optional(),
+      // A mark of the lines that one was written from, to say when they have changed since.
+      base: text(20).optional(),
+    }),
+  )
   .max(400);
 // What each character got in a session, from Wrap up (lib/rewards): gold, items and Heroic Inspiration, and when it
 // went to the Foundry sheets.
