@@ -1,4 +1,5 @@
 import { useAIStatus } from '../components/use-ai-status';
+import { useBackup } from './use-backup';
 import { useSessionPrompt } from '../components/use-session-prompt';
 import { type OutcomeEdit } from '../components/session-editor';
 import { emptyHistory, type HistoryFilters } from '../components/campaign-history';
@@ -35,6 +36,7 @@ import {
   type WikiPage,
 } from '../lib/memory';
 import { type GoPlace } from '../lib/go-links';
+import { missingWords, wholeBackup } from '../lib/backup';
 import { SAVE_LIMIT } from '../lib/pictures';
 import { appFetch } from '../lib/transport';
 import {
@@ -141,6 +143,7 @@ export function useDesk() {
     addCopies,
   } = useCampaignStore(setError);
   const [modal, setModal] = useState('');
+  const backup = useBackup();
   // What was just added that may clash with something later. Its dialog shows that, or everything that stands (from Prep).
   const clashes = useConflicts(campaign, ready),
     { seen } = clashes,
@@ -780,8 +783,9 @@ export function useDesk() {
     try {
       if (file.size > SAVE_LIMIT)
         throw new Error('Please use a backup smaller than ' + SAVE_LIMIT / 1e6 + ' MB.');
-      addCopies(JSON.parse(await file.text()), 'imported');
-      setNotice('Backup imported as separate campaigns.');
+      const { document, missing } = await wholeBackup(JSON.parse(await file.text()));
+      addCopies(document as { campaigns?: unknown }, 'imported');
+      setNotice('Backup imported as separate campaigns.' + missingWords(missing));
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Import failed.');
     } finally {
@@ -1061,6 +1065,7 @@ export function useDesk() {
     setViewState,
     aiStatus,
     ai,
+    backup,
     busy,
     setBusy,
     progress,

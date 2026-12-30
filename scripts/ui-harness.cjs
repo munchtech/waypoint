@@ -57,21 +57,54 @@ async function loadRulesStore() {
 }
 // Campaign search runs on the real campaign store, filled with the window's current save.
 let CampaignStore = null;
-async function campaignSearch(state, input) {
-  if (!state.snapshot) return [];
+async function savedIn(state) {
+  if (!state.snapshot) return null;
   if (!CampaignStore) {
     const file = path.join(root, '.sites-runtime/ui-harness/campaign-store.mjs');
-    if (!fs.existsSync(file)) return [];
+    if (!fs.existsSync(file)) return null;
     ({ CampaignStore } = await import(require('node:url').pathToFileURL(file).href));
   }
   state.campaignStore ||= new CampaignStore(
     fs.mkdtempSync(path.join(os.tmpdir(), 'waypoint-ui-store-')),
   );
   state.campaignStore.save(state.snapshot);
-  return state.campaignStore.search(String(input.query || ''), {
+  return state.campaignStore;
+}
+async function campaignSearch(state, input) {
+  const store = await savedIn(state);
+  if (!store) return [];
+  return store.search(String(input.query || ''), {
     exclude: String(input.exclude || ''),
     limit: 8,
   });
+}
+// The automatic backup runs for real, on what the window last saved. It is off until a suite gives `state.backupTo`, the
+// folder its dialog answers with (and stands for OneDrive), and has the window choose it. `state.today` moves its clock.
+let Backup = null;
+async function backupAnswer(state, r) {
+  const answer = (body) => ({ status: 200, body }),
+    what = r.path.slice('/api/backup/'.length);
+  if (!state.backup) {
+    if (what === 'fill' || (what === 'choose' && state.backupTo)) {
+      if (!Backup) {
+        const file = path.join(root, '.sites-runtime/ui-harness/backup.mjs');
+        ({ Backup } = await import(require('node:url').pathToFileURL(file).href));
+      }
+      state.backup = new Backup(
+        fs.mkdtempSync(path.join(os.tmpdir(), 'waypoint-ui-store-')),
+        () => state.campaignStore || null,
+        () => state.today || Date.now(),
+      );
+    } else return answer({ folder: '', current: false, copies: [], oneDrive: true });
+  }
+  await savedIn(state);
+  if (what === 'fill') return answer(state.backup.fill(JSON.parse(r.body)));
+  if (what === 'read') return answer(state.backup.read(JSON.parse(r.body).name));
+  if (what === 'open') return answer({ ok: true });
+  if (what === 'choose') state.backup.choose(state.backupTo);
+  if (what === 'run') state.backup.run();
+  if (what === 'stop') state.backup.stop();
+  return answer({ ...state.backup.status(), oneDrive: true });
 }
 // Update packs come from the shipped packs folder through the app's own pack reader, with an empty user folder.
 let packFolders = null;
@@ -160,6 +193,11 @@ function installHandler() {
         body: { hits: await campaignSearch(state, JSON.parse(r.body || '{}')) },
       };
     if (r.path.startsWith('/api/packs')) return packRoute(r);
+    if (r.path.startsWith('/api/backup'))
+      return backupAnswer(state, r).catch((error) => ({
+        status: 502,
+        body: { error: error.message },
+      }));
     if (r.path.startsWith('/api/foundry/')) return foundryAnswer(r);
     if (r.path === '/api/appearance') {
       if (r.method === 'POST') nativeTheme.themeSource = JSON.parse(r.body || '{}').theme;

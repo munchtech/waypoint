@@ -3,6 +3,7 @@ import { SAVE_LIMIT } from '../../lib/pictures';
 import type { LocalRequest, LocalResponse } from '../runtime';
 import { aiRoute } from './ai';
 import { appearanceRoute } from './appearance';
+import { backupRoute } from './backup';
 import { campaignsRoute } from './campaigns';
 import { foundryRoute } from './foundry';
 import { packsRoute } from './packs';
@@ -15,6 +16,7 @@ const routes = [
   aiRoute,
   rulesRoute,
   campaignsRoute,
+  backupRoute,
   packsRoute,
   appearanceRoute,
   foundryRoute,

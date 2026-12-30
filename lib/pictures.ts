@@ -39,6 +39,23 @@ export function swapPictures<T>(document: T, swap: (image: unknown, at: string) 
   return { ...document, campaigns };
 }
 
+// Where a picture is kept apart from its document, by its hash: in the desktop store, and in an automatic backup.
+export const PICTURE = '$picture';
+export const pictureOf = (image: unknown) => {
+  const id = isObject(image) && image[PICTURE];
+  return typeof id === 'string' ? id : '';
+};
+// The hashes of the pictures a document has apart from it.
+export function picturesApart(document: unknown) {
+  const ids = new Set<string>();
+  swapPictures(document, (image) => {
+    const id = pictureOf(image);
+    if (id) ids.add(id);
+    return image;
+  });
+  return [...ids];
+}
+
 // In a save, the picture this map or token had in the save before.
 const KEPT = '$kept';
 export const isKept = (image: unknown) => isObject(image) && image[KEPT] === true;

@@ -5,7 +5,7 @@ import path from 'node:path';
 import { promisify } from 'node:util';
 import zlib from 'node:zlib';
 import { campaignsProblem } from '../lib/campaign';
-import { isKept, swapPictures } from '../lib/pictures';
+import { isKept, PICTURE, pictureOf, picturesApart, swapPictures } from '../lib/pictures';
 
 // Campaigns are saved as rows: one per campaign, session, event, saved card, wiki page and note, and one per part of a
 // campaign's memory and playbook. A save writes only the rows that changed, so an edit to one note rewrites that note
@@ -150,10 +150,6 @@ function documentOf(rows: Map<string, { kind: string; content: string }>) {
   return resolve(JSON.parse(root.content));
 }
 
-// A stored picture's place in a row or restore point: its hash.
-const PICTURE = '$picture';
-const pictureOf = (image: unknown) =>
-  isObject(image) && typeof image[PICTURE] === 'string' ? image[PICTURE] : '';
 // The document with its pictures taken out, those pictures by hash, and the hash in each place. A picture the window
 // left out of a save is the one `held` has for its place.
 function takePictures<T>(document: T, held?: Map<string, string>) {
@@ -492,6 +488,16 @@ export class CampaignStore {
   private currentContent() {
     const document = documentOf(this.rows);
     return document === null ? undefined : JSON.stringify(document);
+  }
+  // The current save for a backup, which keeps its pictures beside it as well (desktop/backup.ts).
+  outline() {
+    const text = this.currentContent();
+    return text && { text, pictures: picturesApart(documentOf(this.rows)) };
+  }
+  picture(id: string) {
+    const row = this.db.prepare('SELECT data FROM pictures WHERE id=?').get(id) as
+      { data: string } | undefined;
+    return row?.data;
   }
   // A document with its pictures back in, as the window knows it.
   private whole<T>(document: T) {

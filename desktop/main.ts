@@ -4,6 +4,7 @@ import { dataDir, smoke, state, closeRules } from './runtime';
 import { route } from './routes';
 import { cancelGeneration } from './routes/ai';
 import { applySavedTheme } from './routes/appearance';
+import { backUp, startBackups } from './routes/backup';
 import { startFoundryLink, stopFoundryLink } from './routes/foundry';
 import { runSmokeTest } from './smoke-test';
 import { cancelRestart, installOnQuit, startUpdates } from './updater';
@@ -296,6 +297,7 @@ else {
       void flushEdits(win).then(() => {
         flushing = false;
         flushed = true;
+        backUp();
         if (!win.isDestroyed()) win.close();
       });
     });
@@ -311,7 +313,10 @@ else {
     win.webContents.on('did-finish-load', () => {
       console.log('Waypoint desktop renderer loaded.');
       if (smoke) void runSmokeTest(win);
-      else void sleep(10_000).then(slimOldPoints);
+      else {
+        void sleep(10_000).then(slimOldPoints);
+        startBackups();
+      }
     });
     win.loadFile(path.join(__dirname, 'renderer', 'index.html'));
     startUpdates();

@@ -20,6 +20,7 @@ import { useDeskContext } from './use-desk';
 const ClashDialog = lazy(() => import('./clash-dialog'));
 const RecapReview = lazy(() => import('../components/recap-review'));
 const AISettings = lazy(() => import('../components/ai-settings'));
+const BackupSettings = lazy(() => import('../components/backup-settings'));
 const RestorePoints = lazy(() => import('../components/restore-points'));
 const UpdateSettings = lazy(() => import('../components/update-settings'));
 const DiceTray = lazy(() => import('../components/dice-tray'));
@@ -36,6 +37,7 @@ export function DialogBody() {
     eventSession,
     aiStatus,
     ai,
+    backup,
     busy,
     setNotice,
     offerUndo,
@@ -542,42 +544,64 @@ export function DialogBody() {
           <span className="eyebrow">SETTINGS</span>
           <h2 id="modal-title">AI & backups</h2>
           <Suspense fallback={<ViewLoading />}>
+            <BackupSettings
+              status={backup.status}
+              onStatus={backup.setStatus}
+              disabled={recordingActive}
+              onError={setError}
+              onNotice={setNotice}
+              onRestore={(data, when, note) => {
+                try {
+                  const n = addCopies(data as { campaigns?: unknown }, 'backed up ' + when);
+                  setModal('');
+                  setNotice(
+                    count(n, 'campaign') + ' from ' + when + ' restored as separate copies.' + note,
+                  );
+                } catch (e) {
+                  setError(e instanceof Error ? e.message : 'Restore failed.');
+                }
+              }}
+            />
+          </Suspense>
+          <Suspense fallback={<ViewLoading />}>
             <AISettings onChanged={() => void aiStatus.refresh()} />
           </Suspense>
-          <p>
-            Campaigns and wiki notes save in a local SQLite database. Original JSON saves are
-            preserved during migration. Export a JSON backup to move your campaign; audio files are
-            stored separately in the recordings folder.
-          </p>
-          <div className="modal-actions">
-            <button className="button primary" onClick={exportData}>
-              <Download size={16} /> Export all campaigns
-            </button>
+          <section className="restore-points">
+            <h3>
+              <Download size={16} aria-hidden="true" /> One file to take with you
+            </h3>
+            <p className="tiny muted">
+              Export puts all your campaigns, maps included, in one file. Import adds them as
+              separate copies and leaves the ones you have alone. Recordings stay in their own
+              folder.
+            </p>
+            <div className="modal-actions">
+              <button className="button" onClick={exportData}>
+                <Download size={16} /> Export all campaigns
+              </button>
+              <button
+                className="button"
+                disabled={recordingActive}
+                onClick={() => fileRef.current?.click()}
+              >
+                <Upload size={16} /> Import backup
+              </button>
+            </div>
             <button
-              className="button"
-              disabled={recordingActive}
-              onClick={() => fileRef.current?.click()}
+              className="text-button"
+              onClick={async () => {
+                const r = await appFetch('/api/export-previous', { method: 'POST' });
+                const data = (await r.json()) as { error?: string; saved?: boolean };
+                if (!r.ok) setError(data.error || 'Backup export failed');
+                else if (data.saved)
+                  setNotice(
+                    'Previous save exported. Import it as a separate campaign to recover content.',
+                  );
+              }}
             >
-              <Upload size={16} /> Import backup
+              Export the save before the last one
             </button>
-          </div>
-          <button
-            className="text-button"
-            onClick={async () => {
-              const r = await appFetch('/api/export-previous', { method: 'POST' });
-              const data = (await r.json()) as { error?: string; saved?: boolean };
-              if (!r.ok) setError(data.error || 'Backup export failed');
-              else if (data.saved)
-                setNotice(
-                  'Previous save exported. Import it as a separate campaign to recover content.',
-                );
-            }}
-          >
-            Export previous database save
-          </button>
-          <p className="tiny muted">
-            Import adds separate copies and preserves existing campaigns.
-          </p>
+          </section>
           <Suspense fallback={<ViewLoading />}>
             <RestorePoints
               disabled={recordingActive}

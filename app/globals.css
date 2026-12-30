@@ -2134,9 +2134,9 @@ main:focus {
   font-size: 11px;
 }
 .ai-settings {
-  border-bottom: 1px solid var(--line);
-  padding: 8px 0 24px;
-  margin-bottom: 20px;
+  border-top: 1px solid var(--line);
+  padding: 20px 0 4px;
+  margin-top: 22px;
 }
 .ai-settings > p {
   font-size: 12px;
@@ -2152,7 +2152,39 @@ main:focus {
   border-radius: 8px;
   font-size: 12px;
 }
-/* Restore points in AI & backups */
+/* The automatic backup and restore points in AI & backups */
+.backup .modal-actions {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+.backup .tiny {
+  margin-top: 8px;
+}
+#modal-title + .backup {
+  border-top: 0;
+  margin-top: 0;
+  padding-top: 8px;
+}
+.backup-last {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: light-dark(#46623b, #b2d4a6);
+}
+.backup-last svg {
+  flex: none;
+  margin-top: 5px;
+}
+.backup-last b {
+  overflow-wrap: anywhere;
+}
+.backup-copies {
+  margin-top: 14px;
+}
+.backup-copies summary {
+  cursor: pointer;
+}
 .restore-points {
   border-top: 1px solid var(--line);
   margin-top: 22px;

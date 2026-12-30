@@ -98,6 +98,7 @@ await Promise.all([
   nodeModule('playbook-tests', one('scripts/test-playbook.ts', 'test-playbook.mjs')),
   nodeModule('night-tests', one('scripts/test-night.ts', 'test-night.mjs')),
   nodeModule('clash-tests', one('scripts/test-clash.ts', 'test-clash.mjs')),
+  nodeModule('backup-tests', one('scripts/test-backup.ts', 'test-backup.mjs')),
   nodeModule('campaign-tests', one('lib/campaign.ts', 'campaign.mjs')),
   nodeModule('rules-tests', one('scripts/test-rules.ts', 'test-rules.mjs')),
   nodeModule('book-tests', one('scripts/test-book-text.tsx', 'test-book-text.mjs'), {
@@ -105,12 +106,13 @@ await Promise.all([
     esbuild: { jsx: 'automatic' },
   }),
   // The UI harness runs these for real: the rules library, the player display, campaign search from the full-text
-  // index, and the packs and how they install.
+  // index, the automatic backup, and the packs and how they install.
   nodeModule('ui-harness', {
     entry: {
       'rules-store': path.join(root, 'desktop/rules-store.ts'),
       'player-display': path.join(root, 'lib/player-display.ts'),
       'campaign-store': path.join(root, 'desktop/campaign-store.ts'),
+      backup: path.join(root, 'desktop/backup.ts'),
       packs: path.join(root, 'desktop/packs.ts'),
       'update-pack': path.join(root, 'lib/update-pack.ts'),
       // The Foundry live link's routes and a stand-in Foundry world, for scripts/ui-foundry-live.cjs.

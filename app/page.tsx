@@ -1,4 +1,5 @@
 import QuickNavigation from '../components/quick-navigation';
+import { dayWords } from '../lib/backup';
 import { markOpened } from '../lib/opened-plays';
 import { CampaignLinks } from '../components/campaign-links';
 import ReferencePanel from '../components/reference-panel';
@@ -82,6 +83,7 @@ function HomeScreen() {
     setRecordingActive,
     view,
     ai,
+    backup,
     busy,
     progress,
     notice,
@@ -411,7 +413,15 @@ function HomeScreen() {
                 <div>
                   Dungeon Master
                   <small>
-                    {saving ? 'Saving…' : autoSaved ? 'Saved on this computer' : 'Backup needed'}
+                    {saving
+                      ? 'Saving…'
+                      : !autoSaved
+                        ? 'Backup needed'
+                        : backup.status?.failed
+                          ? 'Saved, but not backed up'
+                          : backup.status?.last
+                            ? 'Backed up ' + dayWords(backup.status.last)
+                            : 'Saved on this computer'}
                   </small>
                 </div>
                 <span className="status-dot" />
