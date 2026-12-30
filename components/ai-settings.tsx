@@ -94,8 +94,9 @@ export default function AISettings({ onChanged }: { onChanged: () => void }) {
         <span className="pill neutral">ANTHROPIC API</span>
       </div>
       <p>
-        Waypoint drafts paths, cards and recaps with Claude, using your own Anthropic API key.
-        Anthropic bills that key for each generation, separately from any Claude subscription.
+        Waypoint drafts paths, cards, trips, people and recaps with Claude, using your own Anthropic
+        API key. Anthropic bills that key for each generation, separately from any Claude
+        subscription.
       </p>
       <div className="info-box">
         <strong>
