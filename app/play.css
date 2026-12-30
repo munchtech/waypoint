@@ -57,7 +57,7 @@ html:has(.app.playing) {
   letter-spacing: 0;
   color: var(--muted);
 }
-.play-screen small {
+.play-screen :is(small, .tiny) {
   font-size: 13px;
 }
 .play-screen svg {
@@ -291,8 +291,60 @@ button.night-clock[aria-expanded='true'] {
   font-weight: 600;
 }
 
+/* A running recording (components/session-recorder), beside the clock */
+.recorder-slot:not(:has(> details:not([style]))) {
+  display: none;
+}
+.recorder-tile {
+  position: relative;
+}
+.recorder-tile summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 5px 12px;
+  border-radius: 9px;
+  background: #ffffff12;
+  cursor: pointer;
+  list-style: none;
+  white-space: nowrap;
+}
+.recorder-tile summary:hover,
+.recorder-tile[open] summary {
+  background: #ffffff1a;
+}
+.recorder-tile h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #ffb4a2;
+  font-size: 14px;
+}
+.recorder-tile h3:has(+ .recording-indicator) {
+  display: none;
+}
+.recorder-tile .recording-indicator {
+  color: #ffb4a2;
+  font-size: 14px;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+.recorder-tile[open]::details-content {
+  right: 0;
+  width: 370px;
+}
+.recorder-tile :is(p, .text-button) {
+  font-size: 14px;
+}
+.recorder-tile .button {
+  min-height: 42px;
+  font-size: 14px;
+}
+
 /* What opens over the screen for a moment */
-.stage-panel {
+.stage-panel,
+.recorder-tile[open]::details-content {
   position: absolute;
   top: calc(100% + 8px);
   z-index: 5;
@@ -552,17 +604,22 @@ button.night-clock[aria-expanded='true'] {
   line-height: 1.35;
 }
 .so-far ul {
+  display: grid;
+  grid-template-columns: minmax(32px, max-content) minmax(0, 1fr);
+  column-gap: 10px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .so-far li {
   display: grid;
-  grid-template-columns: 42px minmax(0, 1fr);
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
   padding: 4px 0;
 }
 .so-far time {
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 .so-far li > :is(button, span) {
   display: -webkit-box;
@@ -637,6 +694,9 @@ button.night-clock[aria-expanded='true'] {
 }
 .stage-page {
   animation: stage-in 0.22s ease-out both;
+}
+.stage-page:first-child > .night-page {
+  padding-top: 14px;
 }
 @keyframes stage-in {
   from {

@@ -515,13 +515,15 @@ app.whenReady().then(async () => {
       "[...document.querySelectorAll('.topbar button')].find(b=>b.textContent==='Live mode').click()",
     );
     // A game opens on the Play screen (scripts/ui-play.cjs); its menu goes back to the Run screen this suite is for.
-    await wait("document.querySelector('.app.live .play-screen')!==null");
+    await wait("document.querySelector('.app.live .night-name')!==null");
     await run("document.querySelector('.night-name').click()");
     await wait("document.querySelector('.night-menu')!==null");
     await run(
       "[...document.querySelectorAll('.night-menu button')].find(b=>b.textContent.startsWith('Use the old Run screen')).click()",
     );
     await wait("document.querySelector('.play-screen')===null");
+    // The game opened on its first scene, so Quick help was closed.
+    await tab('Quick help');
     assert.equal(
       await run("getComputedStyle(document.querySelector('.page-heading')).display"),
       'none',

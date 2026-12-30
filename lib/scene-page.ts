@@ -1,5 +1,5 @@
 import type { Branch, Session } from './campaign';
-import type { Play } from './playbook';
+import { isPossible, type Encounter, type Play, type Playbook } from './playbook';
 import { playById } from './opened-plays';
 import { sessionScenes } from './scene-now';
 import { planParts, tableCard } from './session-notes';
@@ -271,7 +271,81 @@ const known: [keyof Pick<ScenePage, 'where' | 'going' | 'bring' | 'ends'>, RegEx
 ];
 const isList = (block: string) => /^\s*(?:[-*]|\d+\.) /.test(block);
 
-export function scenePage(scene: string, text: string, card: Person[] = []): ScenePage {
+// The boxes in the plan above its guide, by their labels: "**SAY (arrival):**" over a box, or inside it.
+function planBoxes(plan: string): Say[] {
+  return [
+    ...planParts(plan).book.matchAll(
+      /^(?:>[ \t]*)?\*\*SAY[ \t]*\(([^)]*)\):?\*\*:?[ \t]*(.*(?:\n[ \t]*>.*)*)/gm,
+    ),
+  ].map((m) => ({
+    when: whenOf(m[1]),
+    text: unquoted(joined(m[2].replace(/(^|\n)[ \t]*>[ \t]?/g, '$1'))),
+    note: '',
+  }));
+}
+// How many of the words asked for a name has.
+const sharedWords = (asked: string, name: string) => {
+  const named = searchWords(name);
+  return new Set(searchWords(asked).filter((w) => named.some((n) => wordFit(n, w) >= 0.8))).size;
+};
+function closest<T>(all: readonly T[], shared: (one: T) => number): T | undefined {
+  let best: T | undefined,
+    most = 0;
+  for (const one of all) {
+    const n = shared(one);
+    if (n > most) [best, most] = [one, n];
+  }
+  return best;
+}
+// The box of that plan a line sends the DM to: "Read Rook's box from the plan above", "Read the "first meeting" box above".
+// Where its own words don't name one ("Read the entry aloud from the plan above"), what the line is about does.
+function boxAbove(line: string, about: string, boxes: readonly Say[]) {
+  const asked =
+    /\bread (.{2,60}?)(?: aloud)?,? (?:from|in) the plan above\b|\bread the (.{2,40}?) box above\b/i.exec(
+      wordsOnly(line),
+    );
+  if (!asked) return undefined;
+  const words = (asked[1] || asked[2]).replace(/\b(?:the|box|aloud)\b/gi, '');
+  return (
+    closest(boxes, (b) => sharedWords(words, b.when)) ||
+    closest(boxes, (b) => sharedWords(about, b.when)) ||
+    (/arriv/i.test(words) ? boxes[0] : undefined)
+  );
+}
+
+// Where a scene's words send the DM to a fight and link to none ("see the brawl below", "run the fight"): the one of
+// tonight's they share the most words with, '' when they don't say which, undefined when they send to no fight.
+export function fightSent(
+  text: string,
+  about: string,
+  encounters: readonly Encounter[],
+  pb?: Playbook,
+): string | undefined {
+  const said = wordsOnly(text),
+    sent = said
+      .split(/(?<=[.;?!])\s+/)
+      .filter(
+        (t) =>
+          /\brun the fight\b|\bfight\b.*\bbelow\b|\bsee below\b/i.test(t) ||
+          (/\b(?:see|run|hold|snatch)\b.*\bbelow\b/i.test(t) && !/\bread\b/i.test(t)),
+      )
+      .join(' ');
+  if (!sent || !encounters.length) return undefined;
+  const possible = encounters.filter((e) => isPossible(pb, e)),
+    named = (words: string) =>
+      closest(possible.length ? possible : encounters, (e) =>
+        sharedWords(e.title.replace(/\bfights?\b/gi, ''), words),
+      );
+  return (named(sent) || named(about) || named(said))?.id || '';
+}
+
+export function scenePage(
+  scene: string,
+  text: string,
+  card: Person[] = [],
+  // The boxes of the plan above the guide, which its scenes send the DM back to.
+  boxes: readonly Say[] = [],
+): ScenePage {
   const page: ScenePage = {
     scene,
     title: scene
@@ -291,13 +365,17 @@ export function scenePage(scene: string, text: string, card: Person[] = []): Sce
     text: text.trim(),
     plain: false,
   };
-  const described: Person[] = [];
+  const described: Person[] = [],
+    // How many of the scene's own boxes came before each choice.
+    before = new Map<Choice, number>();
   // What the last block was, for the ones that go on from it: a box read when they do the last thing in a list, and
   // the rest of that list after the box.
   let after: { kind: 'known' | 'say' | 'group' | 'facts' | 'person' | 'note' | ''; title: string } =
       { kind: '', title: '' },
     list: ChoiceGroup | null = null;
   for (const raw of page.text.split(/\n[ \t]*(?=\n)/)) {
+    for (const g of page.groups)
+      for (const i of g.items) if (!before.has(i)) before.set(i, page.says.length);
     const block = raw.trim(),
       // Written under a list's item, as its next paragraph.
       under = /^\n*[ \t]{2,}(?![-*>\s]|\d+\. )/.test(raw);
@@ -431,6 +509,23 @@ export function scenePage(scene: string, text: string, card: Person[] = []): Sce
       after = { kind: 'note', title: head ? title : '' };
     }
   }
+  // A line that sends the DM to a box brings the box: "read the box below" from the scene, and the plan's own by name.
+  const own = [...page.says];
+  for (const { items: all } of page.groups)
+    for (const i of all) {
+      if (i.says.length) continue;
+      const at = before.get(i) ?? own.length,
+        box = /\bread (?:the box\b|it slowly, below\b)/i.test(wordsOnly(i.text))
+          ? own[at] || own[at - 1]
+          : boxAbove(i.text, i.label, boxes);
+      if (box) i.says.push({ ...box, when: '', note: '' });
+    }
+  const opening = boxAbove(page.where, '', boxes);
+  if (opening) page.says.unshift({ ...opening, when: '' });
+  for (const n of page.notes) {
+    const box = boxAbove(n.title + '. ' + n.text, n.title, boxes);
+    if (box) page.says.push({ ...box, when: page.says.length ? box.when : '' });
+  }
   // A later box with no label of its own is known by its first words.
   page.says.forEach((s, i) => {
     if (i && !s.when)
@@ -480,6 +575,7 @@ export function scenePages(
   anytime: readonly Play[] = [],
 ): ScenePage[] {
   const card = tablePeople(session.plan),
+    boxes = planBoxes(session.plan),
     scenes = sessionScenes(session as Session),
     all: Play[] = [...session.branches, ...anytime],
     real = (id: string) => (id && playById(all, id)?.id) || '';
@@ -509,7 +605,7 @@ export function scenePages(
   return scenes.map((scene) => {
     const { heading, text } = sceneText(session.plan, scene);
     return {
-      ...withCards(scenePage(scene, text, card)),
+      ...withCards(scenePage(scene, text, card, boxes)),
       optional: /\(optional\)\s*$/i.test(heading || scene),
     };
   });

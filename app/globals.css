@@ -3080,7 +3080,7 @@ select:focus-visible {
   color: light-dark(#d3c7da, #d3c7da);
 }
 .improv-panel .context-line {
-  color: light-dark(#6f6875, #c0bcc2);
+  color: light-dark(#c0bcc2, #c0bcc2);
   font-size: 11px;
   line-height: 1.6;
   text-align: center;
@@ -4509,7 +4509,7 @@ input:focus {
 .read-aloud .eyebrow {
   color: light-dark(#795b31, #e1bd8e);
 }
-.right-rail .improv-panel h3 {
+.improv-panel h3 {
   color: light-dark(#fff1d7, #fff1d7);
 }
 .improv-panel p,

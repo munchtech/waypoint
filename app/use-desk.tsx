@@ -81,7 +81,9 @@ export function useDesk() {
   const scrollTarget = useRef<string | null>(null),
     [foresightTab, setForesightTab] = useState<{ tab: string; n: number } | null>(null);
   const [commandOpen, setCommandOpen] = useState(false);
-  const [recordingActive, setRecordingActive] = useState(false);
+  const [recordingActive, setRecordingActive] = useState(false),
+    // Where the Play screen wants a running recording shown (components/session-recorder).
+    [recorderSlot, setRecorderSlot] = useState<HTMLElement | null>(null);
   const [planPlay, setPlanPlay] = useState<string | null>(null);
   // Where the fight open in Combat was started from, for the way back and for recording the play that led to it.
   const [fightFrom, setFightFrom] = useState<{
@@ -233,6 +235,7 @@ export function useDesk() {
   const { quick, kind, setQuick, setKind } = promptDraft;
   useEffect(() => {
     const timer = setTimeout(() => {
+      void import('./views/play-screen');
       void import('../components/rules-library');
       void import('../components/campaign-hub');
       void import('../components/player-handouts');
@@ -276,7 +279,11 @@ export function useDesk() {
       )?.focus();
     }, 20);
     const fn = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && !e.defaultPrevented) escape();
+      // Only this closes: not a page of the game it lies over, nor this when a page is open over it.
+      if (e.key === 'Escape' && !e.defaultPrevented && !document.querySelector('dialog[open]')) {
+        e.preventDefault();
+        escape();
+      }
       if (e.key === 'Tab') {
         const nodes = el?.querySelectorAll<HTMLElement>(
           'button:not([disabled]),input,textarea,select,[tabindex="0"]',
@@ -998,6 +1005,8 @@ export function useDesk() {
     commandOpen,
     setCommandOpen,
     recordingActive,
+    recorderSlot,
+    setRecorderSlot,
     setRecordingActive,
     planPlay,
     setPlanPlay,

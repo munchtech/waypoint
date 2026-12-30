@@ -1,5 +1,6 @@
 // The session recorder, with a simulated microphone: a recording that stops by itself says so on every page, starts again
-// from there, takes the moments marked at the table as bookmarks, and keeps its setup for next time.
+// from there, takes the moments marked at the table as bookmarks, runs on as a tile while the Play screen is open, and
+// keeps its setup for next time.
 //   node_modules/electron/dist/electron.exe scripts/ui-recorder.cjs [--out dir]
 const assert = require('node:assert/strict');
 const fs = require('node:fs'),
@@ -67,6 +68,36 @@ run(async (args) => {
     assert.match(sent('marker')[0].body.label, /^Promise/);
     assert.equal(sent('marker')[0].body.id, 'recording-2');
     if (out) await s.shot(path.join(out, 'recorder-recording.png'));
+
+    // On the Play screen it runs on as a tile in the strip across the top, covering nothing until it is pressed.
+    await click('Live mode');
+    await click('Use the new Play screen');
+    await wait("!!document.querySelector('.stage-top .recorder-tile')", 'the tile');
+    assert(await s.run(recording), 'The recording runs on');
+    const tile = () =>
+      s.run(
+        "(()=>{const e=document.querySelector('.recorder-tile'),r=e.getBoundingClientRect(),t=document.querySelector('.stage-top').getBoundingClientRect();return {open:e.open,inside:r.height>0&&r.top>=t.top&&r.bottom<=t.bottom,floating:!!document.querySelector('.recorder-floating')}})()",
+      );
+    assert.deepEqual(await tile(), { open: false, inside: true, floating: false });
+    await s.clickSelector('.recorder-tile summary');
+    assert.equal((await tile()).open, true);
+    assert.match(await text('.recorder-tile'), /Pause[\s\S]*Stop & save/);
+    if (out) await s.shot(path.join(out, 'recorder-tile.png'));
+    await s.key('Escape');
+    await s.settle(100);
+    assert.equal((await tile()).open, false, 'Escape closes its controls');
+    await s.clickSelector('.night-name');
+    await s.settle(100);
+    assert.equal(
+      await s.run(
+        "(()=>{const b=[...document.querySelectorAll('.night-menu button')].find(b=>b.textContent.startsWith('Use the old Run screen'));b?.click();return !!b})()",
+      ),
+      true,
+    );
+    await wait("!!document.querySelector('.recorder-floating')", 'the panel on the old Run screen');
+    assert(await s.run(recording), 'And runs on after it');
+    assert.equal(sent('start').length, 2);
+    assert.equal(sent('stop').length, 1);
     await click('Stop & save');
     await wait("!document.querySelector('.recording-indicator')", 'the recording to stop');
     assert.deepEqual(sent('stop').at(-1).body, { id: 'recording-2', failed: false });

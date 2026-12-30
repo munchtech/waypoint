@@ -1,7 +1,8 @@
 // The Play screen (app/views/play-screen.tsx) through a night of The Seventh Bell as it ships, with a stand-in Foundry
 // world watching what the players see: starting, one button from scene to scene, reading ahead, everything that opens over
 // a scene and closes back to it, what gets recorded and taken back, the box that finds things, the keys, the old Run screen
-// and back, and the end of the night. Then every scene of the campaign is measured for anything that needs scrolling.
+// and back, and the end of the night. Then its five scenes are measured at four window sizes for anything that needs
+// scrolling, and the next session opens on what happened last time.
 //   node_modules/electron/dist/electron.exe scripts/ui-play.cjs [--out <dir>] [--theme dark] [--width 1420 --height 940]
 const fs = require('node:fs'),
   path = require('node:path');
@@ -188,6 +189,11 @@ run(async (args) => {
     // Something they do: read it, record it, take it back.
     await press('Are kind', '.stage-mid');
     check('a choice opens over the scene', (await title()) === 'They are kind');
+    check(
+      'with the box it says to read',
+      /^She folds back the oilskin/.test(await text('.stage-page .say-box')),
+      await text('.stage-page .say-box'),
+    );
     await key('Escape');
     check('closing it comes back to its button', /^Are kind/.test(await focused()));
     await press('Are rude', '.stage-mid');
@@ -199,6 +205,29 @@ run(async (args) => {
     check('so is the evening so far', (await text('.so-far')).includes('They are rude'));
     await press('Undo', '.stage-bar');
     check('Undo takes it off the record', !recorded().includes(rude));
+
+    // A choice whose card says it in other words is recorded in the scene's: the card is asked about on the way out.
+    await press('Are kind', '.stage-mid');
+    await press('They did this', '.stage-mid');
+    check(
+      'a choice is recorded in the scene’s own words',
+      recorded().at(-1) === 'They are kind (The old dock).',
+      recorded().at(-1),
+    );
+
+    // A dialog over a card closes by itself, and the card then closes to the scene.
+    await press('Try to take it', '.stage-mid');
+    const card = await title();
+    await press('Review first', '.stage-mid');
+    await waitFor('the review', () => has('.modal'));
+    await key('Escape');
+    check(
+      'Escape closes one thing at a time',
+      !(await has('.modal')) && (await title()) === card,
+      await title(),
+    );
+    await key('Escape');
+    check('down to the scene', (await title()) === 'The old dock');
 
     // Something they learn.
     await s.clickSelector('.learn-list input');
@@ -332,8 +361,9 @@ run(async (args) => {
       await table(),
     );
     check(
-      'the new scene asks about cards left open',
-      /happen in The old dock\?/.test(await text('.missed-plays')),
+      'the new scene asks about cards left open, and the one “are kind” may have been',
+      /happen in The old dock\?.*Speak gently to Ila/.test(await text('.missed-plays')),
+      await text('.missed-plays'),
     );
     await shot('04-scene-2');
     const before = recorded().length;
@@ -397,6 +427,8 @@ run(async (args) => {
     await shot('07-wrap-up');
     check('the wrap-up opens over it', await has('.play-screen'));
     await key('Escape');
+    check('and closes back to it', (await title()) === 'The end of the night');
+    await key('Escape');
 
     // How far each scene runs past the window: down in the middle, and sideways in anything.
     if (await has('.missed-plays')) await press('No', '.missed-plays');
@@ -410,6 +442,7 @@ run(async (args) => {
           out.push({
             name:middle.querySelector('h2').textContent,
             down:middle.scrollHeight-middle.clientHeight,
+            over:[...middle.children].slice(0,-1).map(e=>e.className).join(),
             wide:[document.documentElement,...document.querySelectorAll('.play-screen, .play-screen > *')].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>e.className||'the page')
           });
         }
@@ -433,6 +466,7 @@ run(async (args) => {
       );
       // The plan's own test: on a full screen, all of Session 1 without scrolling to find anything.
       if (width === 1920) check('and need no scrolling' + size, !tall.length, JSON.stringify(tall));
+      if (width === 1920) await shot('07-full-screen');
       if (width === 900) await shot('08-narrow');
       if (width === 850) await shot('09-smallest');
     }

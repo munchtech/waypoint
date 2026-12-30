@@ -73,6 +73,7 @@ export default function PlayScreen() {
       offerUndo,
       jot,
       wrapUp,
+      setRecorderSlot,
     } = desk,
     pb = memory.playbook,
     party = memory.roster || [];
@@ -207,7 +208,11 @@ export default function PlayScreen() {
   const key = useEffectEvent((e: KeyboardEvent) => {
     if (e.defaultPrevented || document.querySelector('.modal, dialog[open]')) return;
     if (e.key === 'Escape') {
-      if (panel) {
+      const recorder = screen.current?.querySelector<HTMLDetailsElement>('.recorder-tile[open]');
+      if (recorder) {
+        recorder.open = false;
+        recorder.querySelector('summary')?.focus();
+      } else if (panel) {
         screen.current
           ?.querySelector<HTMLElement>(
             '[data-panel] > [aria-expanded=true], [data-panel][aria-expanded=true]',
@@ -441,6 +446,7 @@ export default function PlayScreen() {
           onScene={read}
           onCard={(id, sessionId) => openCard(id, '', sessionId)}
         />
+        <div className="recorder-slot" ref={setRecorderSlot} />
         <NightClock
           session={session}
           scene={at}

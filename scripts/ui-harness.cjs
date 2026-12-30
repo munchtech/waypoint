@@ -466,6 +466,15 @@ const slug = (text) =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
+// Opens the Play screen's menu and presses the line that begins with these words.
+const nightMenu = (label) => [
+  ['sel', '.night-name'],
+  [
+    'js',
+    `(()=>{const b=[...document.querySelectorAll('.night-menu button')].find(b=>b.textContent.startsWith(${JSON.stringify(label)}));if(!b)return 'MISSING:'+${JSON.stringify(label)};b.click();return 'ok'})()`,
+  ],
+  ['wait', 300],
+];
 const tourStates = [
   ...views.map((v) => ({
     name: 'view-' + slug(v),
@@ -517,6 +526,59 @@ const tourStates = [
     steps: [
       ['click', 'Table log'],
       ['wait', 250],
+    ],
+  },
+  // The Play screen, from the button that opens it on the Run screen to the one that goes back.
+  {
+    name: 'play-scene',
+    steps: [
+      ['click', 'Use the new Play screen'],
+      ['wait', 400],
+    ],
+  },
+  { name: 'play-menu', steps: [['sel', '.night-name']], close: true },
+  { name: 'play-clock', steps: [['sel', '.night-clock']], close: true },
+  { name: 'play-mark', steps: [['sel', '.mark-moment']], close: true },
+  { name: 'play-pull', steps: [['key', 'B']], close: true },
+  {
+    name: 'play-card',
+    steps: [
+      ['sel', '.stage-mid :is(.act, .also-ready > button)'],
+      ['wait', 300],
+    ],
+    close: true,
+  },
+  {
+    name: 'play-notes',
+    steps: [
+      ['sel', '.stage-bar [data-key=notes]'],
+      ['wait', 400],
+    ],
+    close: true,
+  },
+  ...['All tonight', 'Everything recorded', 'Table card', 'Quick help', 'End the night'].map(
+    (label) => ({ name: 'play-' + slug(label), steps: nightMenu(label), close: true }),
+  ),
+  {
+    name: 'play-find',
+    steps: [
+      ['js', "document.querySelector('.find-box input').focus();'ok'"],
+      ['type', '.find-box input', 'they ask'],
+      ['wait', 600],
+    ],
+    close: true,
+  },
+  {
+    name: 'play-next',
+    steps: [
+      ['sel', '.stage-go'],
+      ['wait', 400],
+    ],
+  },
+  {
+    name: 'desk-live-again',
+    steps: [
+      ...nightMenu('Use the old Run screen'),
       ['click', 'Exit live mode'],
       ['click', 'Paths'],
       ['wait', 250],

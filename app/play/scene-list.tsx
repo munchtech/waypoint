@@ -1,4 +1,5 @@
 import { Check, MapPin } from 'lucide-react';
+import { useEffect, useRef } from 'react';
 import { useSmallPicture } from '../../components/use-small-picture';
 import type { Campaign, Event, Session } from '../../lib/campaign';
 import { curly } from '../../lib/curly';
@@ -74,10 +75,18 @@ export function SceneList({
   reading: string | null;
   onRead: (scene: string) => void;
 }) {
+  const list = useRef<HTMLOListElement>(null),
+    shown = reading ?? pages.find((p) => states.get(p.scene) === 'now')?.scene;
+  // In a narrow window the scenes are one row across the top: the one on show is kept in sight.
+  useEffect(() => {
+    list.current
+      ?.querySelector(':is(.reading, .now)')
+      ?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }, [shown]);
   return (
     <nav aria-label="Tonight’s scenes">
       <h3>Tonight</h3>
-      <ol className="scene-items">
+      <ol className="scene-items" ref={list}>
         {pages.map((p) => (
           <Scene
             key={p.scene}

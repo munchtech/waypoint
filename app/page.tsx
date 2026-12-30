@@ -77,6 +77,7 @@ function HomeScreen() {
     commandOpen,
     setCommandOpen,
     recordingActive,
+    recorderSlot,
     setRecordingActive,
     view,
     ai,
@@ -582,6 +583,7 @@ function HomeScreen() {
                 campaign={campaign}
                 sessionId={session.id}
                 visible={view === 'Session journal'}
+                slot={recorderSlot}
                 update={update}
                 onActive={setRecordingActive}
               />

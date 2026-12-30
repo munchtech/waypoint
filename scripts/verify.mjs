@@ -1,7 +1,7 @@
 // One entry for every routine check. Runs the steps side by side, keeps going after a failure, writes full logs and
 // prints one summary.
 //   node scripts/verify.mjs [--skip-build] [--quick] [--tour] [--only name,name] [--jobs n] [--logs dir]
-//   --quick skips the Electron steps; --tour adds the 29-state screenshot tour; --only runs steps whose name contains any given text.
+//   --quick skips the Electron steps; --tour adds a picture of every screen; --only runs steps whose name contains any given text.
 //   --jobs sets how many steps run at once (a third of the processor's threads, up to 6, unless given); --jobs 1 runs them in turn.
 import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -70,6 +70,7 @@ const steps = [
   ui('recorder', 'ui-recorder.cjs', ['--out', path.join(logs, 'recorder')]),
   ui('foundry export', 'ui-foundry.cjs'),
   ui('foundry live', 'ui-foundry-live.cjs', ['--out', path.join(logs, 'foundry-live')], long),
+  ui('play screen', 'ui-play.cjs', ['--out', path.join(logs, 'play')], long),
   ui(
     'foresight',
     'ui-foresight.cjs',

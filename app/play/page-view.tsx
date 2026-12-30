@@ -7,10 +7,11 @@ import SceneText from '../../components/scene-text';
 import { useEffect, useEffectEvent, type ReactNode } from 'react';
 import { playFights, sessionEncounters } from '../../lib/combat';
 import { curly } from '../../lib/curly';
-import { blockers, ringsBell, type Play } from '../../lib/playbook';
+import { blockers, isPossible, ringsBell, type Play } from '../../lib/playbook';
 import {
   didWords,
   doings,
+  fightSent,
   type Choice,
   type Fact,
   type SceneNote,
@@ -80,7 +81,26 @@ function useCardFights(play: Play | undefined) {
     ? playFights(play, sessionEncounters(memory.playbook, home.id), memory.playbook)
     : [];
 }
+// The fight some words of a scene send to: its id, '' for one they don't name, undefined for none.
+function useFightSent(text: string, about: string) {
+  const { memory, session } = useDeskContext(),
+    pb = memory.playbook;
+  return fightSent(text, about, sessionEncounters(pb, session.id), pb);
+}
 const Foot = ({ children }: { children: ReactNode }) => <div className="stage-do">{children}</div>;
+function FightButton({ id, playId }: { id: string; playId?: string }) {
+  const { openFight, setTab } = useDeskContext();
+  return (
+    <button
+      type="button"
+      className="stage-main fight"
+      onClick={() => (id ? openFight(id, playId) : setTab('Combat'))}
+    >
+      <Swords size={18} aria-hidden="true" />
+      {id ? 'Start the fight' : 'Tonight’s fights'}
+    </button>
+  );
+}
 
 // A card opened by itself, or as what a choice leads to. `did` is what "They did this" records, when it is more exact
 // than the card's title.
@@ -89,22 +109,27 @@ function Doing({
   sessionId,
   did,
   fight,
+  related,
   done,
   onClose,
 }: {
   play?: Play;
   sessionId?: string;
   did?: string;
+  // The fight it leads to; '' when the notes don't say which.
   fight?: string;
+  // The card offered beside it, which may be this in other words ("say yes" and "They carry Old Garrow's lamp").
+  related?: Play;
   // When it was recorded, if it was.
   done: number | null;
   onClose: () => void;
 }) {
-  const { memory, quickRecord, jot, played, record, openFight, coachPrompt } = useDeskContext(),
+  const { memory, quickRecord, jot, played, record, coachPrompt } = useDeskContext(),
+    links = useCampaignLinks(),
     fights = useCardFights(play),
     blocked = !!play && !!memory.playbook && blockers(memory.playbook, play.when).length > 0,
     tracked = !!play && !!(play.effects?.length || play.standing?.length || play.later),
-    start = fight || fights[0]?.id;
+    start = fight || fights[0]?.id || fight;
   function didIt() {
     // Recorded already, or not possible as the world stands: the DM says what happened.
     if (done !== null || blocked) {
@@ -113,22 +138,21 @@ function Doing({
       return;
     }
     if (play) quickRecord(play, sessionId, did);
-    else if (did) jot(did, fight ? 'Combat' : undefined);
+    else if (did) {
+      jot(did, start === undefined ? undefined : 'Combat');
+      // Its words change nothing in the world, so the next scene asks whether the card happened too.
+      if (related && isPossible(memory.playbook, related)) links?.onPlayOpen?.(related.id);
+    }
     onClose();
   }
   return (
     <Foot>
-      {start && (
-        <button
-          type="button"
-          className="stage-main fight"
-          onClick={() => openFight(start, play?.id)}
-        >
-          <Swords size={18} aria-hidden="true" />
-          Start the fight
-        </button>
-      )}
-      <button type="button" className={start ? 'stage-plain' : 'stage-main'} onClick={didIt}>
+      {start !== undefined && <FightButton id={start} playId={play?.id} />}
+      <button
+        type="button"
+        className={start === undefined ? 'stage-main' : 'stage-plain'}
+        onClick={didIt}
+      >
         <Check size={18} aria-hidden="true" />
         {done !== null ? 'Add another outcome' : 'They did this'}
       </button>
@@ -200,7 +224,8 @@ export function ChoicePage({
   onClose: () => void;
 }) {
   const { did, card } = doings(page, choice, cards),
-    play = did.play;
+    play = did.play,
+    sent = useFightSent(choice.text + ' ' + choice.then, choice.label + ' ' + page.title);
   return (
     <article className="card-page">
       <h2 tabIndex={-1}>
@@ -223,7 +248,14 @@ export function ChoicePage({
       )}
       {play && <CardBody play={play} />}
       {card?.play && <Related play={card.play} onCard={onCard} />}
-      <Doing play={play} did={did.text} fight={choice.fight} done={done} onClose={onClose} />
+      <Doing
+        play={play}
+        did={did.text}
+        fight={choice.fight || sent}
+        related={card?.play}
+        done={done}
+        onClose={onClose}
+      />
     </article>
   );
 }
@@ -286,13 +318,21 @@ export function FactPage({
 }
 // Lists and tables need the notes' own layout.
 const laidOut = /^\s*(?:(?:[-*>#]|\d+\.) |\|)/m;
-export const NotePage = ({ note, plays }: { note: SceneNote; plays: PlayLinks }) => (
-  <article className="card-page">
-    <h2 tabIndex={-1}>{curly(note.title)}</h2>
-    {laidOut.test(note.text) ? (
-      <BookText text={note.text} plays={plays} linkEvery />
-    ) : (
-      <Paragraphs text={note.text} />
-    )}
-  </article>
-);
+export function NotePage({ note, plays }: { note: SceneNote; plays: PlayLinks }) {
+  const fight = useFightSent(note.text, note.title);
+  return (
+    <article className="card-page">
+      <h2 tabIndex={-1}>{curly(note.title)}</h2>
+      {laidOut.test(note.text) ? (
+        <BookText text={note.text} plays={plays} linkEvery />
+      ) : (
+        <Paragraphs text={note.text} />
+      )}
+      {fight !== undefined && (
+        <Foot>
+          <FightButton id={fight} />
+        </Foot>
+      )}
+    </article>
+  );
+}

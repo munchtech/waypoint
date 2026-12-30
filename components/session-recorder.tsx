@@ -11,6 +11,7 @@ type RecorderReply = {
 import { importTranscript, timestamp } from '../lib/transcript-import';
 import TranscriptReview from './transcript-review';
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ChevronDown, Mic, Square, Pause, Play, Flag, Upload, FileText } from 'lucide-react';
 import { appFetch } from '../lib/transport';
 import { memoryOf } from '../lib/memory';
@@ -51,12 +52,16 @@ export default function SessionRecorder({
   campaign,
   sessionId,
   visible,
+  slot,
   update,
   onActive,
 }: {
   campaign: Campaign;
   sessionId: string;
   visible: boolean;
+  // The place the Play screen keeps for a running recording: a small tile there, with its controls under it when pressed.
+  // Without one it floats at the foot of every page but its own.
+  slot?: HTMLElement | null;
   update: (fn: (c: Campaign) => Campaign) => void;
   onActive: (active: boolean) => void;
 }) {
@@ -330,10 +335,23 @@ export default function SessionRecorder({
     );
   }
 
-  return (
+  const tile = !!slot && !visible;
+  // A press anywhere else closes the tile's controls, unless they say why the recording stopped.
+  useEffect(() => {
+    if (!tile || failed) return;
+    const away = (e: PointerEvent) => {
+      if (!slot.contains(e.target as Node)) slot.querySelector('details')?.removeAttribute('open');
+    };
+    document.addEventListener('pointerdown', away);
+    return () => document.removeEventListener('pointerdown', away);
+  }, [slot, tile, failed]);
+
+  const panel = (
     <details
-      open={active || failed ? true : undefined}
-      className={'paper recorder-panel ' + (!visible ? 'recorder-floating' : '')}
+      open={failed || (active && !tile) ? true : undefined}
+      className={
+        tile ? 'recorder-tile' : 'paper recorder-panel ' + (!visible ? 'recorder-floating' : '')
+      }
       style={!visible && !active && !failed ? { display: 'none' } : undefined}
     >
       <summary className="section-title">
@@ -594,4 +612,5 @@ export default function SessionRecorder({
       )}
     </details>
   );
+  return tile ? createPortal(panel, slot) : panel;
 }
