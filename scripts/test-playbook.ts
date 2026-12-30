@@ -4454,15 +4454,32 @@ await asyncTest(
         ],
         ['fvtt-gmNote0000000000', 'Hidden stair', 0.6, 0.25, true, 0],
       );
-      assert.equal(
-        memoryOf(resolveFoundryPin(offered, offer.id, 'dm').campaign).maps![0].pins.at(-1)!.shared,
-        false,
+      const forDm = memoryOf(resolveFoundryPin(offered, offer.id, 'dm').campaign).maps![0].pins;
+      assert.deepEqual(
+        [forDm.at(-1)!.id, forDm.at(-1)!.shared],
+        ['fvtt-dm-gmNote0000000000', false],
       );
       assert.equal(
         memoryOf(resolveFoundryPin(offered, offer.id, null).campaign).maps![0].pins.length,
         4,
       );
-      // A party pin's note is tagged as that pin, so the next sync updates it rather than adding another.
+      // The next sync makes the GM's own note that pin rather than adding another. One that was already on its way when
+      // the pin was made, and doesn't have it, leaves the note alone.
+      for (const [c, key] of [
+        [offered, undefined],
+        [took.campaign, 'pin:m1:' + newPin.id],
+      ] as const) {
+        const { bundle } = liveBundle(c, parts, 'T');
+        const s = await api('sync', { pairing, bundle, parts, full: true });
+        assert.deepEqual((await result(s.seq)).failed, []);
+        assert.deepEqual(
+          scene.notes.contents
+            .filter((n: any) => n.text === 'Hidden stair')
+            .map((n: any) => [n.id, n.flags.world?.waypoint]),
+          [['gmNote0000000000', key]],
+        );
+      }
+      // An older Waypoint tags the note itself.
       const [tag, badTag] = await send([
         { type: 'tag', scene: scene.id, id: 'gmNote0000000000', key: 'pin:m1:' + newPin.id },
         { type: 'tag', scene: scene.id, id: 'gmNote0000000000', key: 'page:x' },

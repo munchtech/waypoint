@@ -166,6 +166,12 @@ export function tokenArtFor(c: Campaign, ...names: (string | undefined)[]) {
   };
 }
 
+// A pin made from a note the GM added in Foundry is named after it. The next sync finds a party pin's note by that, and
+// makes it the pin; a pin for the DM alone leaves the note to the GM. The ids Foundry makes are 16 letters and digits.
+const pinFrom = (note: string, as: 'dm' | 'party') =>
+  (as === 'party' ? 'fvtt-' : 'fvtt-dm-') + note.replace(/[^\w-]/g, '').slice(0, 40);
+const noteOf = (pin: MapPin) => /^fvtt-([A-Za-z0-9]{16})$/.exec(pin.id)?.[1];
+
 // Every pin's name and DM note go to a GM-only entry. Shared pins also become notes on the scene, each linked to the wiki
 // page players know or to an entry that holds only the pin's name, so players see what Waypoint's player map shows.
 // The DM's own pins become hidden text drawings on the scene: labels only the GM sees.
@@ -286,7 +292,7 @@ export function liveBundle(
           pageId = id(key);
         }
         notes.push({
-          _id: id('pin:' + map.id + ':' + pin.id),
+          _id: noteOf(pin) || id('pin:' + map.id + ':' + pin.id),
           entryId,
           pageId,
           x: Math.round(pin.x * sceneW),
@@ -663,7 +669,7 @@ export function addFoundryPin(
   return setFoundry(c, { pins });
 }
 // Takes a note from Foundry as a pin (linked to the wiki page of the same name, if there is one), or turns it down.
-// The pin comes back so a party pin's note can be tagged as that pin in Foundry.
+// The pin comes back too, when there is one.
 export function resolveFoundryPin(
   c: Campaign,
   id: string,
@@ -680,7 +686,7 @@ export function resolveFoundryPin(
   const name = offer.text.toLowerCase();
   const page = name ? m.pages.find((p) => p.title.trim().toLowerCase() === name) : undefined;
   const pin: MapPin = {
-    ...newPin(offer, 'fvtt-' + offer.id.replace(/[^\w-]/g, '').slice(0, 40), page),
+    ...newPin(offer, pinFrom(offer.id, as), page),
     label: offer.text || (page ? page.title.slice(0, 120) : ''),
     shared: as === 'party',
   };

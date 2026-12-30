@@ -463,19 +463,15 @@ export function FoundryLivePanel({
   const mem = memoryOf(campaign);
   const wikiIds = new Set(mem.pages.map((p) => p.id));
   const partyNames = new Set((mem.roster || []).map((r) => r.name.trim().toLowerCase()));
-  // A note added in Foundry becomes a pin; a party pin's note is tagged as that pin first, so the next sync keeps it.
+  // A note added in Foundry becomes a pin, and with the next sync a party pin's note is that pin (lib/foundry-sync).
   const takePin = (p: FoundryPin, as: 'dm' | 'party' | null) =>
     run('pin', async () => {
       const r = resolveFoundryPin(campaign, p.id, as);
       if (r.full) return 'That map has as many pins as it can hold.';
-      if (r.pin && as === 'party' && pairing && online)
-        await foundryDo(pairing.id, [
-          { type: 'tag', scene: p.scene, id: p.id, key: 'pin:' + p.map + ':' + r.pin.id },
-        ]).catch(() => {});
       update((c) => resolveFoundryPin(c, p.id, as).campaign);
       if (!r.pin) return '';
       return as === 'party'
-        ? 'Pinned for the party. The note in Foundry is that pin now.'
+        ? 'Pinned for the party. The next sync makes the note in Foundry that pin.'
         : 'Pinned for you only. The note in Foundry stays yours.';
     });
   return (
