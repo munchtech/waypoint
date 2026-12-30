@@ -290,8 +290,13 @@ run(async (args) => {
     id = d.state.snapshot.sessionId || d.state.snapshot.campaigns[0].sessions[0].id,
     asked = [],
     made = () => d.state.snapshot.campaigns[0].memory?.detours || [];
-  d.state.claude = (body) => {
+  // Claude's answer waits for `answer` once `slow` is set.
+  let slow = false,
+    answer;
+  d.state.claude = async (body) => {
     asked.push(body);
+    if (slow) await new Promise((done) => (answer = done));
+    answer = undefined;
     return body.mode === 'person'
       ? {
           name: 'Nan Tuck',
@@ -394,6 +399,50 @@ run(async (args) => {
     await t.shot('08-claude-person');
     await t.press('Undo', '.stage-bar');
     t.check('one Undo has the first one back', guest()?.title === before, guest()?.title);
+
+    // What the DM does while Claude is writing stands.
+    slow = true;
+    await t.press('Have Claude write them', '.person-page');
+    await t.waitFor('the request', () => answer);
+    await d.setValue('.person-page input', 'the harbour pilot');
+    await d.run("document.querySelector('.person-page input').focus()");
+    d.win.webContents.sendInputEvent({ type: 'char', keyCode: '\u000d' });
+    await t.waitFor('who they are', () => /Role:\*\* The harbour pilot/.test(guest().body));
+    answer();
+    await t.waitFor('Claude’s person again', () => guest().title === 'Nan Tuck');
+    t.check(
+      'who the DM says they are stays while Claude writes the rest',
+      /Role:\*\* The harbour pilot/.test(guest().body) && /One glove/.test(guest().body),
+      guest().body,
+    );
+    await t.press('Undo', '.stage-bar');
+    t.check(
+      'and Undo takes back only what Claude wrote',
+      guest().title === before && /Role:\*\* The harbour pilot/.test(guest().body),
+      guest().body,
+    );
+    await t.press('Have Claude write them', '.person-page');
+    await t.waitFor('the request', () => answer);
+    await t.press('Take them out', '.person-page');
+    answer();
+    await d.settle(200);
+    t.check(
+      'somebody taken out while Claude was writing stays out',
+      !guest() && /Taken out/.test(await t.text('.stage-bar')),
+      await t.text('.stage-bar'),
+    );
+    await t.press('Going elsewhere', '.stage-list');
+    await d.setValue('.trip-panel input', 'the drowned chapel');
+    await d.settle(60);
+    await t.press('Make the trip', '.trip-panel');
+    await t.press('Have Claude write it', '.trip-tools');
+    await t.waitFor('the request', () => answer);
+    await t.press('Undo', '.stage-bar');
+    t.check('a trip is undone while Claude is writing it', made().length === 1);
+    answer();
+    await d.settle(200);
+    t.check('and doesn’t come back with the answer', made().length === 1, JSON.stringify(made()));
+    slow = false;
     t.check('no console errors there', !t.errors.length, t.errors.join(' | '));
   } finally {
     if (out && t.fails.length) await t.shot('91-failed').catch(() => {});

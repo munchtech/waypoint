@@ -35,7 +35,6 @@ export default function ClashDialog() {
       clashAll,
       update,
       offerUndo,
-      setModal,
       closeDialog,
       ai,
       busy,
@@ -118,12 +117,7 @@ export default function ClashDialog() {
         ) : (
           <span />
         )}
-        <button
-          type="button"
-          className="button primary"
-          data-autofocus
-          onClick={() => (busy ? setModal('') : closeDialog())}
-        >
+        <button type="button" className="button primary" data-autofocus onClick={closeDialog}>
           Close
         </button>
       </div>

@@ -108,6 +108,8 @@ function HomeScreen() {
     setModal,
     clashes,
     openClashes,
+    foughtThere,
+    setNotice,
     live,
     playing,
     runScreen,
@@ -139,8 +141,9 @@ function HomeScreen() {
     memory,
     reviewCount,
   } = desk;
-  // The first of what was just added that may clash later. On the Play screen the bar at the bottom has it.
-  const clash = playing || modal === 'clash' ? undefined : clashes.fresh[0];
+  // The first of what was just added that may clash later. On the Play screen the bar at the bottom has it, and any dialog
+  // but Wrap up is finished first.
+  const clash = (modal ? modal === 'wrap' : !playing) ? clashes.fresh[0] : undefined;
   // Names that open a stat block: the playbook's and the homebrew copies'.
   const statblocks = memory.playbook?.statblocks,
     homebrew = memory.homebrew;
@@ -165,12 +168,24 @@ function HomeScreen() {
         <p role="status" aria-live="polite">
           {error || 'Opening your campaigns…'}
         </p>
-        {loadFailed && <OpenRecovery onOpen={openInstead} />}
+        {loadFailed && (
+          <OpenRecovery
+            onOpen={(data, note) => {
+              openInstead(data);
+              if (note) setNotice(note.trim());
+            }}
+          />
+        )}
       </div>
     );
   return (
     <DeskContext.Provider value={desk}>
-      <FoundryKeeper campaign={campaign} session={session} setCampaigns={setCampaigns} />
+      <FoundryKeeper
+        campaign={campaign}
+        session={session}
+        setCampaigns={setCampaigns}
+        onFight={foughtThere}
+      />
       <CampaignLinks.Provider
         value={{
           campaign,

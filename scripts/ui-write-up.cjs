@@ -94,8 +94,22 @@ run(async (args) => {
       await s.win.webContents.insertText(words);
       await s.settle(60);
     },
-    write = (selector, value) => s.setValue(selector, value);
+    write = (selector, value) => s.setValue(selector, value),
+    // A press as the mouse makes it: the keyboard goes there before the press is over.
+    mouse = async (label) => {
+      const [x, y] = await s.run(
+        `(()=>{const e=[...document.querySelectorAll('.wrap-up [aria-label]')].find(e=>e.getAttribute('aria-label').startsWith(${JSON.stringify(label)}));e.scrollIntoView({block:'center'});const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2].map(Math.round)})()`,
+      );
+      for (const type of ['mouseMove', 'mouseDown', 'mouseUp'])
+        s.win.webContents.sendInputEvent({ type, x, y, button: 'left', clickCount: 1 });
+      await s.settle(120);
+    };
   try {
+    // A window that isn't shown tells its page nothing of the keyboard coming and going, unless it is made to.
+    s.win.webContents.debugger.attach('1.3');
+    await s.win.webContents.debugger.sendCommand('Emulation.setFocusEmulationEnabled', {
+      enabled: true,
+    });
     await s.run(
       `localStorage.setItem('waypoint-scene-visits:${first.id}',${JSON.stringify(
         JSON.stringify(
@@ -226,6 +240,47 @@ run(async (args) => {
       (await focused()) === 'Add a line to The port',
       await focused(),
     );
+
+    // Going elsewhere keeps what was typed, and what was pressed to go there still gets its press.
+    await byLabel('Add a line to The old dock');
+    await mouse('Add a line to Tea at');
+    check(
+      'an empty box gives way to another',
+      (await focused()).startsWith('What happened in Tea at'),
+      await focused(),
+    );
+    await type('She pours a third cup');
+    await mouse('Add a line to Quill comes for the quota');
+    await waitFor('the line left behind', () =>
+      camp().events.some((e) => e.text === 'She pours a third cup'),
+    );
+    check(
+      'a line typed and left is written down',
+      (await scene('Tea at Mother Sallow’s'))[1].includes('She pours a third cup'),
+      JSON.stringify(await scene('Tea at Mother Sallow’s')),
+    );
+    check(
+      'and the box pressed for is open',
+      (await focused()) === 'What happened in Quill comes for the quota',
+      await focused(),
+    );
+    await key('Escape');
+    await byLabel('Take it off: She pours');
+    await waitFor('it gone', () => !camp().events.some((e) => /third cup/.test(e.text)));
+
+    // What clashes later is looked at from here, and closes back to here.
+    await byLabel('Add a line to The port');
+    await type('They kill Mother Sallow');
+    await key('Enter');
+    await key('Escape');
+    await waitFor('the clash', async () => /May clash later/.test(await toast()));
+    await press('May clash later', '.toast');
+    await waitFor('what clashes', () => has('.clash-dialog'));
+    await press('Close', '.clash-dialog');
+    await waitFor('the wrap-up back', () => has('.wrap-up'));
+    check('closing what clashes comes back to the wrap-up', !(await has('.clash-dialog')));
+    await byLabel('Take it off: They kill Mother Sallow');
+    await waitFor('her alive', () => !camp().events.some((e) => /kill Mother/.test(e.text)));
 
     // What the plan had them do, for what was opened and never recorded.
     check(
@@ -483,9 +538,12 @@ run(async (args) => {
 
     // With Claude on, it can tell the night; it is asked only with what the players may know.
     const asked = [];
+    let answer;
     s.state.claude = (body) => {
       asked.push(body);
-      return { recap: 'Session 2\n\nThe tide went out, and you went with it.' };
+      return new Promise((done) => {
+        answer = () => done({ recap: 'Session 2\n\nThe tide went out, and you went with it.' });
+      });
     };
     camp().events.push({ ...said('tide', 5, 'They row out with the tide.'), sessionId: second.id });
     s.state.snapshot.sessionId = second.id;
@@ -501,6 +559,12 @@ run(async (args) => {
       await text('.wrap-head > p'),
     );
     await on('Let Claude write it');
+    await waitFor('the request', () => answer);
+    check(
+      'the recap isn’t typed over while it is being written',
+      await s.run("document.querySelector('.players-recap textarea').readOnly"),
+    );
+    answer();
     await waitFor('Claude’s version', () => night(second.id).recap);
     check(
       'Claude can tell it',

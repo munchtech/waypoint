@@ -23,10 +23,10 @@ import { useDeskContext } from './use-desk';
 // Wrap up's own list of the night: what was written down as it was played, scene by scene. A tick puts a line in the
 // players' recap; pressing its words changes them. A scene nothing was written down in offers what the plan had them do.
 
-const short = (text: string) => text.slice(0, 70);
+const short = (text: string) => (text.length > 70 ? text.slice(0, 70).trimEnd() + '…' : text);
 
-// One box of typing that Enter keeps and Escape leaves. `key` says it was done from the keyboard, which then needs
-// somewhere to go; a press elsewhere has already taken it there.
+// One box of typing that Enter keeps, as going elsewhere does, and Escape leaves. `key` says it was done from the
+// keyboard, which then needs somewhere to go; a press elsewhere has already taken it there.
 function Typing({
   value = '',
   label,
@@ -57,8 +57,16 @@ function Typing({
       value={text}
       onChange={(e) => setText(e.target.value)}
       onBlur={() => {
-        if (value && text.trim() && text.trim() !== value) onKeep(text.trim(), false);
-        else if (value || !text.trim()) onLeave(false);
+        // The whole window was left, not this box: it is still the one being typed in.
+        if (document.activeElement === box.current) return;
+        const done = () => {
+          if (text.trim() && text.trim() !== value) onKeep(text.trim(), false);
+          onLeave(false);
+        };
+        // What is being pressed must stay where it is until the press is over.
+        if (!document.querySelector(':active')) done();
+        else
+          window.addEventListener('mouseup', () => setTimeout(done), { once: true, capture: true });
       }}
       onKeyDown={(e) => {
         if (e.key === 'Escape') {
@@ -242,10 +250,8 @@ export default function NightRecord({
     fights = session.done ? [] : fightsLeft(campaign, session, opened);
   useEffect(() => {
     if (!then.current) return;
-    const el = list.current?.querySelector<HTMLElement>(then.current);
-    if (!el) return;
+    list.current?.querySelector<HTMLElement>(then.current)?.focus();
     then.current = '';
-    el.focus();
   }, [lines]);
 
   // Writes something down where it happened: a card with its world changes, or a line of the DM's own.
@@ -256,7 +262,7 @@ export default function NightRecord({
         ? recordPlay(c, play as Parameters<typeof recordPlay>[1], session.id, stamp, text)
         : jotDown(c, text, session.id, stamp, style),
     );
-    offerUndo('Written down: ' + text.replace(/\.$/, '') + '.', stamp);
+    offerUndo('Written down: ' + short(text), stamp);
     return stamp.event;
   }
   const pick = (scene: string, m: { text: string; play?: Play }) => {
@@ -313,7 +319,7 @@ export default function NightRecord({
         onKeep={(text) => write(text, scene)}
         onLeave={(key) => {
           if (key) then.current = `[data-add="${CSS.escape(scene)}"]`;
-          setAdding(null);
+          setAdding((now) => (now === scene ? null : now));
         }}
       />
     ) : null;

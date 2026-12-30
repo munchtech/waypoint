@@ -7,7 +7,7 @@ import { fightsLeft, recordFight } from '../lib/fought';
 import { keptFor, keptOf, keptPages } from '../lib/kept-plays';
 import { draftPage, emptyMemory, memoryOf, type Memory } from '../lib/memory';
 import { fightKey } from '../lib/opened-plays';
-import type { Play } from '../lib/playbook';
+import { applyChanges, type Play } from '../lib/playbook';
 import { siteHtml, sendRecap, sentRecaps, takeRecapDown } from '../lib/player-site';
 import { carryOver, lastWeLeftOff, nightOf, ownRecap } from '../lib/recap';
 import { newStamp, putBack, recordPlay, stampOf, takeBack } from '../lib/record-play';
@@ -324,6 +324,9 @@ test('the DM’s own recap stays, and says when the list has changed since', () 
   );
   const after = recapOf(tellIt(own, 's1', 'one', false), s, visits);
   assert.deepEqual([after.text, after.stale], ['We did it.', true]);
+  // Claude's comes from the list as it was when it was asked.
+  const late = writeRecap(tellIt(c, 's1', 'one', false), s, visits, 'You did it.', made.made);
+  assert.equal(recapOf(late, s, visits).stale, true);
   const back = writeRecap(own, s, visits, null);
   assert.equal(recapOf(back, s, visits).written, false);
   assert.equal(campaignProblem(JSON.parse(JSON.stringify(own))), null);
@@ -361,6 +364,14 @@ test('a line added afterwards goes at the end of its scene', () => {
   assert.equal(
     dateIn(campaign().c, s, visits, house),
     new Date(start + 60 * 60000 + 1).toISOString(),
+  );
+  // Too long for a scene's name, a heading isn't one: a save would refuse it.
+  assert.deepEqual(
+    scenePages({
+      plan: '## Running this session\n\n### Scene 1: ' + 'x'.repeat(400),
+      branches: [],
+    }).map((p) => p.scene),
+    [''],
   );
   // Nowhere known: now.
   assert.equal(dateIn(c, s, [], '', 1000), new Date(1000).toISOString());
@@ -408,24 +419,45 @@ test('scenes nobody reached wait for the next session, unless the plan could do 
   assert.equal(done.done, true);
   assert.deepEqual(nightOf(closed, 's1').scenes, [dock, house]);
   assert.equal(campaignProblem(JSON.parse(JSON.stringify(closed))), null);
-  const waiting = keptFor(closed, next);
+  // It is a page of the next night.
+  const pass = { ...next, plan: '## Running this session\n\n### Scene 1: The high road\n\nWind.' },
+    to = (c: Campaign, ...later: Session[]) => ({ ...c, sessions: [c.sessions[0], ...later] }),
+    after = to(closed, pass),
+    waiting = keptFor(after, pass);
   assert.deepEqual(
-    waiting.map((g) => [g.scene, g.whole, g.plays.map((p) => p.id)]),
-    [[shore, true, ['raid']]],
+    waiting.map((g) => [g.scene, g.whole, g.waits, g.plays.map((p) => p.id)]),
+    [[shore, true, undefined, ['raid']]],
   );
-  // It is a page of the next night, unless that one has a scene of the same name.
-  const own = scenePages(next);
   assert.deepEqual(
-    keptPages(waiting, []).map((p) => [p.scene, p.kept]),
+    keptPages(waiting).map((p) => [p.scene, p.kept]),
     [[shore, 's1']],
   );
-  assert.deepEqual(keptPages(waiting, own), []);
+  // Opened again and played after all, it no longer waits.
+  const again = { ...closed, sessions: [{ ...done, done: false }, closed.sessions[1]] };
+  assert.deepEqual(keptOf(closeNight(again, again.sessions[0], [], [dock, house, shore])), []);
   // Closed, it says what was kept; played later, it has had its turn.
   assert.equal(leftOver(closed, done, [], [dock, house]).scenes[0].keep, true);
+  const from = (c: Campaign, id: string) => keptOf(c).filter((k) => k.from === id);
+  assert.deepEqual(from(closeNight(after, pass, [], [shore]), 's1'), []);
+
+  // A night with a scene of that name plays its own, and the kept one waits for one that hasn't.
+  const [held] = keptFor(closed, next);
+  assert.deepEqual([held.scene, held.waits], [shore, true]);
+  assert.deepEqual(keptPages([held]), []);
+  assert.deepEqual(from(closeNight(closed, next, [], [shore]), 's1'), from(closed, 's1'));
+  // Two of one name come up one at a time.
+  const third = { ...pass, id: 's3', title: 'Session 3: Home' },
+    two = closeNight(to(closed, next, third), next, [], [house]);
   assert.deepEqual(
-    keptOf(closeNight(closed, closed.sessions[1], [], [shore])).filter((k) => k.from === 's1'),
-    [],
+    keptFor(two, third).map((g) => [g.from.id, g.scene, !!g.waits]),
+    [
+      ['s1', shore, false],
+      ['s2', 'Scene 1: The high road', true],
+      ['s2', shore, true],
+    ],
   );
+  const played = closeNight(two, third, [], [shore]);
+  assert.deepEqual([from(played, 's1').length, from(played, 's2').length], [0, 2]);
 });
 
 test('a fight goes in the record once, and a card that leads to it stands for both', () => {
@@ -446,6 +478,31 @@ test('a fight goes in the record once, and a card that leads to it stands for bo
     ['They hold the shore.'],
   );
   assert.deepEqual(lastWeLeftOff(both, 's1').happened, ['They hold the shore.']);
+});
+
+test('a line taken off takes back a fact put right because of it, and brings it back', () => {
+  const { c, s } = campaign(),
+    on = recordPlay(c, s.branches[0], 's1', newStamp()),
+    e = on.events[0],
+    pb = memoryOf(on).playbook!,
+    // Set by hand in the clash dialog, dated as the line is.
+    set = {
+      ...on,
+      memory: {
+        ...memoryOf(on),
+        playbook: applyChanges(pb, [{ flag: 'trust', from: 1, to: 3 }], {
+          sessionId: 's1',
+          title: e.text,
+          at: e.date,
+        }),
+      },
+    },
+    trust = (x: Campaign) => memoryOf(x).playbook!.state.trust,
+    stamp = stampOf(set, e),
+    off = takeBack(set, stamp).campaign;
+  assert.deepEqual([trust(set), trust(off)], [3, 0]);
+  assert.equal(trust(putBack(off, set, stamp)), 3);
+  assert.deepEqual(putBack(off, set, stamp).memory, set.memory);
 });
 
 test('a line taken off and put back leaves the world as it was', () => {
@@ -484,6 +541,12 @@ test('the next session opens on the DM’s recap, and keeps what the players don
   assert.deepEqual(ownRecap(writeRecap(c, s, visits, 'You came in on the tide.'), 's1')!.said, [
     'You came in on the tide.',
   ]);
+  // The session's name is a heading, whatever it ends with.
+  const asked = { ...c, sessions: [{ ...s, title: 'Who rang it?' }, c.sessions[1]] };
+  assert.deepEqual(
+    ownRecap(writeRecap(asked, s, visits, 'Session 1 · Who rang it?\n\nYou did.'), 's1')!.said,
+    ['You did.'],
+  );
 
   const closed = closeNight(
       {
@@ -541,6 +604,17 @@ test('the player site tells the story so far, newest first, and takes a recap do
   assert.equal(sentRecaps(sendRecap(two, 's2', 'Session 2\n\nIce.')).length, 2);
   assert.doesNotMatch(siteHtml(takeRecapDown(two, 's2')), /Snow\./);
   assert.doesNotMatch(siteHtml(c), /The story so far/);
+  // One with no heading of its own goes under the session's name, and all of it is there.
+  const long = 'You came in on the tide, and nobody met you. '.repeat(12).trim(),
+    [plain] = sentRecaps(sendRecap(c, 's1', long));
+  assert.deepEqual([plain.title, plain.body], ['Session 1: The ferry', long]);
+  const [listed] = sentRecaps(
+    sendRecap(c, 's1', 'The night in short\n- You came in.\n- You slept.'),
+  );
+  assert.deepEqual(
+    [listed.title, listed.body],
+    ['The night in short', '- You came in.\n- You slept.'],
+  );
 });
 
 if (failures) {

@@ -8,6 +8,8 @@ declare global {
       // Before the window closes, the main process asks the page to write waiting edits. Returns the function that
       // removes the flush.
       onFlush?: (flush: () => Promise<void>) => () => void;
+      // Where a file the DM picked is on this computer.
+      pathOf?: (file: File) => string;
       // How long saves wait for edits to pause, in ms. The test harnesses set 0.
       saveDelay?: number;
     };

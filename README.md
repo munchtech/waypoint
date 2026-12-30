@@ -5,12 +5,17 @@ A desktop companion for running a D&D campaign. Waypoint is an Electron app for 
 ## What it does
 
 - **Session**: the session desk (session notes and guide, prepared plays, combat reference, table card), the Foresight playbook (plays, world state, forecast, endings) and the Play screen for running the game: the night's scenes, each on one page, and one button that moves on. The earlier Run screen is still there, from the Play screen's menu.
+- **Off the plan**: on the Play screen, Going elsewhere turns a trip nobody planned into a scene, and Make somebody up gives a new person a name, a voice and something to say. Both are made on this computer; Claude can write them instead when it is on.
+- **Are we ready?**: the top of Prep says which scenes have no map, who has no stat block or picture, what may clash and how old the last backup is, and most of it can be put right there.
+- **The campaign's days**: Waypoint counts the day the party is on and says what falls due. When something recorded clashes with a later session (somebody dies who is needed, two promises that can't both be kept), it says so and offers ways to put it right. Nothing changes until the DM presses it.
+- **Wrap up**: opens filled in with what was recorded, scene by scene. From the lines the DM leaves ticked it writes a recap for the players, to copy or put on the player site. Scenes nobody got to wait on the next session's Play screen.
 - **Campaign**: the campaign reader, the world wiki editor, the outline and sessions, the party roster and table preferences.
 - **Journal**: session notes and recordings with local transcription, discoveries to review, and the confirmed chronicle.
 - **Library**: saved ideas and the rules library (an SRD 5.1 and 5.2 subset, plus JSON import).
 - **Players**: handouts, the player site (one `site.html` the DM uploads) and a separate player display window.
-- **Claude (optional)**: drafts paths, cards and recaps through the Anthropic API, using the DM's own API key. Campaign context is sent to Anthropic only when a generate button is pressed, and nothing generated becomes canon until the DM confirms it. See [Claude](#claude) below.
+- **Claude (optional)**: drafts paths, cards, trips, people and recaps through the Anthropic API, using the DM's own API key. Campaign context is sent to Anthropic only when a generate button is pressed, and nothing generated becomes canon until the DM confirms it. See [Claude](#claude) below.
 - **Restore points**: kept automatically on open, before update packs, and during editing. If the last save can't be opened, Waypoint offers them, or a backup file, in its place.
+- **Backups**: once the DM picks a folder under AI & backups, Waypoint copies the campaigns there by itself, one file a day. Any of them can be read back in.
 - **Light and dark themes**: dark by default; Theme in the sidebar switches to light and back.
 - **Now**: on Possibilities, pick the scene the table is in and only its paths stay open; the arrows step to the next scene. All sessions lists each session's paths in its own group, drawn when opened.
 

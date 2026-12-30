@@ -11,8 +11,8 @@ import { endOf, openingOf } from './night-pages';
 function nightOf(campaign: Campaign, session: Session, anytime?: Play[]) {
   const planned = scenePages(session, anytime),
     trips = (memoryOf(campaign).detours || []).filter((d) => d.sessionId === session.id),
-    groups = keptFor(campaign, session).filter((g) => g.whole),
-    kept = keptPages(groups, planned, anytime),
+    groups = keptFor(campaign, session).filter((g) => g.whole && !g.waits),
+    kept = keptPages(groups, anytime),
     own = withDetours(planned, trips);
   return {
     trips,

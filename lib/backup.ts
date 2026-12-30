@@ -47,9 +47,13 @@ export const folderWords = (folder: string) =>
 
 // An automatic copy keeps its pictures beside it. One opened from a file gets them back here, and `missing` is how many
 // couldn't be found.
-export async function wholeBackup(data: unknown): Promise<{ document: unknown; missing: number }> {
-  if (!picturesApart(data).length) return { document: data, missing: 0 };
-  const r = await appFetch('/api/backup/fill', { method: 'POST', body: JSON.stringify(data) }),
+export async function wholeBackup(file: File): Promise<{ document: unknown; missing: number }> {
+  const document: unknown = JSON.parse(await file.text());
+  if (!picturesApart(document).length) return { document, missing: 0 };
+  const r = await appFetch('/api/backup/fill', {
+      method: 'POST',
+      body: JSON.stringify({ document, file: window.waypoint?.pathOf?.(file) }),
+    }),
     whole = (await r.json()) as { document: unknown; missing: number; error?: string };
   if (!r.ok) throw new Error(whole.error || 'That copy could not be opened.');
   return whole;

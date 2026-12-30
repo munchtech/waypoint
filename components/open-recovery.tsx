@@ -1,21 +1,26 @@
 'use client';
 import { useRef, useState } from 'react';
 import { FolderOpen, Upload } from 'lucide-react';
-import { wholeBackup, type BackupStatus } from '../lib/backup';
+import { missingWords, wholeBackup, type BackupStatus } from '../lib/backup';
 import { appFetch } from '../lib/transport';
 import BackupSettings from './backup-settings';
 import RestorePoints from './restore-points';
 
 // On the opening screen when the saved campaigns could not be read, so there is always a way back in: a restore point, a
 // copy the automatic backup made, or a backup from a file.
-export default function OpenRecovery({ onOpen }: { onOpen: (data: unknown) => void }) {
+export default function OpenRecovery({
+  onOpen,
+}: {
+  // `note` is what there is to say about the copy, such as pictures that were nowhere to be found.
+  onOpen: (data: unknown, note: string) => void;
+}) {
   const [problem, setProblem] = useState(''),
     [backup, setBackup] = useState<BackupStatus | null>(null);
   const file = useRef<HTMLInputElement>(null);
-  async function open(read: () => unknown) {
+  function open(data: unknown, note = '') {
     setProblem('');
     try {
-      onOpen(await read());
+      onOpen(data, note);
     } catch (e) {
       setProblem(e instanceof Error ? e.message : 'That copy could not be opened.');
     }
@@ -52,13 +57,16 @@ export default function OpenRecovery({ onOpen }: { onOpen: (data: unknown) => vo
           const picked = e.target.files?.[0];
           e.target.value = '';
           if (picked)
-            void open(async () => (await wholeBackup(JSON.parse(await picked.text()))).document);
+            void wholeBackup(picked).then(
+              ({ document, missing }) => open(document, missingWords(missing)),
+              (e) => setProblem(e instanceof Error ? e.message : 'That copy could not be opened.'),
+            );
         }}
       />
       <RestorePoints
         opening
         disabled={false}
-        onRestore={(data) => void open(() => data)}
+        onRestore={(data) => open(data)}
         onError={setProblem}
         onNotice={setProblem}
       />
@@ -67,7 +75,7 @@ export default function OpenRecovery({ onOpen }: { onOpen: (data: unknown) => vo
         status={backup}
         onStatus={setBackup}
         disabled={false}
-        onRestore={(data) => void open(() => data)}
+        onRestore={(data, _, note) => open(data, note)}
         onError={setProblem}
         onNotice={setProblem}
       />

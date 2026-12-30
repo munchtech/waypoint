@@ -372,6 +372,26 @@ run(async (args) => {
       /Run in Foundry/.test(await text('.foundry-fight')),
     );
     assert.equal(W.game.combat, null);
+    // One started from Foundry's side while the game isn't on may only be a try: it isn't recorded, only asked about.
+    const askFight = async () => {
+        W.Hooks.call('chatMessage', {}, '/wp fight');
+        await waitFor('the fight asked for in Foundry', () => W.game.combat, 60000);
+      },
+      foughtLines = () => camp().events.filter((e) => /^They fought: /.test(e.text)).length,
+      endFight = async () => {
+        await waitFor('the fight on the card', async () =>
+          /End the fight/.test(await text('.foundry-fight')),
+        );
+        await click('End the fight', '.foundry-fight');
+        await waitFor('it to end', () => W.game.combat === null);
+      };
+    const linesBefore = foughtLines();
+    await askFight();
+    await waitFor('it to be opened', () =>
+      s.run(`(localStorage.getItem('waypoint-opened:${fx.sessionId}')||'').includes('fight:')`),
+    );
+    assert.equal(foughtLines(), linesBefore, 'A fight tried in prep is no part of the record');
+    await endFight();
     // Tokens to the map only puts them out, with no fight; this encounter's are there already.
     await click('Tokens to the map', '.foundry-fight');
     await waitFor('the tokens note', async () =>
@@ -698,6 +718,9 @@ run(async (args) => {
         "document.querySelector('.desk-main .tabs button[aria-pressed=\"true\"]')?.textContent==='Notes'",
       ),
     );
+    // With the game on, a fight started in Foundry is one they fought.
+    await askFight();
+    await waitFor('the fight in the record', () => foughtLines() === linesBefore + 1);
     assert.equal(await s.clickSelector('.foundry-status'), 'ok');
     await waitFor('the Foundry window', () => s.run("!!document.querySelector('.foundry-worlds')"));
 

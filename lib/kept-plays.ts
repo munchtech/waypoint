@@ -7,8 +7,15 @@ import { isPossible, type Play } from './playbook';
 import { byPlan, numbered, sessionScenes } from './scene-now';
 import { scenePages, type ScenePage } from './scene-page';
 
-// `whole` is a scene kept as it is, not only cards of it.
-export type KeptGroup = { from: Session; scene: string; plays: Play[]; whole?: boolean };
+// `whole` is a scene kept as it is, not only cards of it. One that `waits` has a name another scene has tonight, so it is
+// for a night that hasn't: scenes are told apart by their names.
+export type KeptGroup = {
+  from: Session;
+  scene: string;
+  plays: Play[];
+  whole?: boolean;
+  waits?: boolean;
+};
 
 const recordedIds = (c: Campaign) =>
   new Set(c.events.map((e) => e.branchId).filter((id): id is string => !!id));
@@ -121,21 +128,19 @@ export function keptFor(c: Campaign, session: Session): KeptGroup[] {
     if (play) g.plays.push(play);
     else g.whole = true;
   }
-  const index = (s: Session) => c.sessions.indexOf(s);
-  return groups.sort(
-    (a, b) => index(a.from) - index(b.from) || byPlan(a.from.plan)(a.scene, b.scene),
-  );
+  const index = (s: Session) => c.sessions.indexOf(s),
+    tonight = new Set(sessionScenes(session));
+  groups.sort((a, b) => index(a.from) - index(b.from) || byPlan(a.from.plan)(a.scene, b.scene));
+  for (const g of groups.filter((g) => g.whole))
+    if (tonight.has(g.scene)) g.waits = true;
+    else tonight.add(g.scene);
+  return groups;
 }
 
-// The kept scenes as pages of this session's night, before its own: nobody reached them, so they come first. One whose
-// name this session has as well is left to it.
-export const keptPages = (
-  groups: readonly KeptGroup[],
-  own: readonly ScenePage[],
-  anytime?: readonly Play[],
-): ScenePage[] =>
+// The kept scenes as pages of this session's night, before its own: nobody reached them, so they come first.
+export const keptPages = (groups: readonly KeptGroup[], anytime?: readonly Play[]): ScenePage[] =>
   groups
-    .filter((g) => g.whole && !own.some((p) => p.scene === g.scene))
+    .filter((g) => g.whole && !g.waits)
     .flatMap((g) =>
       scenePages(g.from, anytime)
         .filter((p) => p.scene === g.scene)

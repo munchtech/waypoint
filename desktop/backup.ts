@@ -267,19 +267,23 @@ export class Backup {
     if (!this.folder || !fs.existsSync(file)) throw new Error('That copy isn’t there any more.');
     return this.fill(readCopy(file));
   }
-  // A copy with its pictures back in, from the folder or from this computer's own save, and how many weren't in either.
-  fill(document: unknown) {
-    const there = picturesIn(this.folder),
+  // A copy with its pictures back in: from beside the file it was opened from, the folder or this computer's own save.
+  // `missing` is how many weren't in any.
+  fill(document: unknown, file = '') {
+    const places = [...new Set([file && path.dirname(file), this.folder])]
+        .filter(Boolean)
+        .map((folder) => ({ folder, there: picturesIn(folder) })),
       found = new Map<string, string>();
     let missing = 0;
     for (const id of picturesApart(document)) {
-      const name = there.get(id);
       let image: string | undefined;
-      try {
-        image = name && pictureIn(path.join(this.folder, PICTURES, name), id);
-      } catch {
-        // Not readable, so as good as missing.
-      }
+      for (const { folder, there } of places)
+        try {
+          const name = there.get(id);
+          image ||= name && pictureIn(path.join(folder, PICTURES, name), id);
+        } catch {
+          // Not readable, so as good as missing.
+        }
       image ||= this.saves()?.picture(id);
       if (!image) missing++;
       found.set(id, image || BLANK);

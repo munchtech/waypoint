@@ -21,14 +21,16 @@ import {
   resolveEffects,
   ripple,
   stateOf,
+  undoEntry,
   valueLabel,
   type Play,
   type Playbook,
 } from './playbook';
-import { changeWorld, takeBack, type Stamp } from './record-play';
+import { changeWorld, type Stamp } from './record-play';
 import { sceneMapKey } from './scene-maps';
 import { sceneNotes, sessionScenes } from './scene-now';
 import { scenePages, wordsOnly, type ScenePage } from './scene-page';
+import { undoStanding } from './standing';
 import { titleNames } from './wiki-mentions';
 import { nearWord } from './word-match';
 
@@ -250,7 +252,8 @@ function lostOnes(
             from,
             to: to.id,
             label: to.label,
-            card: cardFor(c, event.sessionId, t, to.id, known)?.id,
+            // A line that is a card's already stays that card's.
+            card: event.branchId ? undefined : cardFor(c, event.sessionId, t, to.id, known)?.id,
           },
         });
         continue;
@@ -635,6 +638,7 @@ export function settling(c: Campaign, conflict: Conflict) {
   return { card, changes, ...ripple(c, pb, changes, from + 1) };
 }
 const eventOf = (c: Campaign, conflict: Conflict) => c.events.find((e) => e.id === conflict.at[0]);
+// What it changes is dated as the line is, so that taking the line off later takes this back with it.
 export function setFact(c: Campaign, conflict: Conflict, stamp: Stamp): Campaign {
   const m = memoryOf(c),
     settled = settling(c, conflict),
@@ -644,7 +648,7 @@ export function setFact(c: Campaign, conflict: Conflict, stamp: Stamp): Campaign
     const card = settled.card as Branch;
     // The line in the chronicle is that card's from now on, so it shows as played.
     return {
-      ...changeWorld(c, card, event.sessionId, stamp),
+      ...changeWorld(c, card, event.sessionId, { ...stamp, date: event.date }),
       events: c.events.map((e) => (e.id === event.id ? { ...e, branchId: card.id } : e)),
     };
   }
@@ -656,23 +660,29 @@ export function setFact(c: Campaign, conflict: Conflict, stamp: Stamp): Campaign
         sessionId: event.sessionId,
         title: event.text,
         id: stamp.log,
-        at: stamp.date,
+        at: event.date,
       }),
     },
   };
 }
 export function unsetFact(c: Campaign, conflict: Conflict, stamp: Stamp): Campaign {
-  const back = takeBack(c, stamp).campaign;
-  return conflict.set?.card
-    ? {
-        ...back,
-        events: back.events.map((e) =>
-          e.id === conflict.at[0] && e.branchId === conflict.set?.card
-            ? { ...e, branchId: undefined }
-            : e,
-        ),
-      }
-    : back;
+  const m = memoryOf(c),
+    event = eventOf(c, conflict),
+    card = conflict.set?.card;
+  if (!m.playbook || !event) return c;
+  return {
+    ...c,
+    events: card
+      ? c.events.map((e) =>
+          e.id === event.id && e.branchId === card ? { ...e, branchId: undefined } : e,
+        )
+      : c.events,
+    memory: {
+      ...m,
+      pages: card ? undoStanding(m.pages, event.date) : m.pages,
+      playbook: undoEntry(m.playbook, stamp.log).pb,
+    },
+  };
 }
 
 // The scene that is most like the one that is gone, by the words of its name; and moving what was in it there.
@@ -771,6 +781,7 @@ export function aheadPrompt(c: Campaign, known: readonly Conflict[], sessionId: 
         .map((b) => `Promised to ${b.with}: ${b.terms}`),
       ...m.pages
         .filter(madeHere)
+        .sort((a, b) => b.updated.localeCompare(a.updated))
         .slice(0, 8)
         .map((p) => `New in the wiki, ${p.kind}: ${pageName(p)}. ${short(p.body, 300)}`),
       ...(m.detours || []).slice(-3).map((d) => `A trip: ${d.title}, to ${d.to}`),

@@ -77,7 +77,10 @@ export const byPlan = (plan: string) => (a: string, b: string) =>
 export function sessionScenes(session: Session) {
   const fromPlays = [...new Set(session.branches.map((p) => p.scene || ''))].filter(Boolean);
   if (fromPlays.length) return fromPlays.sort(byPlan(session.plan));
-  return guideSections(session.plan).filter((t) => /^(scene|part|act)\b/i.test(t));
+  // A heading longer than a card's scene can be is no scene's name, and would be too long to save as one.
+  return guideSections(session.plan).filter(
+    (t) => t.length <= 160 && /^(scene|part|act)\b/i.test(t),
+  );
 }
 // A numbered scene ("Scene 2: …", "Part 1", "Act II"), not a side branch such as "If Ila was taken: the cart".
 export const numbered = (scene: string) => /^(scene|part|act)\b/i.test(scene);

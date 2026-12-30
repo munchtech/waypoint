@@ -5,6 +5,7 @@ import { plainPreview } from './plain-text';
 import { partyKnows } from './campaign-book';
 import { holds, stateOf } from './playbook';
 import { wikiKinds, type PlayerEntry } from './playbook-schema';
+import { nameOf, recapHeading } from './recap';
 
 // The player site is one self-contained site.html the DM uploads: the wiki entries the DM has sent, plus the fixed pages (handouts,
 // map) when an installed pack ships them. Nothing reaches it unless the DM pressed "Send to wiki"; the text sent is exactly the text shown.
@@ -131,23 +132,26 @@ export function takeDown(c: Campaign, id: string): Campaign {
     memory: { ...m, site: { ...m.site, entries: sentEntries(c).filter((e) => e.id !== id) } },
   };
 }
-// The story so far: the recap of a night, as the players will read it. Its first line is its heading. Sent again, it
-// takes the place of the one before; the last session comes first.
+// The story so far: the recap of a night, as the players will read it. Sent again, it takes the place of the one before;
+// the last session comes first.
 export function sentRecaps(c: Campaign) {
   const at = new Map(c.sessions.map((s, i) => [s.id, i]));
   return [...(memoryOf(c).site?.recaps || [])].sort(
     (a, b) => (at.get(b.sessionId) ?? -1) - (at.get(a.sessionId) ?? -1),
   );
 }
+// A recap as the site has it, under its own heading or its session's name.
+export function asRecap(c: Campaign, sessionId: string, text: string) {
+  const said = text.trim(),
+    title = recapHeading(c, sessionId, said);
+  return {
+    title: (title || nameOf(c, sessionId)).slice(0, 200),
+    body: (title ? said.slice(said.indexOf('\n')) : said).trim().slice(0, 6000),
+  };
+}
 export function sendRecap(c: Campaign, sessionId: string, text: string): Campaign {
   const m = memoryOf(c),
-    [title, ...rest] = text.trim().split('\n'),
-    recap = {
-      sessionId,
-      title: title.trim().slice(0, 200) || 'Last time',
-      body: rest.join('\n').trim().slice(0, 6000),
-      sentAt: new Date().toISOString(),
-    };
+    recap = { sessionId, ...asRecap(c, sessionId, text), sentAt: new Date().toISOString() };
   return {
     ...c,
     memory: {

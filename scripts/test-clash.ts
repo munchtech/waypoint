@@ -23,7 +23,7 @@ import {
 import { fatesIn, subjectsOf } from '../lib/fates';
 import { draftPage, memoryOf, memorySchema, type Memory } from '../lib/memory';
 import { stateOf } from '../lib/playbook';
-import { jotDown, newStamp } from '../lib/record-play';
+import { jotDown, newStamp, putBack, stampOf, takeBack } from '../lib/record-play';
 import { sceneMapKey } from '../lib/scene-maps';
 import { sessionScenes } from '../lib/scene-now';
 import { applyUpdate, planUpdate, updatePackSchema } from '../lib/update-pack';
@@ -95,6 +95,10 @@ test('a line says what became of somebody', () => {
     ['Ila is arrested at the docks', 'ila arrested'],
     ['Ila’s been arrested', 'ila arrested'],
     ['They captured Lady Isolde Drave, then let her go', 'isolde freed'],
+    ['They caught Ila at the docks', 'ila captured'],
+    ['Ila was caught', 'ila captured'],
+    ['Ila left the party', 'ila left'],
+    ['Ila left town for good', 'ila left'],
     ['Brother Eld fled', 'eld fled'],
     ['They rang Ossa.', 'bell_ossa rung'],
     ['They lost Ossa’s Heart in the Mere', 't_ossa lost'],
@@ -115,6 +119,11 @@ test('a line says what became of somebody', () => {
     ['Rook lost the duel', ''],
     ['they cut down the moss', ''],
     ['They accept Mother Sallow’s three-day bargain', ''],
+    ['They caught Ila up on the news', ''],
+    ['Ila was caught off guard', ''],
+    ['They caught Ila stealing', ''],
+    ['Ila left the party a note', ''],
+    ['Ila left the party with a map', ''],
     ['', ''],
   ])
     assert.equal(read(line), said, line);
@@ -229,6 +238,37 @@ test('a fact Waypoint has the old way is put right by the card that does the sam
   const back = unsetFact(after, x, stamp);
   assert.deepEqual(world(back), world(c));
   assert.equal(back.events.at(-1)?.branchId, undefined);
+});
+test('the line it was put right for takes it back when it goes', () => {
+  const c = say(bell, 'They kill Quill'),
+    [x] = findConflicts(c),
+    after = setFact(c, x, newStamp()),
+    line = after.events.at(-1)!,
+    stamp = stampOf(after, line),
+    gone = takeBack(after, stamp).campaign;
+  assert.deepEqual(world(gone), world(bell));
+  assert.deepEqual(
+    memoryOf(gone).pages.map((p) => p.standing?.value),
+    memoryOf(bell).pages.map((p) => p.standing?.value),
+  );
+  assert.deepEqual(world(putBack(gone, after, stamp)), world(after));
+  // Two facts out of one line: the first by its card, the next by hand. One Undo takes back one of them.
+  const both = say(bell, 'They kill Quill and Haldric dies'),
+    set = (c: Campaign, flag: string, stamp = newStamp()) =>
+      setFact(
+        c,
+        findConflicts(c).find((y) => y.set?.flag === flag)!,
+        stamp,
+      ),
+    one = set(both, 'quill'),
+    next = findConflicts(one).find((y) => y.set?.flag === 'haldric')!,
+    by = newStamp(),
+    two = setFact(one, next, by);
+  assert.equal(next.set?.card, undefined);
+  assert.deepEqual([world(two).quill, world(two).haldric], ['dead', 'dead']);
+  assert.deepEqual(world(unsetFact(two, next, by)), world(one));
+  assert.equal(unsetFact(two, next, by).events.at(-1)?.branchId, 's01-kill-quill');
+  assert.deepEqual(world(takeBack(two, stampOf(two, two.events.at(-1)!)).campaign), world(bell));
 });
 test('and by itself when no card does', () => {
   const c = say(bell, 'They kill Haldric'),
@@ -419,6 +459,15 @@ test('Claude is told what it needs, and no more', () => {
     /^A LOOK AHEAD\nAdded lately:\n[^]*They kill Mother Sallow[^]*Promised to Mother Sallow: Keep Ila safe/,
   );
   assert.deepEqual(ahead.extra.alreadyKnown, [x.title]);
+  // Whoever was added last is in it, however many came before.
+  const many = Array.from({ length: 12 }, (_, i) => ({
+    ...draftPage({ title: 'Guest ' + i, kind: 'NPC', body: 'Somebody.' }),
+    updated: new Date(Date.UTC(2026, 11, 1 + i)).toISOString(),
+  }));
+  assert.match(
+    aheadPrompt(having(c, { pages: [...memoryOf(c).pages, ...many] }), [], s1.id).prompt,
+    /Guest 11\.[^]*Guest 10\./,
+  );
   for (const { prompt, extra } of [round, ahead]) {
     const context = generationContext(c, c.sessions[0], 'clash', prompt, extra) as Record<
       string,

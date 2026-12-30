@@ -66,9 +66,13 @@ export const backupRoute = routeTable({
     const { name } = JSON.parse(req.body || '{}') as { name?: unknown };
     return { status: 200, body: backup.read(String(name || '')) };
   },
-  // A copy the window opened from a file, given its pictures back.
-  'POST /api/backup/fill': async (req) => ({
-    status: 200,
-    body: backup.fill(JSON.parse(req.body || 'null')),
-  }),
+  // A copy the window opened from a file, given its pictures back. Only a picture that is the one the copy names is ever
+  // read from beside it (its name is its hash).
+  'POST /api/backup/fill': async (req) => {
+    const { document, file } = JSON.parse(req.body || '{}') as {
+      document?: unknown;
+      file?: unknown;
+    };
+    return { status: 200, body: backup.fill(document, typeof file === 'string' ? file : '') };
+  },
 });

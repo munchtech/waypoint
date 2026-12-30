@@ -40,3 +40,12 @@ The whole window while the game runs (app/views/play-screen.tsx, app/play/, app/
 - No text is under 13px. Measures are for a 1420x940 window and grow with a larger one through `zoom` (up to 1.3), so nothing is sized with vw or vh. Under 1100px the scenes become a row across the top.
 - A scene is cut from the session's guide by the labels it already uses (lib/scene-page.ts). Text under a label it doesn't know becomes one of the scene's notes, and a scene with no labels is shown as written.
 - On a full 1920x1080 screen, all of Session 1 fits without scrolling. scripts/ui-play.cjs checks it.
+- Trips and scenes kept from an earlier session are scenes like any other, but are never next by themselves: the plan's own scenes are what the big button goes through.
+
+## Wrap up
+
+One wide dialog (app/wrap-up.tsx, app/night-record.tsx) that is filled in before the DM reads it. What happened is on the left, and what comes of it on the right: the players' recap, what waits for next session, the DM's own notes. In a narrow window they are one column.
+
+- The button that closes the night stays in sight, and nothing has to be filled in first. Notices sit above it.
+- Every line is changed where it stands. Escape leaves the line, then the dialog.
+- Nothing reaches the players by itself: the recap is copied or sent by hand, and a line whose tick is off is in no recap, only in the DM's notes for next time.

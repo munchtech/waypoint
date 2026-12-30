@@ -1,7 +1,7 @@
 // "Last we left off": a recap draft for the start of a session, from what the table recorded in the session before.
 // Half of long-running actual-play tables open with a recap, and a good one names what was lost plainly (docs/actual-play-study.md).
 // Everything here is the DM's own record: recorded outcomes, table markers, the Memory ledger and the Bargain log.
-import type { Campaign } from './campaign';
+import { sessionLabel, type Campaign } from './campaign';
 import { saidTwice } from './fought';
 import { guestsOf, personOn } from './made-up';
 import { memoryOf, type Memory } from './memory';
@@ -54,6 +54,20 @@ export function lastWeLeftOff(campaign: Campaign, sessionId: string): Recap {
   };
 }
 
+// A recap's heading, when it has one: its session's name, or any one short line with no full stop, over the rest of it.
+export function recapHeading(campaign: Campaign, sessionId: string, text: string) {
+  const [first, ...rest] = text.trim().split('\n'),
+    line = first.trim();
+  return rest.join('').trim() &&
+    (line === nameOf(campaign, sessionId) || /^.{1,120}[^.!?…”"]$/.test(line))
+    ? line
+    : '';
+}
+// What a night's recap is headed with.
+export function nameOf(campaign: Campaign, sessionId: string) {
+  const at = campaign.sessions.findIndex((s) => s.id === sessionId);
+  return at < 0 ? 'Last time' : sessionLabel(campaign.sessions[at].title, at + 1);
+}
 // The recap the DM made of a night at Wrap up, to open the next one with: what is said aloud, then its lists ("You
 // still owe"). Its heading and where they were headed are for the players' page. Null when they left it as it was made.
 export function ownRecap(campaign: Campaign, sessionId: string) {
@@ -63,9 +77,7 @@ export function ownRecap(campaign: Campaign, sessionId: string) {
       .split(/\n\s*\n/)
       .map((b) => b.trim())
       .filter((b, i, all) => b && !(i === all.length - 1 && /^Next time:/i.test(b))),
-    // A heading is one short line with no full stop, with something under it.
-    body =
-      blocks.length > 1 && /^[^\n]{1,120}[^\n.!?…”"]$/.test(blocks[0]) ? blocks.slice(1) : blocks,
+    body = blocks[0] === recapHeading(campaign, sessionId, text) ? blocks.slice(1) : blocks,
     listed = (b: string) => /\n\s*[-•*] /.test(b);
   return {
     text,

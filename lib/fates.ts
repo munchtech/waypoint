@@ -212,6 +212,12 @@ const verbs = {
 export type FateKind = keyof typeof verbs;
 export type Fate = { subject: Subject; kind: FateKind };
 const kinds = Object.keys(verbs) as FateKind[];
+// What comes next can make it something else: "caught Ila up on the news", "was caught off guard", "left the party a note".
+const other: Partial<Record<FateKind, RegExp>> = {
+  captured:
+    /^\s+(?:up|off|out|by surprise|unawares?|\p{L}+ing|in (?:a|the) (?:lie|act|rain|storm))\b/iu,
+  left: /^\s+(?:an?|the|some|with|his|her|their|its|in ruins)\b/i,
+};
 // What only becomes of people, and what only becomes of things.
 const ofPeople = new Set<FateKind>(['dead', 'arrested', 'captured', 'fled', 'left', 'rescued']),
   ofThings = new Set<FateKind>([
@@ -336,7 +342,8 @@ export function fatesIn(text: string, known: Subjects): Fate[] {
               .split(/[,:]|\b(?:but|then|so)\b/i)
               .at(-1)!,
             own = hit[0].startsWith('⟦') ? before.split(/\band\b/i).at(-1)! : before;
-          if (unreal.test(own)) continue;
+          if (unreal.test(own) || other[kind]?.test(line.slice(hit.index + hit[0].length)))
+            continue;
           const all = [...hit[0].matchAll(/⟦(\d+)⟧/g)].map((n) => list[Number(n[1])]);
           // "They kill Quill and Haldric flees": Quill is what the killing was done to, and does no fleeing.
           for (const subject of doing.test(before) ? all.slice(1) : all) {

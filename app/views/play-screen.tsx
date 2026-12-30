@@ -320,7 +320,7 @@ export default function PlayScreen() {
   }
   const changeTrip = (said: string, to: Detour, was: Detour) => {
     update((c) => saveDetour(c, to));
-    setSays({ ...says, [to.title]: 0 });
+    setSays((all) => ({ ...all, [to.title]: 0 }));
     offerUndo(said, { back: () => update((c) => saveDetour(c, was)) });
   };
   function otherWay(d: Detour) {
@@ -334,13 +334,16 @@ export default function PlayScreen() {
   };
   async function claudeTrip(d: Detour) {
     const reply = await desk.generate<TripReply>('trip', tripPrompt(campaign, d, here), {
-      ...sceneFor(d.from),
-    });
-    if (reply)
+        ...sceneFor(d.from),
+      }),
+      // It may have been changed since, or taken out.
+      now = desk.asItIs(campaign),
+      still = memoryOf(now).detours?.find((x) => x.id === d.id);
+    if (reply && still)
       changeTrip(
         'Claude wrote this one. Read it through before you use it.',
-        tripFromClaude(campaign, session, d, here, reply),
-        d,
+        tripFromClaude(now, session, still, here, reply),
+        still,
       );
   }
   // Somebody nobody planned: in the wiki and in the scene on show at once, and open to read.
@@ -355,31 +358,25 @@ export default function PlayScreen() {
       },
     });
   }
-  function changeThem(id: string, to: Made, said = '') {
-    const was = memory.pages.find((p) => p.id === id);
-    update((c) => changePerson(c, id, to, !!said));
-    if (said && was)
-      offerUndo(said, {
-        back: () =>
-          update((c) => {
-            const m = memoryOf(c);
-            return { ...c, memory: { ...m, pages: m.pages.map((p) => (p.id === id ? was : p)) } };
-          }),
-      });
-  }
+  const changeThem = (id: string, to: Made) => update((c) => changePerson(c, id, to));
   async function claudePerson(id: string, made: Made) {
     const at = guestsOf(campaign, session.id).find((g) => g.page.id === id)?.guest.scene,
       reply = await desk.generate<PersonReply>('person', personPrompt(made), {
         ...sceneFor(at || shown.scene),
         namesTaken: namesTaken(campaign).filter((n) => n !== made.name),
         rumoursTonight: rumours(session),
-      });
-    if (reply)
-      changeThem(
-        id,
-        personFromClaude(campaign, id, made, reply),
-        'Claude wrote them for this scene.',
-      );
+      }),
+      now = desk.asItIs(campaign),
+      was = memoryOf(now).pages.find((p) => p.id === id);
+    if (!reply || !was) return;
+    update((c) => changePerson(c, id, personFromClaude(now, id, personOn(was), reply), true));
+    offerUndo('Claude wrote them for this scene.', {
+      back: () =>
+        update((c) => {
+          const m = memoryOf(c);
+          return { ...c, memory: { ...m, pages: m.pages.map((p) => (p.id === id ? was : p)) } };
+        }),
+    });
   }
   function sendAway(id: string) {
     const page = memory.pages.find((p) => p.id === id),

@@ -1,4 +1,4 @@
-const { contextBridge, ipcRenderer } = require('electron');
+const { contextBridge, ipcRenderer, webUtils } = require('electron');
 // Before the window closes, the main process asks the page to write the edits still waiting to be saved.
 let flush = null;
 ipcRenderer.on('waypoint:flush', () => {
@@ -15,6 +15,8 @@ contextBridge.exposeInMainWorld('waypoint', {
   saveDelay: Number.isFinite(saveDelay) ? saveDelay : undefined,
   request: (path, method, body) => ipcRenderer.invoke('waypoint:request', { path, method, body }),
   cancel: () => ipcRenderer.invoke('waypoint:cancel'),
+  // Where a file the DM picked is, to look beside it for a backup's pictures.
+  pathOf: (file) => webUtils.getPathForFile(file),
   // Generation progress: one short label each time it changes. Returns the function that stops listening.
   onProgress: (listener) => {
     const handler = (_event, progress) => listener(String(progress?.label || ''));

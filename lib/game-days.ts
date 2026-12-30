@@ -194,10 +194,16 @@ const coming = (part: DayPart, now: GameTime): GameTime => ({
   day: now.day + (at(1, part) < at(1, now.part) ? 1 : 0),
   part,
 });
+// "The Night Market" and "the Evening Star" are names, not times. As long as they were, so places in the text still count.
+const unnamed = (text: string) =>
+  text.replace(/(?<!\p{L})\p{Lu}\p{Ll}+(?=\s+\p{Lu})/gu, (w) =>
+    partOf(w) ? '·'.repeat(w.length) : w,
+  );
 type Read = { day: number; part?: DayPart };
 // When the words mean, counted from now, or from the day the session began where they number its days, and where in the
 // text they say so. Null where they name no time.
-function findWhen(text: string, now: GameTime, start: number) {
+function findWhen(said: string, now: GameTime, start: number) {
+  const text = unnamed(said);
   const found = (m: RegExpExecArray, day: number, part?: DayPart) => {
     const next = part ? null : AFTER.exec(rest(text, m));
     return {

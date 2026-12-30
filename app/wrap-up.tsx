@@ -8,7 +8,7 @@ import { curly } from '../lib/curly';
 import type { TaleReply } from '../lib/generation-contract';
 import { isKept, setKept } from '../lib/kept-plays';
 import { forgetOpened, useOpenedPlays } from '../lib/opened-plays';
-import { dueAfter, sentRecaps } from '../lib/player-site';
+import { asRecap, dueAfter, sentRecaps } from '../lib/player-site';
 import { count } from '../lib/plural';
 import { nightOf } from '../lib/recap';
 import { savedScene, sceneVisits, type Visit } from '../lib/scene-now';
@@ -48,12 +48,13 @@ function PlayersRecap({ visits }: { visits: readonly Visit[] }) {
     [sending, setSending] = useState(false),
     { made, text, written, stale } = recapOf(campaign, session, visits),
     sent = sentRecaps(campaign).find((r) => r.sessionId === session.id),
-    same = !!sent && [sent.title, sent.body].filter(Boolean).join('\n\n') === text.trim(),
+    now = asRecap(campaign, session.id, text),
+    same = sent?.title === now.title && sent.body === now.body,
     site = { update, notify: setNotice, fail: setError };
   // Goes back to what the box said before.
-  const swap = (to: string | null, said: string) => {
+  const swap = (to: string | null, said: string, from?: string) => {
     const { recap, base } = nightOf(campaign, session.id);
-    update((c) => writeRecap(c, session, visits, to));
+    update((c) => writeRecap(c, session, visits, to, from));
     offerUndo(said, { back: () => update((c) => setNight(c, session.id, { recap, base })) });
   };
   const copy = () =>
@@ -71,7 +72,8 @@ function PlayersRecap({ visits }: { visits: readonly Visit[] }) {
   }
   async function tell() {
     const reply = await generate<TaleReply>('tale', made, {}, { context: taleContext(campaign) });
-    if (reply?.recap) swap(reply.recap, 'Claude wrote it from the ticked lines. Read it through.');
+    if (reply?.recap)
+      swap(reply.recap, 'Claude wrote it from the ticked lines. Read it through.', made);
   }
   return (
     <section className="players-recap" aria-label="Recap for your players">
@@ -87,6 +89,7 @@ function PlayersRecap({ visits }: { visits: readonly Visit[] }) {
         rows={9}
         maxLength={6000}
         value={text}
+        readOnly={busy === 'tale'}
         placeholder="It writes itself from the ticked lines, once there are any."
         onChange={(e) => update((c) => writeRecap(c, session, visits, e.target.value))}
       />
@@ -96,6 +99,7 @@ function PlayersRecap({ visits }: { visits: readonly Visit[] }) {
           <button
             type="button"
             className="text-button"
+            disabled={busy === 'tale'}
             onClick={() => swap(null, 'Written again from the list.')}
           >
             Write it again from the list
@@ -321,13 +325,16 @@ export default function WrapUp() {
     }
   }
   function finish() {
-    update((c) => closeNight(c, session, opened, played));
-    forgetOpened(session.id);
-    // The game night ends before moving on.
-    stopClock(session.id);
-    setGame('');
-    // A scene of the finished night has no way back; what was just recorded keeps its Undo.
-    if (undo && 'back' in undo) setNotice('');
+    // A night already closed is only looked at.
+    if (!session.done) {
+      update((c) => closeNight(c, session, opened, played));
+      forgetOpened(session.id);
+      // The game night ends before moving on.
+      stopClock(session.id);
+      setGame('');
+      // A scene of the finished night has no way back; what was just recorded keeps its Undo.
+      if (undo && 'back' in undo) setNotice('');
+    }
     if (after) setSessionId(after.id);
     leave(after ? 'Foresight' : 'Next session');
   }

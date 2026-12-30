@@ -98,7 +98,10 @@ async function backupAnswer(state, r) {
     } else return answer({ folder: '', current: false, copies: [], oneDrive: true });
   }
   await savedIn(state);
-  if (what === 'fill') return answer(state.backup.fill(JSON.parse(r.body)));
+  if (what === 'fill') {
+    const { document, file } = JSON.parse(r.body);
+    return answer(state.backup.fill(document, file));
+  }
   if (what === 'read') return answer(state.backup.read(JSON.parse(r.body).name));
   if (what === 'open') return answer({ ok: true });
   if (what === 'choose') state.backup.choose(state.backupTo);
@@ -264,7 +267,7 @@ function installHandler() {
         status: 200,
         body:
           state.claude && r.method === 'POST'
-            ? state.claude(JSON.parse(r.body))
+            ? await state.claude(JSON.parse(r.body))
             : { ready: !!state.claude, provider: 'anthropic', model: 'claude-opus-5-6' },
       };
     if (r.path === '/api/ai-settings')

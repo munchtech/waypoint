@@ -1,6 +1,13 @@
 import { uid, type Branch, type Campaign, type Event, type Style } from './campaign';
 import { memoryOf } from './memory';
-import { applyChanges, resolveEffects, stateOf, undoEntry, type FlagValue } from './playbook';
+import {
+  applyChanges,
+  resolveEffects,
+  stateOf,
+  undoEntry,
+  type FlagValue,
+  type Playbook,
+} from './playbook';
 import { applyStanding, resolveStanding, undoStanding } from './standing';
 
 // Recording what the players did. Everything one press changes carries the same stamp: the line in the chronicle, the
@@ -92,26 +99,34 @@ export const stampOf = (c: Campaign, e: Event): Stamp => ({
       ?.id || '',
   date: e.date,
 });
+// The world changes that go with a line, the newest first: its card's, and a fact put right because of it, which is dated
+// as the line is (lib/conflicts).
+const entriesOf = (pb: Playbook | undefined, stamp: Stamp) =>
+  (pb?.log || []).filter(
+    (l) => !l.undone && (l.id === stamp.log || (!l.playId && l.at === stamp.date)),
+  );
 // `kept` names what changed again since, and so stays as it is.
 export function takeBack(c: Campaign, stamp: Stamp): { campaign: Campaign; kept: string[] } {
   const events = c.events.filter((e) => e.id !== stamp.event);
   if (!c.memory) return { campaign: { ...c, events }, kept: [] };
   const pages = undoStanding(c.memory.pages, stamp.date),
-    world = c.memory.playbook && undoEntry(c.memory.playbook, stamp.log);
+    kept: string[] = [];
+  let playbook = c.memory.playbook;
+  for (const { id } of entriesOf(playbook, stamp)) {
+    const world = undoEntry(playbook!, id);
+    playbook = world.pb;
+    kept.push(...world.kept);
+  }
   return {
-    campaign: {
-      ...c,
-      events,
-      memory: { ...c.memory, pages, ...(world ? { playbook: world.pb } : {}) },
-    },
-    kept: world?.kept || [],
+    campaign: { ...c, events, memory: { ...c.memory, pages, ...(playbook ? { playbook } : {}) } },
+    kept,
   };
 }
 // Puts back what takeBack took, from the campaign as it was before. Anything else changed since stays.
 export function putBack(c: Campaign, before: Campaign, stamp: Stamp): Campaign {
   const at = before.events.findIndex((e) => e.id === stamp.event),
     was = before.memory,
-    entry = was?.playbook?.log.find((l) => l.id === stamp.log);
+    entries = entriesOf(was?.playbook, stamp);
   const events =
     at < 0 || c.events.some((e) => e.id === stamp.event)
       ? c.events
@@ -119,7 +134,7 @@ export function putBack(c: Campaign, before: Campaign, stamp: Stamp): Campaign {
   if (!c.memory) return { ...c, events };
   const pb = c.memory.playbook,
     state = { ...pb?.state };
-  for (const ch of entry?.changes || [])
+  for (const ch of entries.toReversed().flatMap((l) => l.changes))
     if (stateOf({ ...pb!, state })[ch.flag] === ch.from) state[ch.flag] = ch.to;
   return {
     ...c,
@@ -130,8 +145,14 @@ export function putBack(c: Campaign, before: Campaign, stamp: Stamp): Campaign {
         const old = was?.pages.find((x) => x.id === p.id)?.standing;
         return old?.log.some((l) => l.date === stamp.date) ? { ...p, standing: old } : p;
       }),
-      ...(pb && entry
-        ? { playbook: { ...pb, state, log: pb.log.map((l) => (l.id === entry.id ? entry : l)) } }
+      ...(pb && entries.length
+        ? {
+            playbook: {
+              ...pb,
+              state,
+              log: pb.log.map((l) => entries.find((x) => x.id === l.id) || l),
+            },
+          }
         : {}),
     },
   };

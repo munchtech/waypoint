@@ -231,7 +231,14 @@ test('times are read out of what the DM types', () => {
     ['tonight', 2, 'night'],
   ] as [string, number, DayPart?][])
     assert.deepEqual(readWhen(text, now, 1), { day, part }, text);
-  for (const text of ['they owe her a fish', 'after the war', 'the days are long', ''])
+  for (const text of [
+    'they owe her a fish',
+    'after the war',
+    'the days are long',
+    'Meet Sal at the Night Market',
+    'Fen waits by the Evening Star with the boat',
+    '',
+  ])
     assert.equal(readWhen(text, now, 1), null, text);
 });
 test('a line on the list leaves its time to the list', () => {
@@ -252,6 +259,8 @@ test('a line on the list leaves its time to the list', () => {
     ['It lasts for three days', 'It lasts for three days'],
     ['tonight', 'tonight'],
     ['They owe her a fish', 'They owe her a fish'],
+    ['Meet Sal at the Night Market', 'Meet Sal at the Night Market'],
+    ['Meet Sal at the Night Market in two days', 'Meet Sal at the Night Market'],
   ])
     assert.equal(withoutWhen(text, now, 1), left);
   const c = saveDue(

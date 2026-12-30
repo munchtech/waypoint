@@ -285,7 +285,9 @@ Treat this as hypothetical until I record an outcome.`,
                 <>
                   {g.whole && update && (
                     <p className="kept-scene tiny muted">
-                      On the Play screen with tonight’s scenes, marked “From last time”.
+                      {g.waits
+                        ? 'Another scene has this name tonight, so this one waits for a later session.'
+                        : 'On the Play screen with tonight’s scenes, marked “From last time”.'}
                       <button
                         className="text-button"
                         onClick={() =>

@@ -180,12 +180,15 @@ run(async (args) => {
     await s.run("document.querySelectorAll('.map-pin')[0].focus()");
     await s.key('ArrowRight');
     await s.key('ArrowDown', ['shift']);
-    await s.settle(200);
-    p = maps()[0].pins[0];
-    assert(
-      Math.abs(p.x - (dragged.x + 0.005)) < 1e-6 && Math.abs(p.y - (dragged.y + 0.02)) < 1e-6,
-      'Arrow keys nudge',
-    );
+    // Saved a moment after the keys, and later than that on a busy computer.
+    const nudged = () => {
+      p = maps()[0].pins[0];
+      return (
+        Math.abs(p.x - (dragged.x + 0.005)) < 1e-6 && Math.abs(p.y - (dragged.y + 0.02)) < 1e-6
+      );
+    };
+    for (let i = 0; i < 50 && !nudged(); i++) await s.settle(100);
+    assert(nudged(), 'Arrow keys nudge: ' + JSON.stringify([dragged, p]));
 
     // Show to players: the image and the shared pin's name, and nothing of the hidden pin or the note.
     await s.clickText('Show to players');

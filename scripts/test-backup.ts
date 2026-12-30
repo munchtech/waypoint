@@ -158,6 +158,29 @@ test('a copy comes back whole', () => {
   assert.equal(picturesApart(other.document).length, 0);
   assert.ok(validateCampaign((other.document as { campaigns: unknown[] }).campaigns[0]));
 });
+test('one opened from its file has its pictures beside it', () => {
+  const { store, backup } = waypoint();
+  backup.choose(folder('sent'));
+  const file = path.join(backup.folder, 'Waypoint 2026-12-01.json'),
+    slim: unknown = JSON.parse(text(file)),
+    // A new computer, with no folder picked and none of the pictures.
+    there = new Backup(folder('other-pc'), () => null);
+  assert.equal(there.fill(slim).missing, 3);
+  const whole = there.fill(slim, file);
+  assert.equal(whole.missing, 0);
+  assert.equal(JSON.stringify(whole.document), JSON.stringify(store.read()));
+  // One that isn't the picture the copy names is never taken for it.
+  const pictures = path.join(backup.folder, 'Pictures');
+  fs.writeFileSync(path.join(pictures, names(pictures)[0]), 'something else');
+  assert.equal(there.fill(slim, file).missing, 1);
+  // Beside the file or in the folder picked, whichever has a good one.
+  there.choose(folder('picked-there'));
+  const mine = path.join(there.folder, 'Pictures');
+  fs.mkdirSync(mine, { recursive: true });
+  for (const name of names(pictures).slice(1))
+    fs.copyFileSync(path.join(pictures, name), path.join(mine, name));
+  assert.equal(there.fill(slim, path.join(folder('alone'), 'copy.json')).missing, 1);
+});
 test('only its own copies are read', () => {
   const { data, backup } = waypoint();
   backup.choose(folder('names'));

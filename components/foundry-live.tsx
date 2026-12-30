@@ -82,8 +82,6 @@ import {
 } from '../lib/foundry-live';
 import { loadBase } from './creature-stats';
 import { savedScene, sceneChanged } from '../lib/scene-now';
-import { recordFight } from '../lib/fought';
-import { newStamp } from '../lib/record-play';
 import { sceneMapFor } from '../lib/scene-maps';
 import SceneMapSelect from './scene-map-select';
 
@@ -104,15 +102,18 @@ export function FoundryKeeper({
   campaign,
   session,
   setCampaigns,
+  onFight,
 }: {
   campaign: Campaign;
   session: Session;
   setCampaigns: Dispatch<SetStateAction<Campaign[]>>;
+  // A fight has started that was asked for in Foundry.
+  onFight: (encounterId: string) => void;
 }) {
   const { pairing, online } = useFoundryWorld(campaign);
-  const latest = useRef({ campaign, session });
+  const latest = useRef({ campaign, session, onFight });
   useEffect(() => {
-    latest.current = { campaign, session };
+    latest.current = { campaign, session, onFight };
   });
   useEffect(
     () =>
@@ -245,8 +246,7 @@ export function FoundryKeeper({
       return pick(c);
     }
     if (e.type === 'want-fight') {
-      const enc = memoryOf(c).playbook?.encounters.find((x) => x.id === e.encounter),
-        tonight = currentSessionOf(c);
+      const enc = memoryOf(c).playbook?.encounters.find((x) => x.id === e.encounter);
       later(async () => {
         try {
           if (!enc) throw Error('that encounter is not in the playbook any more.');
@@ -262,10 +262,7 @@ export function FoundryKeeper({
             scene: str(e.scene),
           });
           await foundryDo(p, [cmd]);
-          if (tonight) {
-            const stamp = newStamp();
-            change((x) => recordFight(x, tonight.id, enc, stamp), c.id);
-          }
+          if (latest.current.campaign.id === c.id) latest.current.onFight(enc.id);
         } catch (err) {
           await tell(
             p,

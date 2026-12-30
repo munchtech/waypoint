@@ -1,10 +1,10 @@
-import { sessionLabel, type Campaign, type Event, type Session } from './campaign';
+import type { Campaign, Event, Session } from './campaign';
 import { saidTwice } from './fought';
 import { guestsOf } from './made-up';
 import { memoryOf } from './memory';
-import { isKept, isSceneKept, keepable, keepScene, keptOf } from './kept-plays';
+import { isKept, isSceneKept, keepable, keepScene, keptFor } from './kept-plays';
 import type { Play } from './playbook';
-import { nameAndRole, nightOf, type Night } from './recap';
+import { nameAndRole, nameOf, nightOf, type Night } from './recap';
 import { rewardLines } from './rewards';
 import { byPlan, nextScene, numbered, sceneStates, sessionScenes, type Visit } from './scene-now';
 import { doings, scenePages, type ScenePage } from './scene-page';
@@ -190,7 +190,6 @@ const stop = (t: string) => (/[.!?…”"]$/.test(t) ? t : t + '.'),
 export function playersRecap(c: Campaign, session: Session, visits: readonly Visit[]): string {
   const m = memoryOf(c),
     lines = nightLines(c, session, visits).filter((l) => l.tell),
-    n = c.sessions.findIndex((s) => s.id === session.id) + 1,
     of = (kind: string) => lines.filter((l) => l.kind === kind).map((l) => l.text),
     list = (title: string, items: readonly string[]) =>
       items.length ? title + '\n' + [...new Set(items)].map((t) => '- ' + t).join('\n') : '';
@@ -243,7 +242,7 @@ export function playersRecap(c: Campaign, session: Session, visits: readonly Vis
     ]),
     headed && stop('Next time: ' + headed),
   ].filter(Boolean);
-  return parts.length ? [sessionLabel(session.title, n), ...parts].join('\n\n').slice(0, 6000) : '';
+  return parts.length ? [nameOf(c, session.id), ...parts].join('\n\n').slice(0, 6000) : '';
 }
 
 // The recap as it stands: made from the lines until the DM or Claude writes over it. `stale` is when the lines have
@@ -263,19 +262,20 @@ export function recapOf(c: Campaign, session: Session, visits: readonly Visit[])
     stale: recap !== undefined && base !== mark(made),
   };
 }
-// Null goes back to the one made from the lines.
+// Null goes back to the one made from the lines. `from` is the one it was written from, for a reply that took a while.
 export const writeRecap = (
   c: Campaign,
   session: Session,
   visits: readonly Visit[],
   recap: string | null,
+  from = playersRecap(c, session, visits),
 ) =>
   setNight(
     c,
     session.id,
     recap === null
       ? { recap: undefined, base: undefined }
-      : { recap: recap.slice(0, 6000), base: mark(playersRecap(c, session, visits)) },
+      : { recap: recap.slice(0, 6000), base: mark(from) },
   );
 // What Claude is told when it writes the recap: only what the players may hear, never the plan or the wiki.
 export const taleContext = (c: Campaign) => ({
@@ -323,7 +323,7 @@ export function headings(c: Campaign, session: Session, played: readonly string[
         next && sceneTitle(next),
         after && after.title.replace(/^Sessions?\s+[\dA-Z]+\s*[:.·]\s*/i, ''),
       ]
-        .map((t) => (t || '').trim())
+        .map((t) => (t || '').trim().slice(0, 300))
         .filter(Boolean),
     ),
   ];
@@ -371,7 +371,7 @@ export function keepLeft(c: Campaign, session: Session, g: LeftOver, on: boolean
 }
 
 // The night is over: what was left is kept, the scenes played are written down, and a scene kept from before that came
-// up tonight has had its turn.
+// up tonight has had its turn. So has one of tonight's own, kept when the night was closed too early.
 export function closeNight(
   c: Campaign,
   session: Session,
@@ -381,18 +381,20 @@ export function closeNight(
   let next = c;
   for (const g of leftOver(c, session, opened, played).scenes)
     if (g.keep && !isSceneKept(c, session.id, g.scene)) next = keepScene(next, session.id, g, true);
-  const at = c.sessions.findIndex((s) => s.id === session.id),
-    earlier = new Set(c.sessions.slice(0, Math.max(at, 0)).map((s) => s.id));
-  for (const k of keptOf(c))
-    if (k.scene && earlier.has(k.from) && played.includes(k.scene)) {
-      const from = c.sessions.find((s) => s.id === k.from)!;
+  const over = [
+    ...keptFor(c, session).filter((g) => g.whole && !g.waits),
+    ...played
+      .filter((s) => isSceneKept(c, session.id, s))
+      .map((scene) => ({ from: session, scene })),
+  ];
+  for (const { from, scene } of over)
+    if (played.includes(scene))
       next = keepScene(
         next,
-        k.from,
-        { scene: k.scene, plays: from.branches.filter((p) => p.scene === k.scene) },
+        from.id,
+        { scene, plays: from.branches.filter((p) => p.scene === scene) },
         false,
       );
-    }
   next = setNight(next, session.id, { scenes: [...played] });
   return {
     ...next,

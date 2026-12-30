@@ -3981,7 +3981,7 @@ main .paper > .section-title h3,
 .choice-follow-through .eyebrow {
   font-size: 11px;
   letter-spacing: 1.5px;
-  color: light-dark(#62714e, #b4c69e);
+  color: light-dark(#5c6a49, #b4c69e);
 }
 .choice-follow-through strong {
   display: block;
@@ -3992,7 +3992,7 @@ main .paper > .section-title h3,
 .choice-follow-through p {
   font-size: 11px;
   line-height: 1.7;
-  color: light-dark(#627152, #b4c5a2);
+  color: light-dark(#5c6a4d, #b4c5a2);
   max-width: 380px;
 }
 .choice-follow-through > div:last-child {

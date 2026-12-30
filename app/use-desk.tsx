@@ -149,8 +149,11 @@ export function useDesk() {
   const clashes = useConflicts(campaign, ready),
     { seen } = clashes,
     [clashAll, setClashAll] = useState(false);
+  // Where it goes when it closes: Wrap up, when it was opened from there.
+  const [clashFrom, setClashFrom] = useState('');
   function openClashes(all = false) {
     setClashAll(all);
+    setClashFrom(modal === 'wrap' ? 'wrap' : '');
     setModal('clash');
   }
   // What was new has been looked at once the dialog closes.
@@ -238,6 +241,12 @@ export function useDesk() {
   const fileRef = useRef<HTMLInputElement>(null);
   const modalRef = useRef<HTMLDivElement>(null);
   const requestLock = useRef(false);
+  // A campaign as it is by now, for a reply that was asked for a while ago.
+  const newest = useRef(campaigns);
+  useEffect(() => {
+    newest.current = campaigns;
+  });
+  const asItIs = (c: Campaign) => newest.current.find((x) => x.id === c.id) || c;
   const deskScroll = useEffectEvent(() => placeOf(deskPlace(campaign.id, session.id, deskTab)));
   useEffect(() => {
     const kept = returning.current ? deskScroll() : 0,
@@ -291,7 +300,7 @@ export function useDesk() {
       );
       return;
     }
-    setModal(modal === 'outcome' ? outcomeFrom : '');
+    setModal(modal === 'outcome' ? outcomeFrom : modal === 'clash' ? clashFrom : '');
   }
   const escape = useEffectEvent(() => closeDialog());
   useEffect(() => {
@@ -791,7 +800,7 @@ export function useDesk() {
     try {
       if (file.size > SAVE_LIMIT)
         throw new Error('Please use a backup smaller than ' + SAVE_LIMIT / 1e6 + ' MB.');
-      const { document, missing } = await wholeBackup(JSON.parse(await file.text()));
+      const { document, missing } = await wholeBackup(file);
       addCopies(document as { campaigns?: unknown }, 'imported');
       setNotice('Backup imported as separate campaigns.' + missingWords(missing));
     } catch (e) {
@@ -974,6 +983,11 @@ export function useDesk() {
     const stamp = newStamp();
     update((c) => recordFight(c, session.id, fight, stamp));
     offerUndo('Recorded: ' + foughtText(fight.title), stamp);
+  }
+  // One started from Foundry's side. Before the game runs it may only be a try, so Wrap up asks about it.
+  function foughtThere(encounterId: string) {
+    if (live) fought(encounterId);
+    else markOpened(session.id, fightKey(encounterId));
   }
   const nav: [View, typeof BookOpen][] = [
     ['Session desk', BookOpen],
@@ -1204,6 +1218,8 @@ export function useDesk() {
     bookPlays,
     fightFrom,
     fought,
+    foughtThere,
+    asItIs,
     openFight,
     quickRecord,
     jot,
