@@ -50,7 +50,10 @@ export function sceneMapFor(c: Campaign, sessionId: string, scene: string) {
   if (!scene) return undefined;
   const maps = memoryOf(c).maps || [];
   const id = linkedMap(c, sessionId, scene);
-  return id === undefined ? guessMap(maps, scene) : maps.find((m) => m.id === id);
+  if (id !== undefined) return maps.find((m) => m.id === id);
+  // A trip is named for where they are going, not where they are, so it shows only a map the DM picks.
+  const trip = memoryOf(c).detours?.some((d) => d.sessionId === sessionId && d.title === scene);
+  return trip ? undefined : guessMap(maps, scene);
 }
 
 // Picks the scene's map; null goes back to the best fit by name.

@@ -59,6 +59,8 @@ export type ScenePage = {
   // The scene as the guide has it, below its heading.
   text: string;
   plain: boolean;
+  // The trip this page is, when the plan had nothing for where they went (lib/detour).
+  trip?: string;
 };
 
 const unlinked = (t: string) => t.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1');

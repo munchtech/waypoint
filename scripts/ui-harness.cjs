@@ -220,10 +220,14 @@ function installHandler() {
       return { status: 200, body: { ok: true } };
     }
     // No Anthropic key is saved in the visual tools, so the AI panels show their "add a key" state and nothing can generate.
+    // A suite that wants Claude on gives `state.claude`, which answers each request in its place.
     if (r.path === '/api/generate')
       return {
         status: 200,
-        body: { ready: false, provider: 'anthropic', model: 'claude-opus-5-6' },
+        body:
+          state.claude && r.method === 'POST'
+            ? state.claude(JSON.parse(r.body))
+            : { ready: !!state.claude, provider: 'anthropic', model: 'claude-opus-5-6' },
       };
     if (r.path === '/api/ai-settings')
       return {
@@ -553,8 +557,10 @@ const tourStates = [
     ],
   },
   { name: 'play-menu', steps: [['sel', '.night-name']], close: true },
-  { name: 'play-clock', steps: [['sel', '.night-clock']], close: true },
-  { name: 'play-mark', steps: [['sel', '.mark-moment']], close: true },
+  { name: 'play-day', steps: [['sel', '.night-day']], close: true },
+  { name: 'play-clock', steps: [['sel', '.night-clock:not(.night-day)']], close: true },
+  { name: 'play-trip', steps: [['sel', '.stage-moves button']], close: true },
+  { name: 'play-mark', steps: [['sel', '.stage-moves button:last-child']], close: true },
   { name: 'play-pull', steps: [['key', 'B']], close: true },
   {
     name: 'play-card',

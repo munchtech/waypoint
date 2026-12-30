@@ -2,6 +2,7 @@ import {
   BookOpen,
   Compass,
   FileText,
+  Footprints,
   MapPin,
   PenLine,
   Search,
@@ -12,6 +13,8 @@ import {
 } from 'lucide-react';
 import { useDeferredValue, useEffect, useMemo, useState, type RefObject } from 'react';
 import { indexCampaign, type SearchHit } from '../../lib/campaign-search';
+import { tripIn, type Asked } from '../../lib/detour';
+import { memoryOf } from '../../lib/memory';
 import type { RuleEntry } from '../../lib/rules';
 import type { ScenePage } from '../../lib/scene-page';
 import { tableSearch, type TableHit } from '../../lib/table-search';
@@ -80,6 +83,7 @@ export default function FindBox({
   pages,
   onScene,
   onCard,
+  onTrip,
 }: {
   input: RefObject<HTMLInputElement | null>;
   // The scene the table is in: its cards come first.
@@ -87,6 +91,7 @@ export default function FindBox({
   pages: readonly ScenePage[];
   onScene: (scene: string) => void;
   onCard: (id: string, sessionId?: string) => void;
+  onTrip: (asked: Asked) => void;
 }) {
   const {
       campaign,
@@ -145,6 +150,8 @@ export default function FindBox({
         line: hit.line,
         run: () => openIt(hit),
       }),
+      // "They head north to the old lighthouse": the plan may have nothing for it, so a trip there can be made.
+      trip = asked.length > 5 ? tripIn(asked, memoryOf(campaign).roster) : null,
       // Someone or somewhere of that name comes before a scene that only mentions them.
       first = hits[0] && hits[0].kind !== 'Play' && called(hits[0].title) ? 1 : 0;
     return asked.length < 2
@@ -176,6 +183,18 @@ export default function FindBox({
                 score: 0,
               } as SearchHit),
           })),
+          ...(trip
+            ? [
+                {
+                  key: 'trip',
+                  icon: Footprints,
+                  title: 'Make this trip: ' + trip.place,
+                  label: '',
+                  line: 'Something to say, something in the way, and a way back',
+                  run: () => onTrip(trip),
+                },
+              ]
+            : []),
           {
             key: 'write',
             icon: PenLine,
@@ -305,7 +324,7 @@ export default function FindBox({
               id={'find-hit-' + i}
               role="option"
               aria-selected={i === at}
-              className={['write', 'ask', 'respond'].includes(row.key) ? 'do' : undefined}
+              className={['trip', 'write', 'ask', 'respond'].includes(row.key) ? 'do' : undefined}
               // Keeps the box focused, so the press isn't lost to the list closing.
               onPointerDown={(e) => e.preventDefault()}
               onPointerMove={() => i !== at && setPicked(i)}

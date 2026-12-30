@@ -5,6 +5,25 @@ import { bookOrder, startPage } from '../lib/book-order';
 import { demo, uid, validateCampaign, type Campaign } from '../lib/campaign';
 import { composePlayerHandout } from '../lib/campaign-search';
 import {
+  detoursIn,
+  dropDetour,
+  dueAway,
+  inSentence,
+  makeTrip,
+  otherTrouble,
+  placePage,
+  readTrip,
+  roadsOf,
+  saveDetour,
+  tripFromClaude,
+  tripIn,
+  tripPrompt,
+  WHOLE,
+  withDetours,
+  type Here,
+} from '../lib/detour';
+import { arrivals, nearTroubles, questions, roadTroubles, setOff } from '../lib/detour-lists';
+import {
   bargainDue,
   daysOf,
   deadlines,
@@ -33,6 +52,8 @@ import {
   type GameTime,
 } from '../lib/game-days';
 import { draftPage, memoryOf } from '../lib/memory';
+import { sceneMapFor } from '../lib/scene-maps';
+import { scenePage, scenePages, type ScenePage } from '../lib/scene-page';
 
 let failures = 0,
   skipped = 0;
@@ -312,6 +333,342 @@ test('a recap can be built from what the players were sent', () => {
     'The empty tower\nIt rings at midnight.',
   );
   assert.equal(composePlayerHandout(c, []), '');
+});
+
+// They're going somewhere else.
+const roster = [
+    { id: 'a', name: 'Alma Example', player: '', level: 3, notes: 'Left the family estate young.' },
+    { id: 'b', name: 'Bram Example', player: '', level: 3, notes: '' },
+  ],
+  here: Here = {
+    scene: 'Scene 1: The dock',
+    title: 'The dock',
+    next: 'The hut',
+    now: time(1, 'evening'),
+  };
+const road = (id: string, title: string, levels: string, entries: string[], aliases = '') => ({
+  ...draftPage({
+    title,
+    kind: 'Location',
+    body:
+      '**' +
+      title +
+      ': a road.** For Act I, levels ' +
+      levels +
+      '. Roll a d12 once a day.\n\n' +
+      '| d12 | What | Kind |\n|---|---|---|\n' +
+      entries.map((e, i) => '| ' + (i + 1) + ' | ' + e + ' | People |').join('\n') +
+      entries
+        .map(
+          (e, i) =>
+            '\n\n### ' +
+            (i + 1) +
+            '. ' +
+            e +
+            '\n> **SAY:** "You see ' +
+            e +
+            ". 'Stop,' it says.\"\n" +
+            "- **What's going on:** it is " +
+            e +
+            '.\n' +
+            '- **What to do:** wait (DC 11), or fight: *' +
+            e +
+            '* in the Combat tab.\n' +
+            '- **Reward:** a coin from ' +
+            e +
+            '.',
+        )
+        .join(''),
+  }),
+  id,
+  aliases,
+});
+const away = (): Campaign => {
+  const c = campaign();
+  return {
+    ...c,
+    sessions: [
+      {
+        ...c.sessions[0],
+        title: 'Session 1: Arrival at Pell',
+        plan: 'The book’s own plan.\n\n## Running this session\n### Scene 1: The dock\n**Where and why.** The quay.\n\n### Scene 2: The hut\n**Where and why.** That evening.',
+      },
+    ],
+    memory: {
+      ...memoryOf(c),
+      roster,
+      pages: [
+        road(
+          'coast',
+          'THE COAST ROAD',
+          '3 to 4',
+          ['The chain', 'The bell', 'The cart'],
+          'Pell road',
+        ),
+        road(
+          'streets',
+          "GREYTON'S STREETS",
+          '3 to 5',
+          ['The duel', 'The cat', 'The door'],
+          'Greyton',
+        ),
+        road('north', 'THE NORTH ROAD', '7 to 9', ['The storm', 'The wolf', 'The star'], 'north'),
+        {
+          ...draftPage({
+            title: 'KELL CROSSING (Village)',
+            kind: 'Location',
+            body: '- **Read-aloud:**\n> **SAY:** "A village built on ash."\n- **Key locations:** the old granary and the inn.',
+          }),
+          id: 'kell',
+        },
+      ],
+    },
+  };
+};
+test('a trip is read from one line: where, how far, and whose', () => {
+  const read = (text: string) => {
+    const { place, days, whose } = readTrip(text, roster);
+    return [place, days ?? '', whose ?? ''].join('|');
+  };
+  assert.equal(read('the family estate, three days north'), 'the family estate|3|a');
+  assert.equal(read("they go north to bram's family farm"), "Bram's family farm||b");
+  assert.equal(
+    read("they're going to visit Bram's mother, half a day away"),
+    "Bram's mother|0.5|b",
+  );
+  assert.equal(read("let's go to Kell Crossing, a week away"), 'Kell Crossing|7|');
+  assert.equal(read('old lighthouse'), 'the old lighthouse||');
+  assert.equal(
+    read('everyone heads for the old lighthouse (about 2 days)'),
+    'the old lighthouse|2|',
+  );
+  assert.equal(read('they want to go home'), 'home||');
+  assert.equal(read('Alma wants to see her sister'), 'her sister||');
+  assert.equal(read('they travel 40 miles to Kell Crossing'), 'Kell Crossing|2|');
+  assert.equal(read('a village 3 hours away'), 'a village|0|');
+  assert.equal(read('they ride out to the farm two miles east of town'), 'the farm|0|');
+  assert.equal(read('leave Pell'), '||');
+  assert.equal(read(''), '||');
+  // Marks that would break the scene's text are dropped.
+  assert.equal(read('the **big** [house]'), 'the big house||');
+});
+test('the find box knows a trip from anything else', () => {
+  assert.equal(tripIn('they head north to the old mill', roster)?.place, 'the old mill');
+  assert.equal(tripIn('everyone heads for the old lighthouse, two days away')?.days, 2);
+  for (const other of [
+    'they go to sleep',
+    'mother sallow',
+    'they bribe the guard',
+    'go for his throat',
+    '',
+  ])
+    assert.equal(tripIn(other, roster), null, other);
+});
+test('a trip has something to say, something in the way, a check, a question and a way back', () => {
+  const c = away(),
+    [s] = c.sessions,
+    d = makeTrip(c, s, readTrip('the family estate, three days north', roster), here, [], () => 0),
+    page = scenePage(d.title, d.text);
+  assert.equal(d.title, 'The road to the family estate');
+  assert.equal(d.whose, 'a');
+  // The road for their level, by the place they are in, and not the city's streets or the harder road north.
+  assert.equal(d.used, 'coast:1');
+  assert.equal(page.plain, false);
+  assert.match(
+    page.where,
+    /^Three days later, in the evening, on the way to the family estate\. “The hut” waits/,
+  );
+  assert.deepEqual(
+    page.says.map((x) => x.when),
+    ['', 'The chain', 'When they get there'],
+  );
+  assert.equal(page.says[1].text, "You see The chain. 'Stop,' it says.");
+  assert.equal(page.going, 'It is The chain.');
+  const [stop, round, there, back] = page.groups[0].items;
+  assert.equal(page.groups.length, 1);
+  assert.equal(stop.label, 'Stop for the chain');
+  assert.equal(stop.then, 'What they get: a coin from The chain.');
+  assert.match(round.text, /DC 12/);
+  assert.match(there.label, /^Get to the family estate/);
+  assert.match(there.text, /Then ask Alma: “/);
+  assert.match(back.text, /“The hut”/);
+  assert.equal(page.notes[0].title, 'Ask Alma Example');
+  assert.ok(page.bring && page.ends);
+  // The table's own day follows: the scene says when it is.
+  assert.deepEqual(sceneTime(page.where, here.now, 1), time(4, 'evening'));
+});
+test('a trip knows the wiki’s own page for the place', () => {
+  const c = away(),
+    [s] = c.sessions,
+    d = makeTrip(c, s, readTrip('Kell Crossing, a day away'), { ...here, quiet: 'Bram Example' });
+  assert.equal(placePage(c, 'Kell Crossing')?.id, 'kell');
+  assert.equal(placePage(c, 'the family estate'), undefined);
+  assert.match(d.text, /\*\*SAY \(when they get there\):\*\* "A village built on ash\."/);
+  assert.match(d.text, /\*\*Kell Crossing\.\*\* Key locations: the old granary/);
+  // Nobody's own place: the quietest player is asked.
+  assert.match(d.text, /\*\*Ask Bram Example\.\*\*/);
+});
+test('a fight on the road opens from the trip', () => {
+  const c = away(),
+    m = memoryOf(c);
+  m.playbook = {
+    ...({
+      encounters: [
+        { id: 'f1', title: 'The chain', creatures: [], tactics: '', exit: '', scale: '' },
+      ],
+      briefs: [],
+    } as unknown as NonNullable<typeof m.playbook>),
+  };
+  const d = makeTrip(
+    { ...c, memory: m },
+    c.sessions[0],
+    { place: 'the mill', days: 1 },
+    here,
+    [],
+    () => 0,
+  );
+  assert.equal(scenePage(d.title, d.text).groups[0].items[0].fight, 'f1');
+});
+test('each trip brings something new, and one can be swapped', () => {
+  let c = away();
+  const [s] = c.sessions,
+    seen = new Set<string>();
+  for (let i = 0; i < 3; i++) {
+    const d = makeTrip(c, s, { place: 'the mill', days: 1 }, here);
+    seen.add(d.used!);
+    c = saveDetour(c, d);
+  }
+  assert.equal(seen.size, 3);
+  assert.equal(detoursIn(c, s.id).length, 3);
+  const [first] = detoursIn(c, s.id),
+    other = otherTrouble(c, s, first, here);
+  assert.notEqual(other.used, first.used);
+  assert.equal(other.title, first.title);
+  // Only what is in the way changes.
+  const says = (text: string) => scenePage('x', text).says.map((x) => x.text);
+  assert.equal(says(other.text)[0], says(first.text)[0]);
+  assert.equal(says(other.text)[2], says(first.text)[2]);
+  c = saveDetour(c, other);
+  assert.equal(detoursIn(c, s.id).length, 3);
+  assert.ok(validateCampaign(c));
+  for (const d of detoursIn(c, s.id)) c = dropDetour(c, d.id);
+  assert.equal(memoryOf(c).detours, undefined);
+});
+test('a campaign with no road pages has a trip all the same', () => {
+  const c = campaign(),
+    [s] = c.sessions,
+    far = makeTrip(c, s, { place: 'the old mill', days: 2 }, here, [], () => 0.4),
+    near = makeTrip(c, s, { place: 'the smithy' }, here, [], () => 0.4);
+  assert.deepEqual(roadsOf(c), []);
+  assert.match(far.used!, /^own:/);
+  assert.ok(nearTroubles.some((t) => t.id === near.used));
+  assert.equal(near.title, 'The smithy');
+  assert.match(scenePage(near.title, near.text).where, /^Close by, on the way to the smithy\./);
+});
+test('what falls due while they are away is said', () => {
+  const c = away(),
+    [s] = c.sessions,
+    owed = saveDue(
+      setTime(c, time(1, 'evening'), s.id),
+      { text: 'Pay the ferryman', day: 3 },
+      s.id,
+    );
+  assert.equal(dueAway(owed, 3, here.now).length, 1);
+  assert.equal(dueAway(owed, 1, here.now).length, 0);
+  const d = makeTrip(owed, s, { place: 'the mill', days: 3 }, here);
+  assert.match(d.text, /\*\*Due while they’re gone\.\*\* Pay the ferryman \(day 3\)\./);
+  assert.match(
+    d.text,
+    /\*\*Bring it back\.\*\* A rider catches up with them.*Pay the ferryman, in 2 days\./,
+  );
+});
+test('a trip stands after the scene they left, and leads back to the plan', () => {
+  let c = away();
+  const [s] = c.sessions,
+    planned = scenePages(s),
+    titles = (all: ScenePage[]) => all.map((p) => p.title);
+  const a = makeTrip(c, s, { place: 'the mill', days: 1 }, here);
+  c = saveDetour(c, a);
+  const b = makeTrip(c, s, { place: 'the mill', days: 1 }, here, [a.title]);
+  assert.equal(b.title, 'The road to the mill, again');
+  c = saveDetour(c, { ...b, from: a.title });
+  const all = withDetours(planned, detoursIn(c, s.id), s.plan);
+  assert.deepEqual(titles(all), ['The dock', a.title, b.title, 'The hut']);
+  assert.equal(all[1].trip, a.id);
+  // Made before the first scene, it comes first; made in a plan with no scenes, the plan gets a name to come back to.
+  assert.equal(withDetours(planned, [{ ...a, from: '' }], s.plan)[0].title, a.title);
+  const [whole] = scenePages(campaign().sessions[0]);
+  assert.deepEqual(
+    withDetours(
+      [whole],
+      [
+        { ...a, from: '' },
+        { ...b, from: WHOLE },
+      ],
+      '',
+    ).map((p) => p.scene),
+    [WHOLE, a.title, b.title],
+  );
+  assert.deepEqual(titles(withDetours(planned, [], s.plan)), ['The dock', 'The hut']);
+});
+test('a trip never guesses a map from its name', () => {
+  const c = away(),
+    [s] = c.sessions,
+    m = memoryOf(c),
+    maps = [
+      { id: 'm1', title: 'Kell Crossing', image: '', width: 1, height: 1, updated: '', pins: [] },
+    ],
+    d = makeTrip(c, s, { place: 'Kell Crossing', days: 1 }, here),
+    with_ = { ...c, memory: { ...m, maps } };
+  assert.equal(sceneMapFor(with_, s.id, 'Kell Crossing')?.id, 'm1');
+  assert.equal(sceneMapFor(saveDetour(with_, d), s.id, d.title), undefined);
+});
+test('Claude can write a trip, and what it leaves out is filled in', () => {
+  const c = away(),
+    [s] = c.sessions,
+    d = makeTrip(c, s, { place: 'the mill', days: 1, whose: 'a' }, here);
+  assert.match(tripPrompt(c, d, here), /the mill[\s\S]*Alma Example/);
+  const card = {
+      title: 'The ferry that sings',
+      body: 'IN THE WAY: "A ferry hums on its rope."\nGOING ON: It is lonely.\n\nWHAT TO DO: Sing back (DC 12 Performance).\nASK: "Who taught you to sing?"',
+      readAloud: '"The mill turns with no wind."',
+    },
+    made = tripFromClaude(c, s, d, here, card),
+    page = scenePage(made.title, made.text);
+  assert.equal(made.ai, true);
+  assert.equal(made.title, d.title);
+  assert.deepEqual(page.says.map((x) => x.text).slice(1), [
+    'A ferry hums on its rope.',
+    'The mill turns with no wind.',
+  ]);
+  assert.equal(page.groups[0].items[0].label, 'Stop for the ferry that sings');
+  assert.match(made.text, /\*\*Ask Alma Example\.\*\* “Who taught you to sing\?”/);
+  assert.match(made.text, /\*\*Bring it back\.\*\* Let something here/);
+  assert.match(made.text, /Claude wrote it for tonight/);
+  // An answer in no order at all still leaves a whole trip.
+  const poor = scenePage(
+    'x',
+    tripFromClaude(c, s, d, here, { title: '', body: 'Hm.', readAloud: '' }).text,
+  );
+  assert.equal(poor.says.length, 3);
+  assert.equal(poor.groups[0].items.length, 4);
+});
+test('every line a trip can be made of fits the page', () => {
+  const lines = [
+    ...setOff.far,
+    ...setOff.near,
+    ...arrivals.flatMap(([, all]) => all),
+    ...[...roadTroubles, ...nearTroubles].map((t) => t.say),
+  ];
+  // Typed quotation marks inside a line would end the box to read aloud too soon.
+  for (const line of lines) assert.ok(!line.includes('"') && !line.includes('\n'), line);
+  const ids = [...roadTroubles, ...nearTroubles].map((t) => t.id);
+  assert.equal(new Set(ids).size, ids.length);
+  for (const t of [...roadTroubles, ...nearTroubles]) assert.match(t.todo, /DC \d+/, t.id);
+  for (const q of [...questions.theirs, ...questions.anyone]) assert.match(q, /\?$/);
+  assert.equal(inSentence('Gammer Tansy'), 'Gammer Tansy');
+  assert.equal(inSentence('The chain across the road'), 'the chain across the road');
+  assert.equal(inSentence('Lights in the fog'), 'lights in the fog');
 });
 
 if (skipped) console.log(skipped + ' checks left out (ONLY=' + process.env.ONLY + ').');

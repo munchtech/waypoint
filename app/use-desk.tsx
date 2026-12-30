@@ -326,7 +326,7 @@ export function useDesk() {
     mode: string,
     prompt: string,
     extra: Record<string, unknown> = {},
-    options: { attachment?: Attachment; context?: Record<string, unknown> } = {},
+    options: { attachment?: Attachment; context?: Record<string, unknown>; kind?: string } = {},
   ): Promise<T | null> {
     if (requestLock.current) return null;
     requestLock.current = true;
@@ -346,7 +346,7 @@ export function useDesk() {
         body: JSON.stringify({
           mode,
           prompt,
-          kind,
+          kind: options.kind || kind,
           context:
             options.context ||
             (mode === 'campaign'

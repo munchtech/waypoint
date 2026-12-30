@@ -1,4 +1,5 @@
 import { Check, ChevronRight } from 'lucide-react';
+import type { ReactNode } from 'react';
 import BookText from '../../components/book-text';
 import type { PlayLinks } from '../../components/book-text-render';
 import SceneText from '../../components/scene-text';
@@ -22,6 +23,7 @@ const SHORT = 150;
 // One scene of the night on one page: where they are, what to say, what's going on, and what the party might do.
 export default function SceneView({
   page,
+  tools,
   picture,
   cards,
   more,
@@ -35,6 +37,8 @@ export default function SceneView({
   plays,
 }: {
   page: ScenePage;
+  // What can be done with the page itself, for one made up on the night.
+  tools?: ReactNode;
   // The scene's map, fading in behind its name.
   picture: string;
   // Its cards that nothing on the page opens, and whether the night has others.
@@ -85,6 +89,7 @@ export default function SceneView({
           </p>
         )}
       </header>
+      {tools}
       {box && (
         <SayBox text={box.text} note={box.note}>
           {page.says.length > 1 && (

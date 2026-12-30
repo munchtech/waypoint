@@ -294,6 +294,27 @@ export const daysSchema = z.object({
     )
     .max(200),
 });
+// A trip the party made up on the night (lib/detour): a scene of its own in the session it was made in, after the scene
+// the table was in (`from`). `used` is the trouble on the way, so the next trip brings another; `seed` is what the rest of
+// it was picked by; `ai` marks one Claude wrote.
+export const detourSchema = z
+  .array(
+    z.object({
+      id: text(80),
+      sessionId: text(120),
+      title: text(160),
+      to: text(160),
+      from: text(300),
+      days: z.number().min(0).max(400).optional(),
+      whose: text(80).optional(),
+      used: text(200).optional(),
+      seed: z.number().int().min(0),
+      text: text(12000),
+      date: text(40),
+      ai: z.boolean().optional(),
+    }),
+  )
+  .max(200);
 export type Cond = z.infer<typeof condSchema>;
 export type Effect = z.infer<typeof effectSchema>;
 export type StandingStep = z.infer<typeof standingStepSchema>;

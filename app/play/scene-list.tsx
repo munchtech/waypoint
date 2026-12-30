@@ -11,7 +11,8 @@ import { timeText } from './parts';
 
 // The night's scenes down the left, each with its map. Pressing one reads it; it never moves the players.
 
-function stateText(state: SceneState, optional: boolean) {
+function stateText(state: SceneState, { optional, trip }: ScenePage) {
+  if (trip && !['now', 'played'].includes(state)) return 'Not in the plan';
   if (state === 'next') return optional ? 'Next, optional' : 'Next';
   if (state === 'later') return optional ? 'Optional' : 'Later';
   return { now: 'Now', played: 'Played', skipped: 'Not played yet', aside: 'If it happens' }[state];
@@ -52,7 +53,7 @@ function Scene({
           <strong>{curly(page.title)}</strong>
           <small>
             {state === 'played' && <Check size={14} aria-hidden="true" />}
-            {stateText(state, page.optional)}
+            {stateText(state, page)}
           </small>
         </span>
       </button>
@@ -121,8 +122,11 @@ export function soFar(
       at: Date.parse(k.created) || 0,
       text: k.kind + (k.text ? ': ' + k.text : ''),
     })),
+    // Setting off on a trip is written down in words of its own.
     ...(pages.length > 1
-      ? visits.map((v) => ({ key: 'at' + v.at, at: v.at, text: 'Scene: ' + named(v.scene) }))
+      ? visits
+          .filter((v) => !pages.some((p) => p.trip && p.scene === v.scene))
+          .map((v) => ({ key: 'at' + v.at, at: v.at, text: 'Scene: ' + named(v.scene) }))
       : []),
   ].sort((a, b) => a.at - b.at);
 }

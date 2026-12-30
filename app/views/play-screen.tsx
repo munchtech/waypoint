@@ -1,5 +1,5 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
-import { MapPin, X } from 'lucide-react';
+import { Footprints, MapPin, X } from 'lucide-react';
 import BookText from '../../components/book-text';
 import type { PlayLinks } from '../../components/book-text-render';
 import { useFoundryWorld } from '../../components/foundry-live';
@@ -14,6 +14,18 @@ import { useSpotlight } from '../../components/use-spotlight';
 import type { Branch } from '../../lib/campaign';
 import { sessionEncounters } from '../../lib/combat';
 import { curly } from '../../lib/curly';
+import {
+  dropDetour,
+  makeTrip,
+  otherTrouble,
+  saveDetour,
+  tripFromClaude,
+  tripPrompt,
+  WHOLE,
+  type Asked,
+  type Detour,
+  type Here,
+} from '../../lib/detour';
 import { foundryOf } from '../../lib/foundry-sync';
 import {
   dueNow,
@@ -32,6 +44,7 @@ import {
 import { underWay } from '../../lib/left-open';
 import { draftPage, memoryOf, removeTableMarker } from '../../lib/memory';
 import { playById } from '../../lib/opened-plays';
+import { jotDown, newStamp, takeBack } from '../../lib/record-play';
 import { sceneMapFor } from '../../lib/scene-maps';
 import {
   firstScene,
@@ -52,6 +65,7 @@ import {
   type Choice,
   type Fact,
 } from '../../lib/scene-page';
+import { leastSpotlit } from '../../lib/session-notes';
 import BottomBar, { PullPanel } from '../play/bottom-bar';
 import { Cast, Learn, Party } from '../play/cast';
 import { NightDay } from '../play/day-tile';
@@ -63,6 +77,7 @@ import { NearbyPage, Room, WholePlan } from '../play/rooms';
 import { SceneList, SoFar, soFar } from '../play/scene-list';
 import SceneView from '../play/scene-view';
 import { NightClock, NightMenu, PlayersSee } from '../play/top-bar';
+import { TripPanel, TripTools } from '../play/trip';
 import { useNight } from '../play/use-night';
 import { useDeskContext } from '../use-desk';
 import { roomOf, rooms, type PlayPage } from '../use-play';
@@ -73,7 +88,7 @@ import { roomOf, rooms, type PlayPage } from '../use-play';
 
 // How many of a scene's own cards its page shows before the rest wait behind "All of tonight's cards".
 const CARDS = 4;
-type Panel = '' | 'menu' | 'players' | 'day' | 'clock' | 'mark' | 'pull';
+type Panel = '' | 'menu' | 'players' | 'day' | 'clock' | 'mark' | 'trip' | 'pull';
 const when = (date?: string) => (date === undefined ? null : Date.parse(date) || 0);
 
 export default function PlayScreen() {
@@ -103,22 +118,23 @@ export default function PlayScreen() {
     // Which of a scene's boxes is showing, kept while other things open and close.
     [says, setSays] = useState<Record<string, number>>({}),
     { online } = useFoundryWorld(campaign);
-  const { pages, cards, opening, end } = useNight(campaign, session),
+  const { pages, trips, whole, cards, opening, end } = useNight(campaign, session),
     scenes = pages.map((p) => p.scene);
   const titleOf = (scene: string) => pages.find((p) => p.scene === scene)?.title || scene,
-    // A plan that names no scenes is one page, and the table is always in it.
-    whole = pages.length === 1 && !pages[0].scene,
-    at = scenes.includes(now) ? now : '',
+    // A plan that names no scenes is one page, and the table is in it unless it is on a trip.
+    at = scenes.includes(now) ? now : whole ? scenes.find((s) => !s || s === WHOLE) || '' : '',
     started = whole || !!at,
     look = scenes.includes(place.look) && place.look !== at ? place.look : '',
     shown = pages.find((p) => p.scene === (look || at || firstScene(scenes))) || pages[0],
     // Until the first scene starts, the night opens on last time.
     before = !started && !look && !!opening,
     visits = sceneVisits(session.id),
-    states: Map<string, SceneState> = whole
-      ? new Map([['', 'now']])
-      : sceneStates(scenes, at, visits),
-    next = whole ? undefined : pages.find((p) => states.get(p.scene) === 'next'),
+    states: Map<string, SceneState> =
+      whole && !trips.length ? new Map([['', 'now']]) : sceneStates(scenes, at, visits),
+    // From a trip the one page of such a plan is what comes next.
+    next = pages.find((p) =>
+      whole ? !!trips.length && p.scene === WHOLE && at !== WHOLE : states.get(p.scene) === 'next',
+    ),
     // An optional scene can be passed over in one press.
     after = next?.optional && started && live ? nextScene(scenes, next.scene) : '';
   // The day in the campaign: as saved or, until the DM first sets it, worked out from the scenes so far.
@@ -145,6 +161,17 @@ export default function PlayScreen() {
     // What the page being closed was opened from, for the way back to it.
     back = useRef<{ from: string; top: number } | null>(null),
     pressed = useRef(0);
+  // Where the table is, for a trip nobody planned: what waits for them, and who has had the least of the night.
+  const quiet = leastSpotlit(party, counts),
+    here: Here = {
+      scene: at,
+      title: at ? titleOf(at) : '',
+      next:
+        (next || (whole ? undefined : pages.find((p) => p.scene === at && !p.trip)))?.title || '',
+      now: days,
+      quiet: quiet.length < party.length ? quiet[0]?.name : undefined,
+    },
+    trip = trips.find((d) => d.id === shown.trip);
   const showing = open ? room + JSON.stringify(open) : room || (before ? 'before' : shown.scene);
   // A new page is read from its top. Closing one comes back to what was pressed to open it.
   useLayoutEffect(() => {
@@ -222,12 +249,15 @@ export default function PlayScreen() {
   function take(scene: string) {
     const map = follows && sceneMapFor(campaign, session.id, scene),
       page = pages.find((p) => p.scene === scene),
+      // Setting off on a trip is written down: nothing in the plan says it happened.
+      off = page?.trip && !visits.some((v) => v.scene === scene) && newStamp(),
       time = page && dated && sceneTime(page.where, days, sessionStart(days, session.id)),
       day = time ? dayTo(time, page) : null;
     setPanel('');
     closeRoom();
     place.lookAt('');
     if (!live) startGame(false);
+    if (off) update((c) => jotDown(c, setOffText(page!.trip!), session.id, off, 'Exploration'));
     setNow(scene);
     offerUndo(
       (map ? 'Players now see ' : 'Now playing: ') +
@@ -236,12 +266,75 @@ export default function PlayScreen() {
         (day ? ' ' + day.said : ''),
       {
         back: () => {
-          takeBackScene(session.id, at, visits);
+          takeBackScene(session.id, whole && at === WHOLE ? '' : at, visits);
           day?.back();
+          if (off) update((c) => takeBack(c, off).campaign);
           restAgain();
         },
       },
     );
+  }
+  const setOffText = (id: string) => {
+    const to = trips.find((d) => d.id === id)?.to || '';
+    return /^home$/i.test(to) ? 'They set off for home.' : 'They set off for ' + to + '.';
+  };
+  // Makes the trip a scene and opens it to read. Asked for again before it is played, the one already made opens.
+  function setOff(asked: Asked) {
+    const made = trips.find(
+      (d) =>
+        d.to.toLowerCase() === asked.place.toLowerCase() &&
+        !visits.some((v) => v.scene === d.title),
+    );
+    if (made) return read(made.title);
+    const d = makeTrip(campaign, session, asked, here, scenes);
+    update((c) => saveDetour(c, d));
+    setPanel('');
+    closeRoom();
+    place.lookAt(d.title);
+    offerUndo('“' + d.title + '” is ready to read. The table hasn’t moved.', {
+      back: () => {
+        update((c) => dropDetour(c, d.id));
+        place.lookAt('');
+      },
+    });
+  }
+  const changeTrip = (said: string, to: Detour, was: Detour) => {
+    update((c) => saveDetour(c, to));
+    setSays({ ...says, [to.title]: 0 });
+    offerUndo(said, { back: () => update((c) => saveDetour(c, was)) });
+  };
+  function otherWay(d: Detour) {
+    const to = otherTrouble(campaign, session, d, here);
+    changeTrip('Something else is in the way now.', to, d);
+  }
+  async function claudeTrip(d: Detour) {
+    const p = await desk.generate(
+        'improvise',
+        tripPrompt(campaign, d, here),
+        { requestedKind: 'Surprise trip', twistIntensity: campaign.twist },
+        { kind: 'Surprise trip' },
+      ),
+      card = p?.cards[0];
+    if (card)
+      changeTrip(
+        'Claude wrote this one. Read it through before you use it.',
+        tripFromClaude(campaign, session, d, here, card),
+        d,
+      );
+  }
+  function dropTrip(d: Detour) {
+    const was = memory.detours;
+    // The table goes back to where it set off from.
+    if (at === d.title) takeBackScene(session.id, d.from === WHOLE ? '' : d.from, visits);
+    place.lookAt('');
+    update((c) => dropDetour(c, d.id));
+    offerUndo('Taken out: ' + d.title + '.', {
+      back: () => {
+        update((c) => ({ ...c, memory: { ...memoryOf(c), detours: was } }));
+        if (at === d.title) takeBackScene(session.id, d.title, visits);
+        else place.lookAt(d.title);
+      },
+    });
   }
   const endNight = end ? () => openPage({ kind: 'end' }) : leaving(wrapUp),
     go =
@@ -267,9 +360,11 @@ export default function PlayScreen() {
               ? {
                   small: !started
                     ? 'Start with'
-                    : next.optional
-                      ? 'Next scene, if you want it'
-                      : 'Next scene',
+                    : whole
+                      ? 'Back to'
+                      : next.optional
+                        ? 'Next scene, if you want it'
+                        : 'Next scene',
                   big: next.title,
                   run: () => take(next.scene),
                 }
@@ -431,6 +526,17 @@ export default function PlayScreen() {
     return (
       <SceneView
         page={shown}
+        tools={
+          trip && (
+            <TripTools
+              trip={trip}
+              busy={!!desk.busy}
+              onOther={() => otherWay(trip)}
+              onClaude={desk.ai ? () => void claudeTrip(trip) : undefined}
+              onDrop={() => dropTrip(trip)}
+            />
+          )
+        }
         picture={picture}
         cards={others.slice(0, CARDS)}
         more={others.length > CARDS}
@@ -456,6 +562,7 @@ export default function PlayScreen() {
           : []),
         { label: 'Everything recorded', run: leaving(() => setTab('Table log')) },
         { label: 'Record what happened', run: leaving(() => desk.record()) },
+        { label: 'They’re going somewhere else', run: () => setPanel('trip') },
         ...(opening ? [{ label: 'Last time', run: () => openPage({ kind: 'last-time' }) }] : []),
         { label: 'Table card, pins and rules', run: () => openPage({ kind: 'nearby' }) },
         { label: 'Quick help', run: leaving(() => desk.setHelpOpen(true)) },
@@ -531,6 +638,7 @@ export default function PlayScreen() {
           pages={pages}
           onScene={read}
           onCard={(id, sessionId) => openCard(id, '', sessionId)}
+          onTrip={setOff}
         />
         <div className="recorder-slot" ref={setRecorderSlot} />
         <NightDay
@@ -562,16 +670,29 @@ export default function PlayScreen() {
           reading={before ? null : shown.scene}
           onRead={read}
         />
-        <button
-          type="button"
-          className="stage-plain mark-moment"
-          data-panel
-          aria-expanded={panel === 'mark'}
-          onClick={() => toggle('mark')}
-        >
-          <MapPin size={18} aria-hidden="true" />
-          Mark a moment
-        </button>
+        <div className="stage-moves">
+          <button
+            type="button"
+            className="stage-plain"
+            data-panel
+            aria-expanded={panel === 'trip'}
+            title="When they set off for a place the plan says nothing about"
+            onClick={() => toggle('trip')}
+          >
+            <Footprints size={18} aria-hidden="true" />
+            They’re going elsewhere
+          </button>
+          <button
+            type="button"
+            className="stage-plain"
+            data-panel
+            aria-expanded={panel === 'mark'}
+            onClick={() => toggle('mark')}
+          >
+            <MapPin size={18} aria-hidden="true" />
+            Mark a moment
+          </button>
+        </div>
         <SoFar
           lines={soFar(campaign, session, pages, visits)}
           onEdit={desk.openOutcome}
@@ -656,6 +777,7 @@ export default function PlayScreen() {
           compact
         />
       </div>
+      {panel === 'trip' && <TripPanel party={party} onMake={setOff} />}
       {panel === 'pull' && (
         <PullPanel page={shown} plan={session.plan} party={party} counts={counts} />
       )}

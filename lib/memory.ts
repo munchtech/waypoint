@@ -3,6 +3,7 @@ import type { Campaign } from './campaign';
 import {
   bargainSchema,
   daysSchema,
+  detourSchema,
   keptSchema,
   ledgerSchema,
   rewardSchema,
@@ -205,6 +206,8 @@ export const memorySchema = z.object({
   bargains: bargainSchema.optional(),
   // The day the party is on, and what falls due when (lib/game-days).
   days: daysSchema.optional(),
+  // Trips the party made up on the night, each a scene of its session (lib/detour).
+  detours: detourSchema.optional(),
   // Plays and scenes kept at Wrap up for a later session (lib/kept-plays).
   kept: keptSchema.optional(),
   // What each character got, session by session (lib/rewards).

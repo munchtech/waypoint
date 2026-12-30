@@ -242,7 +242,7 @@ run(async (args) => {
       await text('.day-panel .due-form'),
     );
     await press('Add', '.day-panel .due-form');
-    check('and it is on the list', due().join() === 'Bram pays the ferryman in two days');
+    check('and it is on the list', due().join() === 'Bram pays the ferryman');
     check('with how long is left', /In 2 days, day 3/.test(await text('.due-list')));
     await s.run(
       "[...document.querySelectorAll('.due-list.offered li')].find((l)=>l.innerText.includes('Quill walks over')).querySelector('button').click()",
