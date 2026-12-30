@@ -3,8 +3,9 @@ import { MapPin, X } from 'lucide-react';
 import BookText from '../../components/book-text';
 import type { PlayLinks } from '../../components/book-text-render';
 import { useFoundryWorld } from '../../components/foundry-live';
-import LeftBehind, { useMissedCards } from '../../components/left-behind';
+import { useMissedCards } from '../../components/left-behind';
 import LeftOpen from '../../components/left-open';
+import MissedPlays from '../../components/missed-plays';
 import { OpenCard } from '../../components/scene-text';
 import TableMarkers from '../../components/table-markers';
 import { usePrintCard } from '../../components/use-print-card';
@@ -27,6 +28,7 @@ import {
   type SceneState,
 } from '../../lib/scene-now';
 import {
+  cardChoice,
   doings,
   learntText,
   otherCards,
@@ -126,6 +128,7 @@ export default function PlayScreen() {
   }, [showing]);
   useEffect(() => {
     if (!panel) return;
+    if (panel === 'mark') screen.current?.querySelector<HTMLElement>('.mark-panel input')?.focus();
     const away = (e: PointerEvent) => {
       if (!(e.target instanceof Element && e.target.closest('[data-panel], .modal'))) setPanel('');
     };
@@ -204,8 +207,14 @@ export default function PlayScreen() {
   const key = useEffectEvent((e: KeyboardEvent) => {
     if (e.defaultPrevented || document.querySelector('.modal, dialog[open]')) return;
     if (e.key === 'Escape') {
-      if (panel) setPanel('');
-      else if (open || room) close();
+      if (panel) {
+        screen.current
+          ?.querySelector<HTMLElement>(
+            '[data-panel] > [aria-expanded=true], [data-panel][aria-expanded=true]',
+          )
+          ?.focus();
+        setPanel('');
+      } else if (open || room) close();
       else if (look) place.lookAt('');
       else return;
       e.preventDefault();
@@ -485,16 +494,26 @@ export default function PlayScreen() {
                 onWrapUp={wrapUp}
                 onGoOn={desk.carryOn}
               />
-              <LeftBehind missed={missed} onRecord={(p) => desk.quickRecord(p as Branch)} />
+              <MissedPlays
+                title={'Did any of these happen in ' + curly(titleOf(missed.scene)) + '?'}
+                plays={missed.plays}
+                label={(p) => curly(cardChoice(p).label)}
+                onRecord={(p) => desk.quickRecord(p as Branch)}
+                onDone={missed.done}
+              />
             </>
           )}
           <div className="stage-page" key={showing}>
             {middlePage()}
           </div>
         </main>
-        <aside className="stage-side" aria-label="Who is here">
+        {/* A new scene's people are read from the top. */}
+        <aside
+          className="stage-side"
+          key={before ? 'tonight' : shown.scene}
+          aria-label="Who is here"
+        >
           <Cast
-            key={before ? 'tonight' : shown.scene}
             campaign={campaign}
             title={before ? 'Tonight’s people' : 'Who’s here'}
             people={people}
@@ -541,8 +560,8 @@ export default function PlayScreen() {
         onBack={() => place.lookAt('')}
         pulling={panel === 'pull'}
         onPull={() => toggle('pull')}
-        notes={!!session.plan.trim() && open?.kind !== 'notes'}
-        onNotes={() => openPage({ kind: 'notes' }, 'notes')}
+        notes={!session.plan.trim() ? '' : open?.kind === 'notes' ? 'open' : 'closed'}
+        onNotes={() => (open?.kind === 'notes' ? close() : openPage({ kind: 'notes' }, 'notes'))}
         skip={after && !look && open?.kind !== 'end' ? titleOf(after) : ''}
         onSkip={() => take(after)}
         go={go}

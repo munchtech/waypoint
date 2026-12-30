@@ -48,8 +48,8 @@ html:has(.app.playing) {
   scrollbar-width: thin;
   scrollbar-color: light-dark(#b9b2a1, #465462) transparent;
 }
-.play-screen h3 {
-  margin: 20px 0 8px;
+.play-screen h3:where(:not(.stage-room *)) {
+  margin: 14px 0 6px;
   font-family: 'DM Sans', sans-serif;
   font-size: 14px;
   font-weight: 600;
@@ -62,6 +62,9 @@ html:has(.app.playing) {
 }
 .play-screen svg {
   flex-shrink: 0;
+}
+.play-screen :is([type='checkbox'], [type='radio']) {
+  accent-color: light-dark(#235c62, #5fb4bd);
 }
 
 /* The strip across the top */
@@ -172,6 +175,7 @@ button.night-clock[aria-expanded='true'] {
 .find-box input {
   width: 100%;
   height: 44px;
+  margin: 0;
   padding: 0 46px 0 42px;
   border: 1px solid;
   border-color: #ffffff38 !important;
@@ -339,9 +343,59 @@ button.night-clock[aria-expanded='true'] {
   left: 0;
   width: 380px;
 }
-.players-panel > p {
-  margin-top: 10px;
-  color: var(--muted);
+/* Foundry's own row (components/foundry-live), one thing to a line. Pause is beside the map already. */
+.players-panel .foundry-notes-row,
+.players-panel .scene-foundry {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  font-size: 15px;
+}
+.players-panel :is(.eyebrow, .foundry-pause) {
+  display: none;
+}
+.players-panel .scene-foundry select {
+  width: 100%;
+  max-width: none;
+  min-height: 44px;
+  margin: 0;
+  font-size: 15px;
+}
+.players-panel .scene-foundry label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 32px;
+  color: inherit;
+  font-size: 15px;
+}
+.players-panel .scene-foundry input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+.players-panel .text-button {
+  justify-self: start;
+  gap: 8px;
+  min-height: 36px;
+  font-size: 15px;
+}
+.players-panel .text-button svg {
+  width: 17px;
+  height: 17px;
+}
+.players-panel .foundry-sounds {
+  gap: 10px;
+  max-height: 380px;
+  overflow: auto;
+}
+.players-panel .foundry-sound-group {
+  gap: 7px;
+}
+.players-panel .foundry-sound {
+  min-height: 34px;
+  padding: 4px 12px;
+  font-size: 14px;
 }
 .clock-panel {
   right: 0;
@@ -353,8 +407,8 @@ button.night-clock[aria-expanded='true'] {
   display: block;
   font-weight: 600;
 }
-.clock-panel small {
-  display: block;
+.clock-panel :is(small, .stage-link) {
+  display: flex;
 }
 .clock-do {
   display: flex;
@@ -535,8 +589,11 @@ button.night-clock[aria-expanded='true'] {
   width: 100%;
   max-width: none;
   margin: 0;
-  padding: 0 30px 24px;
+  padding: 0 30px 14px;
   overflow: auto;
+  /* The scrollbar's room is always kept, so a page never shifts and a scene's picture is exactly as wide as this. */
+  scrollbar-gutter: stable;
+  container-type: inline-size;
 }
 .stage-mid > * {
   max-width: 1080px;
@@ -546,9 +603,37 @@ button.night-clock[aria-expanded='true'] {
   margin-block: 14px 0;
   font-size: 15px;
 }
-.stage-mid :is(.left-open, .missed-plays) .button {
+.stage-mid > :is(.left-open, .missed-plays) + .stage-page {
+  margin-top: 10px;
+}
+.stage-mid .left-open .button {
   min-height: 42px;
   font-size: 15px;
+}
+/* One question about the scene just left, small enough to leave the new one its page. */
+.stage-mid > .missed-plays {
+  flex-flow: row wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  font-size: 14px;
+}
+.stage-mid .missed-list {
+  display: contents;
+}
+.stage-mid .missed-plays > strong {
+  margin-right: 4px;
+}
+.stage-mid .missed-plays .button {
+  min-height: 34px;
+  padding: 3px 12px;
+  border-radius: 17px;
+  font-size: 14px;
+}
+.stage-mid .missed-plays .text-button {
+  min-height: 34px;
+  padding: 3px 8px;
+  font-size: 14px;
 }
 .stage-page {
   animation: stage-in 0.22s ease-out both;
@@ -581,9 +666,11 @@ button.night-clock[aria-expanded='true'] {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: 118px;
-  margin: 0 -30px;
-  padding: 18px 30px 14px;
+  min-height: 106px;
+  /* As wide as the column, however wide the page in it is. */
+  --beside: calc((100cqw - 100%) / 2 + 30px);
+  margin: 0 calc(-1 * var(--beside));
+  padding: 14px var(--beside) 12px;
 }
 .scene-head-map {
   position: absolute;
@@ -608,15 +695,15 @@ button.night-clock[aria-expanded='true'] {
   max-width: 52%;
 }
 .say-box {
-  margin-top: 14px;
-  padding: 16px 20px;
+  margin-top: 12px;
+  padding: 14px 20px;
   border-radius: 12px;
   background: var(--stage-say);
   color: var(--stage-say-ink);
 }
 .say-box > p:not(.say-note) {
   font:
-    500 19px/1.55 'Lora',
+    500 19px/1.5 'Lora',
     Georgia,
     serif;
   text-wrap: pretty;
@@ -629,14 +716,15 @@ button.night-clock[aria-expanded='true'] {
 }
 /* A name in words being read aloud still opens its page, without catching the eye. */
 .say-box .wiki-mention,
+.cast-says .wiki-mention,
 .cast-person strong .wiki-mention {
   color: inherit;
   text-decoration-color: transparent;
 }
-.say-box .wiki-mention {
+:is(.say-box, .cast-says) .wiki-mention {
   text-decoration-color: light-dark(#2b241940, #f4ebd940);
 }
-:is(.say-box, .cast-person strong) .wiki-mention:hover {
+:is(.say-box, .cast-says, .cast-person strong) .wiki-mention:hover {
   text-decoration-color: currentColor;
 }
 .say-note {
@@ -667,15 +755,15 @@ button.night-clock[aria-expanded='true'] {
 }
 .acts {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+  gap: 7px 8px;
 }
 .act {
   display: flex;
   align-items: center;
   gap: 10px;
-  min-height: 48px;
-  padding: 8px 14px;
+  min-height: 46px;
+  padding: 7px 14px;
   border: 1px solid var(--line);
   border-radius: 11px;
   text-align: left;
@@ -704,6 +792,50 @@ button.night-clock[aria-expanded='true'] {
   background: light-dark(#f3f0e7, #141c24);
   color: var(--muted);
   font-weight: 500;
+}
+.scene-rest {
+  color: var(--green);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.scene-rest:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* Cards for this scene that its notes don't name: there when wanted, and out of the way of what they likely do. */
+.also-ready {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-top: 14px;
+}
+.also-ready > h3 {
+  margin: 0 6px 0 0;
+}
+.also-ready > button:not(.stage-link) {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 4px 13px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.also-ready > button:not(.stage-link):hover {
+  border-color: var(--green);
+  background: var(--stage-tint);
+}
+.also-ready > .done {
+  color: var(--muted);
+}
+.also-ready > .stage-link {
+  margin-left: 6px;
+  font-size: 14px;
 }
 .scene-aside {
   color: var(--muted);
@@ -767,6 +899,9 @@ button.night-clock[aria-expanded='true'] {
 .stage-back:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+.card-page > h2 {
+  margin-bottom: 10px;
 }
 .card-page > :is(p, section > p) {
   max-width: 76ch;
@@ -840,10 +975,18 @@ button.night-clock[aria-expanded='true'] {
   font-size: 15px;
 }
 .notes-tools {
+  position: sticky;
+  top: 0;
+  z-index: 1;
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 16px;
+  margin-bottom: 6px;
+  padding: 8px 0;
+  background: var(--paper);
+}
+.play-screen .plan-guide :is(h4, h5) {
+  scroll-margin-top: 78px;
 }
 .notes-tools h2 {
   margin-right: auto;
@@ -855,12 +998,22 @@ button.night-clock[aria-expanded='true'] {
   margin: 0;
   font-size: 15px;
 }
-.stage-room > h2 {
-  margin-bottom: 14px;
-}
+/* Panels made for the old Run screen, a size up so they read from the same distance as the rest. */
+.stage-room,
 .help-room {
   display: grid;
-  gap: 18px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+.stage-room > h2 {
+  margin: 0;
+}
+.stage-room > :not(h2) {
+  zoom: 1.15;
+  margin-block: 0;
+}
+.stage-room .book-text {
+  font-size: 14px;
 }
 
 /* Who is here, what they can learn, and the party */
@@ -868,7 +1021,7 @@ button.night-clock[aria-expanded='true'] {
   grid-area: side;
   display: flex;
   flex-direction: column;
-  padding: 0 18px 16px;
+  padding: 0 18px;
   overflow: auto;
   border-left: 1px solid var(--line);
 }
@@ -906,8 +1059,10 @@ button.night-clock[aria-expanded='true'] {
     Georgia,
     serif;
 }
-.cast-person > p {
+.cast-person > :is(p, .stage-link) {
   grid-column: 1 / -1;
+}
+.cast-person > p {
   margin-top: 8px;
 }
 .cast-person > .cast-says {
@@ -925,7 +1080,7 @@ button.night-clock[aria-expanded='true'] {
     sans-serif;
 }
 button.cast-person {
-  grid-template-columns: 52px minmax(0, 1fr);
+  grid-template-columns: 48px minmax(0, 1fr);
   align-items: center;
   width: 100%;
   padding: 8px 0;
@@ -933,8 +1088,8 @@ button.cast-person {
   text-align: left;
 }
 button.cast-person > :is(img, .no-portrait) {
-  width: 52px;
-  height: 52px;
+  width: 48px;
+  height: 48px;
   font-size: 21px;
 }
 button.cast-person strong {
@@ -950,6 +1105,30 @@ button.cast-person small {
 }
 button.cast-person:hover {
   background: var(--stage-tint);
+}
+.cast-others.many {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.many > button.cast-person {
+  display: flex;
+  gap: 8px;
+  width: auto;
+  padding: 3px 11px 3px 3px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.many > button.cast-person > :is(img, .no-portrait) {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  font-size: 17px;
+}
+.many > button.cast-person strong {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
 }
 .learn-list {
   margin: 0;
@@ -967,7 +1146,6 @@ button.cast-person:hover {
   height: 20px;
   margin: 0;
   box-shadow: none;
-  accent-color: light-dark(#235c62, #5fb4bd);
 }
 .learn-list button {
   flex: 1;
@@ -988,19 +1166,28 @@ button.cast-person:hover {
 .learn-list .known > button {
   color: var(--muted);
 }
+/* Always in reach, whatever else the side holds. */
 .spotlight {
+  position: sticky;
+  bottom: 0;
   margin-top: auto;
+  padding-bottom: 14px;
+  background: var(--paper);
+}
+.spotlight > h3 {
+  margin: 0;
+  padding: 11px 0 7px;
 }
 .spotlight > div {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(62px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(56px, 1fr));
   gap: 6px;
 }
 .spotlight button {
   display: grid;
   place-items: center;
-  min-height: 52px;
-  padding: 4px 2px;
+  min-height: 48px;
+  padding: 3px 2px;
   border: 1px solid var(--line);
   border-radius: 10px;
   font-size: 14px;
@@ -1144,23 +1331,46 @@ button.cast-person:hover {
   font-size: 15px;
   line-height: 1.6;
 }
-.mark-panel .table-markers {
+.mark-panel .table-markers.compact {
+  display: grid;
+  gap: 10px;
   margin: 0;
   padding: 0;
   border: 0;
   background: none;
   box-shadow: none;
 }
+.mark-panel .table-markers.compact .section-title {
+  margin: 0;
+}
+.mark-panel .table-markers.compact .section-title h3 {
+  margin: 0;
+}
 .mark-panel .table-markers.compact .chips {
-  gap: 8px;
+  gap: 7px;
 }
 .mark-panel .table-markers.compact .chips button {
-  min-height: 42px;
-  padding: 6px 14px;
+  min-height: 40px;
+  padding: 5px 15px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: none;
+  color: var(--ink);
   font-size: 15px;
+  font-weight: 600;
 }
-.mark-panel input {
-  min-height: 44px;
+.mark-panel .table-markers.compact .chips button:hover {
+  border-color: var(--green);
+  background: var(--stage-tint);
+}
+.mark-panel .table-markers.compact > input {
+  width: 100%;
+  min-height: 46px;
+  margin: 0;
+  padding: 8px 13px;
+  font-size: 16px;
+}
+.mark-panel :is(.care-card, .marker-list li) {
   font-size: 15px;
 }
 
@@ -1207,11 +1417,10 @@ button.cast-person:hover {
     padding: 0 20px 20px;
   }
   .scene-head {
-    margin: 0 -20px;
-    padding: 14px 20px 12px;
+    --beside: calc((100cqw - 100%) / 2 + 20px);
   }
   .stage-side {
-    padding: 0 14px 14px;
+    padding: 0 14px;
   }
   .stage-bar {
     gap: 10px;

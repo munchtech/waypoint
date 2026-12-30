@@ -5,11 +5,14 @@ import type { Play } from '../lib/playbook';
 export default function MissedPlays({
   title,
   plays,
+  label = (p) => p.title,
   onRecord,
   onDone,
 }: {
   title: string;
   plays: readonly Play[];
+  // What each is called here, where its title is too long.
+  label?: (play: Play) => string;
   onRecord: (play: Play) => void;
   onDone: () => void;
 }) {
@@ -26,7 +29,7 @@ export default function MissedPlays({
             title={'Record it: ' + p.title}
             onClick={() => onRecord(p)}
           >
-            <Check size={13} /> {p.title}
+            <Check size={13} /> {label(p)}
           </button>
         ))}
         <button type="button" className="text-button" onClick={onDone}>

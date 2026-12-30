@@ -103,13 +103,14 @@ await Promise.all([
     esbuild: { jsx: 'automatic' },
   }),
   // The UI harness runs these for real: the rules library, the player display, campaign search from the full-text
-  // index, and the packs.
+  // index, and the packs and how they install.
   nodeModule('ui-harness', {
     entry: {
       'rules-store': path.join(root, 'desktop/rules-store.ts'),
       'player-display': path.join(root, 'lib/player-display.ts'),
       'campaign-store': path.join(root, 'desktop/campaign-store.ts'),
       packs: path.join(root, 'desktop/packs.ts'),
+      'update-pack': path.join(root, 'lib/update-pack.ts'),
       // The Foundry live link's routes and a stand-in Foundry world, for scripts/ui-foundry-live.cjs.
       'foundry-link': path.join(root, 'desktop/foundry-link.ts'),
       'foundry-stand-in': path.join(root, 'scripts/foundry-stand-in.ts'),

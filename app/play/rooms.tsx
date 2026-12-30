@@ -128,7 +128,7 @@ export function WholePlan({ scene }: { scene: string }) {
     parts = guideSections(session.plan),
     heading = scene && parts.find((t) => t === scene || t.startsWith(scene + ' ('));
   useEffect(() => {
-    if (heading) jumpToHeading(heading);
+    if (heading) jumpToHeading(heading, 'instant');
   }, [heading]);
   return (
     <article className="card-page">

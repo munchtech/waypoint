@@ -1,4 +1,4 @@
-import { ChevronRight } from 'lucide-react';
+import { Check, ChevronRight } from 'lucide-react';
 import BookText from '../../components/book-text';
 import type { PlayLinks } from '../../components/book-text-render';
 import SceneText from '../../components/scene-text';
@@ -53,10 +53,7 @@ export default function SceneView({
   const { scene } = page,
     { lead, whole } = opening(page.where),
     box = page.says[say] || page.says[0],
-    notes = [
-      ...(whole ? [] : [{ title: 'Where and why', text: page.where, at: -1 }]),
-      ...(page.plain ? [] : page.notes.map((n, at) => ({ ...n, at }))),
-    ],
+    notes = page.plain ? [] : page.notes,
     empty = page.plain && !page.text && !cards.length;
   return (
     <>
@@ -72,6 +69,19 @@ export default function SceneView({
         {lead && (
           <p>
             <SceneText text={lead} />
+            {!whole && (
+              <>
+                {' '}
+                <button
+                  type="button"
+                  className="scene-rest"
+                  data-key="note:-1"
+                  onClick={() => onOpen({ kind: 'note', scene, at: -1 }, 'note:-1')}
+                >
+                  Where and why
+                </button>
+              </>
+            )}
           </p>
         )}
       </header>
@@ -134,20 +144,20 @@ export default function SceneView({
       {notes.length > 0 && (
         <section className="scene-notes">
           <h3>Good to know</h3>
-          {notes.map((n) => {
+          {notes.map((n, at) => {
             const words = wordsOnly(n.text);
-            return n.at >= 0 && words.length <= SHORT && !/\n\s*(?:[-*|]|\d+\.)/.test(n.text) ? (
-              <p key={n.at}>
+            return words.length <= SHORT && !/\n\s*(?:[-*|]|\d+\.)/.test(n.text) ? (
+              <p key={at}>
                 <strong>{curly(n.title)}</strong>{' '}
                 <SceneText text={n.text.replace(/\s*\n\s*/g, ' ')} />
               </p>
             ) : (
               <button
                 type="button"
-                key={n.at}
+                key={at}
                 className="scene-note"
-                data-key={'note:' + n.at}
-                onClick={() => onOpen({ kind: 'note', scene, at: n.at }, 'note:' + n.at)}
+                data-key={'note:' + at}
+                onClick={() => onOpen({ kind: 'note', scene, at }, 'note:' + at)}
               >
                 <strong>{curly(n.title)}</strong>
                 <span>{curly(words)}</span>
@@ -157,9 +167,9 @@ export default function SceneView({
           })}
         </section>
       )}
-      {cards.length > 0 && (
+      {cards.length > 0 && !page.groups.length && (
         <section>
-          <h3>{page.groups.length ? 'Also ready' : 'If they…'}</h3>
+          <h3>If they…</h3>
           <div className="acts">
             {cards.map((p) => (
               <Act
@@ -173,11 +183,37 @@ export default function SceneView({
           </div>
         </section>
       )}
-      {more && (
-        <button type="button" className="stage-link" data-key="all-cards" onClick={onAllCards}>
-          All of tonight’s cards
-          <ChevronRight size={15} aria-hidden="true" />
-        </button>
+      {(more || (cards.length > 0 && page.groups.length > 0)) && (
+        <section className="also-ready">
+          {page.groups.length > 0 && cards.length > 0 && (
+            <>
+              <h3>Also ready</h3>
+              {cards.map((p) => (
+                <button
+                  type="button"
+                  key={p.id}
+                  className={isRecorded(p) ? 'done' : undefined}
+                  data-key={'card:' + p.id}
+                  onClick={() => onCard(p.id, 'card:' + p.id)}
+                >
+                  {curly(cardChoice(p).label)}
+                  {isRecorded(p) && (
+                    <>
+                      <Check size={15} aria-hidden="true" />
+                      <span className="sr-only"> (recorded)</span>
+                    </>
+                  )}
+                </button>
+              ))}
+            </>
+          )}
+          {more && (
+            <button type="button" className="stage-link" data-key="all-cards" onClick={onAllCards}>
+              All of tonight’s cards
+              <ChevronRight size={15} aria-hidden="true" />
+            </button>
+          )}
+        </section>
       )}
       {empty && (
         <p className="scene-aside">

@@ -92,13 +92,32 @@ async function packRoute(r) {
   }
   return { status: 200, body: { ok: true } };
 }
-function fixtureSnapshot(name) {
+// 'seventh-bell' is the campaign as it first shipped; 'seventh-bell-now' has the shipped update installed, as the app
+// installs it, so its guides, cards and fights are the ones a table plays from. A suite can also hand over a save.
+async function fixtureSnapshot(name) {
+  if (typeof name === 'object') return name;
   if (!name || name === 'demo') return null;
-  const file =
-    name === 'seventh-bell'
+  const file = name.startsWith('seventh-bell')
       ? path.join(root, 'scripts/fixtures/seventh-bell-v5.waypoint.json')
-      : path.resolve(name);
-  return JSON.parse(fs.readFileSync(file, 'utf8'));
+      : path.resolve(name),
+    save = JSON.parse(fs.readFileSync(file, 'utf8'));
+  if (name !== 'seventh-bell-now') return save;
+  const { applyUpdate, planUpdate, updatePackSchema } = await import(
+      require('node:url').pathToFileURL(
+        path.join(root, '.sites-runtime/ui-harness/update-pack.mjs'),
+      ).href
+    ),
+    pack = updatePackSchema.parse(
+      JSON.parse(
+        fs.readFileSync(path.join(root, 'desktop/data/packs/seventh-bell-v7.json'), 'utf8'),
+      ),
+    );
+  save.campaigns = save.campaigns.map((c) =>
+    c.id === save.active
+      ? applyUpdate(c, pack, new Set(planUpdate(c, pack).map((change) => change.id)))
+      : c,
+  );
+  return save;
 }
 // The Foundry live link: a suite can hand it the app's real /api/foundry routes (scripts/ui-foundry-live.cjs); without
 // that, the window sees a live link that is off and has never paired, as on a fresh install.
@@ -281,6 +300,8 @@ async function openSession({
   fixture = 'demo',
   reduceMotion = true,
   theme = 'light',
+  // The screen a game runs on. Most suites were written on the Run screen; the Play screen has its own (ui-play.cjs).
+  runScreen = 'classic',
 } = {}) {
   installHandler();
   // Suites run in the light theme whatever Windows uses, unless they ask for dark.
@@ -300,10 +321,16 @@ async function openSession({
       backgroundThrottling: false,
     },
   });
-  const state = { snapshot: fixtureSnapshot(fixture) };
+  const state = { snapshot: await fixtureSnapshot(fixture) };
   states.set(win.webContents.id, state);
   const run = (code) => win.webContents.executeJavaScript(code);
-  await win.loadFile(path.join(build, 'renderer/index.html'));
+  const page = path.join(build, 'renderer/index.html');
+  await win.loadFile(page);
+  // The app reads which screen to use as it starts, and keeps it on the computer.
+  if (await run(`localStorage.getItem('waypoint-run-screen')!=='${runScreen}'`)) {
+    await run(`localStorage.setItem('waypoint-run-screen','${runScreen}')`);
+    await win.loadFile(page);
+  }
   win.showInactive();
   if (reduceMotion)
     await win.webContents.insertCSS(
@@ -641,6 +668,7 @@ function run(main) {
 }
 module.exports = {
   root,
+  fixtureSnapshot,
   setFoundryRoute,
   sleep,
   parseArgs,

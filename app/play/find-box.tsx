@@ -11,7 +11,7 @@ import {
   X,
 } from 'lucide-react';
 import { useDeferredValue, useEffect, useMemo, useState, type RefObject } from 'react';
-import type { SearchHit } from '../../lib/campaign-search';
+import { indexCampaign, type SearchHit } from '../../lib/campaign-search';
 import type { RuleEntry } from '../../lib/rules';
 import type { ScenePage } from '../../lib/scene-page';
 import { tableSearch, type TableHit } from '../../lib/table-search';
@@ -105,6 +105,11 @@ export default function FindBox({
     [query, setQuery] = useState(''),
     [open, setOpen] = useState(false),
     [picked, setPicked] = useState(0);
+  // The campaign's words are cut up while nothing else is going on, so the first search is as quick as the rest.
+  useEffect(() => {
+    const idle = requestIdleCallback(() => indexCampaign(campaign), { timeout: 3000 });
+    return () => cancelIdleCallback(idle);
+  }, [campaign]);
   const typed = query.trim(),
     looked = useDeferredValue(typed),
     rules = useRules(looked),
@@ -124,86 +129,92 @@ export default function FindBox({
       else openHit(hit);
     }
   }
-  const words = looked.length > 2 ? searchWords(looked) : [],
-    scenes = pages.filter((p) => {
-      const named = searchWords(p.scene);
-      return (
-        !!p.scene && words.length > 0 && words.every((w) => named.some((n) => wordFit(n, w) >= 0.8))
-      );
-    });
-  const rows: Row[] =
-      looked.length < 2
-        ? []
-        : [
-            ...scenes.slice(0, 2).map((p) => ({
-              key: p.scene,
-              icon: BookOpen,
-              title: p.title,
-              label: 'Tonight’s scene',
-              line: 'Reads it. The players stay where they are.',
-              run: () => onScene(p.scene),
-            })),
-            ...hits.map((hit) => ({
-              key: hit.kind + hit.id,
-              icon: iconOf(hit),
-              title: hit.title,
-              label: hit.label,
-              line: hit.line,
-              run: () => openIt(hit),
-            })),
-            ...rules.slice(0, hits.length > 4 ? 1 : 3).map((r) => ({
-              key: 'rule' + r.id,
-              icon: BookOpen,
-              title: r.name,
-              label: r.kind + ', ' + r.source,
-              run: () =>
-                openWorkspace({
-                  id: r.id,
-                  kind: 'Rule',
-                  title: r.name,
-                  body: '',
-                  status: r.source,
-                  date: '',
-                  score: 0,
-                } as SearchHit),
-            })),
-            {
-              key: 'write',
-              icon: PenLine,
-              title: 'Write it down',
-              label: '',
-              line: '“' + looked + '”',
-              keys: 'Ctrl Enter',
-              run: () => jot(looked),
+  // Everything the words could be, best first.
+  function rowsFor(asked: string, hits: readonly TableHit[], rules: readonly RuleEntry[]): Row[] {
+    const words = asked.length > 2 ? searchWords(asked) : [],
+      called = (name: string) => {
+        const named = searchWords(name);
+        return words.length > 0 && words.every((w) => named.some((n) => wordFit(n, w) >= 0.8));
+      },
+      scenes = pages.filter((p) => !!p.scene && called(p.scene)),
+      rowOf = (hit: TableHit): Row => ({
+        key: hit.kind + hit.id,
+        icon: iconOf(hit),
+        title: hit.title,
+        label: hit.label,
+        line: hit.line,
+        run: () => openIt(hit),
+      }),
+      // Someone or somewhere of that name comes before a scene that only mentions them.
+      first = hits[0] && hits[0].kind !== 'Play' && called(hits[0].title) ? 1 : 0;
+    return asked.length < 2
+      ? []
+      : [
+          ...hits.slice(0, first).map(rowOf),
+          ...scenes.slice(0, 2).map((p) => ({
+            key: p.scene,
+            icon: BookOpen,
+            title: p.title,
+            label: 'Tonight’s scene',
+            line: 'Reads it. The players stay where they are.',
+            run: () => onScene(p.scene),
+          })),
+          ...hits.slice(first).map(rowOf),
+          ...rules.slice(0, hits.length > 4 ? 1 : 3).map((r) => ({
+            key: 'rule' + r.id,
+            icon: BookOpen,
+            title: r.name,
+            label: r.kind + ', ' + r.source,
+            run: () =>
+              openWorkspace({
+                id: r.id,
+                kind: 'Rule',
+                title: r.name,
+                body: '',
+                status: r.source,
+                date: '',
+                score: 0,
+              } as SearchHit),
+          })),
+          {
+            key: 'write',
+            icon: PenLine,
+            title: 'Write it down',
+            label: '',
+            line: '“' + asked + '”',
+            keys: 'Ctrl Enter',
+            run: () => jot(asked),
+          },
+          {
+            key: 'ask',
+            icon: Sparkles,
+            title: 'Ask Claude',
+            label: '',
+            line: 'Answers from your wiki and what has happened',
+            run: () => {
+              setAskQuestion(asked);
+              setAskMode('ask');
+              setModal('ask');
             },
-            {
-              key: 'ask',
-              icon: Sparkles,
-              title: 'Ask Claude',
-              label: '',
-              line: 'Answers from your wiki and what has happened',
-              run: () => {
-                setAskQuestion(looked);
-                setAskMode('ask');
-                setModal('ask');
-              },
-            },
-            ...(hits.some((h) => h.play)
-              ? []
-              : [
-                  {
-                    key: 'respond',
-                    icon: Sparkles,
-                    title: 'Make a response for this',
-                    label: '',
-                    line: 'When they did something no card covers',
-                    run: () =>
-                      coachPrompt(
-                        `The players just did this, and no prepared play covers it: ${looked}\nGive me a concise, playable DM response for this scene.`,
-                      ),
-                  },
-                ]),
-          ],
+          },
+          ...(hits.some((h) => h.play)
+            ? []
+            : [
+                {
+                  key: 'respond',
+                  icon: Sparkles,
+                  title: 'Make a response for this',
+                  label: '',
+                  line: 'When they did something no card covers',
+                  run: () =>
+                    coachPrompt(
+                      `The players just did this, and no prepared play covers it: ${asked}\nGive me a concise, playable DM response for this scene.`,
+                    ),
+                },
+              ]),
+        ];
+  }
+  const rows = rowsFor(looked, hits, rules),
     at = Math.min(picked, rows.length - 1),
     shown = open && rows.length > 0;
   function clear() {
@@ -260,8 +271,14 @@ export default function FindBox({
             if (e.ctrlKey || e.metaKey) {
               clear();
               jot(typed);
-              // What the list shows is for the words typed a moment ago: it runs once it has caught up.
-            } else if (looked === typed && rows[at]) run(rows[at]);
+            } else {
+              // The list may still be showing what was typed a moment ago.
+              const row =
+                looked === typed
+                  ? rows[at]
+                  : rowsFor(typed, tableSearch(campaign, session, typed, scene, 7), [])[0];
+              if (row) run(row);
+            }
           }
         }}
       />

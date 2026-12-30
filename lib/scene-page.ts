@@ -444,6 +444,10 @@ export function scenePage(scene: string, text: string, card: Person[] = []): Sce
         '…”';
   });
   page.groups.sort((a, b) => Number(b.title === 'If they…') - Number(a.title === 'If they…'));
+  // "If they… If they split up" reads twice.
+  for (const g of page.groups)
+    if (g.title === 'If they…')
+      for (const i of g.items) i.label = labelOf(i.label.replace(/^if they\s+/i, ''));
   const used = new Set([
     ...page.groups.flatMap((g) => g.items.map((i) => i.play)),
     ...page.facts.map((f) => f.play),

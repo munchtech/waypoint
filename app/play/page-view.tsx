@@ -284,9 +284,15 @@ export function FactPage({
     </article>
   );
 }
+// Lists and tables need the notes' own layout.
+const laidOut = /^\s*(?:(?:[-*>#]|\d+\.) |\|)/m;
 export const NotePage = ({ note, plays }: { note: SceneNote; plays: PlayLinks }) => (
   <article className="card-page">
     <h2 tabIndex={-1}>{curly(note.title)}</h2>
-    <BookText text={note.text} plays={plays} linkEvery />
+    {laidOut.test(note.text) ? (
+      <BookText text={note.text} plays={plays} linkEvery />
+    ) : (
+      <Paragraphs text={note.text} />
+    )}
   </article>
 );

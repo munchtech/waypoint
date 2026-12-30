@@ -164,7 +164,6 @@ export function PlayersSee({
           notes={sceneNotes(session.plan, scene)}
           update={update}
         />
-        {said && <p>{said}</p>}
       </div>
     </div>
   );
@@ -271,7 +270,7 @@ export function NightClock({
             </Line>
           )}
           <Line title="Break">
-            {breakNote(session.plan) || genericBreak}
+            {capital(breakNote(session.plan) || genericBreak)}
             {!clock.broke && (
               <button
                 type="button"
@@ -287,6 +286,7 @@ export function NightClock({
     </div>
   );
 }
+const capital = (t: string) => curly(t.charAt(0).toUpperCase() + t.slice(1));
 const Line = ({ title, children }: { title: string; children: ReactNode }) => (
   <p>
     <b>{title}</b> {children}

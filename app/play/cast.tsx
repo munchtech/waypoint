@@ -21,7 +21,19 @@ function Portrait({ campaign, name }: { campaign: Campaign; name: string }) {
 }
 const capital = (t: string) => t.charAt(0).toUpperCase() + t.slice(1),
   manner = (p: Person) => capital(p.manner || p.voice || p.about);
-function Whole({ campaign, person: p }: { campaign: Campaign; person: Person }) {
+// With no room for all of it, most of what someone might say waits to be asked for.
+function Whole({
+  campaign,
+  person: p,
+  brief,
+}: {
+  campaign: Campaign;
+  person: Person;
+  brief: boolean;
+}) {
+  const [asked, setAsked] = useState(false),
+    extra = p.lines.length - 1 + (p.more ? 1 : 0),
+    hidden = brief && !asked && extra > 1 ? extra : 0;
   return (
     <div className="cast-person">
       <Portrait campaign={campaign} name={p.name} />
@@ -46,20 +58,26 @@ function Whole({ campaign, person: p }: { campaign: Campaign; person: Person }) 
           <SceneText text={p.first} />
         </p>
       )}
-      {p.lines.map((l) => (
+      {(hidden ? p.lines.slice(0, 1) : p.lines).map((l) => (
         <p className="cast-says" key={l}>
           <SceneText text={l} />
         </p>
       ))}
-      {p.more && (
+      {p.more && !hidden && (
         <p>
           <SceneText text={p.more} />
         </p>
       )}
+      {hidden > 0 && (
+        <button type="button" className="stage-link" onClick={() => setAsked(true)}>
+          {hidden} more lines
+        </button>
+      )}
     </div>
   );
 }
-// Everyone in full where there is room for it; otherwise one is, and the others are shown by name until they are pressed.
+// Everyone in full where there is room for it. Otherwise one is, and the others wait below until they are pressed: with
+// how they talk, or by name alone when there are many.
 export function Cast({
   campaign,
   title,
@@ -76,6 +94,8 @@ export function Cast({
     const side = list.current?.parentElement;
     if (side && side.scrollHeight > side.clientHeight) setAll(false);
   }, []);
+  const others = all ? [] : people.filter((p) => p.name !== open),
+    many = others.length > 2;
   return (
     <section aria-label={title} ref={list}>
       <h3>{title}</h3>
@@ -84,24 +104,30 @@ export function Cast({
           Nobody in particular. Type a name in the box to look someone up.
         </p>
       )}
-      {people.map((p) =>
-        all || p.name === open ? (
-          <Whole key={p.name} campaign={campaign} person={p} />
-        ) : (
-          <button
-            type="button"
-            key={p.name}
-            className="cast-person"
-            aria-expanded={false}
-            onClick={() => setOpen(p.name)}
-          >
-            <Portrait campaign={campaign} name={p.name} />
-            <span>
-              <strong>{curly(p.name)}</strong>
-              <small>{curly(wordsOnly(manner(p)))}</small>
-            </span>
-          </button>
-        ),
+      {people
+        .filter((p) => all || p.name === open)
+        .map((p) => (
+          <Whole key={p.name} campaign={campaign} person={p} brief={!all} />
+        ))}
+      {others.length > 0 && (
+        <div className={many ? 'cast-others many' : 'cast-others'}>
+          {others.map((p) => (
+            <button
+              type="button"
+              key={p.name}
+              className="cast-person"
+              title={many ? curly(wordsOnly(manner(p))) : undefined}
+              aria-expanded={false}
+              onClick={() => setOpen(p.name)}
+            >
+              <Portrait campaign={campaign} name={p.name} />
+              <span>
+                <strong>{curly(p.name)}</strong>
+                {!many && <small>{curly(wordsOnly(manner(p)))}</small>}
+              </span>
+            </button>
+          ))}
+        </div>
       )}
     </section>
   );

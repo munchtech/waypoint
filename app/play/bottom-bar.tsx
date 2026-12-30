@@ -29,7 +29,8 @@ export default function BottomBar({
   onBack: () => void;
   onPull: () => void;
   pulling: boolean;
-  notes: boolean;
+  // Whether the whole of the notes is open, if there are any.
+  notes: '' | 'closed' | 'open';
   onNotes: () => void;
   // The scene after an optional one, to go there instead.
   skip: string;
@@ -63,7 +64,7 @@ export default function BottomBar({
       {notes && (
         <button type="button" className="stage-plain" data-key="notes" onClick={onNotes}>
           <BookOpen size={18} aria-hidden="true" />
-          Full notes
+          {notes === 'open' ? 'Close the notes' : 'Full notes'}
         </button>
       )}
       {notice ? (
