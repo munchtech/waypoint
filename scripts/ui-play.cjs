@@ -95,7 +95,10 @@ run(async (args) => {
       s.run("(document.activeElement?.innerText||'').replace(/\\s+/g,' ').trim().slice(0,60)"),
     camp = () => s.state.snapshot.campaigns.find((c) => c.id === start.id),
     recorded = () => camp().events.map((e) => e.text),
-    table = () => s.run(`localStorage.getItem('waypoint-scene:${first.id}')||''`);
+    table = () => s.run(`localStorage.getItem('waypoint-scene:${first.id}')||''`),
+    // Whether the game's clock runs.
+    running = (id = first.id) =>
+      s.run(`!!JSON.parse(localStorage.getItem('waypoint-clock:${id}')||'{}').start`);
   // Presses a button of the screen by how its words begin.
   const press = async (label, within = '.play-screen') => {
     await waitFor('“' + label + '” in ' + within, () =>
@@ -143,16 +146,32 @@ run(async (args) => {
       /Connected/.test(await text('.foundry-live .foundry-pill')),
     );
 
-    // Starting the game opens the first scene to read. The table is nowhere yet.
-    await doStep(s, ['nav', 'Session desk']);
+    // Run opens the Play screen to look at: nothing starts, here or for the players, before the big button is pressed.
     // Counts the small pictures made apart from the page: a real map opened on the page holds it up for a moment.
     await s.run(`window.apart=0;window.Worker=class extends Worker{constructor(...a){super(...a);
       this.addEventListener('message',(e)=>{if(e.data)window.apart++})}};'ok'`);
-    await click('Start the game', '.session-toolbar');
+    await doStep(s, ['nav', 'Session desk']);
+    await waitFor('the Play screen', () => has('.play-screen .stage-page'));
+    await s.settle(300);
+    await shot('00-looking');
+    check('Run opens the Play screen on the first scene', (await title()) === 'The old dock');
+    check('it says nothing runs yet', /The game isn’t running/.test(await text('.stage-bar')));
+    check('nor does it', !(await running()) && W.game.paused && !W.activated.length);
+    await press('The rest of Waypoint', '.stage-bar');
+    check(
+      'it closes to the rest of Waypoint',
+      !(await has('.play-screen')) && !(await has('.app.live')) && (await has('.session-hero')),
+    );
+    await shot('00-desk');
+
+    // Starting the game opens the first scene to read. The table is nowhere yet.
+    await press('On the Play screen Start the game', '.session-toolbar');
     await waitFor('the Play screen', () => has('.play-screen .stage-page'));
     await s.settle(300);
     await shot('01-start');
     check('starting the game opens its first scene', (await title()) === 'The old dock');
+    check('its clock runs', await running());
+    await waitFor('Foundry to let the players move', () => !W.game.paused);
     check('nothing has moved yet', !(await table()) && /^Start with The old dock/.test(await go()));
     check(
       'the rest of the app is out of the way',
@@ -425,6 +444,36 @@ run(async (args) => {
     await waitFor('the new screen', () => has('.play-screen .stage-page'));
     check('and so is this one', /^Scene 4: Quill/.test(await table()));
 
+    // Waypoint closed in the middle of the night opens where it was, and waits for the DM.
+    W.game.togglePause(true);
+    const shown = W.activated.length;
+    await s.reopen();
+    await waitFor('the night, opened again', () => has('.play-screen .stage-page'));
+    await s.settle(300);
+    await shot('06-opened-again');
+    check(
+      'Waypoint opens on the scene they are in',
+      (await title()) === 'Quill comes for the quota',
+    );
+    check(
+      'with the clock stopped',
+      !(await running()) && /paused/.test(await text('.night-clock')),
+    );
+    check('and a button to carry on', /^Carry on with Quill comes/.test(await go()), await go());
+    await next();
+    check('which starts the clock again', await running());
+    await waitFor('Foundry to go on', () => !W.game.paused);
+    check(
+      'and moves nobody',
+      /^Scene 4: Quill/.test(await table()) && W.activated.length === shown,
+      W.activated.length - shown + ' maps shown',
+    );
+    check('it can be taken back', /^Carrying on with .* Undo$/.test(await said()), await said());
+    await press('Undo', '.stage-bar');
+    check('then nothing runs again', !(await running()) && /^Carry on with/.test(await go()));
+    await next();
+    check('the night goes on', /^(Next scene|That was)/.test(await go()), await go());
+
     // The end of the night.
     await next();
     check('the last scene offers the end', /End the night/.test(await go()), await go());
@@ -510,12 +559,24 @@ run(async (args) => {
 
     // The next session opens on what happened last time.
     await doStep(s, ['nav', 'Session desk']);
-    await click('Start the game', '.session-toolbar');
     await waitFor('the next night', () => has('.play-screen .stage-page'));
     await s.settle(300);
     await shot('10-last-time');
     check('the next night opens on last time', (await title()) === 'Last time', await title());
     check('and waits for its first scene', /^Start with /.test(await go()), await go());
+    // One press starts the game and its first scene, and Undo takes both back.
+    await next();
+    check(
+      'which starts the game too',
+      (await running(second.id)) && !(await text('.stage-bar')).includes('isn’t running'),
+      await text('.stage-bar'),
+    );
+    await press('Undo', '.stage-bar');
+    check(
+      'and both are taken back',
+      !(await running(second.id)) && /^Start with /.test(await go()),
+      await go(),
+    );
     check('no console errors', !errors.length, errors.join(' | '));
   } finally {
     if (out && fails.length) await shot('99-failed').catch(() => {});

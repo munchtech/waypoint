@@ -173,7 +173,7 @@ import {
   startClock,
   stopClock,
 } from '../lib/session-clock';
-import { goingOn, lastAction, leftOpen, notePress } from '../lib/left-open';
+import { goingOn, lastAction, leftOpen, notePress, underWay } from '../lib/left-open';
 import { changeWorld, jotDown, newStamp, recordPlay, takeBack } from '../lib/record-play';
 import { tableSearch } from '../lib/table-search';
 import { nearWord, travelling } from '../lib/word-match';
@@ -6303,6 +6303,15 @@ test('the clock stops with the app and goes on with the game', () => {
     notePress(night, s1.id, later, true);
     assert.equal(lastAction(night, s1.id), later);
     assert.deepEqual(leftOpen(night, s1, later + 9 * hour), { at: later });
+    // Under way, and so where Waypoint opens: something recorded or a scene started, until it is wrapped up.
+    const fresh = { ...night, events: [], memory: { ...memoryOf(night), markers: [] } } as Campaign;
+    assert(underWay(night, s1) && !underWay(night, { ...s1, done: true }));
+    assert(!underWay(fresh, s1) && !underWay(night, played.sessions[1]));
+    localStorage.setItem('waypoint-scene:' + s1.id, 'Scene 1: The old dock');
+    assert(underWay(fresh, s1));
+    localStorage.setItem('waypoint-scene:' + s1.id, '');
+    const marked = { id: 'm', sessionId: s1.id, kind: 'Promise', text: '', created: '' };
+    assert(underWay({ ...fresh, memory: { ...fresh.memory, markers: [marked] } } as Campaign, s1));
   } finally {
     if (was) Object.defineProperty(g, 'localStorage', was);
     else delete g.localStorage;

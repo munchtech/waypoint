@@ -1,5 +1,6 @@
 import type { Campaign, Session } from './campaign';
 import { memoryOf } from './memory';
+import { savedScene } from './scene-now';
 import { loadClock } from './session-clock';
 
 // A game night that was never wrapped up: the DM packed up and the session stayed open, with the clock running on. Once
@@ -47,5 +48,11 @@ export function leftOpen(c: Campaign, session: Session, now = Date.now()) {
   const at = lastAction(c, session.id);
   return at && now - at > LEFT_OPEN && read(goingOnKey(session.id)) !== at ? { at } : null;
 }
+// A session whose game has begun and isn't wrapped up yet: something is recorded or marked in it, or a scene has started.
+export const underWay = (c: Campaign, session: Session) =>
+  !session.done &&
+  (!!savedScene(session.id) ||
+    c.events.some((e) => e.sessionId === session.id) ||
+    (memoryOf(c).markers || []).some((k) => k.sessionId === session.id));
 // The DM will carry on with this session another night, so it isn't asked about again until something more happens.
 export const goingOn = (sessionId: string, at: number) => keep(goingOnKey(sessionId), at);

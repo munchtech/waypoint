@@ -87,7 +87,7 @@ export function DialogBody() {
     proposeChanges,
     showReference,
     setSessionId,
-    setLive,
+    setGame,
     undo,
     goTo,
     askMode,
@@ -428,7 +428,7 @@ export function DialogBody() {
           }}
           onFinish={() => {
             stopClock(session.id);
-            setLive(false);
+            setGame('');
             // A scene of the finished night has no way back; what was just recorded keeps its Undo.
             if (undo && 'back' in undo) setNotice('');
           }}

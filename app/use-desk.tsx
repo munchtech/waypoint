@@ -22,7 +22,7 @@ import { tableCard, timeline } from '../lib/session-notes';
 import { sceneNotes } from '../lib/scene-now';
 import { playById } from '../lib/opened-plays';
 import { closeClock, startClock } from '../lib/session-clock';
-import { leftOpen, notePress } from '../lib/left-open';
+import { leftOpen, notePress, underWay } from '../lib/left-open';
 import { pauseFoundry } from '../lib/foundry-live';
 import { type RuleReference } from '../lib/rules';
 import PlayCard from '../components/play-card';
@@ -142,10 +142,13 @@ export function useDesk() {
   const [modal, setModal] = useState('');
   // Which tab the Ask dialog opens on: a question, or Make changes (the setup checklist opens it there).
   const [askMode, setAskMode] = useState<'ask' | 'assist'>('ask');
-  const [live, setLive] = useState(false);
+  // '' while the DM is elsewhere in Waypoint, 'open' with the Play screen up only to look at, and 'live' once the game
+  // runs: its clock, and Foundry for the players.
+  const [game, setGame] = useState<'' | 'open' | 'live'>(''),
+    live = game === 'live';
   const [runScreen, setRunScreen] = useRunScreen(),
-    // The Play screen has the whole window while it runs the game.
-    playing = live && view === 'Session desk' && runScreen === 'play',
+    // The Play screen has the whole window while it shows.
+    playing = !!game && view === 'Session desk' && runScreen === 'play',
     play = usePlayPlace(session.id);
   useGameClock(campaigns, campaign, session.id, live, ready);
   const [seedPage, setSeedPage] = useState<WikiPage | null>(null);
@@ -175,6 +178,19 @@ export function useDesk() {
       localStorage.setItem('waypoint-desk-tab', name);
     } catch {}
   };
+  // Something for the Play screen to show.
+  const planned = !!session.plan.trim() || session.branches.length > 0;
+  // Waypoint opens where the game was left: a session under way comes up on the Play screen, with nothing running yet.
+  const [launched, setLaunched] = useState(false);
+  if (ready && !launched) {
+    setLaunched(true);
+    if (runScreen === 'play' && planned && campaign.id !== 'demo' && underWay(campaign, session)) {
+      setGame('open');
+      setTabState('Notes');
+    }
+  }
+  // While nothing runs, going anywhere else closes it.
+  if (game === 'open' && view !== 'Session desk') setGame('');
   const [expanded, setExpanded] = useState<string | null>('b1');
   const [draft, setDraft] = useState('');
   const [outcome, setOutcome] = useState('');
@@ -685,17 +701,32 @@ export function useDesk() {
     if (editingEvent) setNotice('Campaign history updated.');
     else offerUndo('Recorded. Future sessions will use this outcome.', stamp);
   }
-  // The game starts, or goes on after the DM looked at something else: its clock, and the players in Foundry.
-  function startGame() {
+  // The Play screen, to look at: the clock, the scene and Foundry wait until the DM starts the game there.
+  function openPlayScreen() {
     setView('Session desk');
-    setLive(true);
+    if (live) return;
+    setGame('open');
+    setTab('Notes');
+    setHelpOpen(false);
+  }
+  // Where Run leads: the Play screen, or the desk for a night that is over or has nothing planned, and for a DM who kept
+  // the Run screen.
+  function openRun() {
+    if (runScreen === 'play' && planned && !session.done) openPlayScreen();
+    else setView('Session desk');
+  }
+  // The game starts, or goes on after the DM looked at something else: its clock, and the players in Foundry. `said` is
+  // off for a button that has something of its own to say.
+  function startGame(said = true) {
+    setView('Session desk');
+    setGame('live');
     if (timeline(session.plan).length) startClock(session.id);
     notePress(campaign, session.id, Date.now(), true);
     // The desk keeps the tab last used, often the last session's Table log: the game starts on its notes.
     if (session.plan.trim() || runScreen === 'play') setTab('Notes');
     setHelpOpen((open) => open && runScreen !== 'play');
     void pauseFoundry(campaign, false).then(
-      (paused) => paused === false && setNotice('Foundry is unpaused for the players.'),
+      (paused) => paused === false && said && setNotice('Foundry is unpaused for the players.'),
       (e: unknown) =>
         setNotice(
           'Foundry is still paused: ' + (e instanceof Error ? e.message : 'it did not answer.'),
@@ -703,7 +734,7 @@ export function useDesk() {
     );
   }
   function leaveGame() {
-    setLive(false);
+    setGame('');
     closeClock(session.id);
   }
   // A night left open ends where it stopped, not when it is wrapped up.
@@ -1059,11 +1090,13 @@ export function useDesk() {
     askMode,
     setAskMode,
     live,
-    setLive,
+    setGame,
     runScreen,
     setRunScreen,
     playing,
     play,
+    openPlayScreen,
+    openRun,
     startGame,
     leaveGame,
     wrapUp,

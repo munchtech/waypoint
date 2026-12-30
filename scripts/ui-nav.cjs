@@ -35,6 +35,13 @@ function navigator(run, wait) {
     await wait(
       `document.querySelector('.breadcrumb span:last-of-type')?.textContent===${JSON.stringify(route[1])}`,
     );
+    // Run opens the Play screen (ui-play.cjs) over a planned night; the desk is what it closes to.
+    if (view !== 'Session desk') return;
+    await wait("!document.querySelector('.play-screen')||!!document.querySelector('.stage-bar')");
+    await run(
+      "[...document.querySelectorAll('.stage-bar button')].find(b=>b.textContent==='The rest of Waypoint')?.click()",
+    );
+    await wait("!document.querySelector('.play-screen')");
   };
 }
 module.exports = { destinations, navigator };

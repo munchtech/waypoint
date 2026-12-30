@@ -332,10 +332,13 @@ async function openSession({
     await win.loadFile(page);
   }
   win.showInactive();
-  if (reduceMotion)
-    await win.webContents.insertCSS(
-      '*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important;caret-color:transparent!important}',
-    );
+  const still = async () => {
+    if (reduceMotion)
+      await win.webContents.insertCSS(
+        '*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important;caret-color:transparent!important}',
+      );
+  };
+  await still();
   for (let i = 0; i < 100; i++) {
     if (
       await run(
@@ -361,9 +364,21 @@ async function openSession({
       await sleep(250);
       await session.settle(250);
     },
+    // As if Waypoint had been closed and opened again: the saved campaigns, and what this computer keeps.
+    async reopen() {
+      await win.loadFile(page);
+      await still();
+    },
     async shot(file) {
       await session.settle(0);
-      fs.writeFileSync(file, (await win.webContents.capturePage()).toPNG());
+      // A window that has just been loaded again may have no frame to give yet.
+      let image;
+      for (let tries = 0; !image; tries++)
+        image = await win.webContents.capturePage().catch(async (e) => {
+          if (tries > 9) throw e;
+          await session.settle(100);
+        });
+      fs.writeFileSync(file, image.toPNG());
     },
     // Matches visible buttons or links by their text, ignoring a trailing count badge.
     async clickText(text, { within = 'body', nth = 0 } = {}) {

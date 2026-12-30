@@ -9961,6 +9961,27 @@ fieldset.relation-labels select {
 .session-hero .session-toolbar .text-button:hover {
   background: light-dark(#ffffff17, #ffffff17);
 }
+/* The way to the Play screen looks like that screen's own big button (.stage-go, app/play.css). */
+.session-toolbar .start-game.to-play {
+  gap: 13px;
+  min-height: 56px;
+  padding: 6px 22px 6px 18px;
+  border-color: transparent;
+  border-radius: 14px;
+  background: var(--green);
+  color: light-dark(#fffdf8, #08282c);
+  text-align: left;
+  font-size: 17px;
+  line-height: 1.25;
+}
+.session-toolbar .start-game.to-play:hover {
+  filter: brightness(1.08);
+}
+.start-game.to-play small {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+}
 .desk-main > .session-hero .folio-compass {
   width: 210px;
   height: 210px;

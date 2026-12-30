@@ -175,11 +175,14 @@ export function NightClock({
   scene,
   open,
   onToggle,
+  onStart,
 }: {
   session: Session;
   scene: string;
   open: boolean;
   onToggle: () => void;
+  // Starts the game, while it isn't running: its clock can't run without it.
+  onStart?: () => void;
 }) {
   const clock = useClock(session.id),
     [now, setNow] = useState(() => Date.now());
@@ -247,7 +250,10 @@ export function NightClock({
               <button
                 type="button"
                 className="stage-plain"
-                onClick={() => save({ ...clock, start: Date.now(), closed: undefined })}
+                onClick={() => {
+                  save({ ...clock, start: Date.now(), closed: undefined });
+                  onStart?.();
+                }}
               >
                 <Play size={16} aria-hidden="true" />
                 {clock.banked ? 'Carry on' : 'Start the clock'}

@@ -15,6 +15,7 @@ import type { Branch } from '../../lib/campaign';
 import { sessionEncounters } from '../../lib/combat';
 import { curly } from '../../lib/curly';
 import { foundryOf } from '../../lib/foundry-sync';
+import { underWay } from '../../lib/left-open';
 import { draftPage, memoryOf, removeTableMarker } from '../../lib/memory';
 import { playById } from '../../lib/opened-plays';
 import { sceneMapFor } from '../../lib/scene-maps';
@@ -72,6 +73,9 @@ export default function PlayScreen() {
       setModal,
       offerUndo,
       jot,
+      live,
+      startGame,
+      leaveGame,
       wrapUp,
       setRecorderSlot,
     } = desk,
@@ -101,7 +105,7 @@ export default function PlayScreen() {
       : sceneStates(scenes, at, visits),
     next = whole ? undefined : pages.find((p) => states.get(p.scene) === 'next'),
     // An optional scene can be passed over in one press.
-    after = next?.optional && started ? nextScene(scenes, next.scene) : '';
+    after = next?.optional && started && live ? nextScene(scenes, next.scene) : '';
   const room = roomOf(desk),
     open = place.pageOver(room),
     missed = useMissedCards(campaign, session, at, scenes, true),
@@ -162,15 +166,28 @@ export default function PlayScreen() {
     closeRoom();
     place.lookAt(scene === at ? '' : scene);
   }
+  // Until the game runs the screen is only open to look at, and the first press of the big button starts it. Taking that
+  // press back stops it again.
+  const restAgain = () => !live && desk.setGame('open');
+  function goOn() {
+    startGame(false);
+    offerUndo(whole ? 'The game is on.' : 'Carrying on with ' + titleOf(at) + '.', {
+      back: restAgain,
+    });
+  }
   // Moves the table to a scene and, with Foundry following, the players' map: the one thing here the players notice.
   function take(scene: string) {
     const map = follows && sceneMapFor(campaign, session.id, scene);
     setPanel('');
     closeRoom();
     place.lookAt('');
+    if (!live) startGame(false);
     setNow(scene);
     offerUndo((map ? 'Players now see ' : 'Now playing: ') + titleOf(scene) + '.', {
-      back: () => takeBackScene(session.id, at, visits),
+      back: () => {
+        takeBackScene(session.id, at, visits);
+        restAgain();
+      },
     });
   }
   const endNight = end ? () => openPage({ kind: 'end' }) : leaving(wrapUp),
@@ -183,21 +200,31 @@ export default function PlayScreen() {
               big: shown.title,
               run: () => take(look),
             }
-          : next
+          : !live && started
             ? {
-                small: !started
-                  ? 'Start with'
-                  : next.optional
-                    ? 'Next scene, if you want it'
-                    : 'Next scene',
-                big: next.title,
-                run: () => take(next.scene),
+                small: whole ? 'When everyone is ready' : 'Carry on with',
+                big: !whole
+                  ? titleOf(at)
+                  : underWay(campaign, session)
+                    ? 'Carry on'
+                    : 'Start the game',
+                run: goOn,
               }
-            : {
-                small: whole ? 'When you’re done' : 'That was the last scene',
-                big: 'End the night',
-                run: endNight,
-              };
+            : next
+              ? {
+                  small: !started
+                    ? 'Start with'
+                    : next.optional
+                      ? 'Next scene, if you want it'
+                      : 'Next scene',
+                  big: next.title,
+                  run: () => take(next.scene),
+                }
+              : {
+                  small: whole ? 'When you’re done' : 'That was the last scene',
+                  big: 'End the night',
+                  run: endNight,
+                };
   function moveOn(press: { timeStamp: number }) {
     // A second press right after the first is a slip of the hand.
     if (press.timeStamp - pressed.current < 700) return;
@@ -232,7 +259,7 @@ export default function PlayScreen() {
     if (typing || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
     if (e.key === '/') find.current?.focus();
     else if (e.key.toLowerCase() === 'n') moveOn(e);
-    else if (e.key.toLowerCase() === 'b' && !look) toggle('pull');
+    else if (e.key.toLowerCase() === 'b' && live && !look) toggle('pull');
     else return;
     e.preventDefault();
   });
@@ -407,11 +434,17 @@ export default function PlayScreen() {
           detail: end ? 'The closing question, then the wrap-up' : 'Opens the wrap-up',
           run: endNight,
         },
-        {
-          label: 'Leave the game for now',
-          detail: 'The clock stops until you come back',
-          run: leaving(desk.leaveGame),
-        },
+        live
+          ? {
+              label: 'Leave the game for now',
+              detail: 'The clock stops until you come back',
+              run: leaving(leaveGame),
+            }
+          : {
+              label: 'Close the Play screen',
+              detail: 'Back to the rest of Waypoint',
+              run: leaving(leaveGame),
+            },
         {
           label: 'Use the old Run screen',
           detail: 'It has a button to come back here',
@@ -452,6 +485,7 @@ export default function PlayScreen() {
           scene={at}
           open={panel === 'clock'}
           onToggle={() => toggle('clock')}
+          onStart={live ? undefined : () => startGame(false)}
         />
       </header>
       <div className="stage-list">
@@ -562,8 +596,8 @@ export default function PlayScreen() {
       )}
       <BottomBar
         ahead={!!look}
-        back={look ? (started ? 'Back to now' : 'Back') : ''}
-        onBack={() => place.lookAt('')}
+        back={look ? (started ? 'Back to now' : 'Back') : live ? '' : 'The rest of Waypoint'}
+        onBack={() => (look ? place.lookAt('') : leaveGame())}
         pulling={panel === 'pull'}
         onPull={() => toggle('pull')}
         notes={!session.plan.trim() ? '' : open?.kind === 'notes' ? 'open' : 'closed'}
@@ -581,6 +615,11 @@ export default function PlayScreen() {
                 curly(titleOf(at)) +
                 '.'
               : 'Nothing has started yet.'}
+          </>
+        ) : !live && open?.kind !== 'end' ? (
+          <>
+            <b>The game isn’t running.</b> Look around. The clock and your players wait for the big
+            button.
           </>
         ) : !started ? (
           'Nothing has started yet. Press a scene to read it first.'

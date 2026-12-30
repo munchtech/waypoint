@@ -512,17 +512,21 @@ app.whenReady().then(async () => {
     await wait("document.querySelector('#quick-prompt')!==null");
 
     await run(
-      "[...document.querySelectorAll('.topbar button')].find(b=>b.textContent==='Live mode').click()",
+      "[...document.querySelectorAll('.topbar button')].find(b=>b.textContent==='Play screen').click()",
     );
-    // A game opens on the Play screen (scripts/ui-play.cjs); its menu goes back to the Run screen this suite is for.
-    await wait("document.querySelector('.app.live .night-name')!==null");
+    // The Play screen (scripts/ui-play.cjs) runs a game; its menu goes back to the Run screen this suite is for.
+    await wait("document.querySelector('.play-screen .night-name')!==null");
     await run("document.querySelector('.night-name').click()");
     await wait("document.querySelector('.night-menu')!==null");
     await run(
       "[...document.querySelectorAll('.night-menu button')].find(b=>b.textContent.startsWith('Use the old Run screen')).click()",
     );
     await wait("document.querySelector('.play-screen')===null");
-    // The game opened on its first scene, so Quick help was closed.
+    await run(
+      "[...document.querySelectorAll('.topbar button')].find(b=>b.textContent==='Live mode').click()",
+    );
+    await wait("document.querySelector('.app.live')!==null");
+    // The Play screen opened on its first scene, so Quick help was closed.
     await tab('Quick help');
     assert.equal(
       await run("getComputedStyle(document.querySelector('.page-heading')).display"),

@@ -85,6 +85,7 @@ export function SessionDeskView() {
     campaigns,
     setAskMode,
     setSessionId,
+    openPlayScreen,
     startGame,
     wrapUp,
     carryOn,
@@ -206,15 +207,20 @@ export function SessionDeskView() {
               <div className="session-end-actions">
                 {!session.done && !live && (
                   <button
-                    className="button primary small start-game"
+                    className={
+                      'button primary start-game' + (runScreen === 'play' ? ' to-play' : ' small')
+                    }
                     onClick={() => {
                       startGame();
                       // Once the live screen is laid out: the bars above the notes change height as the game starts.
                       setTimeout(landOnScript, 80);
                     }}
                   >
-                    <Play size={14} />
-                    {tonight ? 'Back to the table' : 'Start the game'}
+                    <Play size={runScreen === 'play' ? 18 : 14} />
+                    <span>
+                      {runScreen === 'play' && <small>On the Play screen</small>}
+                      {tonight ? 'Back to the table' : 'Start the game'}
+                    </span>
                   </button>
                 )}
                 {(live || tonight) && !session.done && (
@@ -254,6 +260,7 @@ export function SessionDeskView() {
                     onClick={() => {
                       setRunScreen('play');
                       if (live) setTab('Notes');
+                      else openPlayScreen();
                     }}
                   >
                     <BookOpen size={14} />

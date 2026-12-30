@@ -18,7 +18,8 @@ function readPrepped(): string[] {
 // The Session area's one path through a game night: prep it, run it, wrap it up, then the next one.
 // Each step says where it stands, and one of them carries "Up next" so the DM never has to hunt.
 export default function SessionGuide() {
-  const { campaign, session, memory, view, setView, modal, setModal, live } = useDeskContext();
+  const { campaign, session, memory, view, setView, modal, setModal, live, openRun } =
+    useDeskContext();
   const [prepped, setPrepped] = useState<string[]>(readPrepped);
   const index = campaign.sessions.findIndex((s) => s.id === session.id),
     after = campaign.sessions[index + 1],
@@ -84,7 +85,7 @@ export default function SessionGuide() {
       done: moments > 0,
       go: () => {
         setModal('');
-        setView('Session desk');
+        openRun();
       },
     },
     {

@@ -107,6 +107,8 @@ function HomeScreen() {
     playing,
     runScreen,
     play,
+    openPlayScreen,
+    openRun,
     startGame,
     leaveGame,
     setExpanded,
@@ -175,7 +177,7 @@ function HomeScreen() {
           creatures: creatureNames,
         }}
       >
-        <div className={'app' + (live ? ' live' : '') + (playing ? ' playing' : '')}>
+        <div className={'app' + (live || playing ? ' live' : '') + (playing ? ' playing' : '')}>
           <a
             className="skip-link"
             href="#main"
@@ -231,7 +233,7 @@ function HomeScreen() {
                         'Rules library': 'Search offline spells, creatures and rules',
                       } as Record<string, string>
                     )[name] || 'Open campaign workspace',
-                  run: () => setView(name),
+                  run: () => (name === 'Session desk' ? openRun() : setView(name)),
                 })),
                 ...guideSections(session.plan)
                   .filter((s) => /^Scene \d/.test(s))
@@ -241,7 +243,7 @@ function HomeScreen() {
                     run: () => {
                       setView('Session desk');
                       setTab('Notes');
-                      if (live && runScreen === 'play')
+                      if (playing || (live && runScreen === 'play'))
                         play.lookAt(sceneTitled(sessionScenes(session), s));
                       else jumpToHeading(s);
                     },
@@ -478,12 +480,19 @@ function HomeScreen() {
                   className={'button ' + (live && view === 'Session desk' ? 'primary' : '')}
                   onClick={() => {
                     if (live) leaveGame();
+                    else if (runScreen === 'play') openPlayScreen();
                     else startGame();
                     setView('Session desk');
                   }}
                 >
                   {live ? <X size={14} /> : <Play size={14} />}
-                  {live ? 'Exit live mode' : 'Live mode'}
+                  {runScreen === 'play'
+                    ? live
+                      ? 'Leave the game'
+                      : 'Play screen'
+                    : live
+                      ? 'Exit live mode'
+                      : 'Live mode'}
                 </button>
               </div>
             </header>
