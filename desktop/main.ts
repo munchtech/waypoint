@@ -78,15 +78,22 @@ const saveOpen = new Promise<void>((done) => {
     done();
   };
 });
-// Two frames on, what the page shows is on the screen. A window out of sight draws none, and is not waited for.
+// Until the page's first words are on the screen, which takes seconds on a busy computer. A window that is out of sight
+// draws nothing, and is not waited for.
 const drawn = (win: BrowserWindow) =>
   Promise.race([
     win.webContents
       .executeJavaScript(
-        'new Promise((done)=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(0))))',
+        `new Promise((done) => {
+          new PerformanceObserver((seen) => {
+            if (seen.getEntriesByName('first-contentful-paint').length) done(0);
+          }).observe({ type: 'paint', buffered: true });
+          document.addEventListener('visibilitychange', () => done(0), { once: true });
+          if (document.hidden) done(0);
+        })`,
       )
       .catch(() => {}),
-    sleep(300),
+    sleep(10_000),
   ]);
 ipcMain.handle('waypoint:request', async (event, req) => {
   trusted(event);
