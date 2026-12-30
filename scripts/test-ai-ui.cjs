@@ -444,13 +444,11 @@ app.whenReady().then(async () => {
       "document.querySelector('.choice-follow-through strong')?.textContent.startsWith('1 choice')",
     );
     await run("document.querySelector('.wrap-session').click()");
-    await wait("document.querySelector('.session-wrap-up')!==null");
+    await wait("document.querySelector('.wrap-up')!==null");
+    await run('document.querySelector(\'.night-acts [aria-label^="They loved this"]\').click()');
+    await wait("document.querySelector('.wrap-head > p').textContent.endsWith('1 loved')");
     await run(
-      "(()=>{const e=document.querySelector('.wrap-events select');e.value='Loved it';e.dispatchEvent(new Event('change',{bubbles:true}));})()",
-    );
-    await wait("document.querySelector('.wrap-summary .wrap-loved strong').textContent==='1'");
-    await run(
-      "(()=>{const e=document.querySelectorAll('.session-wrap-up textarea')[1];Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(e,'Who hired the courier?');e.dispatchEvent(new Event('input',{bubbles:true}))})()",
+      "(()=>{document.querySelector('.own-notes').open=true;const e=document.querySelectorAll('.own-notes textarea')[1];Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(e,'Who hired the courier?');e.dispatchEvent(new Event('input',{bubbles:true}))})()",
     );
     await run("document.querySelector('.finish-session').click()");
     // Finishing opens the next session's prep, which starts with this session's notes.

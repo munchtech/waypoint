@@ -100,6 +100,7 @@ await Promise.all([
   nodeModule('clash-tests', one('scripts/test-clash.ts', 'test-clash.mjs')),
   nodeModule('backup-tests', one('scripts/test-backup.ts', 'test-backup.mjs')),
   nodeModule('ready-tests', one('scripts/test-ready.ts', 'test-ready.mjs')),
+  nodeModule('write-up-tests', one('scripts/test-write-up.ts', 'test-write-up.mjs')),
   nodeModule('campaign-tests', one('lib/campaign.ts', 'campaign.mjs')),
   nodeModule('rules-tests', one('scripts/test-rules.ts', 'test-rules.mjs')),
   nodeModule('book-tests', one('scripts/test-book-text.tsx', 'test-book-text.mjs'), {

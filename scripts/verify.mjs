@@ -68,6 +68,7 @@ const steps = [
   ui('restore points', 'ui-restore.cjs'),
   ui('automatic backup', 'ui-backup.cjs', ['--out', path.join(logs, 'backup')]),
   ui('are we ready', 'ui-ready.cjs', ['--out', path.join(logs, 'ready')]),
+  ui('night written up', 'ui-write-up.cjs', ['--out', path.join(logs, 'write-up')]),
   ui('recorder', 'ui-recorder.cjs', ['--out', path.join(logs, 'recorder')]),
   ui('foundry export', 'ui-foundry.cjs'),
   ui('foundry live', 'ui-foundry-live.cjs', ['--out', path.join(logs, 'foundry-live')], long),

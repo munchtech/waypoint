@@ -5788,7 +5788,7 @@ test('prep the table didn’t get to waits at the top of the next session until 
     offer.cards.map((p) => p.id),
     [rude.id],
   );
-  const later = offer.scenes.at(-1)!,
+  const later = offer.scenes.findLast((g) => g.plays.length)!,
     ids = [...later.plays.map((p) => p.id), rude.id];
   let c = setKept(played, one.id, ids, true, 'now');
   c = setKept(c, one.id, ids, true, 'now');

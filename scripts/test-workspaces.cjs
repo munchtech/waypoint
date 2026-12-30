@@ -272,11 +272,12 @@ run(async (args) => {
     );
 
     // Unsaved wiki edits come back from the page's card, and saving them keeps a clock the hub ticked meanwhile.
-    const memory = () => s.state.snapshot.campaigns[0].memory;
+    const campaignNow = () => s.state.snapshot.campaigns[0],
+      memory = () => campaignNow().memory;
     const quest = () => memory().pages.find((p) => p.id === 'quest');
     const until = async (test, what) => {
       for (let t = 0; t < 4000; t += 100) {
-        if (test()) return;
+        if (await test()) return;
         await s.settle(100);
       }
       assert.fail('Never saved: ' + what);
@@ -344,21 +345,30 @@ run(async (args) => {
     console.log('Passed kept wiki edits, clock ticks, related pages and unfinished journal notes.');
 
     // The wrap-up corrects and records outcomes in place, and shares gold and inspiration between the party.
-    const wrapping = () => s.run("!!document.querySelector('.session-wrap-up')");
+    const wrapping = () => s.run("!!document.querySelector('.wrap-up')");
     await nav('Session desk');
     await click('Wrap up session');
-    await click('Edit', '.wrap-events');
-    assert.equal(await wrapping(), false);
-    await write('.session-editor textarea', 'The party paid the sapphire courier for passage.');
-    await click('Save to chronicle');
-    assert.match(await text('.wrap-events'), /paid the sapphire courier/);
-    await click('Edit', '.wrap-events');
+    await until(wrapping, 'the wrap-up');
+    await click('The party negotiated passage with the sapphire courier.', '.night-record');
+    await write('.night-typing', 'The party paid the sapphire courier for passage.');
+    await s.key('Enter');
+    await until(
+      () => campaignNow().events[0].text === 'The party paid the sapphire courier for passage.',
+      'the corrected line',
+    );
+    await click('The party paid the sapphire courier for passage.', '.night-record');
     await s.key('Escape');
     await s.settle(150);
-    assert(await wrapping(), 'Escape goes back to the wrap-up');
-    await click('Record what happened', '.session-wrap-up');
-    await click('Close & keep draft');
-    assert(await wrapping(), 'Closing the editor goes back to the wrap-up');
+    assert(await wrapping(), 'Escape leaves the line, not the wrap-up');
+    assert.equal(await s.run("!!document.querySelector('.night-typing')"), false);
+    await click('Add a line', '.night-record');
+    await write('.night-typing', 'Bram left a coin for the ferryman.');
+    await s.key('Enter');
+    await until(() => campaignNow().events.length === 2, 'the added line');
+    await s.key('Escape');
+    await s.settle(150);
+    assert(await wrapping(), 'Escape closes the box for the next line, not the wrap-up');
+    assert.match(await text('.night-record'), /paid the sapphire courier[^]*left a coin/);
     await write('.reward-share input', '25');
     await click('Split between');
     assert.match(await text('.reward-share'), /12 gp each, 1 gp left over\./);

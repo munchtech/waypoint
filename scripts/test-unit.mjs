@@ -12,6 +12,7 @@ export const unitSuites = [
   ['clash tests', '.sites-runtime/clash-tests/test-clash.mjs'],
   ['backup tests', '.sites-runtime/backup-tests/test-backup.mjs'],
   ['ready tests', '.sites-runtime/ready-tests/test-ready.mjs'],
+  ['write-up tests', '.sites-runtime/write-up-tests/test-write-up.mjs'],
   ['rules tests', '.sites-runtime/rules-tests/test-rules.mjs'],
   ['claude engine tests', 'scripts/test-cloud-engine.mjs'],
   ['book text tests', '.sites-runtime/book-tests/test-book-text.mjs'],

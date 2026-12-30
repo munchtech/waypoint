@@ -103,6 +103,20 @@ for (const [mode, key] of [
   for (const part of p.output_config.format.schema.required)
     assert.match(p.system[0].text, new RegExp('^' + part + ': ', 'm'), mode + ' ' + part);
 }
+// The night told for the players: more thought, and room for all of it.
+{
+  const { params: p } = buildRequest('claude-opus-5-6', {
+    ...request,
+    mode: 'tale',
+    kind: undefined,
+  });
+  assert.equal(p.output_config.effort, 'medium');
+  assert.equal(p.max_tokens, 16000);
+  assert.deepEqual(p.output_config.format.schema.required, ['recap']);
+  assert.match(p.system[0].text, /^recap: /m);
+  assert.equal(parseSmall(JSON.stringify({ recap: 'x'.repeat(9000) }), 'tale').recap.length, 6000);
+  assert.throws(() => parseSmall('{}', 'tale'), /Nothing was changed/);
+}
 const person = {
   name: ' Ada Vole ',
   who: 'The clerk',
