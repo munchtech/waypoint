@@ -1,35 +1,26 @@
 import { useEffect, useReducer } from 'react';
+import { shrinkPicture } from '../lib/shrink-picture';
 
 // A campaign's maps are large, and a list of scenes shows each the size of a stamp. This makes a copy of a picture the
 // size it is shown at, once, and keeps it while the app is open.
 const ready = new Map<string, string>();
 let last: Promise<unknown> = Promise.resolve();
-async function shrink(image: string, width: number, height: number) {
-  const img = new Image();
-  img.src = image;
-  await img.decode();
-  // The middle of the picture, filling the shape.
-  const scale = Math.max(width / img.naturalWidth, height / img.naturalHeight),
-    w = width / scale,
-    h = height / scale,
-    canvas = document.createElement('canvas');
-  canvas.width = width;
-  canvas.height = height;
-  const pen = canvas.getContext('2d');
-  if (!pen) return image;
-  pen.imageSmoothingQuality = 'high';
-  pen.drawImage(
-    img,
-    (img.naturalWidth - w) / 2,
-    (img.naturalHeight - h) / 2,
-    w,
-    h,
-    0,
-    0,
-    width,
-    height,
-  );
-  return canvas.toDataURL('image/webp', 0.85);
+// A campaign's maps run to 50 megapixels, and opening one on the page would hold up the screen: it is done apart from it,
+// or on the page after all where that can't start.
+async function shrink(...picture: Parameters<typeof shrinkPicture>) {
+  const small = await new Promise<string>((done) => {
+    const apart = new Worker(new URL('./small-picture-worker.ts', import.meta.url), {
+        type: 'module',
+      }),
+      end = (answer: string) => {
+        apart.terminate();
+        done(answer);
+      };
+    apart.onmessage = (e: MessageEvent<string>) => end(e.data);
+    apart.onerror = () => end('');
+    apart.postMessage(picture);
+  }).catch(() => '');
+  return small || shrinkPicture(...picture);
 }
 // '' until it is ready, or when there is no picture. `first` doesn't wait behind the others.
 export function useSmallPicture(

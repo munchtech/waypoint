@@ -145,6 +145,9 @@ run(async (args) => {
 
     // Starting the game opens the first scene to read. The table is nowhere yet.
     await doStep(s, ['nav', 'Session desk']);
+    // Counts the small pictures made apart from the page: a real map opened on the page holds it up for a moment.
+    await s.run(`window.apart=0;window.Worker=class extends Worker{constructor(...a){super(...a);
+      this.addEventListener('message',(e)=>{if(e.data)window.apart++})}};'ok'`);
     await click('Start the game', '.session-toolbar');
     await waitFor('the Play screen', () => has('.play-screen .stage-page'));
     await s.settle(300);
@@ -164,6 +167,13 @@ run(async (args) => {
         "['.scene-head','.say-box','.acts','.cast-person','.learn-list','.spotlight','.scene-items'].every(q=>document.querySelector('.play-screen '+q))",
       ),
     );
+    // The first scene's picture over its page, and one beside each scene that has a map.
+    await waitFor('the pictures', () =>
+      s.run(
+        "document.querySelectorAll('.scene-head.pictured').length===1&&document.querySelectorAll('.scene-item [style*=\"data:image/webp\"]').length>=2",
+      ),
+    );
+    check('its pictures are made apart from the page', (await s.run('window.apart')) >= 3);
 
     // One button moves the table and the players' map, and it can be taken back.
     await next();
