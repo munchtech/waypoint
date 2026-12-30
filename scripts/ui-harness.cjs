@@ -736,6 +736,63 @@ async function runStates(s, list, each) {
   }
   return results;
 }
+// What the suites that play through a night share: waiting for something to show, pressing a button by how its words begin,
+// and checks that all run before the suite fails.
+function nightTools(s, out = '') {
+  const errors = [],
+    fails = [],
+    js = JSON.stringify;
+  s.win.webContents.on('console-message', (e) => {
+    if (e.level === 'error') errors.push(e.message.slice(0, 300));
+  });
+  const waitFor = async (what, fn, ms = 20000) => {
+    const end = Date.now() + ms;
+    for (;;) {
+      const v = await fn();
+      if (v) return v;
+      if (Date.now() > end) throw Error('Timed out waiting for ' + what);
+      await sleep(60);
+    }
+  };
+  const press = async (label, within = '.play-screen') => {
+    await waitFor('“' + label + '” in ' + within, () =>
+      s.run(
+        `(()=>{const el=[...document.querySelectorAll(${js(within)}+' :is(button,summary)')].filter(b=>b.getClientRects().length).find(b=>b.innerText.replace(/\\s+/g,' ').trim().startsWith(${js(label)}));if(!el)return false;el.focus();el.click();return true})()`,
+      ),
+    );
+    await s.settle(60);
+  };
+  return {
+    errors,
+    fails,
+    waitFor,
+    press,
+    check(name, ok, detail = '') {
+      console.log((ok ? 'ok  ' : 'FAIL') + ' ' + name + (ok || !detail ? '' : ' · ' + detail));
+      if (!ok) fails.push(name);
+    },
+    text: (sel) =>
+      s.run(`(document.querySelector(${js(sel)})?.innerText||'').replace(/\\s+/g,' ').trim()`),
+    has: (sel) => s.run(`!!document.querySelector(${js(sel)})`),
+    async key(k, mods) {
+      await s.key(k, mods);
+      await s.settle(60);
+    },
+    async menu(label) {
+      await press('Session', '.stage-top');
+      await press(label, '.night-menu');
+    },
+    // The button that moves on takes a second press for a slip, so one waits for the last to be past.
+    async next() {
+      await sleep(720);
+      await s.run("document.querySelector('.stage-go').click()");
+      await s.settle(60);
+    },
+    async shot(name) {
+      if (out) await s.shot(path.join(out, name + '.png'));
+    },
+  };
+}
 function run(main) {
   // Electron quits with success when the last window closes, which would end a test early and count as a pass.
   app.on('window-all-closed', () => {});
@@ -762,6 +819,7 @@ module.exports = {
   views,
   tourStates,
   closeSteps,
+  nightTools,
   run,
   slug,
 };

@@ -137,9 +137,9 @@ export default function FindBox({
   // Everything the words could be, best first.
   function rowsFor(asked: string, hits: readonly TableHit[], rules: readonly RuleEntry[]): Row[] {
     const words = asked.length > 2 ? searchWords(asked) : [],
-      called = (name: string) => {
+      called = (name: string, by = words) => {
         const named = searchWords(name);
-        return words.length > 0 && words.every((w) => named.some((n) => wordFit(n, w) >= 0.8));
+        return by.length > 0 && by.every((w) => named.some((n) => wordFit(n, w) >= 0.8));
       },
       scenes = pages.filter((p) => !!p.scene && called(p.scene)),
       rowOf = (hit: TableHit): Row => ({
@@ -150,13 +150,28 @@ export default function FindBox({
         line: hit.line,
         run: () => openIt(hit),
       }),
-      // "They head north to the old lighthouse": the plan may have nothing for it, so a trip there can be made.
+      // "They head north to the old lighthouse": a trip there can be made, and comes first when nothing here has that name.
       trip = asked.length > 5 ? tripIn(asked, memoryOf(campaign).roster) : null,
+      trips: Row[] = trip
+        ? [
+            {
+              key: 'trip',
+              icon: Footprints,
+              title: 'Make this trip: ' + trip.place,
+              label: '',
+              line: 'Something to say, something in the way, and a way back',
+              run: () => onTrip(trip),
+            },
+          ]
+        : [],
+      place = trip ? searchWords(trip.place) : [],
+      unheard = ![...hits, ...pages.filter((p) => !p.trip)].some((x) => called(x.title, place)),
       // Someone or somewhere of that name comes before a scene that only mentions them.
       first = hits[0] && hits[0].kind !== 'Play' && called(hits[0].title) ? 1 : 0;
     return asked.length < 2
       ? []
       : [
+          ...(unheard ? trips : []),
           ...hits.slice(0, first).map(rowOf),
           ...scenes.slice(0, 2).map((p) => ({
             key: p.scene,
@@ -183,18 +198,7 @@ export default function FindBox({
                 score: 0,
               } as SearchHit),
           })),
-          ...(trip
-            ? [
-                {
-                  key: 'trip',
-                  icon: Footprints,
-                  title: 'Make this trip: ' + trip.place,
-                  label: '',
-                  line: 'Something to say, something in the way, and a way back',
-                  run: () => onTrip(trip),
-                },
-              ]
-            : []),
+          ...(unheard ? [] : trips),
           {
             key: 'write',
             icon: PenLine,
@@ -324,7 +328,9 @@ export default function FindBox({
               id={'find-hit-' + i}
               role="option"
               aria-selected={i === at}
-              className={['trip', 'write', 'ask', 'respond'].includes(row.key) ? 'do' : undefined}
+              className={
+                (i ? ['trip', 'write', 'ask', 'respond'] : []).includes(row.key) ? 'do' : undefined
+              }
               // Keeps the box focused, so the press isn't lost to the list closing.
               onPointerDown={(e) => e.preventDefault()}
               onPointerMove={() => i !== at && setPicked(i)}

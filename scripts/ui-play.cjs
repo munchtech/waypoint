@@ -11,6 +11,7 @@ const {
   openSession,
   doStep,
   fixtureSnapshot,
+  nightTools,
   root,
   run,
   setFoundryRoute,
@@ -65,29 +66,11 @@ run(async (args) => {
     height: Number(args.height || 940),
     theme: args.theme === 'light' ? 'light' : 'dark',
   });
-  const errors = [],
-    fails = [];
-  s.win.webContents.on('console-message', (e) => {
-    if (e.level === 'error') errors.push(e.message.slice(0, 300));
-  });
-  const check = (name, ok, detail = '') => {
-    console.log((ok ? 'ok  ' : 'FAIL') + ' ' + name + (ok || !detail ? '' : ' · ' + detail));
-    if (!ok) fails.push(name);
-  };
-  const waitFor = async (what, fn, ms = 20000) => {
-    const end = Date.now() + ms;
-    for (;;) {
-      const v = await fn();
-      if (v) return v;
-      if (Date.now() > end) throw Error('Timed out waiting for ' + what);
-      await sleep(60);
-    }
-  };
-  const js = JSON.stringify,
-    text = (sel) =>
-      s.run(`(document.querySelector(${js(sel)})?.innerText||'').replace(/\\s+/g,' ').trim()`),
-    has = (sel) => s.run(`!!document.querySelector(${js(sel)})`),
-    title = () => text('.stage-page h2'),
+  const { check, errors, fails, has, key, menu, next, press, shot, text, waitFor } = nightTools(
+    s,
+    out,
+  );
+  const title = () => text('.stage-page h2'),
     // The scene on show: its name, whatever is open over it.
     go = () => text('.stage-go'),
     said = () => text('.stage-said'),
@@ -99,32 +82,6 @@ run(async (args) => {
     // Whether the game's clock runs.
     running = (id = first.id) =>
       s.run(`!!JSON.parse(localStorage.getItem('waypoint-clock:${id}')||'{}').start`);
-  // Presses a button of the screen by how its words begin.
-  const press = async (label, within = '.play-screen') => {
-    await waitFor('“' + label + '” in ' + within, () =>
-      s.run(
-        `(()=>{const el=[...document.querySelectorAll(${js(within)}+' :is(button,summary)')].filter(b=>b.getClientRects().length).find(b=>b.innerText.replace(/\\s+/g,' ').trim().startsWith(${js(label)}));if(!el)return false;el.focus();el.click();return true})()`,
-      ),
-    );
-    await s.settle(60);
-  };
-  const key = async (k, mods) => {
-    await s.key(k, mods);
-    await s.settle(60);
-  };
-  const menu = async (label) => {
-    await press('Session', '.night-name-wrap, .stage-top');
-    await press(label, '.night-menu');
-  };
-  // The button that moves on takes a second press for a slip, so one waits for the last to be past.
-  const next = async () => {
-    await sleep(720);
-    await s.run("document.querySelector('.stage-go').click()");
-    await s.settle(60);
-  };
-  const shot = async (name) => {
-    if (out) await s.shot(path.join(out, name + '.png'));
-  };
 
   try {
     await waitFor('the campaign', () => s.state.snapshot?.campaigns?.length);

@@ -455,11 +455,14 @@ test('a trip is read from one line: where, how far, and whose', () => {
 test('the find box knows a trip from anything else', () => {
   assert.equal(tripIn('they head north to the old mill', roster)?.place, 'the old mill');
   assert.equal(tripIn('everyone heads for the old lighthouse, two days away')?.days, 2);
+  assert.equal(tripIn('they head for Bram’s old lighthouse', roster)?.whose, 'b');
+  assert.equal(tripIn('they leave for the coast')?.place, 'the coast');
   for (const other of [
     'they go to sleep',
     'mother sallow',
     'they bribe the guard',
     'go for his throat',
+    'they leave for good',
     '',
   ])
     assert.equal(tripIn(other, roster), null, other);
@@ -592,11 +595,12 @@ test('a trip stands after the scene they left, and leads back to the plan', () =
   const b = makeTrip(c, s, { place: 'the mill', days: 1 }, here, [a.title]);
   assert.equal(b.title, 'The road to the mill, again');
   c = saveDetour(c, { ...b, from: a.title });
-  const all = withDetours(planned, detoursIn(c, s.id), s.plan);
+  const all = withDetours(planned, detoursIn(c, s.id));
   assert.deepEqual(titles(all), ['The dock', a.title, b.title, 'The hut']);
+  assert.deepEqual(all[1].here, []);
   assert.equal(all[1].trip, a.id);
   // Made before the first scene, it comes first; made in a plan with no scenes, the plan gets a name to come back to.
-  assert.equal(withDetours(planned, [{ ...a, from: '' }], s.plan)[0].title, a.title);
+  assert.equal(withDetours(planned, [{ ...a, from: '' }])[0].title, a.title);
   const [whole] = scenePages(campaign().sessions[0]);
   assert.deepEqual(
     withDetours(
@@ -605,11 +609,10 @@ test('a trip stands after the scene they left, and leads back to the plan', () =
         { ...a, from: '' },
         { ...b, from: WHOLE },
       ],
-      '',
     ).map((p) => p.scene),
     [WHOLE, a.title, b.title],
   );
-  assert.deepEqual(titles(withDetours(planned, [], s.plan)), ['The dock', 'The hut']);
+  assert.deepEqual(titles(withDetours(planned, [])), ['The dock', 'The hut']);
 });
 test('a trip never guesses a map from its name', () => {
   const c = away(),

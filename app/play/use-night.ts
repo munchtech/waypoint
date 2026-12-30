@@ -11,7 +11,7 @@ function nightOf(session: Session, anytime?: Play[], detours: readonly Detour[] 
     trips = detours.filter((d) => d.sessionId === session.id);
   return {
     trips,
-    pages: withDetours(planned, trips, session.plan),
+    pages: withDetours(planned, trips),
     // Whether the plan names no scenes, so the whole of it is one page and the table is always in it.
     whole: planned.length === 1 && !planned[0].scene,
   };

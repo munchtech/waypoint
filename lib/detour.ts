@@ -16,7 +16,7 @@ import { stillDue, whenDue, type Due, type GameTime } from './game-days';
 import { memoryOf, type Memory, type WikiPage } from './memory';
 import { pageName } from './page-name';
 import { partyLevels } from './playbook';
-import { scenePage, tablePeople, wordsOnly, type ScenePage } from './scene-page';
+import { scenePage, wordsOnly, type ScenePage } from './scene-page';
 import { openingLine, searchWords, travelling, wordFit } from './word-match';
 
 export type { Trouble };
@@ -147,9 +147,16 @@ const article = (place: string) =>
   /^\p{L}+['’]s?\s/u.test(place)
     ? place
     : 'the ' + place;
+// "They head for the coast" is a journey too, where "she makes for him" and "they leave for good" are not.
+const heading =
+  /\b(?:head(?:s|ing|ed)?|mak(?:e|es|ing)|leav(?:e|es|ing)|left|(?:set|start)(?:s|ed|t?ing)?\s+(?:out|off))\s+(?:(?:back|off|out|over|straight)\s+)?for\s+(?!(?:it|now|good|him|them|us|me)\b)\p{L}/iu;
 // What the find box asks of the words typed there: whether they say the party is setting off, and to where.
 export function tripIn(typed: string, roster: Parameters<typeof readTrip>[1] = []): Asked | null {
-  if (!travelling(typed) && !(FAR.test(typed) && goes.test(typed.replace(lead([]), ''))))
+  if (
+    !travelling(typed) &&
+    !heading.test(typed) &&
+    !(FAR.test(typed) && goes.test(typed.replace(lead([]), '')))
+  )
     return null;
   const asked = readTrip(typed, roster);
   return asked.place.replace(/^the\s+/i, '').length > 2 ? asked : null;
@@ -531,15 +538,11 @@ export function dropDetour(c: Campaign, id: string): Campaign {
 }
 // A plan that names no scenes is one page with no name. Once a trip stands beside it, it needs one to come back to.
 export const WHOLE = 'Tonight';
-// The night's pages with its trips among them, each after the scene the table was in when it was made.
-export function withDetours(
-  pages: readonly ScenePage[],
-  detours: readonly Detour[],
-  plan: string,
-): ScenePage[] {
+// The night's pages with its trips among them, each after the scene the table was in when it was made. Only people its own
+// text brings in are there: a name in "“Tea at Mother Sallow's” waits" isn't somebody on the road.
+export function withDetours(pages: readonly ScenePage[], detours: readonly Detour[]): ScenePage[] {
   if (!detours.length) return [...pages];
   const all = pages.map((p) => (p.scene ? p : { ...p, scene: WHOLE })),
-    card = tablePeople(plan),
     // How many trips already follow each scene.
     after = new Map<string, number>();
   for (const d of detours) {
@@ -547,7 +550,7 @@ export function withDetours(
       at = all.findIndex((p) => p.scene === from),
       n = after.get(from) || 0;
     after.set(from, n + 1);
-    all.splice(at < 0 ? n : at + 1 + n, 0, { ...scenePage(d.title, d.text, card), trip: d.id });
+    all.splice(at < 0 ? n : at + 1 + n, 0, { ...scenePage(d.title, d.text), trip: d.id });
   }
   return all;
 }

@@ -53,7 +53,6 @@ import {
   sceneVisits,
   takeBackScene,
   useNowScene,
-  type SceneState,
 } from '../../lib/scene-now';
 import {
   cardChoice,
@@ -119,24 +118,24 @@ export default function PlayScreen() {
     [says, setSays] = useState<Record<string, number>>({}),
     { online } = useFoundryWorld(campaign);
   const { pages, trips, whole, cards, opening, end } = useNight(campaign, session),
-    scenes = pages.map((p) => p.scene);
+    scenes = pages.map((p) => p.scene),
+    planned = pages.filter((p) => !p.trip).map((p) => p.scene);
   const titleOf = (scene: string) => pages.find((p) => p.scene === scene)?.title || scene,
     // A plan that names no scenes is one page, and the table is in it unless it is on a trip.
-    at = scenes.includes(now) ? now : whole ? scenes.find((s) => !s || s === WHOLE) || '' : '',
+    at = scenes.includes(now) ? now : whole ? planned[0] : '',
     started = whole || !!at,
     look = scenes.includes(place.look) && place.look !== at ? place.look : '',
-    shown = pages.find((p) => p.scene === (look || at || firstScene(scenes))) || pages[0],
+    shown = pages.find((p) => p.scene === (look || at || firstScene(planned))) || pages[0],
     // Until the first scene starts, the night opens on last time.
     before = !started && !look && !!opening,
     visits = sceneVisits(session.id),
-    states: Map<string, SceneState> =
-      whole && !trips.length ? new Map([['', 'now']]) : sceneStates(scenes, at, visits),
-    // From a trip the one page of such a plan is what comes next.
-    next = pages.find((p) =>
-      whole ? !!trips.length && p.scene === WHOLE && at !== WHOLE : states.get(p.scene) === 'next',
-    ),
+    marked = sceneStates(scenes, at, visits, new Set(trips.map((d) => d.title))),
+    // From a trip, a night whose plan is one page comes back to that page.
+    states =
+      whole && at !== planned[0] ? new Map([...marked, [planned[0], 'next' as const]]) : marked,
+    next = pages.find((p) => states.get(p.scene) === 'next'),
     // An optional scene can be passed over in one press.
-    after = next?.optional && started && live ? nextScene(scenes, next.scene) : '';
+    after = next?.optional && started && live ? nextScene(planned, next.scene) : '';
   // The day in the campaign: as saved or, until the DM first sets it, worked out from the scenes so far.
   const dated = !!memory.days || campaign.sessions.indexOf(session) === 0,
     days =
@@ -323,9 +322,10 @@ export default function PlayScreen() {
       );
   }
   function dropTrip(d: Detour) {
-    const was = memory.detours;
+    const was = memory.detours,
+      left = visits.filter((v) => v.scene !== d.title);
     // The table goes back to where it set off from.
-    if (at === d.title) takeBackScene(session.id, d.from === WHOLE ? '' : d.from, visits);
+    if (at === d.title) takeBackScene(session.id, d.from === WHOLE ? '' : d.from, left);
     place.lookAt('');
     update((c) => dropDetour(c, d.id));
     offerUndo('Taken out: ' + d.title + '.', {
@@ -676,11 +676,11 @@ export default function PlayScreen() {
             className="stage-plain"
             data-panel
             aria-expanded={panel === 'trip'}
-            title="When they set off for a place the plan says nothing about"
+            title="They’re going somewhere the plan says nothing about"
             onClick={() => toggle('trip')}
           >
             <Footprints size={18} aria-hidden="true" />
-            They’re going elsewhere
+            Going elsewhere
           </button>
           <button
             type="button"

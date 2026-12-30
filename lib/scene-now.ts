@@ -97,11 +97,13 @@ export function nextScene(
 const PLAYED = 60000;
 export type SceneState = 'now' | 'next' | 'played' | 'skipped' | 'later' | 'aside';
 // Where each scene of the night stands, by the scenes the table has been in. A scene passed before Waypoint kept count
-// (the app was opened mid-game) is taken as played, and a side branch is an aside until the table goes there.
+// (the app was opened mid-game) is taken as played, and a side branch is an aside until the table goes there. So is a trip
+// made up on the night, which never comes next by itself.
 export function sceneStates(
   scenes: readonly string[],
   now: string,
   visits: readonly Visit[],
+  trips: ReadonlySet<string> = new Set(),
 ): Map<string, SceneState> {
   const played = new Set(
       visits
@@ -110,7 +112,10 @@ export function sceneStates(
     ),
     at = scenes.indexOf(now),
     counted = Math.min(...visits.map((v) => scenes.indexOf(v.scene)).filter((i) => i >= 0)),
-    next = at < 0 ? firstScene(scenes) : nextScene(scenes, now, played);
+    next =
+      at < 0
+        ? firstScene(scenes.filter((s) => !trips.has(s)))
+        : nextScene(scenes, now, new Set([...played, ...trips]));
   return new Map(
     scenes.map((s, i) => [
       s,
@@ -120,7 +125,7 @@ export function sceneStates(
           ? 'next'
           : played.has(s)
             ? 'played'
-            : !numbered(s) && scenes.some(numbered)
+            : trips.has(s) || (!numbered(s) && scenes.some(numbered))
               ? 'aside'
               : i >= at
                 ? 'later'
