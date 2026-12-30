@@ -1,3 +1,4 @@
+import { UserPlus } from 'lucide-react';
 import { useLayoutEffect, useRef, useState } from 'react';
 import SceneText from '../../components/scene-text';
 import type { Campaign } from '../../lib/campaign';
@@ -20,16 +21,19 @@ function Portrait({ campaign, name }: { campaign: Campaign; name: string }) {
   );
 }
 const capital = (t: string) => t.charAt(0).toUpperCase() + t.slice(1),
-  manner = (p: Person) => capital(p.manner || p.voice || p.about);
+  manner = (p: Person) => capital(p.manner || p.voice || p.about),
+  idOf = (p: Person) => p.page || p.name;
 // With no room for all of it, most of what someone might say waits to be asked for.
 function Whole({
   campaign,
   person: p,
   brief,
+  onChange,
 }: {
   campaign: Campaign;
   person: Person;
   brief: boolean;
+  onChange: (page: string, from: string) => void;
 }) {
   const [asked, setAsked] = useState(false),
     extra = p.lines.length - 1 + (p.more ? 1 : 0),
@@ -47,6 +51,11 @@ function Whole({
           </p>
         )}
       </div>
+      {p.page && p.voice && (
+        <p>
+          <b>Voice</b> <SceneText text={p.voice.charAt(0).toLowerCase() + p.voice.slice(1)} />
+        </p>
+      )}
       {p.wants && (
         <p>
           <b>Wants</b> <SceneText text={p.wants.charAt(0).toLowerCase() + p.wants.slice(1)} />
@@ -68,6 +77,16 @@ function Whole({
           <SceneText text={p.more} />
         </p>
       )}
+      {p.page && (
+        <button
+          type="button"
+          className="stage-link"
+          data-key={'person:' + p.page}
+          onClick={() => onChange(p.page!, 'person:' + p.page)}
+        >
+          More, or change them
+        </button>
+      )}
       {hidden > 0 && (
         <button type="button" className="stage-link" onClick={() => setAsked(true)}>
           {hidden} more lines
@@ -82,43 +101,59 @@ export function Cast({
   campaign,
   title,
   people,
+  onMake,
+  onChange,
 }: {
   campaign: Campaign;
   title: string;
   people: readonly Person[];
+  // Makes somebody up, and opens somebody made up.
+  onMake: () => void;
+  onChange: (page: string, from: string) => void;
 }) {
-  const [open, setOpen] = useState(people[0]?.name || ''),
+  const [open, setOpen] = useState(people[0] ? idOf(people[0]) : ''),
     [all, setAll] = useState(people.length < 4),
     list = useRef<HTMLElement>(null);
   useLayoutEffect(() => {
     const side = list.current?.parentElement;
     if (side && side.scrollHeight > side.clientHeight) setAll(false);
   }, []);
-  const others = all ? [] : people.filter((p) => p.name !== open),
+  const others = all ? [] : people.filter((p) => idOf(p) !== open),
     many = others.length > 2;
   return (
     <section aria-label={title} ref={list}>
-      <h3>{title}</h3>
+      <div className="cast-head">
+        <h3>{title}</h3>
+        <button
+          type="button"
+          className="stage-link"
+          title="A name, a look, a voice and something they want, for somebody the plan doesn’t have"
+          onClick={onMake}
+        >
+          <UserPlus size={16} aria-hidden="true" />
+          Make somebody up
+        </button>
+      </div>
       {!people.length && (
         <p className="scene-aside">
           Nobody in particular. Type a name in the box to look someone up.
         </p>
       )}
       {people
-        .filter((p) => all || p.name === open)
+        .filter((p) => all || idOf(p) === open)
         .map((p) => (
-          <Whole key={p.name} campaign={campaign} person={p} brief={!all} />
+          <Whole key={idOf(p)} campaign={campaign} person={p} brief={!all} onChange={onChange} />
         ))}
       {others.length > 0 && (
         <div className={many ? 'cast-others many' : 'cast-others'}>
           {others.map((p) => (
             <button
               type="button"
-              key={p.name}
+              key={idOf(p)}
               className="cast-person"
               title={many ? curly(wordsOnly(manner(p))) : undefined}
               aria-expanded={false}
-              onClick={() => setOpen(p.name)}
+              onClick={() => setOpen(idOf(p))}
             >
               <Portrait campaign={campaign} name={p.name} />
               <span>

@@ -13,6 +13,7 @@ import {
   type Trouble,
 } from './detour-lists';
 import { stillDue, whenDue, type Due, type GameTime } from './game-days';
+import type { TripReply } from './generation-contract';
 import { memoryOf, type Memory, type WikiPage } from './memory';
 import { pageName } from './page-name';
 import { partyLevels } from './playbook';
@@ -558,57 +559,60 @@ export function withDetours(pages: readonly ScenePage[], detours: readonly Detou
 // Asking Claude for the trip instead. It answers in the parts above, and whatever it leaves out is filled in here.
 export const tripPrompt = (c: Campaign, d: Detour, here: Here) => {
   const whose = memoryOf(c).roster?.find((r) => r.id === d.whose)?.name;
-  return `The players have just decided to go to ${d.to}, which the session plan does not cover. ${
-    d.days ? `It is ${d.days === 0.5 ? 'half a day' : d.days + ' day(s)'} away.` : 'It is close by.'
-  }${whose ? ` It is a place from ${whose}'s own story: leave what it is like to that player.` : ''} ${
-    here.next ? `The scene “${here.next}” is waiting for them to come back.` : ''
-  }
-Write one card for the trip there. title: a short name for what gets in the way on the road, 3 to 6 words. body: exactly these labelled parts, each starting on its own line, one to three sentences each:
-IN THE WAY: what they see and hear, to read aloud.
-GOING ON: the truth of it, for the DM.
-WHAT TO DO: two or three things they could try, with one ability check and its DC.
-WORTH: what they come away with.
-ASK: one question for ${whose || 'a player'} that lets them decide something about ${d.to}.
-BRING IT BACK: how something here points back to the waiting scene.
-readAloud: one or two sentences for the first sight of ${d.to}. consequence: empty.
-Use people and threads already in this campaign where they fit. Do not decide what the players do.`;
+  return [
+    'Where they are going: ' + d.to + '.',
+    d.days
+      ? 'How far: ' +
+        (d.days === 0.5 ? 'half a day' : d.days === 1 ? 'a day' : d.days + ' days') +
+        '.'
+      : 'How far: close by, a few minutes or an hour.',
+    whose ? 'Whose place: ' + whose + '’s, a player’s character.' : 'Whose place: nobody’s.',
+    here.next ? 'The scene waiting for them to come back: ' + here.next + '.' : '',
+  ]
+    .filter(Boolean)
+    .join('\n');
 };
+// A reply is asked for without quotation marks or Markdown, and read as if it had some.
+const plain = (text: string) =>
+  text
+    .replace(/[*_#`]+/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/^["“]([^"“”]*)["”]$/, '$1')
+    .replace(/"([^"]*)"/g, '“$1”');
+// Words to read aloud are in quotation marks already, so anybody speaking in them has single ones, as in the guides.
+export const aloud = (text: string) =>
+  plain(text)
+    .replace(/“([^“”]*)”/g, '‘$1’')
+    .replace(/["“”]/g, '');
 export function tripFromClaude(
   c: Campaign,
   session: Session,
   d: Detour,
   here: Here,
-  card: { title: string; body: string; readAloud: string },
+  reply: TripReply,
 ): Detour {
-  const text = '\n' + card.body.replace(/\*\*/g, ''),
-    labels = 'IN THE WAY|GOING ON|WHAT TO DO|WORTH|ASK|BRING IT BACK',
-    part = (label: string) =>
-      new RegExp('\\n\\s*' + label + ':\\s*([\\s\\S]*?)(?=\\n\\s*(?:' + labels + '):|$)', 'i')
-        .exec(text)?.[1]
-        .replace(/\s*\n\s*/g, ' ')
-        .replace(/^["“]([^"“”]*)["”]$/, '$1')
-        .trim() || '',
-    own = partsFor(c, d, one(d.days ? roadTroubles : nearTroubles, d.seed, 1), here),
+  const own = partsFor(c, d, one(d.days ? roadTroubles : nearTroubles, d.seed, 1), here),
     next: Detour = { ...d, ai: true, used: undefined },
-    say = part('IN THE WAY');
+    say = aloud(reply.seen);
   return {
     ...next,
     text: tripText(c, session, next, here, {
       ...own,
       trouble: say
         ? {
-            title: card.title.replace(/[*.]+/g, '').trim().slice(0, 80) || 'What’s in the way',
+            title: plain(reply.title).replace(/\.+$/, '').slice(0, 80) || 'What’s in the way',
             kind: '',
             say,
-            going: part('GOING ON'),
-            todo: part('WHAT TO DO') || own.trouble.todo,
-            reward: part('WORTH'),
+            going: plain(reply.truth),
+            todo: plain(reply.doing) || own.trouble.todo,
+            reward: plain(reply.reward),
             source: '',
           }
         : own.trouble,
-      arrive: card.readAloud.replace(/^["“]([^"“”]*)["”]$/, '$1').trim() || own.arrive,
-      ask: part('ASK') || own.ask,
-      back: part('BRING IT BACK') || own.back,
+      arrive: aloud(reply.arrive) || own.arrive,
+      ask: plain(reply.ask) || own.ask,
+      back: plain(reply.back) || own.back,
     }),
   };
 }

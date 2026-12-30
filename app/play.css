@@ -1268,6 +1268,16 @@ button.night-clock[aria-expanded='true'] {
     400 13px/1.4 'DM Sans',
     sans-serif;
 }
+.cast-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.cast-head > .stage-link {
+  gap: 6px;
+  font-size: 14px;
+}
 button.cast-person {
   grid-template-columns: 48px minmax(0, 1fr);
   align-items: center;
@@ -1632,6 +1642,70 @@ button.cast-person:hover {
   font-size: 14px;
 }
 .trip-tools svg {
+  color: var(--accent);
+}
+
+/* Somebody made up at the table (app/play/person) */
+.person-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 14px;
+}
+.person-page > :not(h2, .person-again) {
+  grid-column: 1 / -1;
+}
+.person-page form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.person-page form label {
+  color: var(--muted);
+  font-size: inherit;
+  font-weight: 400;
+}
+.person-page form input {
+  flex: 1;
+  max-width: 420px;
+  min-height: 40px;
+  margin: 0;
+  padding: 4px 12px;
+  font-size: inherit;
+}
+.person-page dl {
+  margin: 12px 0 4px;
+}
+.person-page dl > div {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 14px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+}
+.person-page dt {
+  color: var(--muted);
+}
+.person-page dd {
+  margin: 0;
+}
+.person-again {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 4px 13px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.person-again:hover {
+  border-color: var(--green);
+  background: var(--stage-tint);
+}
+.person-again > svg {
   color: var(--accent);
 }
 

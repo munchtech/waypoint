@@ -4,6 +4,7 @@ import {
   bargainSchema,
   daysSchema,
   detourSchema,
+  guestSchema,
   keptSchema,
   ledgerSchema,
   rewardSchema,
@@ -208,6 +209,8 @@ export const memorySchema = z.object({
   days: daysSchema.optional(),
   // Trips the party made up on the night, each a scene of its session (lib/detour).
   detours: detourSchema.optional(),
+  // People made up at the table, and the scene each was put in (lib/made-up).
+  guests: guestSchema.optional(),
   // Plays and scenes kept at Wrap up for a later session (lib/kept-plays).
   kept: keptSchema.optional(),
   // What each character got, session by session (lib/rewards).

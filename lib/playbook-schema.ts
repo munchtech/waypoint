@@ -315,6 +315,10 @@ export const detourSchema = z
     }),
   )
   .max(200);
+// Who the DM put in a scene that the plan doesn't have there: a wiki page (`id`) and where it stands (lib/made-up).
+export const guestSchema = z
+  .array(z.object({ id: text(120), sessionId: text(120), scene: text(300), date: text(40) }))
+  .max(400);
 export type Cond = z.infer<typeof condSchema>;
 export type Effect = z.infer<typeof effectSchema>;
 export type StandingStep = z.infer<typeof standingStepSchema>;

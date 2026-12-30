@@ -24,6 +24,23 @@ import {
 } from '../lib/detour';
 import { arrivals, nearTroubles, questions, roadTroubles, setOff } from '../lib/detour-lists';
 import {
+  addPerson,
+  again,
+  changePerson,
+  dropPerson,
+  guestsOf,
+  makePerson,
+  namesTaken,
+  pageFor,
+  personFromClaude,
+  personOn,
+  personPrompt,
+  rumours,
+  whoIn,
+  withGuests,
+} from '../lib/made-up';
+import { firsts, lasts, looks, manners, voices, wants } from '../lib/made-up-lists';
+import {
   bargainDue,
   daysOf,
   deadlines,
@@ -630,29 +647,35 @@ test('Claude can write a trip, and what it leaves out is filled in', () => {
   const c = away(),
     [s] = c.sessions,
     d = makeTrip(c, s, { place: 'the mill', days: 1, whose: 'a' }, here);
-  assert.match(tripPrompt(c, d, here), /the mill[\s\S]*Alma Example/);
-  const card = {
-      title: 'The ferry that sings',
-      body: 'IN THE WAY: "A ferry hums on its rope."\nGOING ON: It is lonely.\n\nWHAT TO DO: Sing back (DC 12 Performance).\nASK: "Who taught you to sing?"',
-      readAloud: '"The mill turns with no wind."',
+  assert.equal(
+    tripPrompt(c, d, here),
+    'Where they are going: the mill.\nHow far: a day.\nWhose place: Alma Example’s, a player’s character.\nThe scene waiting for them to come back: The hut.',
+  );
+  const reply = {
+      title: 'The **ferry** that sings.',
+      seen: '"A ferry hums on its rope."',
+      truth: 'It is lonely.',
+      doing: 'Sing back (DC 12 Performance).',
+      reward: '',
+      arrive: 'The mill turns with no wind. "Hello," it says.',
+      ask: 'Who taught you to sing?',
+      back: '',
     },
-    made = tripFromClaude(c, s, d, here, card),
+    made = tripFromClaude(c, s, d, here, reply),
     page = scenePage(made.title, made.text);
   assert.equal(made.ai, true);
   assert.equal(made.title, d.title);
   assert.deepEqual(page.says.map((x) => x.text).slice(1), [
     'A ferry hums on its rope.',
-    'The mill turns with no wind.',
+    'The mill turns with no wind. ‘Hello,’ it says.',
   ]);
   assert.equal(page.groups[0].items[0].label, 'Stop for the ferry that sings');
   assert.match(made.text, /\*\*Ask Alma Example\.\*\* “Who taught you to sing\?”/);
   assert.match(made.text, /\*\*Bring it back\.\*\* Let something here/);
   assert.match(made.text, /Claude wrote it for tonight/);
-  // An answer in no order at all still leaves a whole trip.
-  const poor = scenePage(
-    'x',
-    tripFromClaude(c, s, d, here, { title: '', body: 'Hm.', readAloud: '' }).text,
-  );
+  // An answer with nothing in it still leaves a whole trip.
+  const empty = Object.fromEntries(Object.keys(reply).map((k) => [k, ''])) as typeof reply,
+    poor = scenePage('x', tripFromClaude(c, s, d, here, empty).text);
   assert.equal(poor.says.length, 3);
   assert.equal(poor.groups[0].items.length, 4);
 });
@@ -672,6 +695,175 @@ test('every line a trip can be made of fits the page', () => {
   assert.equal(inSentence('Gammer Tansy'), 'Gammer Tansy');
   assert.equal(inSentence('The chain across the road'), 'the chain across the road');
   assert.equal(inSentence('Lights in the fog'), 'lights in the fog');
+});
+
+// Somebody nobody planned.
+const talk =
+  '### Rumours on the quay (d6)\n\nFive are true.\n\n1. The bell is a copy. (True.)\n2. "The *mill* moved." (False.)\n\n### Next\n\n1. Not a rumour.\n';
+test('somebody made up has a name nobody here has, and a rumour from tonight', () => {
+  const c = away(),
+    m = memoryOf(c),
+    s = { ...c.sessions[0], plan: c.sessions[0].plan + '\n\n' + talk };
+  assert.deepEqual(rumours(s), ['The bell is a copy. (True.)', '"The *mill* moved." (False.)']);
+  assert.deepEqual(rumours(c.sessions[0]), []);
+  // Every first name but one and every surname but one belongs to somebody already.
+  const crowd = {
+      ...c,
+      memory: {
+        ...m,
+        pages: [
+          ...m.pages,
+          ...firsts
+            .slice(1)
+            .map((n) => draftPage({ title: n.toUpperCase() + ' SMITH', kind: 'NPC', body: '' })),
+          {
+            ...draftPage({ title: 'A family', kind: 'Faction', body: '' }),
+            aliases: lasts.slice(1).join(', '),
+          },
+        ],
+      },
+    },
+    made = makePerson(crowd, s, 'the **barkeep**', () => 0.99);
+  assert.equal(made.name, firsts[0] + ' ' + lasts[0]);
+  assert.equal(made.who, 'The barkeep');
+  assert.equal(made.heard, '"The *mill* moved." (False.)');
+  assert.ok(made.look && made.voice && made.manner && made.wants && made.first);
+  // Another try at one part changes that part alone, and never to what it was.
+  for (const part of ['name', 'look', 'voice', 'wants', 'heard'] as const) {
+    const next = again(c, s, { ...made, name: 'Zed Zed' }, part, () => 0.99),
+      differ = (Object.keys(made) as (keyof typeof made)[]).filter(
+        (k) => next[k] !== { ...made, name: 'Zed Zed' }[k],
+      );
+    assert.deepEqual(
+      differ,
+      {
+        name: ['name'],
+        look: ['look'],
+        voice: ['voice', 'manner'],
+        wants: ['wants', 'first'],
+        heard: ['heard'],
+      }[part],
+    );
+  }
+});
+test('they are saved to the wiki, and stand in the scene', () => {
+  const c = away(),
+    [s] = c.sessions,
+    made = makePerson(c, s, 'the barkeep'),
+    page = pageFor(s, made, 'The dock');
+  let next = addPerson(c, page, s.id, 'Scene 1: The dock');
+  assert.ok(validateCampaign(next));
+  assert.deepEqual(personOn(page), made);
+  assert.equal(page.kind + page.status + page.visibility, 'NPCUnresolvedDM only');
+  const [dock, hut] = withGuests(scenePages(s), next, s.id);
+  assert.equal(dock.here[0].name, made.name);
+  assert.equal(dock.here[0].page, page.id);
+  assert.match(dock.here[0].manner, /^The barkeep\. /);
+  assert.equal(hut.here.length, 0);
+  assert.equal(withGuests(scenePages(s), next, 'another')[0].here.length, 0);
+  // What the DM writes on their page stays when a part is made up again, and what they change there is what shows.
+  const wrote = (body: string) => ({
+    ...next,
+    memory: {
+      ...memoryOf(next),
+      pages: memoryOf(next).pages.map((p) => (p.id === page.id ? { ...p, body } : p)),
+    },
+  });
+  next = wrote(
+    page.body.replace(/- \*\*Look:\*\*.*/, '- **Look:** One boot.') + '\n\nOwes Bram money.',
+  );
+  assert.match(guestsOf(next, s.id)[0].page.body, /One boot/);
+  assert.match(withGuests(scenePages(s), next, s.id)[0].here[0].manner, /One boot\./);
+  next = changePerson(next, page.id, {
+    ...personOn(guestsOf(next, s.id)[0].page),
+    name: 'New Name',
+  });
+  const now = guestsOf(next, s.id)[0].page;
+  assert.equal(now.title, 'New Name');
+  assert.match(now.body, /One boot[\s\S]*Made up at the table: [\s\S]*Owes Bram money\./);
+  assert.equal(now.body.match(/\*\*Look:\*\*/g)?.length, 1);
+  // Out of the scene and the wiki, and nothing is left behind.
+  next = dropPerson(next, page.id);
+  assert.equal(memoryOf(next).guests, undefined);
+  assert.equal(memoryOf(next).pages.length, memoryOf(c).pages.length);
+  // In a plan with no scenes they are there whether or not a trip has given it a name.
+  const demoed = campaign(),
+    [whole] = demoed.sessions,
+    put = addPerson(demoed, page, whole.id, '');
+  assert.equal(withGuests(scenePages(whole), put, whole.id)[0].here[0].name, made.name);
+  assert.equal(
+    withGuests([{ ...scenePages(whole)[0], scene: WHOLE }], put, whole.id)[0].here[0].name,
+    made.name,
+  );
+});
+test('Claude can write them, but never as somebody else', () => {
+  const c = away(),
+    [s] = c.sessions,
+    page = pageFor(s, { ...makePerson(c, s), name: 'Ada Vole' }, ''),
+    now = addPerson(c, page, s.id, ''),
+    reply = {
+      name: 'Ada Vole',
+      who: 'The ferry clerk.',
+      look: 'One **glove**.',
+      voice: 'Flat.',
+      manner: '',
+      wants: 'A nap.',
+      first: '"We say no here."',
+      heard: 'The bell is a copy. (True.)',
+    },
+    made = personFromClaude(now, page.id, personOn(page), reply);
+  // Their own name is theirs to keep; anybody else's isn't.
+  assert.equal(made.name, 'Ada Vole');
+  assert.equal(
+    personFromClaude(now, page.id, personOn(page), { ...reply, name: 'Alma Vole' }).name,
+    'Ada Vole',
+  );
+  assert.equal(
+    personFromClaude(now, page.id, personOn(page), { ...reply, name: 'Nan Tuck' }).name,
+    'Nan Tuck',
+  );
+  assert.equal(made.who, 'The ferry clerk');
+  assert.equal(made.look, 'One glove.');
+  assert.equal(made.first, 'We say no here.');
+  assert.equal(made.manner, personOn(page).manner);
+  assert.equal(
+    personFromClaude(now, page.id, { ...personOn(page), who: 'The cook' }, reply).who,
+    'The cook',
+  );
+  assert.match(personPrompt({ ...made, who: '' }), /hasn’t said who/);
+  assert.match(personPrompt(made), /The ferry clerk\./);
+  assert.ok(namesTaken(now).includes('Alma Example'));
+  assert.match(
+    memoryOf(changePerson(now, page.id, made, true)).pages.at(-1)!.body,
+    /Made up at the table with Claude: /,
+  );
+});
+test('the find box knows when somebody is asked after', () => {
+  for (const [typed, who] of [
+    ['barkeep', 'the barkeep'],
+    ["what's the barkeep's name?", 'the barkeep'],
+    ['the guard captain', 'the guard captain'],
+    ['make up a sailor', 'the sailor'],
+    ['the guard at the north gate', 'the guard at the north gate'],
+    ['new npc', ''],
+    ['somebody', ''],
+    ['they bribe the guard', null],
+    ['mother sallow', null],
+    ['the old lighthouse', null],
+    ['', null],
+  ] as const)
+    assert.equal(whoIn(typed), who, typed);
+});
+test('no two lines of a made-up person can break their page', () => {
+  for (const list of [firsts, lasts, looks, voices, manners])
+    assert.equal(new Set(list).size, list.length);
+  for (const line of [...looks, ...voices, ...manners, ...wants.flat()])
+    assert.ok(!/["\n*]/.test(line) && /[.?!]$/.test(line), line);
+  // Nobody has a name that is also somebody's first name.
+  assert.deepEqual(
+    firsts.filter((n) => lasts.includes(n)),
+    [],
+  );
 });
 
 if (skipped) console.log(skipped + ' checks left out (ONLY=' + process.env.ONLY + ').');

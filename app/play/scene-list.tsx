@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react';
 import { useSmallPicture } from '../../components/use-small-picture';
 import type { Campaign, Event, Session } from '../../lib/campaign';
 import { curly } from '../../lib/curly';
+import { guestsOf } from '../../lib/made-up';
 import { markersForSession, memoryOf } from '../../lib/memory';
 import type { ScenePage } from '../../lib/scene-page';
 import type { SceneState, Visit } from '../../lib/scene-now';
@@ -105,7 +106,7 @@ export function SceneList({
 }
 
 // What the night has come to: what was recorded, the moments marked and the scenes the table has been in, latest last.
-type Line = { key: string; at: number; text: string; event?: Event };
+type Line = { key: string; at: number; text: string; event?: Event; person?: string };
 export function soFar(
   campaign: Campaign,
   session: Session,
@@ -121,6 +122,12 @@ export function soFar(
       key: k.id,
       at: Date.parse(k.created) || 0,
       text: k.kind + (k.text ? ': ' + k.text : ''),
+    })),
+    ...guestsOf(campaign, session.id).map(({ guest, page }) => ({
+      key: 'who' + page.id,
+      at: Date.parse(guest.date) || 0,
+      text: 'New: ' + page.title,
+      person: page.id,
     })),
     // Setting off on a trip is written down in words of its own.
     ...(pages.length > 1
@@ -138,10 +145,12 @@ const shortTime = (at: number, today: string) =>
 export function SoFar({
   lines,
   onEdit,
+  onPerson,
   onAll,
 }: {
   lines: readonly Line[];
   onEdit: (event: Event) => void;
+  onPerson: (page: string) => void;
   onAll: () => void;
 }) {
   const today = new Date(lines.at(-1)?.at || 0).toDateString();
@@ -155,6 +164,10 @@ export function SoFar({
               <time dateTime={new Date(l.at).toISOString()}>{shortTime(l.at, today)}</time>
               {l.event ? (
                 <button type="button" title="Change it" onClick={() => onEdit(l.event!)}>
+                  {curly(l.text)}
+                </button>
+              ) : l.person ? (
+                <button type="button" title="See them" onClick={() => onPerson(l.person!)}>
                   {curly(l.text)}
                 </button>
               ) : (

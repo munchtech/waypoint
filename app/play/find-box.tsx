@@ -3,6 +3,7 @@ import {
   Compass,
   FileText,
   Footprints,
+  UserPlus,
   MapPin,
   PenLine,
   Search,
@@ -14,6 +15,7 @@ import {
 import { useDeferredValue, useEffect, useMemo, useState, type RefObject } from 'react';
 import { indexCampaign, type SearchHit } from '../../lib/campaign-search';
 import { tripIn, type Asked } from '../../lib/detour';
+import { whoIn } from '../../lib/made-up';
 import { memoryOf } from '../../lib/memory';
 import type { RuleEntry } from '../../lib/rules';
 import type { ScenePage } from '../../lib/scene-page';
@@ -84,6 +86,7 @@ export default function FindBox({
   onScene,
   onCard,
   onTrip,
+  onPerson,
 }: {
   input: RefObject<HTMLInputElement | null>;
   // The scene the table is in: its cards come first.
@@ -92,6 +95,7 @@ export default function FindBox({
   onScene: (scene: string) => void;
   onCard: (id: string, sessionId?: string) => void;
   onTrip: (asked: Asked) => void;
+  onPerson: (who: string) => void;
 }) {
   const {
       campaign,
@@ -166,12 +170,28 @@ export default function FindBox({
         : [],
       place = trip ? searchWords(trip.place) : [],
       unheard = ![...hits, ...pages.filter((p) => !p.trip)].some((x) => called(x.title, place)),
+      // "What's the barkeep's name?": the plan may have no barkeep, so one can be made up.
+      who = whoIn(asked),
+      people: Row[] =
+        who === null
+          ? []
+          : [
+              {
+                key: 'person',
+                icon: UserPlus,
+                title: 'Make somebody up' + (who ? ': ' + who : ''),
+                label: '',
+                line: 'A name, a look, a voice and something they want',
+                run: () => onPerson(who),
+              },
+            ],
       // Someone or somewhere of that name comes before a scene that only mentions them.
       first = hits[0] && hits[0].kind !== 'Play' && called(hits[0].title) ? 1 : 0;
     return asked.length < 2
       ? []
       : [
           ...(unheard ? trips : []),
+          ...(who === '' ? people : []),
           ...hits.slice(0, first).map(rowOf),
           ...scenes.slice(0, 2).map((p) => ({
             key: p.scene,
@@ -199,6 +219,7 @@ export default function FindBox({
               } as SearchHit),
           })),
           ...(unheard ? [] : trips),
+          ...(who === '' ? [] : people),
           {
             key: 'write',
             icon: PenLine,
@@ -329,7 +350,9 @@ export default function FindBox({
               role="option"
               aria-selected={i === at}
               className={
-                (i ? ['trip', 'write', 'ask', 'respond'] : []).includes(row.key) ? 'do' : undefined
+                (i ? ['trip', 'person', 'write', 'ask', 'respond'] : []).includes(row.key)
+                  ? 'do'
+                  : undefined
               }
               // Keeps the box focused, so the press isn't lost to the list closing.
               onPointerDown={(e) => e.preventDefault()}

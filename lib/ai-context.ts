@@ -25,7 +25,11 @@ const budgets: Record<string, Budget> = {
   recap: { events: 40, recent: 20, cards: 0, sessions: 6, pages: 25 },
   memory: { events: 30, recent: 10, cards: 0, sessions: 4, pages: 40 },
   assist: { events: 40, recent: 10, cards: 0, sessions: 6, pages: 16 },
+  // Asked for in the middle of a game: the scene the table is in says more than the rest of the plan would.
+  trip: { events: 25, recent: 12, cards: 0, sessions: 3, pages: 14 },
+  person: { events: 15, recent: 8, cards: 0, sessions: 2, pages: 12 },
 };
+const atTable = new Set(['trip', 'person']);
 const fallback = budgets.prepare;
 
 // The latest `recent` items, then the best matches for the query among the rest, kept in their original order.
@@ -184,7 +188,9 @@ function fullContext(
     prompt,
     memory.planner.focus,
     session.title,
-    session.plan.slice(0, 4000),
+    atTable.has(mode)
+      ? String((extra.currentScene as { notes?: string } | undefined)?.notes || '').slice(0, 4000)
+      : session.plan.slice(0, 4000),
     more.slice(0, 20000),
   ].join(' ');
   const events = pick(campaign.events, (e) => e.text, query, budget.events, budget.recent);
@@ -199,8 +205,9 @@ function fullContext(
   const cards = pickCards(campaign.cards, query, budget.cards);
   // A new path only needs to know which intentions are already covered; ask may be about any path, so it keeps them.
   const { ruleReferences, branches, ...rest } = session;
-  const currentSession =
-    mode === 'path' || mode === 'assist'
+  const currentSession = atTable.has(mode)
+    ? { title: session.title, summary: session.summary }
+    : mode === 'path' || mode === 'assist'
       ? rest
       : mode === 'improvise'
         ? { ...rest, branches: branches.map((b) => ({ title: b.title, style: b.style })) }

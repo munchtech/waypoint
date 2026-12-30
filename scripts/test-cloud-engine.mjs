@@ -12,6 +12,7 @@ import {
   parseAnswer,
   parseChanges,
   parseMaterial,
+  parseSmall,
   readMessage,
   savedSettings,
   testKey,
@@ -85,6 +86,36 @@ assert.equal(
   params.system[0].text,
 );
 assert.throws(() => buildRequest('claude-opus-5-6', { mode: 'unknown', prompt: '', context: {} }));
+
+// A trip or a person asked for in the middle of a game: a small reply, quickly.
+for (const [mode, key] of [
+  ['trip', 'seen'],
+  ['person', 'voice'],
+]) {
+  const { params: p } = buildRequest('claude-opus-5-6', { ...request, mode, kind: undefined });
+  assert.equal(p.output_config.effort, 'low');
+  assert.equal(p.max_tokens, 16000);
+  assert.ok(p.output_config.format.schema.required.includes(key));
+  assert.equal(p.output_config.format.schema.additionalProperties, false);
+  assert.match(p.system[0].text, new RegExp('^' + key + ': ', 'm'));
+  // Every part it must answer is explained to it.
+  for (const part of p.output_config.format.schema.required)
+    assert.match(p.system[0].text, new RegExp('^' + part + ': ', 'm'), mode + ' ' + part);
+}
+const person = {
+  name: ' Ada Vole ',
+  who: 'The clerk',
+  look: 'One glove.',
+  voice: 'Flat.',
+  manner: 'Taps.',
+  wants: 'A nap.',
+  first: 'No.',
+  heard: 'x'.repeat(4000),
+};
+assert.equal(parseSmall(JSON.stringify(person), 'person').name, 'Ada Vole');
+assert.equal(parseSmall(JSON.stringify(person), 'person').heard.length, 1500);
+for (const bad of ['', 'no', '{}', JSON.stringify({ ...person, voice: 3 })])
+  assert.throws(() => parseSmall(bad, 'person'), /Nothing was changed/);
 
 // Reading a reply: text blocks only, and a refusal or a cut-off reply is an error before any content is used.
 const sample = {

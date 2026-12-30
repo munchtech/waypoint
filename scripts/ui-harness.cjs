@@ -561,6 +561,15 @@ const tourStates = [
   { name: 'play-clock', steps: [['sel', '.night-clock:not(.night-day)']], close: true },
   { name: 'play-trip', steps: [['sel', '.stage-moves button']], close: true },
   { name: 'play-mark', steps: [['sel', '.stage-moves button:last-child']], close: true },
+  // Somebody made up, taken out again so the states after it see the scene's own people.
+  {
+    name: 'play-person',
+    steps: [
+      ['sel', '.cast-head button'],
+      ['wait', 200],
+    ],
+    after: [['sel', '.person-page .stage-do button:last-child']],
+  },
   { name: 'play-pull', steps: [['key', 'B']], close: true },
   {
     name: 'play-card',
@@ -732,7 +741,7 @@ async function runStates(s, list, each) {
     const alive = await s.run("!!document.querySelector('.app')");
     if (each) await each(state, { missing, alive });
     results.push({ name: state.name, missing, alive });
-    if (state.close) for (const step of closeSteps) await doStep(s, step);
+    for (const step of state.after || (state.close ? closeSteps : [])) await doStep(s, step);
   }
   return results;
 }

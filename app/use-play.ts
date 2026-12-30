@@ -40,6 +40,8 @@ export type PlayPage =
   | { kind: 'choice'; scene: string; group: number; item: number }
   | { kind: 'fact'; scene: string; at: number }
   | { kind: 'note'; scene: string; at: number }
+  // Somebody made up at the table, by their wiki page.
+  | { kind: 'person'; id: string }
   | { kind: 'notes' | 'nearby' | 'last-time' | 'end' };
 // `over` is the room (a desk tab, or Quick help) it was opened from: it shows while that room does, so a card opened
 // during a fight closes back to the fight. `from` and `top` are what was pressed and how far the page was scrolled.

@@ -1,5 +1,6 @@
 // What gets made up on the night: a trip the plan has nothing for, from one line of typing to the table setting off and
-// coming back, in a night of The Seventh Bell and in one whose plan names no scenes, with and without Claude.
+// coming back, and somebody the plan doesn't have, in a night of The Seventh Bell and in one whose plan names no scenes,
+// with and without Claude.
 //   node_modules/electron/dist/electron.exe scripts/ui-made-up.cjs [--out <dir>] [--theme light]
 const fs = require('node:fs'),
   path = require('node:path');
@@ -155,6 +156,91 @@ run(async (args) => {
       trips().length === 1 && (await title()) === trip.title,
     );
 
+    // Somebody nobody planned: one press, and they are in the scene and the wiki.
+    await key('Escape');
+    const people = () => camp().memory.guests || [],
+      pageOf = (id) => camp().memory.pages.find((p) => p.id === id),
+      pagesBefore = camp().memory.pages.length;
+    await press('Make somebody up', '.stage-side');
+    const [who] = people(),
+      made = pageOf(who?.id);
+    check('one press makes somebody', !!made && (await title()) === made.title, await title());
+    check(
+      'they are in the wiki, for the DM alone',
+      made?.kind === 'NPC' && made.visibility === 'DM only' && made.status === 'Unresolved',
+      JSON.stringify(made).slice(0, 200),
+    );
+    check(
+      'with something to say, a look, a voice, a want and a rumour',
+      (await has('.person-page .say-box')) &&
+        /Look .* Voice .* Wants .* Has heard /.test(await text('.person-page dl')),
+      await text('.person-page'),
+    );
+    check(
+      'they lead who is here',
+      (await text('.cast-person strong')) === made.title &&
+        /Voice .* Wants /.test(await text('.cast-person')),
+      await text('.stage-side'),
+    );
+    await shot('05-person');
+    await press('Another name', '.person-page');
+    const second = pageOf(who.id).title;
+    check(
+      'a name can be made up again',
+      second !== made.title &&
+        (await title()) === second &&
+        (await text('.cast-person strong')) === second,
+      second,
+    );
+    const look = () => /- \*\*Look:\*\* (.*)/.exec(pageOf(who.id).body)[1],
+      was = look();
+    await press('Another look', '.person-page');
+    check(
+      'so can a part of them, and nothing else',
+      look() !== was && pageOf(who.id).title === second,
+    );
+    await s.run("document.querySelector('.person-page input').focus()");
+    await s.setValue('.person-page input', 'The barkeep');
+    s.win.webContents.sendInputEvent({ type: 'char', keyCode: '\u000d' });
+    await s.settle(80);
+    check(
+      'the DM says who they are',
+      /- \*\*Role:\*\* The barkeep/.test(pageOf(who.id).body) &&
+        /The barkeep\./.test(await text('.cast-person')),
+      pageOf(who.id).body.slice(0, 80),
+    );
+    check('Claude is not offered without a key', !/Claude/.test(await text('.person-page')));
+    check(
+      'what the night came to has them',
+      /New: /.test(await text('.so-far')),
+      await text('.so-far'),
+    );
+    await press('Take them out', '.person-page');
+    check(
+      'they can be taken out of both',
+      !people().length &&
+        camp().memory.pages.length === pagesBefore &&
+        (await title()) === 'The old dock',
+      (await title()) + ' ' + people().length,
+    );
+    await press('Undo', '.stage-bar');
+    check('and put back', people().length === 1 && (await text('.cast-person strong')) === second);
+    await press('More, or change them', '.stage-side');
+    check('their page opens from the scene', (await title()) === second);
+    await key('Escape');
+    await s.run("document.querySelector('.find-box input').focus()");
+    await s.setValue('.find-box input', 'what’s the ferryman’s name?');
+    await waitFor('somebody in the box', async () =>
+      /Make somebody up: the ferryman/.test(await text('.find-hits')),
+    );
+    await key('Escape');
+    await key('Escape');
+    // Back to the trip.
+    await s.run(
+      "[...document.querySelectorAll('.scene-item')].find(b=>/Not in the plan/.test(b.innerText)).click()",
+    );
+    await s.settle(60);
+
     // Reading it in a small window, and out it goes.
     for (const [width, height] of [
       [1920, 1032],
@@ -206,23 +292,27 @@ run(async (args) => {
     made = () => d.state.snapshot.campaigns[0].memory?.detours || [];
   d.state.claude = (body) => {
     asked.push(body);
-    return {
-      summary: '',
-      sceneType: '',
-      tone: '',
-      clue: '',
-      twist: '',
-      twistReason: '',
-      cards: [
-        {
-          kind: 'Surprise trip',
+    return body.mode === 'person'
+      ? {
+          name: 'Nan Tuck',
+          who: 'The ferry clerk',
+          look: 'One glove, and it is not hers.',
+          voice: 'Flat, as if reading a list.',
+          manner: 'Counts you twice.',
+          wants: 'Somebody to mind the desk for an hour.',
+          first: 'You’re early, or it is.',
+          heard: 'The mill has run all week with nobody in it. (True.)',
+        }
+      : {
           title: 'The ferry that sings',
-          body: 'IN THE WAY: A ferry hums on its rope.\nGOING ON: It is lonely.\nWHAT TO DO: Sing back (DC 12 Performance).\nWORTH: a ride home.\nASK: Who taught you to sing?\nBRING IT BACK: The bell answers the ferry.',
-          readAloud: 'The mill turns with no wind.',
-          consequence: '',
-        },
-      ],
-    };
+          seen: 'A ferry hums on its rope.',
+          truth: 'It is lonely.',
+          doing: 'Sing back (DC 12 Performance).',
+          reward: 'A ride home.',
+          arrive: 'The mill turns with no wind.',
+          ask: 'Who taught you to sing?',
+          back: 'The bell answers the ferry.',
+        };
   };
   try {
     await d.reopen();
@@ -250,7 +340,7 @@ run(async (args) => {
     await t.waitFor('Claude’s trip', () => made()[0]?.ai);
     t.check(
       'Claude is asked for one trip',
-      asked.length === 1 && asked[0].kind === 'Surprise trip' && /old mill/.test(asked[0].prompt),
+      asked.length === 1 && asked[0].mode === 'trip' && /old mill/.test(asked[0].prompt),
       JSON.stringify(asked).slice(0, 200),
     );
     t.check(
@@ -277,6 +367,33 @@ run(async (args) => {
         /End the night/.test(await t.text('.stage-go')),
       (await t.text('.scene-items')) + ' · ' + (await t.text('.stage-go')),
     );
+    // The same for somebody nobody planned: it is told the scene and the names already used.
+    await t.press('Make somebody up', '.stage-side');
+    const guest = () => {
+      const m = d.state.snapshot.campaigns[0].memory;
+      return m.pages.find((p) => p.id === m.guests?.[0]?.id);
+    };
+    const before = guest()?.title;
+    await t.press('Have Claude write them', '.person-page');
+    await t.waitFor('Claude’s person', () => guest()?.title === 'Nan Tuck');
+    t.check(
+      'Claude is told the scene and who is in the campaign',
+      asked.length === 2 &&
+        asked[1].mode === 'person' &&
+        !!asked[1].context.currentScene?.notes &&
+        Array.isArray(asked[1].context.namesTaken),
+      JSON.stringify(asked[1]).slice(0, 300),
+    );
+    t.check(
+      'and what it wrote is on their page',
+      (await d.run("document.querySelector('.person-page input').value")) === 'The ferry clerk' &&
+        /nobody in it/.test(await t.text('.person-page')) &&
+        /with Claude/.test(guest().body),
+      await t.text('.person-page'),
+    );
+    await t.shot('08-claude-person');
+    await t.press('Undo', '.stage-bar');
+    t.check('one Undo has the first one back', guest()?.title === before, guest()?.title);
     t.check('no console errors there', !t.errors.length, t.errors.join(' | '));
   } finally {
     if (out && t.fails.length) await t.shot('91-failed').catch(() => {});

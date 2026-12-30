@@ -43,6 +43,22 @@ import {
 } from '../../lib/game-days';
 import { underWay } from '../../lib/left-open';
 import { draftPage, memoryOf, removeTableMarker } from '../../lib/memory';
+import type { PersonReply, TripReply } from '../../lib/generation-contract';
+import {
+  addPerson,
+  again,
+  changePerson,
+  dropPerson,
+  guestsOf,
+  makePerson,
+  namesTaken,
+  pageFor,
+  personFromClaude,
+  personOn,
+  personPrompt,
+  rumours,
+  type Made,
+} from '../../lib/made-up';
 import { playById } from '../../lib/opened-plays';
 import { jotDown, newStamp, takeBack } from '../../lib/record-play';
 import { sceneMapFor } from '../../lib/scene-maps';
@@ -72,6 +88,7 @@ import FindBox from '../play/find-box';
 import { EndPage, OpeningPage } from '../play/night-pages';
 import { CardPage, ChoicePage, FactPage, NotePage } from '../play/page-view';
 import { BackTo } from '../play/parts';
+import { PersonPage } from '../play/person';
 import { NearbyPage, Room, WholePlan } from '../play/rooms';
 import { SceneList, SoFar, soFar } from '../play/scene-list';
 import SceneView from '../play/scene-view';
@@ -306,20 +323,69 @@ export default function PlayScreen() {
     const to = otherTrouble(campaign, session, d, here);
     changeTrip('Something else is in the way now.', to, d);
   }
+  // What Claude is told about a scene when it writes something for it.
+  const sceneFor = (scene: string) => {
+    const page = pages.find((p) => p.scene === scene);
+    return page && { currentScene: { title: page.title, notes: page.text.slice(0, 12000) } };
+  };
   async function claudeTrip(d: Detour) {
-    const p = await desk.generate(
-        'improvise',
-        tripPrompt(campaign, d, here),
-        { requestedKind: 'Surprise trip', twistIntensity: campaign.twist },
-        { kind: 'Surprise trip' },
-      ),
-      card = p?.cards[0];
-    if (card)
+    const reply = await desk.generate<TripReply>('trip', tripPrompt(campaign, d, here), {
+      ...sceneFor(d.from),
+    });
+    if (reply)
       changeTrip(
         'Claude wrote this one. Read it through before you use it.',
-        tripFromClaude(campaign, session, d, here, card),
+        tripFromClaude(campaign, session, d, here, reply),
         d,
       );
+  }
+  // Somebody nobody planned: in the wiki and in the scene on show at once, and open to read.
+  function meet(who = '') {
+    const page = pageFor(session, makePerson(campaign, session, who), shown.title);
+    update((c) => addPerson(c, page, session.id, shown.scene));
+    openPage({ kind: 'person', id: page.id });
+    offerUndo(page.title + ' is in this scene, and in your wiki.', {
+      back: () => {
+        update((c) => dropPerson(c, page.id));
+        place.lookAt(look);
+      },
+    });
+  }
+  function changeThem(id: string, to: Made, said = '') {
+    const was = memory.pages.find((p) => p.id === id);
+    update((c) => changePerson(c, id, to, !!said));
+    if (said && was)
+      offerUndo(said, {
+        back: () =>
+          update((c) => {
+            const m = memoryOf(c);
+            return { ...c, memory: { ...m, pages: m.pages.map((p) => (p.id === id ? was : p)) } };
+          }),
+      });
+  }
+  async function claudePerson(id: string, made: Made) {
+    const at = guestsOf(campaign, session.id).find((g) => g.page.id === id)?.guest.scene,
+      reply = await desk.generate<PersonReply>('person', personPrompt(made), {
+        ...sceneFor(at || shown.scene),
+        namesTaken: namesTaken(campaign).filter((n) => n !== made.name),
+        rumoursTonight: rumours(session),
+      });
+    if (reply)
+      changeThem(
+        id,
+        personFromClaude(campaign, id, made, reply),
+        'Claude wrote them for this scene.',
+      );
+  }
+  function sendAway(id: string) {
+    const page = memory.pages.find((p) => p.id === id),
+      guest = memory.guests?.find((g) => g.id === id);
+    if (!page || !guest) return;
+    close();
+    update((c) => dropPerson(c, id));
+    offerUndo('Taken out: ' + page.title + '.', {
+      back: () => update((c) => addPerson(c, page, guest.sessionId, guest.scene)),
+    });
   }
   function dropTrip(d: Detour) {
     const was = memory.detours,
@@ -512,6 +578,25 @@ export default function PlayScreen() {
               : page?.notes[open.at];
           return note ? <NotePage note={note} plays={plays} /> : <Gone />;
         }
+        case 'person': {
+          const person = memory.pages.find((p) => p.id === open.id);
+          return person ? (
+            <PersonPage
+              page={person}
+              busy={!!desk.busy}
+              onAgain={(part) =>
+                changeThem(person.id, again(campaign, session, personOn(person), part))
+              }
+              onClaude={desk.ai ? () => void claudePerson(person.id, personOn(person)) : undefined}
+              onWho={(who) => changeThem(person.id, { ...personOn(person), who })}
+              onWiki={() => desk.showReference(person.id)}
+              onDrop={() => sendAway(person.id)}
+              onClose={close}
+            />
+          ) : (
+            <Gone />
+          );
+        }
         case 'notes':
           return <WholePlan scene={before ? '' : shown.scene} />;
         case 'nearby':
@@ -639,6 +724,7 @@ export default function PlayScreen() {
           onScene={read}
           onCard={(id, sessionId) => openCard(id, '', sessionId)}
           onTrip={setOff}
+          onPerson={meet}
         />
         <div className="recorder-slot" ref={setRecorderSlot} />
         <NightDay
@@ -696,6 +782,7 @@ export default function PlayScreen() {
         <SoFar
           lines={soFar(campaign, session, pages, visits)}
           onEdit={desk.openOutcome}
+          onPerson={(id) => openPage({ kind: 'person', id })}
           onAll={leaving(() => setTab('Table log'))}
         />
       </div>
@@ -740,9 +827,13 @@ export default function PlayScreen() {
           aria-label="Who is here"
         >
           <Cast
+            // Somebody made up a moment ago is the one shown in full.
+            key={people[0]?.page}
             campaign={campaign}
             title={before ? 'Tonight’s people' : 'Who’s here'}
             people={people}
+            onMake={() => meet()}
+            onChange={(id, from) => openPage({ kind: 'person', id }, from)}
           />
           {!before && shown.facts.length > 0 && (
             <Learn

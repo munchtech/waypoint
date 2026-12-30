@@ -39,6 +39,8 @@ export type Person = {
   lines: string[];
   // What the guide adds after how they talk.
   more: string;
+  // The wiki page of somebody the DM put there (lib/made-up).
+  page?: string;
 };
 export type SceneNote = { title: string; text: string };
 export type ScenePage = {

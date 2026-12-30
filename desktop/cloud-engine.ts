@@ -10,8 +10,12 @@ import {
   type Attachment,
   instructionsFor,
   packet,
+  personPacket,
+  personSchema,
   progressOf,
   schema,
+  tripPacket,
+  tripSchema,
 } from '../lib/generation-contract';
 
 // The SDK loads the first time Waypoint talks to Anthropic, so a launch that never does skips it. Its errors can only
@@ -191,6 +195,27 @@ export function parseChanges(raw: string) {
   };
 }
 
+// A trip or a person: one object of short texts.
+const small = {
+  trip: { packet: tripPacket, schema: tripSchema },
+  person: { packet: personPacket, schema: personSchema },
+};
+const smallOf = (mode: string) => (mode in small ? small[mode as keyof typeof small] : undefined);
+export function parseSmall(raw: string, mode: keyof typeof small) {
+  let value;
+  try {
+    value = JSON.parse(raw.trim());
+  } catch {
+    value = null;
+  }
+  const parsed = small[mode].packet.safeParse(value);
+  if (!parsed.success)
+    throw new Error('Claude did not return something readable. Nothing was changed. Try again.');
+  return Object.fromEntries(
+    Object.entries(parsed.data).map(([k, v]) => [k, v.trim().slice(0, 1500)]),
+  );
+}
+
 // The attachment as Claude reads it: notes as a text document, a PDF as a document, a photo as an image.
 function attachmentBlock(a: Attachment) {
   if (a.mediaType === 'text/plain')
@@ -220,15 +245,18 @@ function formatFor(mode: string) {
     required: [key],
     additionalProperties: false,
   });
-  return mode === 'improvise'
-    ? only('cards')
-    : mode === 'path'
-      ? only('branches')
-      : mode === 'ask'
-        ? answerSchema
-        : mode === 'assist'
-          ? assistSchema
-          : schema;
+  const one = smallOf(mode);
+  return one
+    ? one.schema
+    : mode === 'improvise'
+      ? only('cards')
+      : mode === 'path'
+        ? only('branches')
+        : mode === 'ask'
+          ? answerSchema
+          : mode === 'assist'
+            ? assistSchema
+            : schema;
 }
 
 // The whole request for one generation. The instructions are the stable part, so they carry the cache marker;
@@ -236,7 +264,8 @@ function formatFor(mode: string) {
 export function buildRequest(model: ModelId, request: unknown) {
   const data = input.parse(request);
   const format = formatFor(data.mode);
-  const short = data.mode === 'ask';
+  // The DM is waiting for these, and they are short.
+  const short = data.mode === 'ask' || !!smallOf(data.mode);
   // An attachment goes before the request as its own block; the text block names it but does not repeat it.
   const { attachment, ...rest } = data;
   const task =
@@ -406,7 +435,9 @@ export async function generateCloud(
       ? parseAnswer(text, data.context.wiki)
       : data.mode === 'assist'
         ? parseChanges(text)
-        : parseMaterial(text, data.mode);
+        : data.mode === 'trip' || data.mode === 'person'
+          ? parseSmall(text, data.mode)
+          : parseMaterial(text, data.mode);
   } catch (error) {
     throw new Error(explain(error));
   }
