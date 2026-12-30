@@ -15,6 +15,20 @@ import type { Branch } from '../../lib/campaign';
 import { sessionEncounters } from '../../lib/combat';
 import { curly } from '../../lib/curly';
 import { foundryOf } from '../../lib/foundry-sync';
+import {
+  dueNow,
+  dueSaid,
+  firstDays,
+  isScene,
+  newlyDue,
+  sceneTime,
+  sessionStart,
+  setTime,
+  tickOff,
+  timeName,
+  withDays,
+  type GameTime,
+} from '../../lib/game-days';
 import { underWay } from '../../lib/left-open';
 import { draftPage, memoryOf, removeTableMarker } from '../../lib/memory';
 import { playById } from '../../lib/opened-plays';
@@ -40,6 +54,7 @@ import {
 } from '../../lib/scene-page';
 import BottomBar, { PullPanel } from '../play/bottom-bar';
 import { Cast, Learn, Party } from '../play/cast';
+import { NightDay } from '../play/day-tile';
 import FindBox from '../play/find-box';
 import { EndPage, OpeningPage } from '../play/night-pages';
 import { CardPage, ChoicePage, FactPage, NotePage } from '../play/page-view';
@@ -58,7 +73,7 @@ import { roomOf, rooms, type PlayPage } from '../use-play';
 
 // How many of a scene's own cards its page shows before the rest wait behind "All of tonight's cards".
 const CARDS = 4;
-type Panel = '' | 'menu' | 'players' | 'clock' | 'mark' | 'pull';
+type Panel = '' | 'menu' | 'players' | 'day' | 'clock' | 'mark' | 'pull';
 const when = (date?: string) => (date === undefined ? null : Date.parse(date) || 0);
 
 export default function PlayScreen() {
@@ -106,6 +121,17 @@ export default function PlayScreen() {
     next = whole ? undefined : pages.find((p) => states.get(p.scene) === 'next'),
     // An optional scene can be passed over in one press.
     after = next?.optional && started && live ? nextScene(scenes, next.scene) : '';
+  // The day in the campaign: as saved or, until the DM first sets it, worked out from the scenes so far.
+  const dated = !!memory.days || campaign.sessions.indexOf(session) === 0,
+    days =
+      memory.days ||
+      firstDays(
+        session.id,
+        pages
+          .slice(0, scenes.indexOf(at) + 1)
+          .filter((p) => !p.optional || visits.some((v) => v.scene === p.scene))
+          .map((p) => p.where),
+      );
   const room = roomOf(desk),
     open = place.pageOver(room),
     missed = useMissedCards(campaign, session, at, scenes, true),
@@ -175,20 +201,47 @@ export default function PlayScreen() {
       back: restAgain,
     });
   }
+  // Moves the campaign's day on, or back. What that says, and the way back from it, go with whatever moved it.
+  function dayTo(to: GameTime, page?: (typeof pages)[number]) {
+    const was = memory.days,
+      move = (c: typeof campaign) => {
+        const moved = setTime(withDays(c, memoryOf(c).days || days), to, session.id);
+        // What the new scene itself brings needs no reminder.
+        return dueNow(moved)
+          .filter((d) => page && isScene(d, page))
+          .reduce((next, d) => tickOff(next, d.id, session.id), moved);
+      };
+    update(move);
+    return {
+      said: 'It’s ' + timeName(to) + '.' + curly(dueSaid(newlyDue(move(campaign), days))),
+      back: () => update((c) => withDays(c, was)),
+    };
+  }
   // Moves the table to a scene and, with Foundry following, the players' map: the one thing here the players notice.
+  // A scene that says when it happens moves the day on too.
   function take(scene: string) {
-    const map = follows && sceneMapFor(campaign, session.id, scene);
+    const map = follows && sceneMapFor(campaign, session.id, scene),
+      page = pages.find((p) => p.scene === scene),
+      time = page && dated && sceneTime(page.where, days, sessionStart(days, session.id)),
+      day = time ? dayTo(time, page) : null;
     setPanel('');
     closeRoom();
     place.lookAt('');
     if (!live) startGame(false);
     setNow(scene);
-    offerUndo((map ? 'Players now see ' : 'Now playing: ') + titleOf(scene) + '.', {
-      back: () => {
-        takeBackScene(session.id, at, visits);
-        restAgain();
+    offerUndo(
+      (map ? 'Players now see ' : 'Now playing: ') +
+        titleOf(scene) +
+        '.' +
+        (day ? ' ' + day.said : ''),
+      {
+        back: () => {
+          takeBackScene(session.id, at, visits);
+          day?.back();
+          restAgain();
+        },
       },
-    });
+    );
   }
   const endNight = end ? () => openPage({ kind: 'end' }) : leaving(wrapUp),
     go =
@@ -480,6 +533,18 @@ export default function PlayScreen() {
           onCard={(id, sessionId) => openCard(id, '', sessionId)}
         />
         <div className="recorder-slot" ref={setRecorderSlot} />
+        <NightDay
+          campaign={campaign}
+          session={session}
+          days={days}
+          known={dated}
+          open={panel === 'day'}
+          onToggle={() => toggle('day')}
+          onTime={(to) => {
+            const { said, back } = dayTo(to);
+            offerUndo(said, { back });
+          }}
+        />
         <NightClock
           session={session}
           scene={at}

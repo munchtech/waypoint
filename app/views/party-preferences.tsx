@@ -1,6 +1,5 @@
 import PartyLedger from '../../components/party-ledger';
 import { type CSSProperties } from 'react';
-import { memoryOf } from '../../lib/memory';
 import { GitBranch, ArrowRight, Feather } from 'lucide-react';
 import { styles } from '../../lib/campaign';
 import { useDeskContext } from '../use-desk';
@@ -15,7 +14,7 @@ export function PartyView() {
         session={session}
         pb={memory.playbook}
         startLevel={memory.playbook?.briefs.find((b) => b.sessionId === session.id)?.level}
-        mutate={(fn) => update((c) => ({ ...c, memory: fn(memoryOf(c)) }))}
+        update={update}
       />
       <div className="content-grid">
         <section className="paper">

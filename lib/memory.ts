@@ -2,6 +2,7 @@ import { z } from 'zod';
 import type { Campaign } from './campaign';
 import {
   bargainSchema,
+  daysSchema,
   keptSchema,
   ledgerSchema,
   rewardSchema,
@@ -202,6 +203,8 @@ export const memorySchema = z.object({
   roster: rosterSchema.optional(),
   ledger: ledgerSchema.optional(),
   bargains: bargainSchema.optional(),
+  // The day the party is on, and what falls due when (lib/game-days).
+  days: daysSchema.optional(),
   // Plays and scenes kept at Wrap up for a later session (lib/kept-plays).
   kept: keptSchema.optional(),
   // What each character got, session by session (lib/rewards).

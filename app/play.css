@@ -460,6 +460,136 @@ button.night-clock[aria-expanded='true'] {
   display: flex;
   gap: 8px;
 }
+/* The campaign's day (app/play/day-tile), and what falls due */
+.day-panel {
+  right: 0;
+  width: 460px;
+  max-height: 620px;
+  overflow: auto;
+}
+.day-panel h3 {
+  margin: 16px 0 4px;
+}
+.day-parts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  overflow: hidden;
+}
+.day-parts button {
+  min-height: 42px;
+  font-weight: 600;
+}
+.day-parts button + button {
+  border-left: 1px solid var(--line);
+}
+.day-parts button:hover {
+  background: var(--stage-tint);
+}
+.day-parts button[aria-pressed='true'] {
+  background: var(--green);
+  color: var(--stage-on-teal);
+}
+.day-row,
+.due-form > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.day-step {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+.day-step button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  min-height: 40px;
+  border-radius: 10px;
+}
+.day-step button:hover:not(:disabled) {
+  background: var(--stage-tint);
+}
+.day-step button:disabled {
+  opacity: 0.4;
+}
+.day-step strong {
+  min-width: 62px;
+  text-align: center;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.day-row > .stage-plain,
+.due-form .stage-plain {
+  margin-left: auto;
+}
+.due-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.due-list > li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+}
+.due-list > li:first-child {
+  border-top: 0;
+}
+.due-list > li > :first-child {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+.due-list > li > button:first-child {
+  min-height: 44px;
+  padding: 4px 8px;
+  margin-left: -8px;
+  border-radius: 8px;
+}
+.due-list > li > button:first-child:hover {
+  background: var(--stage-tint);
+}
+.due-list small {
+  display: block;
+}
+.due-list .now {
+  font-weight: 600;
+}
+.stage-top .due-list .now small {
+  color: light-dark(#8a5a12, #f0c98d);
+}
+.due-list.offered {
+  margin-top: 6px;
+  padding: 4px 12px;
+  border-radius: 11px;
+  background: var(--stage-side);
+}
+.due-form {
+  margin-top: 10px;
+}
+.due-list .due-form {
+  margin: 0;
+}
+.due-form input {
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 12px;
+  font-size: 16px;
+}
+.due-form select {
+  min-height: 42px;
+  width: auto;
+  margin: 0;
+  font-size: 15px;
+}
 
 /* Buttons */
 .stage-main,

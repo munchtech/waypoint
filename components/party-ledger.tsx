@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Users, Plus, Trash2, ScrollText, Sparkles } from 'lucide-react';
 import BookText from './book-text';
 import type { Campaign, Session } from '../lib/campaign';
+import { bargainDue, daysOf, dropDue, readWhen, saveDue } from '../lib/game-days';
 import { memoryOf, type Memory } from '../lib/memory';
 import { count } from '../lib/plural';
 import { THREAD_GAP, addBeat, removeBeat, setGoal, threadOf, threadStatus } from '../lib/threads';
@@ -35,13 +36,13 @@ function LevelInput({ value, onChange }: { value: number; onChange: (level: numb
 export default function PartyLedger({
   campaign,
   session,
-  mutate,
+  update,
   pb,
   startLevel,
 }: {
   campaign: Campaign;
   session: Session;
-  mutate: (fn: (m: Memory) => Memory) => void;
+  update: (fn: (c: Campaign) => Campaign) => void;
   pb?: Playbook;
   startLevel?: number;
 }) {
@@ -56,7 +57,8 @@ export default function PartyLedger({
       what: '',
       bell: '',
     }),
-    [deal, setDeal] = useState({ with: '', terms: '' }),
+    // `due` is what the DM typed for the day, or null while it follows the terms ("for three days").
+    [deal, setDeal] = useState({ with: '', terms: '', due: null as string | null }),
     [beatText, setBeatText] = useState<Record<string, string>>({});
   const named = roster.filter((r) => r.name.trim()),
     threads = threadStatus(campaign, roster, session.id);
@@ -64,6 +66,9 @@ export default function PartyLedger({
     [low, mod, high] = partyBudget(levels);
   const bells =
     pb?.flags.filter((f) => f.group === 'Bells').map((f) => f.label.split(',')[0]) || [];
+  const mutate = (fn: (m: Memory) => Memory) => update((c) => ({ ...c, memory: fn(memoryOf(c)) })),
+    now = daysOf(campaign),
+    dealDue = deal.due ?? String(readWhen(deal.terms, now, now.day)?.day || '');
   const setRoster = (fn: (r: NonNullable<Memory['roster']>) => NonNullable<Memory['roster']>) =>
     mutate((mem) => ({ ...mem, roster: fn(mem.roster || []) }));
   return (
@@ -449,25 +454,56 @@ export default function PartyLedger({
                 onChange={(e) => setDeal({ ...deal, terms: e.target.value })}
               />
             </label>
+            <label>
+              Due on day (optional)
+              <input
+                type="number"
+                min={1}
+                max={9999}
+                value={dealDue}
+                title={'It’s day ' + now.day + ' in the campaign'}
+                onChange={(e) => setDeal({ ...deal, due: e.target.value })}
+              />
+            </label>
             <button
               className="button primary"
               disabled={!deal.with.trim() || !deal.terms.trim()}
               onClick={() => {
-                mutate((mem) => ({
-                  ...mem,
-                  bargains: [
-                    {
-                      id: crypto.randomUUID(),
-                      with: deal.with.trim(),
-                      terms: deal.terms.trim(),
-                      status: 'Open',
-                      sessionId: session.id,
-                      date: new Date().toISOString(),
-                    },
-                    ...(mem.bargains || []),
-                  ],
-                }));
-                setDeal({ with: '', terms: '' });
+                const id = crypto.randomUUID(),
+                  day = Math.trunc(Number(dealDue));
+                update((c) => {
+                  const mem = memoryOf(c),
+                    made: Campaign = {
+                      ...c,
+                      memory: {
+                        ...mem,
+                        bargains: [
+                          {
+                            id,
+                            with: deal.with.trim(),
+                            terms: deal.terms.trim(),
+                            status: 'Open',
+                            sessionId: session.id,
+                            date: new Date().toISOString(),
+                          },
+                          ...(mem.bargains || []),
+                        ],
+                      },
+                    };
+                  return day > 0
+                    ? saveDue(
+                        made,
+                        {
+                          text: deal.with.trim() + ': ' + deal.terms.trim(),
+                          day,
+                          part: readWhen(deal.terms, now, now.day)?.part,
+                          bargain: id,
+                        },
+                        session.id,
+                      )
+                    : made;
+                });
+                setDeal({ with: '', terms: '', due: null });
               }}
             >
               <Plus size={14} />
@@ -497,16 +533,29 @@ export default function PartyLedger({
                   <div>
                     <strong>{b.with}</strong>
                     <p>{b.terms}</p>
-                    <small>{sessionLabel(campaign, b.sessionId)}</small>
+                    <small>
+                      {sessionLabel(campaign, b.sessionId)}
+                      {b.status === 'Open' &&
+                        bargainDue(campaign, b.id) &&
+                        ' · due on day ' + bargainDue(campaign, b.id)!.day}
+                    </small>
                   </div>
                   <button
                     className="icon-button"
                     aria-label="Remove bargain"
                     onClick={() =>
-                      mutate((mem) => ({
-                        ...mem,
-                        bargains: (mem.bargains || []).filter((x) => x.id !== b.id),
-                      }))
+                      update((c) => {
+                        const mem = memoryOf(c),
+                          due = bargainDue(c, b.id),
+                          without: Campaign = {
+                            ...c,
+                            memory: {
+                              ...mem,
+                              bargains: (mem.bargains || []).filter((x) => x.id !== b.id),
+                            },
+                          };
+                        return due ? dropDue(without, due.id) : without;
+                      })
                     }
                   >
                     <Trash2 size={14} />

@@ -1,6 +1,7 @@
 import { CornerDownRight } from 'lucide-react';
 import BookText from '../../components/book-text';
 import type { PlayLinks } from '../../components/book-text-render';
+import DayLine from '../../components/day-line';
 import { lastTimeOf } from '../../components/last-time';
 import SceneText from '../../components/scene-text';
 import type { Campaign, Session } from '../../lib/campaign';
@@ -48,6 +49,7 @@ export function OpeningPage({
   return (
     <article className="card-page night-page">
       <h2 tabIndex={-1}>Last time</h2>
+      <DayLine campaign={campaign} />
       {box && <SayBox text={box.text} />}
       {happened.some(([, list]) => list.length) && (
         <section>

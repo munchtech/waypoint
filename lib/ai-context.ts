@@ -4,6 +4,7 @@
 import type { Campaign, Session } from './campaign';
 import { relevanceTo } from './campaign-search';
 import { ASSIST_BODY_LIMIT } from './assistant';
+import { stillDue, timeName, whenDue } from './game-days';
 import { memoryContext, memoryOf } from './memory';
 import { partySignals } from './party-signals';
 import { stateSummary } from './playbook';
@@ -224,6 +225,13 @@ function fullContext(
       : memoryContext(campaign, false, query, budget.pages)),
     rulesReferences: ruleReferences || [],
     worldState: memory.playbook ? stateSummary(memory.playbook) : undefined,
+    // The day in the story and what is due, once the DM keeps count (lib/game-days).
+    inGameTime: memory.days && {
+      now: timeName(memory.days),
+      due: stillDue(campaign)
+        .slice(0, 12)
+        .map((d) => ({ what: d.text, when: whenDue(d, memory.days!) })),
+    },
     savedDraftMaterial: cards,
     priorSessions: sessions.map((s) => ({
       title: s.title,

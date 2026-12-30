@@ -272,6 +272,28 @@ export const rewardSchema = z
     }),
   )
   .max(2000);
+// The campaign's own calendar (lib/game-days): the day it is and the part of it, the day the session being played began
+// on, and what falls due when. `bargain` ties an entry to the Bargain log; `done` is the session it was ticked off in.
+export const dayParts = ['morning', 'afternoon', 'evening', 'night'] as const;
+const gameDay = z.number().int().min(1).max(9999);
+export const daysSchema = z.object({
+  day: gameDay,
+  part: z.enum(dayParts),
+  from: z.object({ sessionId: text(120), day: gameDay }).optional(),
+  due: z
+    .array(
+      z.object({
+        id: text(80),
+        text: text(300),
+        day: gameDay,
+        part: z.enum(dayParts).optional(),
+        bargain: text(80).optional(),
+        sessionId: text(120),
+        done: text(120).optional(),
+      }),
+    )
+    .max(200),
+});
 export type Cond = z.infer<typeof condSchema>;
 export type Effect = z.infer<typeof effectSchema>;
 export type StandingStep = z.infer<typeof standingStepSchema>;

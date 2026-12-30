@@ -6742,6 +6742,36 @@ input:focus {
     break-inside: avoid-page;
   }
 }
+/* The campaign's day and what is due (components/day-line) */
+.day-line {
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.day-line p {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+}
+.day-line svg {
+  flex: none;
+  color: var(--green);
+}
+.day-line ul {
+  margin: 4px 0 0;
+  padding: 0 0 0 23px;
+  list-style: none;
+}
+.day-line b::first-letter {
+  text-transform: uppercase;
+}
+.day-line b::after {
+  content: ':';
+}
+.day-line .now b {
+  color: light-dark(#8a5a12, #f0c98d);
+}
 /* 1.35: callbacks from recorded choices, play previews, encounter retuning */
 .coming-back {
   margin-top: 16px;
