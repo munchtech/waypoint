@@ -4,6 +4,7 @@ import SceneMapSelect from '../components/scene-map-select';
 import { readTokenFiles } from '../components/token-art';
 import { dayWords } from '../lib/backup';
 import type { Campaign, Session } from '../lib/campaign';
+import { isAbout } from '../lib/conflicts';
 import { memoryOf } from '../lib/memory';
 import { count } from '../lib/plural';
 import {
@@ -79,7 +80,7 @@ export default function ReadyPanel() {
     choices = open === 'stats' ? statChoices(campaign) : null,
     hasMaps = !!memoryOf(campaign).maps?.length,
     bare = withoutMap(ready.maps).length,
-    here = clashes.standing.filter((x) => x.places.some((p) => p.sessionId === session.id)).length,
+    here = clashes.standing.filter((x) => isAbout(x, session.id)).length,
     { status } = backup;
   // What was pressed goes away once it is done: the next one takes the keyboard's place, or the heading it was under.
   useEffect(() => {

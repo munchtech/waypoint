@@ -175,7 +175,34 @@ run(async (args) => {
     );
     await shot('05-ready');
 
-    // Something that may clash in this session shows here, and opens.
+    // A scene of this session that was renamed, and left its map behind, shows here and is put right from here.
+    memory().foundry.sceneMaps[first.id + ':Scene 3: The port by night'] = 'm1';
+    await s.reopen();
+    await waitFor('the app', () => has('.session-guide'));
+    await doStep(s, ['nav', 'Foresight']);
+    await waitFor(
+      'the clash',
+      async () => (await part('May clash')) === 'May clash 1 in this session',
+    );
+    await press('May clash', '.ready');
+    await waitFor('what it is', async () =>
+      /no longer has the scene “The port by night”, which had the map The port/.test(
+        await text('.modal'),
+      ),
+    );
+    await shot('06-clash');
+    await press('Move', '.modal');
+    await waitFor('the map in its scene', () =>
+      Object.keys(memory().foundry.sceneMaps).includes(first.id + ':Scene 3: The port'),
+    );
+    await key('Escape');
+    check(
+      'a scene that left its map behind is put right from here',
+      (await part('May clash')) === 'May clash Nothing' ||
+        (await text('.ready h2')) === 'Ready to play',
+      await text('.ready'),
+    );
+
     await doStep(s, ['nav', 'Session desk']);
     check('it is only on Prep', !(await has('.ready')));
     check('no errors in the window', !errors.length, errors.join(' / '));

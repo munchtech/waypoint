@@ -63,6 +63,10 @@ export type Conflict = {
   passing?: true;
 };
 
+// Whether it is about this session: scenes of it, one it no longer has, or its plan itself.
+export const isAbout = (x: Conflict, sessionId: string) =>
+  [x.plan, x.lost?.sessionId, ...x.places.map((p) => p.sessionId)].includes(sessionId);
+
 const state: Partial<Record<FateKind, string>> = {
   dead: 'dead',
   arrested: 'arrested',

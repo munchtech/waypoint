@@ -10,6 +10,7 @@ import {
   aheadPrompt,
   aroundPrompt,
   findConflicts,
+  isAbout,
   itsFine,
   likeliestScene,
   likeNames,
@@ -413,6 +414,11 @@ test('a scene that is gone, and what was in it', () => {
     x.title,
     /^Session 1 no longer has the scene “.+”, which had the map The dock and Nessa Tidewell$/,
   );
+  // It is that session's own business, and no other's.
+  assert.deepEqual(
+    [s1, s3].map((s) => isAbout(x, s.id)),
+    [true, false],
+  );
   const at = c.sessions.find((s) => s.id === s1.id)!;
   assert.equal(likeliestScene(at, scene), renamed);
   const moved = moveScene(c, x.lost!, renamed);
@@ -426,7 +432,9 @@ test('a scene that is gone, and what was in it', () => {
       s.id === s1.id ? { ...s, plan: s.plan.replaceAll('### ' + second, '### ' + scene) } : s,
     ),
   };
-  assert.match(findConflicts(twins)[0].title, /^Session 1 has two scenes called “/);
+  const [twin] = findConflicts(twins);
+  assert.match(twin.title, /^Session 1 has two scenes called “/);
+  assert(isAbout(twin, s1.id) && !isAbout(twin, s3.id));
 });
 test('“It’s fine” holds until something new is added to it', () => {
   const c = say(bell, 'They kill Quill'),
