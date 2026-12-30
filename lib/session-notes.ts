@@ -59,6 +59,18 @@ export const rowScene = (what: string) => {
   const m = /\bScenes? (\d+)/.exec(what);
   return m ? +m[1] : null;
 };
+// The minutes the night still needs once the table is in a scene: the plan's own time from there on, however early or
+// late it was reached. A scene the timeline doesn't name leaves the plan's time as it is.
+export function minutesLeft(rows: Row[], min: number, scene: string) {
+  if (!rows.length) return 0;
+  const total = rows[rows.length - 1].to,
+    n = /^(?:scene|part|act)\s+(\d+)/i.exec(scene)?.[1],
+    row = rows.find((r) => {
+      const named = /\bScenes? (\d+(?:\W+(?:(?:and|or)\W+)?\d+)*)/.exec(r.what)?.[1];
+      return !!n && !!named?.match(/\d+/g)?.includes(n);
+    });
+  return row ? total - Math.min(Math.max(min, row.from), row.to) : Math.max(0, total - min);
+}
 // The plan's "**Where to break:**" line.
 export function breakNote(plan: string) {
   const m = /\*\*Where to break:\*\*\s*(.+)$/m.exec(plan);
@@ -87,6 +99,18 @@ export function planParts(plan: string): { guide: string; book: string } {
   if (at <= 0) return { guide: plan, book: '' };
   const book = plan.slice(0, at).trim();
   return { guide: plan.slice(at), book };
+}
+// A section of the guide that isn't one of its scenes ("Opening recap (Session 4)"), without its heading.
+export function guidePart(plan: string, title: RegExp) {
+  const lines = planParts(plan).guide.split('\n'),
+    at = lines.findIndex((l) => l.startsWith('### ') && title.test(l.slice(4)));
+  if (at < 0) return '';
+  let end = at + 1;
+  while (end < lines.length && !/^#{2,3} /.test(lines[end])) end++;
+  return lines
+    .slice(at + 1, end)
+    .join('\n')
+    .trim();
 }
 // The 2024 action names are ordinary words too ("help her up"), so they count only when written capitalised, as the rules write them.
 const actionNames = new Set([

@@ -18,6 +18,8 @@ type Props = {
   sessionId: string;
   update: (fn: (c: Campaign) => Campaign) => void;
   onMakePage?: (seed: WikiSeed) => void;
+  // Told what was just marked, where this may be out of sight.
+  onMark?: (marker: TableMarker) => void;
   compact?: boolean;
 };
 const clock = (iso: string) =>
@@ -54,6 +56,7 @@ export default function TableMarkers({
   sessionId,
   update,
   onMakePage,
+  onMark,
   compact = false,
 }: Props) {
   const [note, setNote] = useState(''),
@@ -71,17 +74,16 @@ export default function TableMarkers({
     />
   );
   function add(kind: MarkerKind) {
-    const text = note.trim();
-    update((c) => ({
-      ...c,
-      memory: addTableMarker(memoryOf(c), {
+    const text = note.trim(),
+      marker: TableMarker = {
         id: crypto.randomUUID(),
         sessionId,
         kind,
         text,
         created: new Date().toISOString(),
-      }),
-    }));
+      };
+    update((c) => ({ ...c, memory: addTableMarker(memoryOf(c), marker) }));
+    onMark?.(marker);
     setNote('');
     if (kind === 'Heavy moment') setCaring(true);
     setAnnouncement((a) => ({

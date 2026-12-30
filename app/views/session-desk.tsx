@@ -27,6 +27,7 @@ import {
   CheckCircle2,
   Telescope,
   Play,
+  BookOpen,
 } from 'lucide-react';
 import { Branch } from '../../lib/campaign';
 import { count } from '../../lib/plural';
@@ -60,6 +61,8 @@ export function SessionDeskView() {
     setDraft,
     historyReturn,
     setHistoryReturn,
+    runScreen,
+    setRunScreen,
     prepare,
     addPath,
     record,
@@ -245,6 +248,18 @@ export function SessionDeskView() {
                   <Feather size={14} />
                   Edit session plan
                 </button>
+                {runScreen === 'classic' && (
+                  <button
+                    className="text-button"
+                    onClick={() => {
+                      setRunScreen('play');
+                      if (live) setTab('Notes');
+                    }}
+                  >
+                    <BookOpen size={14} />
+                    Use the new Play screen
+                  </button>
+                )}
               </div>
             </div>
             <svg className="folio-compass" viewBox="0 0 260 260" aria-hidden="true">

@@ -31,11 +31,12 @@ async function shrink(image: string, width: number, height: number) {
   );
   return canvas.toDataURL('image/webp', 0.85);
 }
-// '' until it is ready, or when there is no picture.
+// '' until it is ready, or when there is no picture. `first` doesn't wait behind the others.
 export function useSmallPicture(
   picture: { id: string; image: string } | undefined,
   width: number,
   height: number,
+  first = false,
 ) {
   const [, made] = useReducer((n: number) => n + 1, 0),
     image = picture?.image || '',
@@ -44,7 +45,7 @@ export function useSmallPicture(
     if (!key || ready.has(key)) return;
     let on = true;
     // One at a time, so opening a night doesn't open every map at once.
-    last = last
+    const mine = (first ? Promise.resolve() : last)
       .then(async () => {
         if (!ready.has(key)) ready.set(key, await shrink(image, width, height));
       })
@@ -52,9 +53,10 @@ export function useSmallPicture(
       .then(() => {
         if (on) made();
       });
+    if (!first) last = mine;
     return () => {
       on = false;
     };
-  }, [key, image, width, height]);
+  }, [key, image, width, height, first]);
   return ready.get(key) || '';
 }

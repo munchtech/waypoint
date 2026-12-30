@@ -1,0 +1,583 @@
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
+import { MapPin, X } from 'lucide-react';
+import BookText from '../../components/book-text';
+import type { PlayLinks } from '../../components/book-text-render';
+import { useFoundryWorld } from '../../components/foundry-live';
+import LeftBehind, { useMissedCards } from '../../components/left-behind';
+import LeftOpen from '../../components/left-open';
+import { OpenCard } from '../../components/scene-text';
+import TableMarkers from '../../components/table-markers';
+import { usePrintCard } from '../../components/use-print-card';
+import { useSmallPicture } from '../../components/use-small-picture';
+import { useSpotlight } from '../../components/use-spotlight';
+import type { Branch } from '../../lib/campaign';
+import { sessionEncounters } from '../../lib/combat';
+import { curly } from '../../lib/curly';
+import { foundryOf } from '../../lib/foundry-sync';
+import { draftPage, memoryOf, removeTableMarker } from '../../lib/memory';
+import { playById } from '../../lib/opened-plays';
+import { sceneMapFor } from '../../lib/scene-maps';
+import {
+  firstScene,
+  nextScene,
+  sceneStates,
+  sceneVisits,
+  takeBackScene,
+  useNowScene,
+  type SceneState,
+} from '../../lib/scene-now';
+import {
+  doings,
+  learntText,
+  otherCards,
+  tablePeople,
+  wordsOnly,
+  type Choice,
+  type Fact,
+} from '../../lib/scene-page';
+import BottomBar, { PullPanel } from '../play/bottom-bar';
+import { Cast, Learn, Party } from '../play/cast';
+import FindBox from '../play/find-box';
+import { EndPage, OpeningPage } from '../play/night-pages';
+import { CardPage, ChoicePage, FactPage, NotePage } from '../play/page-view';
+import { BackTo } from '../play/parts';
+import { NearbyPage, Room, WholePlan } from '../play/rooms';
+import { SceneList, SoFar, soFar } from '../play/scene-list';
+import SceneView from '../play/scene-view';
+import { NightClock, NightMenu, PlayersSee } from '../play/top-bar';
+import { useNight } from '../play/use-night';
+import { useDeskContext } from '../use-desk';
+import { roomOf, rooms, type PlayPage } from '../use-play';
+
+// The game, on one screen: the night's scenes on the left, the scene the table is in on one page, who is in it on the
+// right, and one button that moves on. Pressing anything else only opens it, for the DM alone, and closing it comes back
+// to the same place. The scenes are cut from the session's own guide (lib/scene-page).
+
+// How many of a scene's own cards its page shows before the rest wait behind "All of tonight's cards".
+const CARDS = 4;
+type Panel = '' | 'menu' | 'players' | 'clock' | 'mark' | 'pull';
+const when = (date?: string) => (date === undefined ? null : Date.parse(date) || 0);
+
+export default function PlayScreen() {
+  const desk = useDeskContext(),
+    {
+      campaign,
+      session,
+      memory,
+      play: place,
+      update,
+      setTab,
+      setModal,
+      offerUndo,
+      jot,
+      wrapUp,
+    } = desk,
+    pb = memory.playbook,
+    party = memory.roster || [];
+  const [now, setNow] = useNowScene(session.id),
+    [counts, light] = useSpotlight(session.id),
+    [printing, print] = usePrintCard(),
+    [panel, setPanel] = useState<Panel>(''),
+    // Which of a scene's boxes is showing, kept while other things open and close.
+    [says, setSays] = useState<Record<string, number>>({}),
+    { online } = useFoundryWorld(campaign);
+  const { pages, cards, opening, end } = useNight(campaign, session),
+    scenes = pages.map((p) => p.scene);
+  const titleOf = (scene: string) => pages.find((p) => p.scene === scene)?.title || scene,
+    // A plan that names no scenes is one page, and the table is always in it.
+    whole = pages.length === 1 && !pages[0].scene,
+    at = scenes.includes(now) ? now : '',
+    started = whole || !!at,
+    look = scenes.includes(place.look) && place.look !== at ? place.look : '',
+    shown = pages.find((p) => p.scene === (look || at || firstScene(scenes))) || pages[0],
+    // Until the first scene starts, the night opens on last time.
+    before = !started && !look && !!opening,
+    visits = sceneVisits(session.id),
+    states: Map<string, SceneState> = whole
+      ? new Map([['', 'now']])
+      : sceneStates(scenes, at, visits),
+    next = whole ? undefined : pages.find((p) => states.get(p.scene) === 'next'),
+    // An optional scene can be passed over in one press.
+    after = next?.optional && started ? nextScene(scenes, next.scene) : '';
+  const room = roomOf(desk),
+    open = place.pageOver(room),
+    missed = useMissedCards(campaign, session, at, scenes, true),
+    foundry = foundryOf(campaign),
+    follows = online && !!foundry.follow && foundry.parts.includes('maps'),
+    picture = useSmallPicture(sceneMapFor(campaign, session.id, shown.scene), 1200, 360, true);
+
+  const screen = useRef<HTMLDivElement>(null),
+    middle = useRef<HTMLElement>(null),
+    find = useRef<HTMLInputElement>(null),
+    // What the page being closed was opened from, for the way back to it.
+    back = useRef<{ from: string; top: number } | null>(null),
+    pressed = useRef(0);
+  const showing = open ? room + JSON.stringify(open) : room || (before ? 'before' : shown.scene);
+  // A new page is read from its top. Closing one comes back to what was pressed to open it.
+  useLayoutEffect(() => {
+    const el = middle.current,
+      to = back.current;
+    back.current = null;
+    if (!el) return;
+    el.scrollTop = to?.top || 0;
+    const from =
+      to?.from && screen.current?.querySelector<HTMLElement>(`[data-key="${CSS.escape(to.from)}"]`);
+    (from || el.querySelector<HTMLElement>('h2'))?.focus({ preventScroll: true });
+  }, [showing]);
+  useEffect(() => {
+    if (!panel) return;
+    const away = (e: PointerEvent) => {
+      if (!(e.target instanceof Element && e.target.closest('[data-panel], .modal'))) setPanel('');
+    };
+    document.addEventListener('pointerdown', away);
+    return () => document.removeEventListener('pointerdown', away);
+  }, [panel]);
+
+  const toggle = (p: Panel) => setPanel(panel === p ? '' : p);
+  // Closes the panel something was picked from, then does it.
+  const leaving = (run: () => void) => () => {
+    setPanel('');
+    run();
+  };
+  function openPage(page: PlayPage, from = '') {
+    setPanel('');
+    place.openPage(page, room, from, middle.current?.scrollTop);
+  }
+  const openCard = (id: string, from = '', sessionId?: string) =>
+    openPage({ kind: 'card', id: playById(cards, id)?.id || id, sessionId }, from);
+  function closeRoom() {
+    if (desk.helpOpen) desk.setHelpOpen(false);
+    else if (room) setTab('Notes');
+  }
+  function close() {
+    if (open) back.current = place.closePage(room) || null;
+    else closeRoom();
+  }
+  function read(scene: string) {
+    setPanel('');
+    closeRoom();
+    place.lookAt(scene === at ? '' : scene);
+  }
+  // Moves the table to a scene and, with Foundry following, the players' map: the one thing here the players notice.
+  function take(scene: string) {
+    const map = follows && sceneMapFor(campaign, session.id, scene);
+    setPanel('');
+    closeRoom();
+    place.lookAt('');
+    setNow(scene);
+    offerUndo((map ? 'Players now see ' : 'Now playing: ') + titleOf(scene) + '.', {
+      back: () => takeBackScene(session.id, at, visits),
+    });
+  }
+  const endNight = end ? () => openPage({ kind: 'end' }) : leaving(wrapUp),
+    go =
+      open?.kind === 'end'
+        ? { small: 'When everyone has gone', big: 'Wrap up the session', run: wrapUp }
+        : look
+          ? {
+              small: started ? 'Take everyone to' : 'Start with',
+              big: shown.title,
+              run: () => take(look),
+            }
+          : next
+            ? {
+                small: !started
+                  ? 'Start with'
+                  : next.optional
+                    ? 'Next scene, if you want it'
+                    : 'Next scene',
+                big: next.title,
+                run: () => take(next.scene),
+              }
+            : {
+                small: whole ? 'When you’re done' : 'That was the last scene',
+                big: 'End the night',
+                run: endNight,
+              };
+  function moveOn(press: { timeStamp: number }) {
+    // A second press right after the first is a slip of the hand.
+    if (press.timeStamp - pressed.current < 700) return;
+    pressed.current = press.timeStamp;
+    go.run();
+  }
+
+  const key = useEffectEvent((e: KeyboardEvent) => {
+    if (e.defaultPrevented || document.querySelector('.modal, dialog[open]')) return;
+    if (e.key === 'Escape') {
+      if (panel) setPanel('');
+      else if (open || room) close();
+      else if (look) place.lookAt('');
+      else return;
+      e.preventDefault();
+      return;
+    }
+    const t = e.target instanceof HTMLElement ? e.target : null,
+      typing =
+        !!t?.isContentEditable ||
+        !!t?.matches('textarea, select, input:not([type=checkbox], [type=radio])');
+    if (typing || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    if (e.key === '/') find.current?.focus();
+    else if (e.key.toLowerCase() === 'n') moveOn(e);
+    else if (e.key.toLowerCase() === 'b' && !look) toggle('pull');
+    else return;
+    e.preventDefault();
+  });
+  useEffect(() => {
+    const press = (e: KeyboardEvent) => key(e);
+    window.addEventListener('keydown', press);
+    return () => window.removeEventListener('keydown', press);
+  }, []);
+
+  // What the night's record says already happened. Two choices can share a card: each is known by its own line then.
+  const tonight = campaign.events.filter((e) => e.sessionId === session.id),
+    lines = new Set(
+      shown.groups.flatMap((g) => g.items.map((c) => doings(shown, c, cards).did.text)),
+    );
+  function choiceDone(choice: Choice, page = shown) {
+    const { did } = doings(page, choice, cards);
+    return when(
+      (
+        tonight.findLast((e) => e.text === did.text) ||
+        tonight.findLast((e) => did.play && e.branchId === did.play.id && !lines.has(e.text))
+      )?.date,
+    );
+  }
+  const cardDone = (id: string) => when(campaign.events.findLast((e) => e.branchId === id)?.date),
+    known = (fact: Fact) => campaign.events.some((e) => e.text === learntText(fact));
+  function learn(fact: Fact) {
+    const text = learntText(fact),
+      told = campaign.events.filter((e) => e.text === text);
+    if (!told.length) return jot(text);
+    update((c) => ({ ...c, events: c.events.filter((e) => e.text !== text) }));
+    offerUndo('Taken off the record: ' + fact.label.replace(/[.!?]$/, '') + '.', {
+      back: () => update((c) => ({ ...c, events: [...c.events, ...told] })),
+    });
+  }
+
+  // A card the notes link to opens over them, like any other card.
+  const plays: PlayLinks = {
+      open: null,
+      toggle: (link) => openCard(link.split('#')[0]),
+      render: () => null,
+    },
+    others = [
+      ...shown.ready.flatMap((id) => cards.find((c) => c.id === id) || []),
+      ...otherCards(shown, session.branches),
+    ],
+    people = before ? tablePeople(session.plan) : shown.here,
+    sceneName = before ? 'Last time' : shown.title;
+
+  function middlePage() {
+    if (open) {
+      const page = 'scene' in open ? pages.find((p) => p.scene === open.scene) : undefined;
+      switch (open.kind) {
+        case 'card': {
+          const card =
+            cards.find((c) => c.id === open.id) ||
+            campaign.sessions.flatMap((s) => s.branches).find((c) => c.id === open.id);
+          return card ? (
+            <CardPage
+              play={card}
+              sessionId={open.sessionId}
+              done={cardDone(card.id)}
+              onClose={close}
+            />
+          ) : (
+            <Gone />
+          );
+        }
+        case 'choice': {
+          const choice = page?.groups[open.group]?.items[open.item];
+          return page && choice ? (
+            <ChoicePage
+              page={page}
+              choice={choice}
+              cards={cards}
+              done={choiceDone(choice, page)}
+              onCard={openCard}
+              onClose={close}
+            />
+          ) : (
+            <Gone />
+          );
+        }
+        case 'fact': {
+          const fact = page?.facts[open.at];
+          return fact ? (
+            <FactPage
+              fact={fact}
+              play={cards.find((c) => c.id === fact.play)}
+              known={known(fact)}
+              onLearn={() => learn(fact)}
+              onCard={openCard}
+              onClose={close}
+            />
+          ) : (
+            <Gone />
+          );
+        }
+        case 'note': {
+          const note =
+            page && open.at < 0
+              ? { title: 'Where and why', text: page.where }
+              : page?.notes[open.at];
+          return note ? <NotePage note={note} plays={plays} /> : <Gone />;
+        }
+        case 'notes':
+          return <WholePlan scene={before ? '' : shown.scene} />;
+        case 'nearby':
+          return <NearbyPage plays={plays} />;
+        case 'end':
+          return <EndPage text={end} plays={plays} />;
+      }
+    }
+    if (room) return <Room room={room} scene={shown.scene} onClose={close} />;
+    if (opening && (before || open))
+      return <OpeningPage campaign={campaign} opening={opening} plays={plays} onCard={openCard} />;
+    return (
+      <SceneView
+        page={shown}
+        picture={picture}
+        cards={others.slice(0, CARDS)}
+        more={others.length > CARDS}
+        isDone={(c) => choiceDone(c) !== null}
+        isRecorded={(p) => cardDone(p.id) !== null}
+        say={says[shown.scene] || 0}
+        onSay={(i) => setSays({ ...says, [shown.scene]: i })}
+        onOpen={openPage}
+        onCard={openCard}
+        onAllCards={leaving(() => setTab('Paths'))}
+        plays={plays}
+      />
+    );
+  }
+
+  const menu = [
+    {
+      title: 'Tonight',
+      items: [
+        { label: 'All tonight’s cards', run: leaving(() => setTab('Paths')) },
+        ...(sessionEncounters(pb, session.id).length
+          ? [{ label: 'Tonight’s fights', run: leaving(() => setTab('Combat')) }]
+          : []),
+        { label: 'Everything recorded', run: leaving(() => setTab('Table log')) },
+        { label: 'Record what happened', run: leaving(() => desk.record()) },
+        ...(opening ? [{ label: 'Last time', run: () => openPage({ kind: 'last-time' }) }] : []),
+        { label: 'Table card, pins and rules', run: () => openPage({ kind: 'nearby' }) },
+        { label: 'Quick help', run: leaving(() => desk.setHelpOpen(true)) },
+        { label: 'Dice', run: leaving(() => setModal('dice')) },
+        {
+          label: 'Edit session plan',
+          run: leaving(() => {
+            desk.setPlanTitle(session.title);
+            desk.setDraft(session.plan);
+            setModal('plan');
+          }),
+        },
+        ...(desk.deskCard ? [{ label: 'Print table card', run: leaving(print) }] : []),
+      ],
+    },
+    {
+      title: 'The rest of Waypoint',
+      items: desk.areas.map((a) =>
+        a.label === 'Session'
+          ? { label: 'Prep', run: leaving(() => desk.setView('Foresight')) }
+          : { label: a.label, run: leaving(() => desk.setView(a.views[0].view)) },
+      ),
+    },
+    {
+      title: 'The game',
+      items: [
+        {
+          label: 'End the night',
+          detail: end ? 'The closing question, then the wrap-up' : 'Opens the wrap-up',
+          run: endNight,
+        },
+        {
+          label: 'Leave the game for now',
+          detail: 'The clock stops until you come back',
+          run: leaving(desk.leaveGame),
+        },
+        {
+          label: 'Use the old Run screen',
+          detail: 'It has a button to come back here',
+          run: leaving(() => desk.setRunScreen('classic')),
+        },
+      ],
+    },
+  ];
+  return (
+    <div className="play-screen" ref={screen}>
+      <header className="stage-top">
+        <NightMenu
+          campaign={campaign}
+          session={session}
+          open={panel === 'menu'}
+          onToggle={() => toggle('menu')}
+          groups={menu}
+        />
+        <PlayersSee
+          campaign={campaign}
+          session={session}
+          scene={at}
+          open={panel === 'players'}
+          onToggle={() => toggle('players')}
+          update={update}
+          fail={desk.setError}
+        />
+        <FindBox
+          input={find}
+          scene={at || shown.scene}
+          pages={pages}
+          onScene={read}
+          onCard={(id, sessionId) => openCard(id, '', sessionId)}
+        />
+        <NightClock
+          session={session}
+          scene={at}
+          open={panel === 'clock'}
+          onToggle={() => toggle('clock')}
+        />
+      </header>
+      <div className="stage-list">
+        <SceneList
+          campaign={campaign}
+          session={session}
+          pages={pages}
+          states={states}
+          reading={before ? null : shown.scene}
+          onRead={read}
+        />
+        <button
+          type="button"
+          className="stage-plain mark-moment"
+          data-panel
+          aria-expanded={panel === 'mark'}
+          onClick={() => toggle('mark')}
+        >
+          <MapPin size={18} aria-hidden="true" />
+          Mark a moment
+        </button>
+        <SoFar
+          lines={soFar(campaign, session, pages, visits)}
+          onEdit={desk.openOutcome}
+          onAll={leaving(() => setTab('Table log'))}
+        />
+      </div>
+      <OpenCard.Provider value={openCard}>
+        <main className="stage-mid" ref={middle} tabIndex={-1} aria-label={sceneName}>
+          {desk.error && (
+            <div className="alert" role="alert">
+              <span>{desk.error}</span>
+              <button type="button" aria-label="Dismiss error" onClick={() => desk.setError('')}>
+                <X size={16} />
+              </button>
+            </div>
+          )}
+          {open || room ? (
+            <BackTo to={open && room ? rooms[room] : curly(sceneName)} onClick={close} />
+          ) : (
+            <>
+              <LeftOpen
+                key={session.id}
+                campaign={campaign}
+                session={session}
+                onWrapUp={wrapUp}
+                onGoOn={desk.carryOn}
+              />
+              <LeftBehind missed={missed} onRecord={(p) => desk.quickRecord(p as Branch)} />
+            </>
+          )}
+          <div className="stage-page" key={showing}>
+            {middlePage()}
+          </div>
+        </main>
+        <aside className="stage-side" aria-label="Who is here">
+          <Cast
+            key={before ? 'tonight' : shown.scene}
+            campaign={campaign}
+            title={before ? 'Tonight’s people' : 'Who’s here'}
+            people={people}
+          />
+          {!before && shown.facts.length > 0 && (
+            <Learn
+              scene={shown.scene}
+              facts={shown.facts}
+              known={known}
+              onLearn={learn}
+              onOpen={openPage}
+              onCard={openCard}
+            />
+          )}
+          <Party party={party} counts={counts} onLight={light} />
+        </aside>
+      </OpenCard.Provider>
+      {/* Always here, so Alt and a number marks a moment from anywhere. */}
+      <div className="stage-panel mark-panel" data-panel hidden={panel !== 'mark'}>
+        <TableMarkers
+          campaign={campaign}
+          sessionId={session.id}
+          update={update}
+          onMakePage={(seed) => {
+            desk.setSeedPage(draftPage(seed));
+            desk.setView('World wiki');
+          }}
+          onMark={(m) => {
+            // A heavy moment opens the card that says how to hold it.
+            setPanel(m.kind === 'Heavy moment' ? 'mark' : '');
+            offerUndo('Marked: ' + m.kind + '.', {
+              back: () => update((c) => ({ ...c, memory: removeTableMarker(memoryOf(c), m.id) })),
+            });
+          }}
+          compact
+        />
+      </div>
+      {panel === 'pull' && (
+        <PullPanel page={shown} plan={session.plan} party={party} counts={counts} />
+      )}
+      <BottomBar
+        ahead={!!look}
+        back={look ? (started ? 'Back to now' : 'Back') : ''}
+        onBack={() => place.lookAt('')}
+        pulling={panel === 'pull'}
+        onPull={() => toggle('pull')}
+        notes={!!session.plan.trim() && open?.kind !== 'notes'}
+        onNotes={() => openPage({ kind: 'notes' }, 'notes')}
+        skip={after && !look && open?.kind !== 'end' ? titleOf(after) : ''}
+        onSkip={() => take(after)}
+        go={go}
+        onGo={moveOn}
+      >
+        {look ? (
+          <>
+            <b>You’re reading ahead.</b>{' '}
+            {started
+              ? (follows ? 'Players still see ' : 'The table is still in ') +
+                curly(titleOf(at)) +
+                '.'
+              : 'Nothing has started yet.'}
+          </>
+        ) : !started ? (
+          'Nothing has started yet. Press a scene to read it first.'
+        ) : (
+          shown.ends && (
+            <>
+              <b>It ends:</b> {curly(wordsOnly(shown.ends))}
+            </>
+          )
+        )}
+      </BottomBar>
+      {printing && (
+        <div className="table-card-print">
+          <BookText text={desk.deskCard} />
+        </div>
+      )}
+    </div>
+  );
+}
+const Gone = () => (
+  <article className="card-page">
+    <h2 tabIndex={-1}>This isn’t in the plan any more</h2>
+    <p>The session’s plan has changed since it was opened.</p>
+  </article>
+);

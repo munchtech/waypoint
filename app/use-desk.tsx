@@ -17,7 +17,7 @@ import {
   useContext,
 } from 'react';
 import { type WikiDraft } from '../lib/player-site';
-import { recordPlay, newStamp, takeBack, type Stamp } from '../lib/record-play';
+import { jotDown, recordPlay, newStamp, takeBack, type Stamp } from '../lib/record-play';
 import { tableCard, timeline } from '../lib/session-notes';
 import { sceneNotes } from '../lib/scene-now';
 import { playById } from '../lib/opened-plays';
@@ -55,6 +55,7 @@ import { Campaign, Session, Branch, Card, Event, Style, uid } from '../lib/campa
 import { scrollToId, type View, type Visit, type Packet } from './desk-shared';
 import { deskPlace, justJumped, placeOf, scrollToPlace } from '../lib/scroll-place';
 import { useCampaignStore } from './use-campaign-store';
+import { usePlayPlace, useRunScreen } from './use-play';
 import { useGameClock } from './use-game-clock';
 
 // The desk controller: what the shell, the views and the dialogs share — navigation, the open dialog, drafts, and the
@@ -102,18 +103,18 @@ export function useDesk() {
   // Make changes: the latest proposals and the approved changes that can still be undone. Kept while the dialog is closed.
   const [assist, setAssist] = useState<AssistState | null>(null);
   const [notice, setNoticeText] = useState('');
-  // What the notice can take back while it shows. It stays longer then, and waits while the pointer or the keyboard is
-  // on it.
-  const [undo, setUndo] = useState<Stamp | null>(null),
+  // What the notice can take back while it shows: something recorded, or a step that knows its own way back. It stays
+  // longer then, and waits while the pointer or the keyboard is on it.
+  const [undo, setUndo] = useState<Stamp | { back: () => void } | null>(null),
     [noticeHeld, setNoticeHeld] = useState(false);
   const setNotice = useCallback((text: string) => {
     setNoticeText(text);
     setUndo(null);
     setNoticeHeld(false);
   }, []);
-  function offerUndo(text: string, stamp: Stamp) {
+  function offerUndo(text: string, what: Stamp | { back: () => void }) {
     setNoticeText(text);
-    setUndo(stamp);
+    setUndo(what);
     setNoticeHeld(false);
   }
   const [error, setError] = useState('');
@@ -140,6 +141,10 @@ export function useDesk() {
   // Which tab the Ask dialog opens on: a question, or Make changes (the setup checklist opens it there).
   const [askMode, setAskMode] = useState<'ask' | 'assist'>('ask');
   const [live, setLive] = useState(false);
+  const [runScreen, setRunScreen] = useRunScreen(),
+    // The Play screen has the whole window while it runs the game.
+    playing = live && view === 'Session desk' && runScreen === 'play',
+    play = usePlayPlace(session.id);
   useGameClock(campaigns, campaign, session.id, live, ready);
   const [seedPage, setSeedPage] = useState<WikiPage | null>(null);
   const [wikiSeed, setWikiSeed] = useState<WikiDraft | null>(null);
@@ -160,6 +165,8 @@ export function useDesk() {
   // The desk remembers the tab you last used (per computer); with none saved, a session that has a guide opens on its notes.
   const setTab = (t: string) => {
     if (t === 'Quick help') return setHelpOpen(true);
+    // Beside the desk's tabs Quick help has a place of its own; on the Play screen whatever opens takes its place.
+    if (playing) setHelpOpen(false);
     const name = deskTabName(t);
     setTabState(name);
     try {
@@ -618,14 +625,26 @@ export function useDesk() {
   const planPlays = playLinks('guide:'),
     bookPlays = playLinks('book:');
   // Records a play in one click: its world changes, as the ripple dialog would apply them, and a chronicle line (enjoyment Neutral).
-  function quickRecord(play: Branch, sid?: string) {
+  // `text` is that line where the DM pressed something more exact than the card.
+  function quickRecord(play: Branch, sid?: string, text?: string) {
     const stamp = newStamp();
-    update((c) => recordPlay(c, play, sid || session.id, stamp));
-    offerUndo('Recorded: ' + play.title.replace(/\.$/, '') + '.', stamp);
+    update((c) => recordPlay(c, play, sid || session.id, stamp, text));
+    offerUndo('Recorded: ' + (text || play.title).replace(/\.$/, '') + '.', stamp);
+  }
+  // Records one line about something no card covers.
+  function jot(text: string, style?: Style) {
+    const stamp = newStamp();
+    update((c) => jotDown(c, text, session.id, stamp, style));
+    offerUndo('Recorded: ' + text.replace(/\.$/, '') + '.', stamp);
   }
   // Takes back what the notice says was just recorded, and nothing else.
   function undoLast() {
     if (!undo) return;
+    if ('back' in undo) {
+      undo.back();
+      setNotice('Taken back.');
+      return;
+    }
     const { kept } = takeBack(campaign, undo);
     update((c) => takeBack(c, undo).campaign);
     setNotice(
@@ -666,7 +685,8 @@ export function useDesk() {
     if (timeline(session.plan).length) startClock(session.id);
     notePress(campaign, session.id, Date.now(), true);
     // The desk keeps the tab last used, often the last session's Table log: the game starts on its notes.
-    if (session.plan.trim()) setTab('Notes');
+    if (session.plan.trim() || runScreen === 'play') setTab('Notes');
+    setHelpOpen((open) => open && runScreen !== 'play');
     void pauseFoundry(campaign, false).then(
       (paused) => paused === false && setNotice('Foundry is unpaused for the players.'),
       (e: unknown) =>
@@ -1031,6 +1051,10 @@ export function useDesk() {
     setAskMode,
     live,
     setLive,
+    runScreen,
+    setRunScreen,
+    playing,
+    play,
     startGame,
     leaveGame,
     wrapUp,
@@ -1101,6 +1125,7 @@ export function useDesk() {
     fightFrom,
     openFight,
     quickRecord,
+    jot,
     played,
     pinRule,
     openOutcome,

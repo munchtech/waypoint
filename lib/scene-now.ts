@@ -41,6 +41,13 @@ export function saveScene(sessionId: string, scene: string, at = Date.now()) {
   } catch {}
   window.dispatchEvent(new CustomEvent(changed, { detail: sessionId }));
 }
+// Takes back a move to a scene pressed by mistake: the table is in the scene it was in, with the visits it had then.
+export function takeBackScene(sessionId: string, scene: string, visits: readonly Visit[]) {
+  try {
+    localStorage.setItem(visitsKey(sessionId), JSON.stringify(visits));
+  } catch {}
+  saveScene(sessionId, scene);
+}
 export function useNowScene(sessionId: string): [string, (scene: string) => void] {
   const [now, setNow] = useState(() => ({ sessionId, scene: savedScene(sessionId) }));
   useEffect(() => {

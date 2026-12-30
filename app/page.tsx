@@ -3,10 +3,11 @@ import { markOpened } from '../lib/opened-plays';
 import { CampaignLinks } from '../components/campaign-links';
 import ReferencePanel from '../components/reference-panel';
 import OpenRecovery from '../components/open-recovery';
-import { Suspense, useMemo } from 'react';
+import { lazy, Suspense, useMemo } from 'react';
 import SessionRecorder from '../components/session-recorder';
 import { guideSections } from '../lib/session-notes';
 import { jumpToHeading } from '../lib/plan-jump';
+import { sceneTitled, sessionScenes } from '../lib/scene-now';
 import { sessionLabel } from '../lib/campaign';
 import {
   ArrowLeft,
@@ -29,6 +30,7 @@ import {
   Undo2,
 } from 'lucide-react';
 import { useDesk, DeskContext } from './use-desk';
+import { roomOf } from './use-play';
 import { SessionDeskView } from './views/session-desk';
 import { CampaignOutlineView } from './views/campaign-outline';
 import { PartyView } from './views/party-preferences';
@@ -50,6 +52,7 @@ import SessionGuide from './session-guide';
 import { useTheme, themeLabel } from '../components/use-theme';
 import { useUpdate } from '../components/use-update';
 import { FoundryGameLink, FoundryKeeper, FoundryStatusButton } from '../components/foundry-live';
+const PlayScreen = lazy(() => import('./views/play-screen'));
 
 // The session desk's tabs, as Ctrl K lists them.
 // [what Ctrl K shows, the desk tab it opens, what it holds]
@@ -100,6 +103,9 @@ function HomeScreen() {
     modal,
     setModal,
     live,
+    playing,
+    runScreen,
+    play,
     startGame,
     leaveGame,
     setExpanded,
@@ -168,26 +174,37 @@ function HomeScreen() {
           creatures: creatureNames,
         }}
       >
-        <div className={'app ' + (live ? 'live' : '')}>
+        <div className={'app' + (live ? ' live' : '') + (playing ? ' playing' : '')}>
           <a
             className="skip-link"
             href="#main"
             onClick={(e) => {
               e.preventDefault();
-              document.getElementById('main')?.focus();
+              document.querySelector('main')?.focus();
             }}
           >
             Skip to main content
           </a>
+          {/* While it shows, the rest of the app stays where it is behind it: a recording must not stop. */}
+          {playing && (
+            <Suspense fallback={<div className="play-screen" />}>
+              <PlayScreen key={campaign.id + session.id} />
+            </Suspense>
+          )}
           {commandOpen && (
             <QuickNavigation
               campaign={campaign}
               onOpen={(hit) =>
-                hit.kind === 'Wiki'
-                  ? showReference(hit.id)
-                  : ['Creature', 'Encounter'].includes(hit.kind)
-                    ? openWorkspace(hit)
-                    : openHit(hit)
+                playing && hit.kind === 'Play'
+                  ? play.openPage(
+                      { kind: 'card', id: hit.id, sessionId: hit.sessionId },
+                      roomOf(desk),
+                    )
+                  : hit.kind === 'Wiki'
+                    ? showReference(hit.id)
+                    : ['Creature', 'Encounter'].includes(hit.kind)
+                      ? openWorkspace(hit)
+                      : openHit(hit)
               }
               onRule={openWorkspace}
               campaigns={campaigns}
@@ -223,7 +240,9 @@ function HomeScreen() {
                     run: () => {
                       setView('Session desk');
                       setTab('Notes');
-                      jumpToHeading(s);
+                      if (live && runScreen === 'play')
+                        play.lookAt(sceneTitled(sessionScenes(session), s));
+                      else jumpToHeading(s);
                     },
                   })),
                 ...deskTabs.map(([label, tab, detail]) => ({
@@ -448,15 +467,21 @@ function HomeScreen() {
                         : 'Save unavailable'
                     : 'Loading…'}
                 </span>
+                {live && view !== 'Session desk' && (
+                  <button className="button primary" onClick={() => setView('Session desk')}>
+                    <Play size={14} />
+                    Back to the game
+                  </button>
+                )}
                 <button
-                  className={'button ' + (live ? 'primary' : '')}
+                  className={'button ' + (live && view === 'Session desk' ? 'primary' : '')}
                   onClick={() => {
                     if (live) leaveGame();
                     else startGame();
                     setView('Session desk');
                   }}
                 >
-                  <Play size={14} />
+                  {live ? <X size={14} /> : <Play size={14} />}
                   {live ? 'Exit live mode' : 'Live mode'}
                 </button>
               </div>
@@ -546,7 +571,7 @@ function HomeScreen() {
                   </button>
                 </div>
               )}
-              {view === 'Session desk' && <SessionDeskView />}
+              {view === 'Session desk' && !playing && <SessionDeskView />}
               {view === 'Campaign' && <CampaignOutlineView />}
               {view === 'Party & preferences' && <PartyView />}
               {view === 'Discoveries' && <DiscoveriesView />}
@@ -577,7 +602,8 @@ function HomeScreen() {
           <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
             {saveAnnouncement}
           </div>
-          {notice && (
+          {/* The Play screen says it in its own bar. */}
+          {notice && (!playing || modal) && (
             <div
               className="toast"
               aria-hidden={undo ? undefined : true}

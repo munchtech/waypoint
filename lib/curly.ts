@@ -28,3 +28,5 @@ export function curler() {
     return out;
   };
 }
+// One title or label by itself.
+export const curly = (text: string) => curler()(text);

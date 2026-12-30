@@ -24,6 +24,8 @@ type Props = {
   targetId?: string;
   // In Live mode the live lookup above is the one search box, so this list drops its own.
   hideSearch?: boolean;
+  // Leaves out the Now bar, where another button moves the table from scene to scene.
+  still?: boolean;
 };
 // A collapsible group that renders its cards only while open, so hundreds of plays cost nothing until asked for.
 function Group({
@@ -68,6 +70,7 @@ export default function SessionPaths({
   onAdapt,
   targetId,
   hideSearch = false,
+  still = false,
   update,
 }: Props) {
   const pb = memoryOf(campaign).playbook;
@@ -209,7 +212,7 @@ Treat this as hypothetical until I record an outcome.`,
           </label>
         )}
       </div>
-      {scope === 'This session' && sessionScenes.length > 1 && (
+      {!still && scope === 'This session' && sessionScenes.length > 1 && (
         <div className="scene-now" role="group" aria-label="Scene the table is in">
           <span className="eyebrow">NOW</span>
           <button

@@ -560,9 +560,8 @@ function named(page: ScenePage, label: string) {
     )
   );
 }
-// What the record says when the party does it: "They charm her (Tea at Mother Sallow's)." The scene stays with it, since
-// a label leans on its scene for who "her" is.
-export function didText(page: ScenePage, choice: Choice) {
+// A choice as something that happened: "They charm her".
+export function didWords(page: ScenePage, choice: Choice) {
   const { label } = choice,
     // Only the labels under "If they…" go on from it; elsewhere a label names a thing.
     does =
@@ -574,8 +573,12 @@ export function didText(page: ScenePage, choice: Choice) {
       : does
         ? 'They ' + label.charAt(0).toLocaleLowerCase() + label.slice(1)
         : capital(label.replace(/^if\s+/i, ''));
-  return said.replace(/[.!?]$/, '') + (page.scene ? ' (' + page.title + ').' : '.');
+  return said.replace(/[.!?]$/, '');
 }
+// What the record says when the party does it: "They charm her (Tea at Mother Sallow's)." The scene stays with it, since
+// a label leans on its scene for who "her" is.
+export const didText = (page: ScenePage, choice: Choice) =>
+  didWords(page, choice) + (page.scene ? ' (' + page.title + ').' : '.');
 export const learntText = (fact: Fact) => 'They learned: ' + fact.label.replace(/[.!?]$/, '') + '.';
 // What pressing a choice can record. A card about something else is offered beside it, in the card's own words, and
 // one card behind several choices is recorded in the words of the one they did.

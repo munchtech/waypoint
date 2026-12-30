@@ -7046,7 +7046,7 @@ input:focus {
   font-weight: 600;
 }
 /* A play named in a session plan: a button in the text that opens the play's card in place. */
-.book-text .play-link {
+:is(.book-text, .play-screen) .play-link {
   font: inherit;
   font-weight: 600;
   color: light-dark(#24646e, #92d5e0);
@@ -7059,27 +7059,27 @@ input:focus {
   line-height: 1.5;
   text-align: left;
 }
-.book-text .play-link::before {
+:is(.book-text, .play-screen) .play-link::before {
   content: '▸ ';
   font-size: 0.8em;
 }
-.book-text .play-link:hover {
+:is(.book-text, .play-screen) .play-link:hover {
   background: light-dark(#d8ebe8, #1f272e);
   color: light-dark(#153c46, #d1e1e6);
 }
-.book-text .play-link.open {
+:is(.book-text, .play-screen) .play-link.open {
   background: light-dark(#24646e, #24646e);
   border-color: light-dark(#24646e, #92d1dc);
   color: light-dark(#fff, #ffffff);
 }
-.book-text .play-link.open::before {
+:is(.book-text, .play-screen) .play-link.open::before {
   content: '▾ ';
 }
-.book-text .play-link:focus-visible {
+:is(.book-text, .play-screen) .play-link:focus-visible {
   outline: 2px solid light-dark(#347580, #86c7d2);
   outline-offset: 2px;
 }
-.book-text .go-link {
+:is(.book-text, .play-screen) .go-link {
   font: inherit;
   font-weight: 600;
   color: light-dark(#6b4a12, #eec68d);
@@ -7092,20 +7092,20 @@ input:focus {
   line-height: 1.5;
   text-align: left;
 }
-.book-text .go-link::after {
+:is(.book-text, .play-screen) .go-link::after {
   content: ' →';
   font-size: 0.85em;
 }
-.book-text .go-link:hover {
+:is(.book-text, .play-screen) .go-link:hover {
   background: light-dark(#efe1bf, #2c271a);
   color: light-dark(#4a320a, #f7d7ac);
 }
-.book-text .go-link:focus-visible {
+:is(.book-text, .play-screen) .go-link:focus-visible {
   outline: 2px solid light-dark(#8a6420, #dbb271);
   outline-offset: 2px;
 }
 /* A fight the notes name: opens it in Combat, ready to run. */
-.book-text .fight-link {
+:is(.book-text, .play-screen) .fight-link {
   font: inherit;
   font-weight: 700;
   display: inline-flex;
@@ -7120,11 +7120,11 @@ input:focus {
   cursor: pointer;
   line-height: 1.6;
 }
-.book-text .fight-link:hover {
+:is(.book-text, .play-screen) .fight-link:hover {
   background: light-dark(#75301f, #ab5341);
 }
 /* A sound the notes call for: plays it in Foundry, for everyone. */
-.book-text .sound-link {
+:is(.book-text, .play-screen) .sound-link {
   font: inherit;
   font-weight: 600;
   display: inline-flex;
@@ -7139,15 +7139,15 @@ input:focus {
   cursor: pointer;
   line-height: 1.5;
 }
-.book-text .sound-link:hover {
+:is(.book-text, .play-screen) .sound-link:hover {
   background: light-dark(#e2dbf5, #282539);
 }
-.book-text .sound-link.playing {
+:is(.book-text, .play-screen) .sound-link.playing {
   background: light-dark(#4a3a78, #57488c);
   border-color: light-dark(#4a3a78, #d3c6f5);
   color: #fff;
 }
-.book-text :is(.fight-link, .sound-link):focus-visible {
+:is(.book-text, .play-screen) :is(.fight-link, .sound-link):focus-visible {
   outline: 2px solid light-dark(#347580, #86c7d2);
   outline-offset: 2px;
 }
